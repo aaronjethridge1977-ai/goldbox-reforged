@@ -12,7 +12,9 @@ imported from UA_READER, default the Coach lab's clone ~/gbr/player_lab/coach_ua
 """
 import os, struct, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'dqk'))	# dqtext, fight (git: ../dqk; installed: shared/dqk)
+sys.path.insert(0, HERE)
+sys.path.append(os.path.join(os.path.dirname(HERE), 'dqk'))	# dqtext, fight: a copy beside this file first (installed:
+# shared/ua holds its own, so a live Dark Queen run's shared/dqk is never touched), else git's ../dqk
 import dqtext
 
 H = os.path.expanduser('~/gbr/player_lab')

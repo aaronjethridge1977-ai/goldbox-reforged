@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """uastart.py SLOT [--run NAME] [--no-boot] [--word WORD]: Unlimited Adventures, Heirs to Skull Crag: start a Player
 run in one call (Coach 44).
-Boots CKIT in DOSBox on $DISPLAY (stops any DOSBox on that display first; the pid goes to $UA_LAB/run/ua.pid),
+Boots CKIT in DOSBox on $DISPLAY (starts Xvfb there if no X server is up: run/xvfb.pid; stops any DOSBox on that
+display first; the pid goes to $UA_LAB/run/ua.pid),
 answers the journal word asked at boot (the box read exactly by dqtext; the word from the Rule Book, Manual.pdf),
 PLAY THE GAME (HEIRS.DSN, the default design), LOAD SAVED GAME, SLOT (A-J), BEGIN ADVENTURING, pages through the
 opening texts (printed), makes the run's folder ($UA_LAB/runs/NAME, NAME from --run or $LEAD_RUN) and prints where
@@ -30,6 +31,13 @@ def mine(pid):
 def boot():
 	if os.environ['DISPLAY'] == ':96': sys.exit('uastart: :96 is the Dark Queen run\'s display; use the UA lab\'s (env.sh)')
 	run = os.path.join(u.LAB, 'run'); os.makedirs(run, exist_ok=True); pf = os.path.join(run, 'ua.pid')
+	d = os.environ['DISPLAY'].lstrip(':').split('.')[0]
+	try: up = os.path.exists('/proc/%d' % int(open('/tmp/.X%s-lock' % d).read().strip()))
+	except (OSError, ValueError): up = False
+	if not up:	# the lab's own display, started once (it stays up between runs)
+		x = subprocess.Popen(['Xvfb', ':' + d, '-screen', '0', '800x600x24'], stdin=subprocess.DEVNULL,
+			stdout=open(os.path.join(run, 'xvfb.log'), 'w'), stderr=subprocess.STDOUT, start_new_session=True)
+		open(os.path.join(run, 'xvfb.pid'), 'w').write('%d\n' % x.pid); print('Xvfb :%s started, pid %d' % (d, x.pid)); time.sleep(1.5)
 	gone = {int(d) for d in os.listdir('/proc') if d.isdigit() and mine(int(d))}
 	for p in gone:
 		try: os.kill(p, signal.SIGTERM); print('stopped dosbox pid %d' % p)

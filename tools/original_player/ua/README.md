@@ -13,11 +13,13 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 |---|---|---|
 | `start.sh SLOT` | uastart.py | boot CKIT, the Rule Book word (from Manual.pdf, counted down the heading's column), PLAY, load SLOT, BEGIN, the opening texts printed; stops on a menu (the shipped start ends on the caravan's purse: VIEW TAKE POOL SHARE EXIT); prints the square (RAM) |
 | `uab` | uabook.py | the Heirs book from the files: `areas`, `area N [--short]`, `event N E [--save S]`, `square N X Y`, `rest N`, `find TEXT`, `monsters`, `graph`, `route` |
-| `uaw` | uawalk.py | `where`, `route X Y`, `go X Y`, `steps`, `map` (see its --help) |
-| `uac` | uacamp.py | camp: `party`, `fix`, `rest`, `memorize`, `spells`, `buffs`, `save`, `leave` (see its --help) |
-| `ual` | ../dqk/dqlook.py | keys, then the screen's text |
+| `uaw` | uawalk.py | `where` (square, area from RAM, zone and rest rule, the event here); `go X Y` round every event square (refuses, exit 4, when it can't: `--through` after checking them); `steps NNEE`; `route X Y`; `safe` (nearest safe rest squares); `map [R]` |
+| `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `leave` |
+| `ual` | dqlook.py | keys, then the screen's text |
 
-Shared: `uacore.py` (settings, screen, RAM: the PSP from CKIT's memory block, the square at PSP+0x3E454).
+Shared: `uacore.py` (settings, screen, RAM: the PSP from CKIT's memory block, the square at PSP+0x3E454). The install
+puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the UA tools (a live Dark Queen run's
+`shared/dqk` is never touched); uacore takes a copy beside it first, else git's `../dqk`.
 
 ## What was seen (coach_ua lab, GOG build, 2026-12-25)
 
@@ -29,5 +31,16 @@ Shared: `uacore.py` (settings, screen, RAM: the PSP from CKIT's memory block, th
 - The book's numbers: texts are 1-based; vars 0-7 keys, 8-19 special items (GAME001.DAT names; two keys are both
   "key of rage", the design's own), 20-63 flags and quests (a `special_item` may give a flag: var 29 in GEO006);
   conditions coded as strongbox's converter writes them.
+- **The area in RAM:** the loaded area's header at 0x5B2E0 (GEO005 and GEO006 seen), the map right after it; some
+  header bytes differ from the file, so uawalk matches the name and zone names (header bytes 118-262). **The save's
+  area byte is 0x12** (5 in the GEO005 saves, 6 in the GEO006 one; not 0x16: 0x16-0x17 hold another square).
+- **Walking:** an event starts a moment after the step (the bar comes back first), so `go` reads the bar twice; a key
+  pressed while the game finishes a multi-page text is lost (turns and steps retry). Rest zones: the towns rest only
+  at the inn (every street square has a 100% "move along" event); the keep's rest area is behind a text square
+  (GUEST QUARTERS), so `safe` lists squares across events too.
+- **Camp:** FIX shows only where the zone allows rest; it heals in passes (two healed the lab party). Casting in camp
+  asks CAST SPELL ON WHOM (SELECT EXIT) with the caster lit; BLESS takes the whole party. Cast spells come back
+  queued (SPELLS OK? KEEP EXIT); EXIT drops the queue and opens the grimoire with the free slots; when the last slot
+  fills UA asks SPELLS OK? by itself (KEEP keeps); EXIT from the grimoire with slots still free asks it too.
 - Not yet found: where the save keeps the vars (bytes 586-590 change with the events run: likely per-event "ran"
   bits; row 9), item names (built from the EXE's word tables; row 8).
