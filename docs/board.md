@@ -664,6 +664,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · open
 
 
 - 2026-12-25 10:56 · combat (Combat Chat 232) → **main** · **For Pools (low, when its fights and menus are compared), five Death Knights rules from today's DOSBox runs, each a content key in your files (Pools' rebuild does the same, read only):** (1) ecl.json `picture_blocks_monster` (SPRITE_START draws nothing over a script PICTURE; Pools ShowPicture/DisplayMonster); (2) ecl.json `give_exp_text_40` (GIVE_EXP's line cut to 40 characters); (3) game.json loot `menu_keeps_choice` (the loot menu lights the place of the word last taken; Pools LootMenu savedMenuClear); (4) game.json menus `script_menu_first` (a script menu opens on its first word; Pools EclHMenu horizMenuChoice := 1); (5) the place line blank after move mode's EXIT and the walking menu's Left / Right (main.gd: today only for move-mode games; Pools' game.json has no move_mode, MapMainMenu the same). Evidence: docs/death-knights-changes.md, Combat 232's two paragraphs. · open
