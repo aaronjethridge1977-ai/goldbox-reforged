@@ -90,6 +90,13 @@ def effects(r):
 	return out
 
 
+def UA_IMMUNE(ids):
+	"""UA's own immunity ids in dqrace's words (Player 629: uapr rated the rakshasas as if our spells worked): 40 the
+	rakshasa's spells under 8th level ('spells': dqrace then counts no spell damage or control on it; the party's 8th
+	and 9th level spells are taken as stopped too)."""
+	return ['spells under 8th level'] if 40 in ids else []
+
+
 def fields(r):
 	r = bytes(r) + b'\0' * max(0, 450 - len(r)); n = N
 	sp = uasheet.spells(); mem = []
@@ -102,7 +109,7 @@ def fields(r):
 		att=r[n + 75] / 2, dice=r[n + 77], sides=r[n + 79], bonus=r[n + 81], move=r[n + 40], level=r[n + 41], lv=lv,
 		att2=r[n + 76] / 2, dice2=r[n + 78], sides2=r[n + 80], bonus2=r[n + 82] - 256 if r[n + 82] > 127 else r[n + 82],
 		xp=r[n - 12] + 256 * r[n - 11], undead=r[n - 6], saves=list(r[n + 35:n + 40]), spells=mem, effects=fx,
-		immune=[dqmon.IMMUNE[i] for i in sorted(ids) if i in dqmon.IMMUNE], half=[dqmon.HALF[i] for i in sorted(ids) if i in dqmon.HALF])
+		immune=[dqmon.IMMUNE[i] for i in sorted(ids) if i in dqmon.IMMUNE] + UA_IMMUNE(ids), half=[dqmon.HALF[i] for i in sorted(ids) if i in dqmon.HALF])
 
 
 def attacks(f):

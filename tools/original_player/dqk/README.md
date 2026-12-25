@@ -182,8 +182,8 @@ Player 529's `tombs529_fixed` at 17,26).**
   rest broke, to THE PARTY HAS WON or a reload): before this, 6 camp wanderers in 6.8 h (0.88 an hour, 9.3 min each).
 - `campcast.py WHO SPELL [TARGET] [--lose]` (Player 592's camp cast, folded into git by Coach 49 from Player 626's
   copy): on CAST SPELL ON WHOM it presses SELECT ('s'). fight.py (Coach 49, Player 626-627): `cast` waits up to 2 s
-  more for a slow aim (METEOR SWARM's ~1.5 s); `auto --walk-mages` (mages walk into range, 3 squares short; not yet
-  tried in a fight) and `auto --kind set`.
+  more for a slow aim (METEOR SWARM's ~1.5 s); `auto --walk-mages` (mages walk into range, 3 squares short; seen in
+  UA's Dutiocs fight, Coach 50; in DQK not yet; with MAGIC MISSILE in memory, a dry weapon aim at the 4 nearest first) and `auto --kind set`.
   auto's classes by id (Coach 49, Player 628): CURERS (0, 11) cure first, MAGES (5, 11) take the mage's turn;
   `CASTERS_BACK` and `FB_KEEP` are hooks (uafight: clerics back, a magic-user's Fireball keep 10; DQK unchanged but a
   cleric / magic-user now cures and casts as a mage instead of walking in).

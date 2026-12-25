@@ -39,6 +39,8 @@ CAMP, MAGIC = 'VIEW MAGIC', 'CAST MEMORIZE'
 
 
 def look():
+	# the bar: every line from y 168; a long spell list reaches 168 (Player 629: ARDERIEL's read 'KNOCK CHOOSE SPELL
+	# CAST EXIT'), so the bar's words are tested with 'in', not startswith
 	t = u.text(); bar = ' '.join(u.lines(t, 168)); box = [s.strip() for y, s, _ in t if 128 <= y < 168 and s.strip()]
 	return t, bar, box
 
@@ -211,7 +213,7 @@ def cmd_spells(m, a):
 	who = a or [p[0] for p in party(to_camp())]
 	for w in who:
 		name = magic_for(w); t, bar, box = press('c')
-		if not bar.startswith('CHOOSE SPELL'): print('%s: no spells (%s)' % (name, bar)); to_camp(); continue
+		if 'CHOOSE SPELL' not in bar: print('%s: no spells (%s)' % (name, bar)); to_camp(); continue
 		print('%s: %s' % (name, read_list()))
 		press('e'); to_camp()
 	return 0
@@ -223,7 +225,7 @@ def cmd_memorize(m, a):
 	if 'SPELLS OK' in bar:	# cast spells come back queued (seen): EXIT drops them, then the grimoire (as DQK)
 		print('%s: queued before (dropped): %s' % (name, ', '.join(s for y, s, l in rows(t, 40, 185) if s.startswith('*'))))
 		t, bar, box = press('e')
-	if not bar.startswith('CHOOSE SPELL MEMORIZE'): print('STOP: the bar: %s' % bar); return 3
+	if 'CHOOSE SPELL MEMORIZE' not in bar: print('STOP: the bar: %s' % bar); return 3
 	slots = lambda t: ' / '.join(s.strip() for y, s, _ in t if y in (144, 152) and ':' in s)
 	print('%s: free slots %s' % (name, slots(t)))
 	full = False
@@ -252,7 +254,7 @@ def cmd_buffs(m, a):
 		p = [x.strip() for x in it.split(':')]
 		who, sp, tgt = p[0], p[1].upper(), (p[2] if len(p) > 2 and p[2] not in ('', '*') else None)
 		name = magic_for(who); t, bar, box = press('c')
-		if not bar.startswith('CHOOSE SPELL'): print('%s: no spells to cast (%s)' % (name, bar)); r = 3; to_camp(); continue
+		if 'CHOOSE SPELL' not in bar: print('%s: no spells to cast (%s)' % (name, bar)); r = 3; to_camp(); continue
 		lt = light(sp)
 		if lt is None: print('%s: %s not in memory' % (name, sp)); r = 6; to_camp(); continue
 		before = {s for y, s, l in rows(lt, 24, 168)}; was = next((s for y, s, l in rows(lt) if l), sp)
@@ -270,7 +272,7 @@ def cmd_buffs(m, a):
 		texts = [s for y, s, l in rows(t, 24, 168) if s not in before and not s.startswith('NAME')]
 		while 'PRESS RETURN' in bar:
 			t, bar, box = press('Return', hold=0.5); texts += [s for y, s, l in rows(t, 24, 168) if s not in before]
-		now = next((s for y, s, l in rows(t) if s.startswith(sp)), '(gone)') if bar.startswith('CHOOSE SPELL') else '?'
+		now = next((s for y, s, l in rows(t) if s.startswith(sp)), '(gone)') if 'CHOOSE SPELL' in bar else '?'
 		print('%s casts %s%s: %s | %s -> %s' % (name, sp, (' on ' + (tgt or name)) if 'ON WHOM' in ' '.join(texts) or tgt else '',
 			' / '.join(texts) or 'no message', was, now))
 		to_camp()

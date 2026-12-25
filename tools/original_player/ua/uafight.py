@@ -101,6 +101,23 @@ fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: '
 # auto (Player 628, GEO011): clerics kept back; a magic-user's Fireball went off at once in the lab (STRANILLA, Coach 49:
 # the efreeti fight), a cleric / magic-user's came at her next turn (CLARANA, the troll test): only the latter needs room
 fight.CASTERS_BACK[0] = True
+_SPIMM = {}
+
+
+def spell_immune(w):
+	"""A foe whose monster record (uamon: MONST.GLB and the design's overrides, matched by its whole name) is immune to
+	spells: the rakshasa's 40 (spells under 8th level), dqmon's 117 / 79 (Player 629, GEO011: auto cast MAGIC MISSILE
+	on the rakshasas). Allies and unknown names: not immune."""
+	if w.name not in _SPIMM:
+		import uamon
+		if not _SPIMM.get(None):
+			_SPIMM[None] = {uamon.fields(r)['name'].upper(): uamon.fields(r)['immune'] for r in uamon.library()[0].values()}
+		imm = ' '.join(_SPIMM[None].get(w.name.upper(), []))
+		_SPIMM[w.name] = 'spells' in imm or 'most magic' in imm
+	return _SPIMM[w.name]
+
+
+fight.SPELL_IMMUNE = spell_immune
 fight.FB_KEEP = lambda me: 10 if me.cls == 5 else 40
 _combatants = fight.combatants
 
@@ -210,10 +227,12 @@ def moves_left(bar):
 	m = re.search(r'MOVE LEFT = *(\d+)', bar); return int(m.group(1)) if m else None
 
 
-def step_to(m, me, foe, n=14):
+def step_to(m, me, foe, n=14, stop=1):
 	"""fight.py's step_to for UA: when the moves run out UA keeps the bar at MOVE/ATTACK, MOVE LEFT = 0 UNDO DONE and
 	waits (seen, Coach 45; DQK ended the turn itself), and DONE goes back to the member's menu: so at 0 moves (or
-	stuck) DONE, then GUARD / END, and 'spent'; a key that moved nobody at 0 moves is not a wall."""
+	stuck) DONE, then GUARD / END, and 'spent'; a key that moved nobody at 0 moves is not a wall. STOP > 1 (auto
+	--walk-mages): stop that far from the foe, no attack: 'near' (the bar left at MOVE/ATTACK for auto's DONE), or
+	'adjacent' when no step was needed (Coach 50: the first try in a fight hit fight.py's stop= on this one)."""
 	moved = False
 	def finish():
 		fight.keys('d', 'wait=0.6'); fight.end_turn(); return 'spent'
@@ -226,6 +245,7 @@ def step_to(m, me, foe, n=14):
 		if not cur or not f: return finish() if moved else 'stuck'
 		tx, ty = min(f.squares(), key=lambda s: fight.dist((cur.x, cur.y), s))
 		dx = (tx > cur.x) - (tx < cur.x); dy = (ty > cur.y) - (ty < cur.y)
+		if stop > 1 and fight.dist((cur.x, cur.y), (tx, ty)) <= stop: return 'near' if moved else 'adjacent'
 		if fight.dist((cur.x, cur.y), (tx, ty)) <= 1:
 			if not moved: return 'adjacent'
 			fight.keys(fight.KDIR[(dx, dy)], 'wait=0.5'); return 'attacked'
