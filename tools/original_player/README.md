@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 631 (2026-12-25, run player_632): Heirs, GEO012: the lance taken (three set fights won first try)
+
+- **8,17 cooks** (e41: 12 hill giants + shaman, uapr 2.2; on the only way to 10,12): door 8,18 (Minor Globe, Bless,
+  Prayer), CLARANA's Magic Missile on the shaman first (`uaf cast "MAGIC MISSILE"` then `uaf aim "#20"`), then
+  `uaf auto --kind set`: won first try, nobody down, 4,267 XP each; TWO-HANDED SWORD (+2 by the book; waived).
+- **8,19 wanderers** (zone 2: 5 hill giants + 3 shamans): won by auto; Hold Person on BARBARUS and MALTIER, BARBARUS
+  slain to DYING while held, Silence on STRANILLA; she BANDAGEd him (`b` on her bar: shows with a dying member).
+- **10,12 obese giant** (e21/e44: 11 giants + shaman, uapr 2.6; door 10,13): STRANILLA's MM on the shaman, CLARANA's
+  Fireball on 11, auto: won first try, 4,669 XP each; BARBARUS dropped again (bandaged); ARROW +3 x10.
+- **The lance** (11,12): walled from 10,12; the way is round by the lair (11,23, N11). SHARE took 9,708 plat; 25,526
+  left (weight). e48 quest 3 stage 2, 5,000 XP each. Safe zone 11,11 / 11,12 / 12,12.
+- **Combat 234's Godot ran on :95** (its `dkwinF.sh`), covering the DOSBox: screen reads and keys hit Godot, auto
+  timed out three times. `local/raise.py` (lab, not git) raises the DOSBox window; a loop ran it every 2 s (pid 239180,
+  `timeout 7200`). Board request to Combat. Coach 50's tools installed at 17:59 (Lead's note).
+- Not done (context line): the ring of fire resistance at 5,17 (8 displacer beasts + giant; worth it before Fire
+  Pass), the way out (23,9 e5, by 13,12's go_to_area: answer NO), Yemandra.
+- Slots: F door 10,13; E lance 11,12; C wander won 8,19; **D `p632_geo012_lance_safe_11_12` (11,12 safe zone): the
+  next start.** DOSBox :95 pid 182924.
+- No difference from the original; no code change.
+
 ## Player 630 (2026-12-25, run player_631): Heirs, the shield returned; GEO012 DRAGON CAVE begun (giants, dragon)
 
 - **Kallithrea** (GEO008 19,20 -> GEO025 e31): TAKE ITEMS MACE +3, SHIELD +3, RING OF PROT +3 (SHARE the money); ARDERIEL
