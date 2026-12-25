@@ -130,3 +130,6 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-25T03:03:42	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x4, FIRE MINION x2, FIRESHADOW x3, SALAMANDER x4		1	handback	5.3	auto	36	
 2026-12-25T03:14:20	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x4, FIRE MINION x2, FIRESHADOW x3, SALAMANDER x4		1	handback	2.9	auto	19	
 2026-12-25T03:39:09	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRESHADOW x1, SALAMANDER x3		1	won	11.9	auto	88	
+2026-12-25T03:51:47	player_606	darkqueen	set	tof L1 arbalest fight 20	BEHOLDER x1		1	won	6.0	hand		BOO on the arbalest killed one; bows + BOO melee; nobody hurt
+2026-12-25T04:07:03	player_606	darkqueen	set	tof L1 lair fight 11	BEHOLDER x4		1	lost	10.0	hand		death ray killed SIR round 2; fear on 3
+2026-12-25T04:08:25	player_606	darkqueen	set	tof L1 lair fight 11	BEHOLDER x4		1	skipped	2.0	edit		live edit round 1 (card 17), XP by the game

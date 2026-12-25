@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 605 (2026-12-25): level 1's beholders: the arbalest's fight 20 won; the lair passed by live edit (card 17, one loss)
+
+- **Run `player_606`, 03:42 - 04:15, unattended.** DOSBox :96 **pid 2211419** (2013952 replaced on the reloads). Run
+  folder `runs/player_606/` (plans `plan_f20.md`, `plan_f11.md`; `defeat_f11.md`; logs `f20.log`, `w1.log`, `f11.log`,
+  `killearly.log`; drivers `f20loop.sh`, `f11drive.py`, `fswap.sh`, `fready.py`, copies of the lab's `local/`).
+- FIX at 18,27 (`--unsafe`, card 18), uninterrupted. Bows readied at 13,27 (`local/rdy586.py`: rows read 'YES ...' /
+  'NO  ...', two spaces after NO). Bless, Prayer, save E.
+- **The arbalest (12,27):** YES, WHO (the cursor sat on BOO: BOO SKEWERS THE EYE TYRANT; any member will do), then
+  fight 20: one beholder already beside the party. Arrows, bolts and BOO's mace: **won in 2 rounds, nobody hurt**; its
+  FEAR missed SIR and AXEL, its three rays missed. 'THE GNOMES ... GATHER UP SPENT ARROWS.' Slot F `tof606_arbwon`.
+- **The shaft squares (event 12: 12,21, 18,23, 20,23 ...)** roll RANDOM 8 against [019B] for a wanderer: at 12,21 a
+  beholder 'DESCENDS FROM OVERHEAD', beside the party; **a bow can't be fired at range 1** (no TARGET); its
+  DISINTEGRATE RAY took SIR in round 2: reloaded F. **Readying in a fight by VIEW ITEMS costs no turn** (SIR swapped
+  bow -> sword + shield and struck for 20 the same turn): carry melee, swap to bows at range (`local/fswap.sh`).
+  Melee hits 17-20 a blow against beholders, arrows 4-11.
+- **The lair (13,20, fight 11):** 4 beholders, the nearest 4 squares off, three 6-10 off. Round 1: FEAR (SIR, BAND,
+  BOO and gnomes flee); round 2 a DEATH RAY killed SIR; #10 at 2/75 by then. **Loss 1 = card 17's limit for beholders:**
+  defeat report `defeat_f11.md`, door save `.lab/for-jeremy/darkqueen-tof-lair/`, then reload H and **live edit**
+  (`killearly.py`, 599's): the four found 2.7 s after the step, status 6, HP 0; GUARD; CONTINUE BATTLE? NO; the game
+  ended the fight (XP by the game) and ran 9A80 ([009E] 32, [00A8] bit 2). Stepping off and back on 13,20: no fight.
+- Don't walk 15,20 before the lair (event 13 sets [009E] 32: the lair then stays empty and gives no [00A8] bit 2).
+- Slots: D `tof606_fixed`, E `tof606_arbdoor`, F `tof606_arbwon`, G `tof606_melee1323`, H `tof606_lairdoor`,
+  **J `tof606_lairwon`** (13,20 E; melee readied; Prayer and Bless spent).
+- No difference from the original; no code change.
+
 ## Player 604 (2026-12-25): the siege ports opened; the ring's fire creatures won (one reload)
 
 - **Run `player_605`, 02:50 - 04:25, unattended.** DOSBox :96 **pid 2013952** (restarted on the reload). Run folder

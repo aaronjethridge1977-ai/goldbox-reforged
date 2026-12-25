@@ -275,3 +275,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T02:58:25-05:00	player_605	darkqueen	wander	tof-l1-ring	fire beings at 18,27	11
 2026-12-25T03:10:56-05:00	player_605	darkqueen	reload	tof-l1-ring	fire wanderers stalled 15 min (bows readied); slot B	11
 2026-12-25T03:40:46-05:00	player_605	darkqueen	won	tof-l1-ring	T13 fire creatures at 18,27 (scripted; 1 reload: stalled with bows readied)	11
+2026-12-25T03:42:27-05:00	player_606	darkqueen	start	tof_l1_beholders	Player 605: arbalest, fight 20, the lair	12
+2026-12-25T03:51:47-05:00	player_606	darkqueen	won	tof_l1_arbalest	fight 20, one beholder, try 1, nobody hurt	12
+2026-12-25T03:56:27-05:00	player_606	darkqueen	reload	tof_l1	wandering beholder at 12,21 disintegrated SIR; reload slot F	12
+2026-12-25T04:07:03-05:00	player_606	darkqueen	lost	tof_l1_lair	fight 11 try 1: a death ray killed SIR in round 2; card 17 one loss	12
+2026-12-25T04:08:25-05:00	player_606	darkqueen	edit	tof_l1_lair	fight 11 passed by live edit (card 17, one loss): 4 beholders status 6 HP 0 in round 1; game's end of combat, [009E] 32 + [00A8] bit 2 by 9A80	12
+2026-12-25T04:08:25-05:00	player_606	darkqueen	done	tof_l1_beholders	arbalest won (fight 20), lair passed by live edit	12
