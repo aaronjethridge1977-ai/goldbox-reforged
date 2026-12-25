@@ -668,7 +668,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-25 11:44 · P255 · desk → main · **A rare hang opening the save menu** (Silver Blades). Maybe in his recording .lab/jeremy-recordings/p255/ (12-25 11:15, unconfirmed). · open
+- 2026-12-25 11:44 · P255 · desk → main · **A rare hang opening the save menu** (Silver Blades). Maybe in his recording .lab/jeremy-recordings/p255/ (12-25 11:15, unconfirmed). Also a brief hang on EXIT TO DOS, at that recording's end. · open
 
 
 - 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · open
