@@ -814,6 +814,14 @@ routines (*rebuild*, read only), which agree.
   95-101 flagged, slots 2 to 2 1; the .WIZ byte-equal, oursS), and a multi-class past both name levels (MOONSHINE
   fighter 9 / mage 11 to 10 / 12: +1 HP after the spell pick, the fixed 3 then 1 replacing the sum, 1 / 2 raised to 1;
   the .WIZ byte-equal with 161 learnt, oursM). A mountain dwarf fighter / mage at mage 12 was offered the fighter alone.
+- **The character window's writes (Combat 226, code):** DKK's write routine (GAME.OVR 0x7642, the address less 0x7C00)
+  takes only 0 (the blank-name flag DS:0xDB61), 0x1B-0x64 (the .WIZ byte at off - 0x1B), 0xB8 (record 0x3E), 0xC3-0xC8
+  (the coin words at record 0x3F, 0x41, 0x43), 0x100 (1: okay and in play, record 0xC7 0 / 0xC8 1), 0x10C (0 / 0x80 /
+  0x81 into 0xC9-0xCA), 0x119 (HP, 0xD6) and 0x312 (a call); any other offset is dropped. Every ECL1-3 block scanned
+  (lab combat223/tools, raw operands): the scripts write the window only at 0x1B + n (ECL1.36's spent cast) and 0xC3
+  (ECL1.35 0x80E8, the store-money path: 0 into the steel word); ours does both as the original, so its Pool-book path
+  for 0x20-0x70 (party_member.gd set_record_byte) is never reached in DKK: no change. Reads: ECL3.99 0x1AB2 copies
+  0xA5 + n (open: what DKK's read routine gives there).
 - **A neutral god's and a Red robe's training (Combat 225, DOSBox as above, slot E reloaded):** BOO BEGONE poked to god 5
   (neutral) with 500,000 XP, 8 to 9: slots 5 5 4 3 to 7 6 4 3 1 (the good clerics 6 6 4 3 1), spells 144 146 147 148
   known; LUNA TICK poked to robe 2 (Red), 7 to 8 at 355,759: the experience cut to 349,999 (the Red row's level 9 less
