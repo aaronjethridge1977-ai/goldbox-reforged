@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 591 (2026-12-24): A38 lost on try 2, passed by live edit (card 17); 6 levels waiting; A39 read from the ECL
+
+- **Run `player_592`, 20:01 - 20:22, unattended; wrapped at the context line.** DOSBox :96 **pid 848281** (`./start.sh D`;
+  602595 was gone). **Slot D `ald592_inn_trainable`** (the inn 5,6 W, in camp, full HP; spells partly spent on A38's
+  door buffs); door save `saves/ald592_a38door`; C `ald589_ready`; A, B, E-J kept. Run folder `runs/player_592/`.
+- **Slots filled at the inn:** BAND and BOO Resist Fire, CLW, Prayer; SIR Bless, Resist Fire, CSW; LUNA MM x4, PWS, Mass
+  Charm, Meteor Swarm (LUNA's 8th and 9th were free too); MOONSHINE MM x6. `dqc memorize` drops what it queued before:
+  give a member's whole list in one call.
+- **Casting in camp by keys:** the walking menu's arrows MOVE the party (Down Down Down Up walked it to 3,10): select a
+  member only inside ENCAMP (Down; `--colour` shows 55ffff on the lit name). The target list opens on the last target
+  (BAND's Resist Fire went to MOONSHINE again: no stacking, wasted): read the lit name before SELECT.
+- **A38 try 2 lost:** a DBF landed as the fight opened, before any turn; **every member hit had no CAST and no MOVE**;
+  MOONSHINE's Wand of Lightning did nothing seen; the 2nd DBF (23 on the Resist Fire three, 46 on the rest), then an
+  aurak's: Daenor down, MOONSHINE dying. Report `runs/player_592/a38defeat.md`; door save to
+  `.lab/for-jeremy/saves/dq-aldinanachru-a38-wizards/`. On the reload the fight opened with SIR's turn, CAST lit (no
+  opening DBF): the opening is a dice roll.
+- **Passed by live edit** (`runs/player_592/killfoes.py`, 590's): THE PARTY HAS WON, 15,692 XP each, 18 gems, 520 steel
+  (darts, staves left); 'DURING THE BATTLE, YOU LOST TRACK OF THE KING'. **6 levels waiting** (AXEL, BAND, BOO,
+  GRUNSCHKA, LUNA, MOONSHINE): train at the Hall (lift at guest 7,2; workshop 14,23) first.
+- **A39 from ECL.GLB block 38** (`glbecl.py dis ... 38 --pools`, saved as `runs/player_592/ecl38.txt`; flag 32 at A0D9,
+  right after A38's 31): 'SEVERAL HUMANS HAVE FINISHED CASTING... FREEZING BLASTS' = DAMAGE 8d6 before combat, then
+  **2 kapaks, 2 bozaks, 2 sivaks, 2 auraks, 1 dark wizard** (treasure 8,2); the false King: **TELL THE KING TO HALT**
+  (the other three choices: the cube's 10d4 acid), **DIVE OUT OF THE WAY**, then **the same mob again** (treasure 8,4).
+  Two fights with no rest between. The trigger square not yet found (on-move 981C tests [00CB]).
+- No difference from the original; no code change.
+
 ## Player 590 (2026-12-24): trained at the Hall of Enhancement; A38 lost on try 1 (two dark wizards' DBFs), reloaded D
 
 - **Run `player_591`, 19:33 - 20:00, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (same).
