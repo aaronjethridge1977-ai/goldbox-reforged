@@ -1153,7 +1153,11 @@ until Pools' fights run.
   (the creator's reset; north only at the very first boot); speed 4; no area script, so block 16, whose init places the
   party (15,0 W) and starts Rolf's welcome. *seen*: the Player's `p163a_start` (the original's save at the party menu
   before the adventure) holds exactly 7,13 E, 0x16 0, 0x22 1, 0x27 3, 0x39 10, 0x12 4. Ours headless: 15,0 W, the
-  welcome in colour 14, YES, the tour from 11,2 S. Not compared in DOSBox page by page yet.
+  welcome in colour 14, YES, the tour from 11,2 S. Second look in DOSBox (main 304, pdlab from `p163a_start`,
+  `c304/pd304/ng_run1.txt`, `ng_run2.txt`): BEGIN gives 15,0 W, 0x16 16, 0x39 14 and Rolf's welcome; YES 11,2 S with
+  the place line 00:03 while the clock bytes already say 4 minutes (ECL1.16's walk adds the minute after its redraw
+  CALL); RETURN keeps 00:03; RETURN 7,3 N 00:09. Ours' place line the same at each (`PLACE 11,2 S 00:03` twice, then
+  `7,3 N 00:09`; ours' status log shows the live clock, 00:04).
 - **The walking menu** (game.json `move_mode`, *seen*: the original's boots, main 303's `pd303/<save>/A/boot.txt` row
   24): MOVE AREA CAST VIEW ENCAMP SEARCH LOOK in a 3D area, as Silver's; ours headless the same, MOVE's EXIT, a step,
   EXIT back. The area map's MOVE ENCAMP not built (known-differences.md). With it, Combat 232's request: game.json
