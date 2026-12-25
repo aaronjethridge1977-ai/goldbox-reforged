@@ -154,9 +154,11 @@ def turn_to(m, side):
 		while time.time() - t0 < 1.2 and m.square()[2] != FACE[side]: time.sleep(0.05)
 
 
-def settle(m):
-	"""After a step: pass PRESS RETURN texts (printed); return the bar when walking, else (stopped) the screen."""
-	time.sleep(0.35); n = 0
+def settle(m, event=False):
+	"""After a step: pass PRESS RETURN texts (printed); return the bar when walking, else (stopped) the screen.
+	EVENT: the square has an event in the files: watch the walking bar longer (seen, Coach 45: Lunit's and Dutiocs'
+	texts came well after the bar was back, and go said 'arrived' over them)."""
+	time.sleep(0.35); n = 0; late = 2.0 if event else 0.5
 	while True:
 		t0 = time.time()
 		while True:
@@ -166,9 +168,12 @@ def settle(m):
 			time.sleep(0.2)
 		if u.walking(bar):
 			# an event starts a moment after the step (seen: the bar back, then the text): walking twice, 0.5 s apart
-			time.sleep(0.5); t, bar, ls = u.screen()
+			t1 = time.time()
+			while time.time() - t1 < late:
+				time.sleep(0.25); t, bar, ls = u.screen()
+				if not u.walking(bar): break
 			if u.walking(bar): return None
-			continue
+			late = 0.5; continue
 		if 'PRESS RETURN' in bar or 'PRESS ENTER' in bar:
 			body = [s.strip() for y, s, _ in t if 128 <= y < 168 and s.strip()]
 			print('   text: ' + ' / '.join(body)); u.keys('Return'); time.sleep(0.6); n += 1
@@ -178,7 +183,7 @@ def settle(m):
 
 
 def walk_sides(m, sides, goal=None):
-	x, y, f = m.square()
+	x, y, f = m.square(); n = loaded_area(m); evs = event_squares(n) if n else {}
 	for i, sd in enumerate(sides):
 		turn_to(m, sd)
 		want = (x + STEP[sd][1], y + STEP[sd][0])
@@ -186,7 +191,7 @@ def walk_sides(m, sides, goal=None):
 			u.keys('Up')
 			t0 = time.time()
 			while time.time() - t0 < 1.2 and m.square()[:2] == (x, y): time.sleep(0.05)
-			stop = settle(m)
+			stop = settle(m, m.square()[:2] in evs)
 			if m.square()[:2] != (x, y) or stop: break
 		nx, ny, nf = m.square()
 		if (nx, ny) == (x, y) and not stop:

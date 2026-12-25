@@ -13,9 +13,10 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | short | tool | what |
 |---|---|---|
 | `start.sh SLOT` | uastart.py | boot CKIT, the Rule Book word (from Manual.pdf, counted down the heading's column), PLAY, load SLOT, BEGIN, the opening texts printed; stops on a menu (the shipped start ends on the caravan's purse: VIEW TAKE POOL SHARE EXIT); prints the square (RAM) |
-| `uab` | uabook.py | the Heirs book from the files: `areas`, `area N [--short]`, `event N E [--save S]`, `square N X Y`, `rest N`, `find TEXT`, `monsters`, `graph`, `route` |
+| `uab` | uabook.py | the Heirs book from the files: `areas`, `area N [--short]`, `event N E [--save S]` (each event [ran] / [not run], the vars' values), `state SLOT [N]` (vars by name, events run per area), `square N X Y [--save S]`, `rest N`, `find TEXT`, `monsters`, `graph`, `route` |
 | `uaw` | uawalk.py | `where` (square, area from RAM, zone and rest rule, the event here); `go X Y` round every event square (refuses, exit 4, when it can't: `--through` after checking them); `steps NNEE`; `route X Y`; `safe` (nearest safe rest squares); `map [R]` |
-| `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `leave` |
+| `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `load SLOT` (LOAD ANYWAY? YES, the hall's BEGIN); `leave` |
+| `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
 
 Shared: `uacore.py` (settings, screen, RAM: the PSP from CKIT's memory block, the square at PSP+0x3E454). The install
@@ -43,5 +44,17 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   asks CAST SPELL ON WHOM (SELECT EXIT) with the caster lit; BLESS takes the whole party. Cast spells come back
   queued (SPELLS OK? KEEP EXIT); EXIT drops the queue and opens the grimoire with the free slots; when the last slot
   fills UA asks SPELLS OK? by itself (KEEP keeps); EXIT from the grimoire with slots still free asks it too.
-- Not yet found: where the save keeps the vars (bytes 586-590 change with the events run: likely per-event "ran"
-  bits; row 9), item names (built from the EXE's word tables; row 8).
+- **The save's state (Coach 45, save diffs round single events):** the vars one byte each from **0x44** (three
+  seen: var 13 the keep pass 0x51, var 29 flag 10 0x61 set by Dutiocs' e65 and cleared by Yemandra's e51, var 22
+  Yemandra's quest 0x5A, 1 after stage 1 was accepted). **A quest_stage's `quest` field is the var itself** (20-25 in
+  Heirs; uabook added 20 before: fixed). **The 'ran' bits:** one bit an event, bit `524*8 + area*100 + event-1`,
+  low bit first, set when the event runs, once or not, chain members too (seen in GEO005 / 006 / 008: the caravan's
+  e2-e4, the chapel's e78 / e35 / e9, Dutiocs' e64 / e65 and the stairs' e18). **A once event whose bit is set does not
+  run** and its 'else' chain does: slot F = slot I with GEO008 e52's bit set by `uaedit`, loaded, gave the else text
+  "THE STABLES." at 11,26; slot I unedited gave e52's "A STABLE." (two looks). The time: 0x05 minutes (units), 0x06
+  minutes (tens), 0x07 the hour.
+- **LOAD** from camp asks GAME NOT SAVED. LOAD ANYWAY? when there is unsaved play, then the hall (BEGIN ADVENTURING).
+  **The LOAD list showed A-I only** (J, written outside the game while it ran, was not offered and its letter did
+  nothing): edit a slot the game already lists. Late events: Lunit's and Dutiocs' texts came well after the walking
+  bar was back; `go` now watches 2 s on an event square.
+- Not yet found: item names (built from the EXE's word tables; row 8).
