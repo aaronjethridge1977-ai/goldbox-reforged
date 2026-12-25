@@ -316,3 +316,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T08:13:23-05:00	player_615	darkqueen	wander	tof-l3	FIX interrupted at 21,6: fire elemental, 3 fire minions, 3 fireshadows; won (auto + 2 hand turns), 6636 XP	13
 2026-12-25T08:25:09-05:00	player_615	darkqueen	wander	tof-l3	REST interrupted at 18,4: fire elemental, 3 minions, 3 fireshadows; won by auto, 6636 XP	13
 2026-12-25T08:26:38-05:00	player_615	darkqueen	done	tof-l3-shrine	not reached: three wanderers at the door; fight 28 next run	13
+2026-12-25T08:28:00-05:00	player_616	darkqueen	start	tower of flame L3	player_616 from slot E	13
+2026-12-25T08:55:14-05:00	player_616	darkqueen	won	tower of flame L3	fight 28 basking draconians, try 1, by hand, nobody dead	14
+2026-12-25T08:55:52-05:00	player_616	darkqueen	done	tower of flame L3	player_616: fight 28 won; slot C	14

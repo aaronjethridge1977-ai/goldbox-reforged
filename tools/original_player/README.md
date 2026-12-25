@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 615 (2026-12-25): fight 28 (the basking draconians) won, try 1, by hand, nobody dead
+
+- **Run `player_616`, 08:27 - 08:57, unattended.** DOSBox :96 **pid 2948984**. Run folder `runs/player_616/` (`plan_f28.md`,
+  `f28.log`, `cc.py` camp cast by keys checked on the lit row: the target list's lit name is the line's first ink run
+  55ffff, the HP column is cyan too; `ready_axel.py` / `ready_sir.py` READY by VIEW).
+- FIX and REST at 18,4 (no wanderer). Walk to 21,6 (EEESS: the flaming wall, 1-13 each). AXEL READY sword and board
+  (AC -7; the lance was readied). Slot B `tof616_f28door`. Resist Fire x7, PfE GRUNSCHKA, Bless, Prayer in camp.
+- **Shrine 21,7 (b41 AACA-AC63):** LISTEN YES sets [00B6] 1; 'SUDDENLY YOU NOTICE THE GUARDS HAVE GONE!' ATTACK / DEFEND /
+  MOVE: ATTACK = a picture, then fight 28 at once ('MAGIC STREAMS PAST YOU...', 'AN AURAK DETECTS... SACRILEGE!');
+  DEFEND sets [002E] 2 first (as ambush scripts do before COMBAT; not tried); MOVE leaves. Took ATTACK.
+- **Fight 28:** three knots at range 4-11 (W 19-21,11-13; E 33-36,12-14; SE 31-34,18-19), party a row at 24-29,12; foes
+  barely move. One **Fireball a knot** (MOONSHINE 20,12; LUNA 34,13; MOONSHINE 32,18): 27-76 a foe, none resisted, 11 of
+  17 dead, two enchanted sivaks exploded among their own. Flame Strike on the plain sivak (17) and a baaz (26). Melee
+  the rest. MMs on enchanted sivaks: resisted (no text). A sivak flew to MOONSHINE (7). **LUNA stepping away from a
+  sivak took its free attack to DYING**: GRUNSCHKA BANDAGE, BAND **Heal on the body's square** (27,13; `aim X,Y`, the
+  name isn't aimable) to 57, then the kill. **Won, 17,143 XP each**, 8 gems and 430 steel left. SIR's Long Sword +4
+  was unreadied after (the baaz's steal): readied. **Slot C `tof616_f28won`** (21,8 S; SIR 86, BAND 75, MOONSHINE 34).
+- No difference from the original; no code change.
+
 ## Player 614 (2026-12-25): T27 passed by live edit (both waves, card 17); three wanderers at the shrine door; fight 28 next
 
 - **Run `player_615`, 07:46 - 08:26, unattended.** DOSBox :96 **pid 2833336** (2825213 replaced by `./start.sh A`). Run
