@@ -991,5 +991,46 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
   window offset n is the current member's own record byte n, worked out live (`RecordMap.from_engine`), a byte at a
   time with the byte bank's widths; a string read at 0x401 is the name; writes reach the memorized spells, the coins,
   current HP and status. Headless on the GOG pregen BINKY (`t301a/win.gd`): the name, the length byte 5, platinum 200
-  (a word), HP 89, status 0, race 1, XP's low word; a word write of 1,234 platinum and HP 50 reach the member. Not
-  yet: the window's other writes (age, movement, alignment, base AC, magic resistance, side).
+  (a word), HP 89, status 0, race 1, XP's low word; a word write of 1,234 platinum and HP 50 reach the member. The
+  window's other writes: section 7.4 (main chat 302).
+
+## 7. Main chat 302: the record's fields and the window's writes (lab only, `GBR_GAME=pools`)
+
+Checked against the Player's DOSBox saves (`~/gbr/player_lab/.lab/player/saves/pools`, 642 saves, 4,503 character
+records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order: (a) and (d) here; (b) the .PTY save
+and (c) bank 0's open cells still to do.
+
+**7.1 The record's other fields (a)** (*seen* in the saves' bytes):
+- **0x138 is the highest class level** in all 4,503 records (section 2's "hit dice" row: it is Silver's 0xEE, the same
+  field). Now moved to the engine's 0x73 (record.json "highest level"); the round trip (`t302a/rt.gd`: every record
+  through RecordMap.to_engine and from_engine) gives back every byte outside the memorized list (that list needs the
+  member's own copy, as play passes it) and 0x73 equal to the highest level in 4,503 of 4,503.
+- **0x139 and 0x158 are the dual level and the old levels** (the saves' dual-classed: ABAGAIL cleric 11 then
+  magic-user, PAINE and NACACIA ranger 9 then magic-user / thief; 0x139 the old class's level). Kept in the game
+  record as loaded: no engine field; Silver's rules read them from there by class_rules offsets, which Pools' game.json
+  doesn't have yet (with its training).
+- **0xAF is 1 for the paladin** (Guy de Valois, the GOG pregen) and 0 for every other class: Cure Disease uses, as
+  Silver's 0x6D (section 2's "poison count" open line).
+- **The drain fields** 0x15F (peak levels), 0x176 (XP) and 0x17A (max HP) are 0 in every record but GARRET's from
+  `p231_inn3` on: his levels (29), his XP at that save, 150; the event that set them is not identified (a drain healed
+  by Restoration fits; not filmed). Kept in the game record.
+- 0x13A is 0 in every record (clerics too: not a turn-undead level in play, or never set); 0x130 is 1 in 198 records,
+  all magic-users past level 22 (NESSA from 23), 0 otherwise: **open**.
+- 0x1EB (magic resistance) holds 88 for SILK and 255 in the Player's cheat saves (`p192_*`, `p213_*`); 0x1EC (the
+  can-level flag) toggles 0 / 1 between saves of the same member.
+
+**7.4 The window's writes (d)** (Talonius' Pools eclmenu.pas SpecialWriteZ1 and WriteGbvm, read only; *code*):
+- The write reaches the window **once, with the operand's whole value**: a word write is not two byte writes. Only
+  these offsets take it: the memorized spells 0x1E-0xAA (a byte), **age 0xB0 (the word; a write at 0xB1 is dropped)**,
+  base movement 0x137, **a coin kind for any offset in 0x14B-0x150 ((offset - 0x14B) / 2 gets the whole value: a byte
+  write at a coin's high byte sets the coin)**, alignment 0x167, base AC 0x170, magic resistance 0x1EB, **status 0x1ED
+  (and in play = status is okay)**, side 0x1EF, current HP 0x1FC. Every other offset is dropped.
+- **Ours now the same** (`EclVM._char_set_raw`, called once from `_write` for the window; Pools only, rule
+  `window_raw`). Before: each byte of a word went separately and a coin's byte write kept the other byte; age,
+  movement, alignment, base AC, magic resistance, side and in play weren't written. Headless on BINKY
+  (`t302a/win2.gd`): age 34 -> 300 (a word; the byte at 0xB1 dropped), movement 12 -> 9, alignment 7 -> 4 (TRUE
+  NEUTRAL), base AC 50 -> 55, magic resistance 0 -> 35 (the game record), status 0 -> 2 with in play 1 -> 0, side 0 -> 1,
+  platinum 1,234 by a word, gems 7 by a byte at their high byte.
+- **Open (a difference, lab only):** a memorized-spell write reads back moved: ours' member keeps the list sorted with
+  the empty slots first (Curse's camp sort), so 23 written at 0x1E reads back at 0xAA; the original's window writes the
+  slot as it is. No Pools script is known to write a spell slot; left until one does (known-differences.md).

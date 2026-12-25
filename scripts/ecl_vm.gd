@@ -1034,9 +1034,8 @@ func selected_member() -> PartyMember:
 ## A field of the selected member, or -1 if `off` isn't one (then it's plain memory).
 ## Pools of Darkness' character window (rule window_raw; main chat 301; Talonius' Pools eclmenu.pas SpecialReadZ1 and
 ## SpecialWriteZ1, read only; docs/pools-changes.md 4.2b): window offset n is the current member's own record byte n,
-## no computed fields; a byte at a time (the byte bank's widths: a word is two reads). Writes reach only some fields:
-## here the memorized spells, the coins, current HP and status (age, movement, alignment, base AC, magic resistance and
-## side not yet); the window keeps nothing itself. No Pools script runs in ours yet.
+## no computed fields; a byte at a time (the byte bank's widths: a word is two reads). Writes reach only some fields
+## (_char_set_raw, main chat 302); the window keeps nothing itself. No Pools script runs in ours yet.
 func _game_record(m: PartyMember) -> PackedByteArray:
 	return RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
 
@@ -1050,28 +1049,50 @@ func _char_get_raw(off: int) -> int:
 
 
 func _char_set_raw(off: int, v: int) -> void:
+	# Main chat 302 (docs/pools-changes.md 7.4; Talonius' Pools eclmenu.pas SpecialWriteZ1 and WriteGbvm, read only): the
+	# write comes once with the operand's whole value (a word write is not two byte writes) and only these offsets take
+	# it: the memorized spells (0x1E-0xAA, a byte each), age (0xB0, the word), base movement (0x137), a coin kind (any
+	# offset in 0x14B-0x150 sets kind (off - 0x14B) / 2 to the whole value), alignment (0x167), base AC (0x170), magic
+	# resistance (0x1EB), status (0x1ED, and in play = status is okay), side (0x1EF), current HP (0x1FC). Any other
+	# offset (age's high byte too) is dropped.
 	var m := selected_member()
 	if m == null:
 		return
-	for f in RecordMap.fields():
-		var g0 := String(f[2]).hex_to_int()
-		var n: int = int(f[4]) if f.size() > 4 else int(f[3])
-		if off < g0 or off >= g0 + n:
-			continue
-		if f.size() > 4:
-			var gs := _game_record(m)
-			gs[off] = v & 0xFF
-			m.memorized_from_game(gs)
-			return
-		var e := String(f[1]).hex_to_int() + off - g0
-		if e >= 0x88 and e < 0x96:
-			var i := (e - 0x88) >> 1
-			m.money[i] = (m.money[i] & 0xFF00) | (v & 0xFF) if ((e - 0x88) & 1) == 0 else (m.money[i] & 0xFF) | ((v & 0xFF) << 8)
-		elif e == 0x11B:
-			m.hp = v & 0xFF
-		elif e == 0x10C:
-			m.status = v & 0xFF
+	if off >= 0x1E and off <= 0xAA:
+		var gs := _game_record(m)
+		gs[off] = v & 0xFF
+		m.memorized_from_game(gs)
 		return
+	if off >= 0x14B and off <= 0x150:
+		var i := 4 + ((off - 0x14B) >> 1)     # platinum, gems, jewellery: the engine's coins 4-6 (record.json)
+		m.money[i] = v & 0xFFFF
+		return
+	var b := v & 0xFF
+	match off:
+		0xB0:
+			m.age = v & 0xFFFF
+			m.raw.encode_u16(0x30, v & 0xFFFF)
+		0x137:
+			m.base_movement = b
+			m.raw[0x72] = b
+		0x167:
+			m.raw[0xA0] = b
+			m.alignment = PartyMember.ALIGNMENTS[b] if b < PartyMember.ALIGNMENTS.size() else "?"
+		0x170:
+			m.base_ac_60 = b
+			m.raw[0xA9] = b
+		0x1EB:
+			var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+			if g.size() > off:
+				g[off] = b
+				m.set_meta(PartyMember.GAME_RECORD_META, g)
+		0x1ED:
+			m.status = b
+			m.raw[0x10D] = 1 if b == PartyMember.STATUS_OKAY else 0
+		0x1EF:
+			m.raw[0x10E] = b
+		0x1FC:
+			m.hp = b
 
 
 func _char_get(off: int, whole := false) -> int:
@@ -1976,6 +1997,9 @@ func _write(dest: Dictionary, value: int, offset: int = 0) -> void:
 	var t: int = dest.get("type", -1)
 	var addr: int = int(dest.get("value", 0)) + offset
 	if (t == 0x01 or t == 0x03 or t == 0x81) and _in_byte_bank(addr & 0xFFFF):
+		if (addr & 0xFFFF) >= CHAR_WINDOW and EclScript.rule("window_raw"):
+			_char_set_raw((addr & 0xFFFF) - CHAR_WINDOW, value & 0xFFFF)     # Pools' window: once, the whole value
+			return
 		write_byte(addr, value & 0xFF)     # Pools: a byte, and a word's high byte into the next address
 		if t != 0x01:
 			write_byte(addr + 1, (value >> 8) & 0xFF)
