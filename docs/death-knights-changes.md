@@ -511,7 +511,14 @@ TAKHISIS.' DO IT?, 'SORRY, BUT...', JOURNAL ENTRY 47, WHO WILL BUY?, 'LAST DOOR 
 stays on row 17 over HEAL VIEW POOL APPRAISE EXIT (f/t24y0, t24c0; game.json temple open_keeps_text, Champions'), and
 VIEW opens the sheet on ITEMS and Esc comes back on HEAL (f/t24c1, t24c2, t24r1, t24r2; menus first_word_on_open
 temple_view, temple_back); ours had cleared the box and kept the shared light (TRADE, then APPRAISE). After: t24y0,
-t24c1, t24c2 pixel-equal (oursT24f). Not compared: Sebas' hideout, the shops' buying, the temple's HEAL list.
+t24c1, t24c2 pixel-equal (oursT24f). **The temple's HEAL page differs (open, not built):** the original's is Pools'
+HealMenu (Talonius' Pools temple.pas, read only): "<NAME>, HOW CAN WE HELP YO" on row 1 (the game's own string: AXEL
+GREASE's is 31 characters, f/th42; SIR LOIN's f/th1), the eleven cures on rows 3-13 (CURE BLINDNESS ... HEAL, NEUTRALIZE
+POISON, RAISE DEAD, REMOVE CURSE, STONE TO FLESH, **RESTORATION**; no EXIT line), the member and HP on row 19, HEAL
+EXIT; free (SIR LOIN's 1,360 steel kept) with Pools' question (IS NOT BLIND. CAST CURE ANYWAY? YES NO, f/th20).
+Ours draws Pool's page (the title at col 1 with YOU?, the list from row 4 with EXIT, no HEAL, no RESTORATION, no row
+19; oursTH/th1). Champions' temple settings (free, exit_row, title_rule, cures) cover most of it; RESTORATION's cure
+and the title string need code. Not compared: Sebas' hideout, the shops' buying.
 
 **The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
 slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
