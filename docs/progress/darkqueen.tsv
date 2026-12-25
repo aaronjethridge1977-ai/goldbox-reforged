@@ -281,3 +281,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T04:07:03-05:00	player_606	darkqueen	lost	tof_l1_lair	fight 11 try 1: a death ray killed SIR in round 2; card 17 one loss	12
 2026-12-25T04:08:25-05:00	player_606	darkqueen	edit	tof_l1_lair	fight 11 passed by live edit (card 17, one loss): 4 beholders status 6 HP 0 in round 1; game's end of combat, [009E] 32 + [00A8] bit 2 by 9A80	12
 2026-12-25T04:08:25-05:00	player_606	darkqueen	done	tof_l1_beholders	arbalest won (fight 20), lair passed by live edit	12
+2026-12-25T04:10:54-05:00	player_607	darkqueen	start	tof-level2	Player 607	12
+2026-12-25T04:18:33-05:00	player_607	darkqueen	done	tof-level1	up stair 91 (L1 18,22 -> L2 6,9); the ladder was single-use	12

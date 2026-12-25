@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 606 (2026-12-25): back up to level 2 by stair 91 (the gnomes' ladder is single-use); level 2's wizard fights read
+
+- **Run `player_607`, 04:10 - 04:25, unattended.** DOSBox :96 **pid 2211419** (carried on). FIX at 13,20 (`--unsafe`,
+  card 18): all were full, spells memorized.
+- **The gnomes' ladder is single-use** (*code*, ECL 41 zone table A396 event 5 at A861: the first visit sets [00A0] bit 4,
+  then the square only gives 8DF9's shaft text and wanderer roll). [00A0] was 14 (602 used it). **The way back up is
+  stair 91 at L1 18,22** (on-move into its N wall, type 8: 861F 'STAIRS. LAVA BLOCKS ALMOST SEAL THEM OFF. BUT ONE BLOCK
+  IS MISSING! GO UP?' YES; tables AE8A/AE92/AE9A/AEA2, gate [0390+i]: the ladder's visit set [0391] and [0393] to 2).
+  Lands at **L2 6,9**. 18,22 is entered only from 18,23 (a shaft square): from 13,20 `dqw steps WSSSEENEEESE` then N, N
+  (two shaft rolls, no wanderer this time).
+- **Level 2 = ECL GLB block 42** (NEW_ECL 63; listing `runs/player_600/b42.txt`; ON_GOTO 8075 by event id). **The wizards
+  (event 6, 9E7A):** fight = 21 + (y - 5): 3,5 -> 21, 6,6 -> 22, 5,7 -> 23, **4,8 -> 24, 1,9 / 2,9 -> 25: these two set
+  [00A8] bit 8** (T20; afterwards every event-6 square reads 'THE REMAINS OF BLACK MAGES'). Foes (block 43 ids,
+  `local/fighttab.py`): 24 = id 50 x3, id 11 x4; 25 = id 91 x2, id 50 x2, id 24 x13; 21-23 mixes of 43/44/50/7/22/31.
+  **The dragonloft** event 9 at 11,2 (fight 26: ids 45 x2, 46 x3, 82 x2, 28 x3, 77 x1); 'DRAGONSTENCH' event 7. **Rest
+  square: event 8 at 13,14** ('THIS PLACE LOOKS DEFENSIBLE'). Dahmia's cell event 5 (9494); the grate lever and the
+  fire rune are the dropshaft ([00BD] 3, 9FF2).
+- Slots: D `tof607_fixed` (L1 13,20), **E `tof607_level2`** (L2 6,9 N, full HP and spells; melee readied).
+- No set fight started (the run's wrap line came first). No difference from the original; no code change.
+
 ## Player 605 (2026-12-25): level 1's beholders: the arbalest's fight 20 won; the lair passed by live edit (card 17, one loss)
 
 - **Run `player_606`, 03:42 - 04:15, unattended.** DOSBox :96 **pid 2211419** (2013952 replaced on the reloads). Run
