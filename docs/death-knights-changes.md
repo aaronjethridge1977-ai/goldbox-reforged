@@ -800,6 +800,12 @@ routines (*rebuild*, read only), which agree.
   poked level: the original's own recompute set the table's values for the new level, ours moved the record's by the
   table's change (equal from a record whose saves fit its level, as Combat 224's AXEL 8 to 9); open whether DKK keeps
   a member's own offsets (Champions' KILDIRF did).
+- **A neutral god's and a Red robe's training (Combat 225, DOSBox as above, slot E reloaded):** BOO BEGONE poked to god 5
+  (neutral) with 500,000 XP, 8 to 9: slots 5 5 4 3 to 7 6 4 3 1 (the good clerics 6 6 4 3 1), spells 144 146 147 148
+  known; LUNA TICK poked to robe 2 (Red), 7 to 8 at 355,759: the experience cut to 349,999 (the Red row's level 9 less
+  one), slots 4 3 2 1 to 4 3 3 2, the Red list (BLINK, HASTE ... FIRE SHIELD; f/zl1), 158 learnt. **Ours already the
+  same**: both .WIZ byte-equal, the page and the list pixel-equal (combat225 oursN against wizBOO1.bin, wizLUNA1.bin,
+  f/zk1, zl1), only BOO's HP dice apart.
 - **KNIGHT CHANGE ORDER (Combat 225, lab combat225; GAME.OVR 0x19EA8 the petition, 0x19DA5 the change; DOSBox on :90
   from slot E in Vingaard's hall, SIR LOIN's record poked in memory, f/b05-p20):** nothing for a member with no knight
   level (0x4C) or a Rose (order 0x22 = 3; combat224 f/k3); else a page: the name centred on row 3, IS PETITIONING TO
