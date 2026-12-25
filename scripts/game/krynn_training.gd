@@ -135,6 +135,7 @@ static func train(m: PartyMember, game_path: String, classes: Array[int], rng: R
 	_slots(m, classes, old_levels, game_path)
 	m.raise_highest()
 	_thac0_saves(m, old_levels, game_path)
+	_thief_skills(m, game_path)
 	# The hit points.
 	var dice: Array = cfg().get("hit_dice", [])
 	var hp := 0
@@ -321,6 +322,29 @@ static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String, f
 		saves[k] = clampi(saves[k] + b[k] - a[k], 0, 255)
 		m.raw[0x6D + k] = saves[k]
 	m.saves = saves
+
+
+## Death Knights' thief skills after training (GAME.OVR 0x36C31, called from the recompute 0x36602 only while the
+## thief level, the game record's 0x4B, is above 0): each of the eight is worked out whole, the race's row (thief_race_at,
+## 8 a race by the record's 0x20) plus the thief level's (thief_level_at, 8 a level), and the first five DEX's too
+## (thief_dex_at, 5 a point by the record's 0x17); each table's row starts one byte in. DOSBox lab combat227 (slot E in
+## Vingaard's hall, poked): AXEL GREASE, human, DEX 18, thief 4 to 5 with fighter 8 to 9: 60 57 45 50 41 20 90 25
+## (recAXEL1.bin); BAND AIDA, race 1, DEX 19, thief 8 to 9 with cleric 8 to 9: 90 77 70 87 78 35 98 45 (recBAND1.bin).
+static func _thief_skills(m: PartyMember, game_path: String) -> void:
+	var ra := _hex("thief_race_at")
+	var la := _hex("thief_level_at")
+	var da := _hex("thief_dex_at")
+	var g := _g(m)
+	if ra < 0 or la < 0 or da < 0 or g.size() <= 0x4B or m.level_in(6) <= 0 or m.raw.size() < 0x77 + 8:
+		return
+	var img := _img(game_path)
+	var race := int(g[_hex("race_byte")])
+	var dex := int(g[0x17])
+	for k in 8:
+		var v := int(img[ra + race * 8 + k + 1]) + int(img[la + m.level_in(6) * 8 + k + 1])
+		if k < 5:
+			v += int(img[da + dex * 5 + k + 1])
+		m.raw[0x77 + k] = v & 0xFF
 
 
 ## The Constitution's hit-point bonus for class `c`: con_bonus "fighters" (classes) take "fighter" ([lowest CON, bonus]
