@@ -7,8 +7,9 @@ Settings (environment; the lab's env.sh sets them): DISPLAY (the lab's, default 
 UA_LAB (default ~/gbr/player_lab/ua), UA_ROOT (the game copy, default $UA_LAB/uaroot), UA_CONF (default
 $UA_LAB/ua.conf), UA_DOSBOX (the binary), UA_READER (the folder holding strongbox-dataset's uaformat.py and walk.py).
 
-The reader: our own strongbox-dataset reader (`ua/uaformat.py`, private repo). Until the Lead names its home it is
-imported from UA_READER, default the Coach lab's clone ~/gbr/player_lab/coach_ua/sbd/ua (board, Coach 43's request).
+The reader: our own strongbox-dataset reader (`ua/uaformat.py`, `ua/walk.py`; private repo), imported from a pinned
+clone, read only (the Lead, 2026-12-25 09:35, answer to Coach 43): ~/gbr/player_lab/shared/strongbox-dataset at
+commit READER_COMMIT (install.sh checks it); UA_READER overrides the folder.
 """
 import os, struct, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,8 @@ LAB = os.environ.get('UA_LAB', H + '/ua')
 ROOT = os.environ.get('UA_ROOT', LAB + '/uaroot')
 CONF = os.environ.get('UA_CONF', LAB + '/ua.conf')
 DOSBOX = os.environ.get('UA_DOSBOX', H + '/dosbox-staging-linux-x86_64-0.83.0-7b400/dosbox')
-READER = os.environ.get('UA_READER', H + '/coach_ua/sbd/ua')
+READER = os.environ.get('UA_READER', H + '/shared/strongbox-dataset/ua')
+READER_COMMIT = '6e3530a'
 KEYS = os.environ.get('DQ_KEYS', H + '/keys.py')
 DSN = os.path.join(ROOT, 'HEIRS.DSN')
 _fon = os.environ.get('DQ_FON', os.path.join(ROOT, 'DISK1', 'GAME.FON'))	# the same font as DQK's

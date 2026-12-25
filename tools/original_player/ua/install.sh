@@ -30,5 +30,9 @@ if [ ! -d "$LAB/uaroot" ]; then
 	cp -a "$GAME" "$LAB/uaroot"; echo "game copied from $GAME"
 fi
 [ -f "$LAB/ua.conf" ] || sed "s#@ROOT@#$LAB/uaroot#" "$G/lab/ua.conf.in" > "$LAB/ua.conf"
+# the reader: strongbox-dataset pinned (the Lead's answer, 2026-12-25): a read-only clone in shared/
+SB=$HOME/gbr/player_lab/shared/strongbox-dataset; PIN=$(sed -n "s/^READER_COMMIT = '\(.*\)'/\1/p" "$G/uacore.py")
+if [ ! -d "$SB/.git" ]; then echo "install.sh: WARNING: no reader clone at $SB (git clone strongbox-dataset there, checkout $PIN, chmod -R a-w ua)";
+elif [ "$(git -C "$SB" rev-parse --short=7 HEAD)" != "$PIN" ]; then echo "install.sh: WARNING: $SB is at $(git -C "$SB" rev-parse --short=7 HEAD), not the pinned $PIN"; fi
 chmod +x "$LAB/start.sh" "$TOOLS"/*.py
 echo "$(date -Is) install.sh: $n tools -> $TOOLS (git $(git -C "$G" log -1 --format=%h 2>/dev/null)); lab $LAB" | tee -a "$LAB/run/install.log"
