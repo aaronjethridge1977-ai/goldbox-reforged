@@ -69,6 +69,14 @@ var _said_id := 0
 ## ... and its menu a plain horizontal one (game.json temple "plain_menu"; MenuHorizontal): Enter takes the lit word,
 ## Left / Right move the light, Up / Down (scan codes H / P with the extended flag) step the member, Home / End nothing.
 var _plain_menu := false
+## Death Knights' HEAL page, Pools' cure menu (game.json temple "heal_page"; Talonius' Pools temple.pas HealMenu and its cures,
+## read only; DOSBox Combat 228, lab combat228, Vingaard's temple 2,5 from slot E): the title "<NAME>" + its "title" (the
+## game's own ", HOW CAN WE HELP YO") on row 1, the cures from "list_row" (3), the member and HP on row 19 (the HP magenta
+## below the maximum, "/max" white) while the box is empty; free; a cure the member doesn't need asks first (the name light
+## cyan on row 18, the reason on row 19, "prompt" CAST CURE ANYWAY? with NO lit), the rest work at once and say nothing but
+## CURE DISEASE's line (and the spells': RAISE DEAD's, REMOVE CURSE's) for the speed's pause.
+var _pools := false
+var _page: Dictionary = {}
 
 var _party: Array[PartyMember] = []
 var _who := 0
@@ -133,6 +141,8 @@ func open(party: Array[PartyMember], who: int = 0, text: String = "") -> void:
 	_exit_row = bool(tc.get("exit_row", true))
 	_free = bool(tc.get("free", false))
 	_plain_menu = bool(tc.get("plain_menu", false))
+	_page = tc.get("heal_page", {})
+	_pools = not _page.is_empty()
 	_cure = 0
 	_mode = "menu"
 	# Main chat 194 (DOSBox, check 719: Hillsfar's TEMPLE from the village menu opens with APPRAISE lit, the fourth
@@ -210,22 +220,29 @@ func _refresh() -> void:
 		_scr.tile(39, r, 20)
 	var m: PartyMember = _party[_who] if not _party.is_empty() else null
 	if m != null:
-		_scr.text(1, 1, "%s, HOW CAN WE HELP YOU?" % m.name, GameScreen.WHITE)
+		_scr.text(1, 1, (m.name + String(_page.title)) if _pools else "%s, HOW CAN WE HELP YOU?" % m.name, GameScreen.WHITE)
+	if _pools and m != null and _lines.is_empty() and _mode == "list":
+		# HealMenu's row 19: the name white, the HP from column 18 (magenta below the maximum), "/max" white.
+		var hp := str(m.hp)
+		_scr.text(1, 19, m.name, GameScreen.WHITE)
+		_scr.text(18, 19, hp, 13 if m.hp != m.hp_max else GameScreen.WHITE)
+		_scr.text(18 + hp.length(), 19, "/" + str(m.hp_max), GameScreen.WHITE)
+	var top := int(_page.get("list_row", 4))
 	for i in _rows():
 		var label: String = cures[i][0] if i < cures.size() else "EXIT"
 		# While a Silver Blades cure's line shows, the list has no lit line (the menu has returned; DOSBox main 259, tc/clw9_00117).
 		var lit_line := i == _cure and _mode == "list" and _lines.is_empty() if _free else i == _cure and _mode == "list"
 		if lit_line and GameScreen.inverse_highlight():
-			_scr.text_inverse(2, 4 + i, label)       # Curse: the lit line in inverse (DOSBox)
+			_scr.text_inverse(2, top + i, label)       # Curse: the lit line in inverse (DOSBox)
 		else:
-			_scr.text(2, 4 + i, label, GameScreen.WHITE if lit_line else GameScreen.GREEN)
+			_scr.text(2, top + i, label, GameScreen.WHITE if lit_line else GameScreen.GREEN)
 	for i in mini(_lines.size(), 6):
 		_scr.text(1, 17 + i, _lines[i][0], _lines[i][1])
 	match _mode:
 		"list":
 			_scr.menu_line(24, LIST_MENU, 0, EclVM.menu_lit(LIST_MENU.size()))
 		"anyway":
-			_scr.text(0, 24, "CAST CURE ANYWAY:", 13)
+			_scr.text(0, 24, String(_page.get("prompt", "CAST CURE ANYWAY:")), 13)
 			_scr.menu_line(24, YES_NO, 18, EclVM.menu_lit(YES_NO.size()))
 		"pay":
 			# This menu has no hot letters lit: the chosen item white but for its first letter,
@@ -538,6 +555,212 @@ func free_cure() -> String:
 	_say_cure(m, _cured_first + [said])
 	_cured_first = []
 	return said
+
+
+## Death Knights' cures (heal_page; Talonius' Pools temple.pas, read only; DOSBox Combat 228): HEAL on the page's lit
+## cure. A member who doesn't need it is asked first (_pools_why: the reason and CAST CURE ANYWAY?); YES works it anyway
+## (_pools_work: nothing changes but REMOVE CURSE's and RESTORATION's spells run). Returns the reason, "" when none.
+func pools_cure() -> String:
+	var m := _party[_who]
+	var name: String = cures[_cure][0]
+	var why := _pools_why(m, name)
+	if why != "":
+		_mode = "anyway"
+		_pick = 1        # NO lit (f/th20)
+		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [why, GameScreen.GREEN]]
+		_note.text = "%s %s" % [m.name, why]
+		_refresh()
+		return why
+	_pools_work(m, name)
+	return ""
+
+
+## The effect ids as the game holds them (effects_own: Pools' numbers are Pool's).
+func _fx(ids: Array) -> Array:
+	var out := []
+	for i in ids:
+		out.append(SpecialAffects.own_id(int(i)))
+	return out
+
+
+const POOLS_DISEASES := [31, 34, 43, 44]      # its diseaseEffects: helpless, diseased, the Strength and HP losses
+
+
+## The reason a member doesn't need cure `name` (the game's words: f/th20, g1, j1, m0), "" when it does or the cure asks
+## nothing (CURE DISEASE and the wound cures).
+func _pools_why(m: PartyMember, name: String) -> String:
+	match name:
+		"CURE BLINDNESS":
+			return "" if _has_any(m, _fx([BLIND])) else "IS NOT BLIND."
+		"NEUTRALIZE POISON":
+			return "" if _has_any(m, _fx([SpellCaster.POISONED])) else "IS NOT POISONED."
+		"RAISE DEAD":
+			# An elf can't be raised, dead or not (DOSBox: LUNA TICK, Qualinesti, dead: CANNOT BE RAISED., f/m0; poked a
+			# half-elf, raised, f/p0).
+			if m.race_id == PartyMember.RACE_ELF:
+				return "CANNOT BE RAISED."
+			if m.status == 8:     # GONE
+				return "IS BEYOND OUR HELP"
+			return "" if m.status in [PartyMember.STATUS_DEAD, PartyMember.STATUS_ANIMATED] else "IS NOT DEAD."
+		"REMOVE CURSE":
+			for it in m.items:
+				if it.cursed:
+					return ""
+			return "" if _has_any(m, _fx([0x24])) else "IS NOT CURSED."
+		"STONE TO FLESH":
+			return "" if m.status == SpecialAffects.STONED else "IS NOT STONED."
+		"RESTORATION":
+			return "" if not _lost_levels(m).is_empty() else "HAS NO LOST LEVELS."
+	return ""
+
+
+func _has_any(m: PartyMember, ids: Array) -> bool:
+	for a in m.affects:
+		if int(a.effect) in ids:
+			return true
+	return false
+
+
+func _pools_work(m: PartyMember, name: String) -> void:
+	var words: Array = []
+	match name:
+		"CURE BLINDNESS":
+			_drop_affects(m, _fx([BLIND]))
+		"CURE DISEASE":
+			words = ["IS CURED"] if _drop_affects(m, _fx(POOLS_DISEASES)) else ["IS NOT DISEASED"]
+			m.refresh_cache()
+		"CURE LIGHT WOUNDS":
+			_pools_restore(m, _d8(1))
+		"CURE SERIOUS WOUNDS":
+			_pools_restore(m, _d8(2) + 1)
+		"CURE CRITICAL WOUNDS":
+			_pools_restore(m, _d8(3) + 3)
+		"HEAL":
+			# All but a d4 (DOSBox: SIR LOIN 58 to 90 of 94, f/d3); nothing when the d4 would pass the maximum.
+			var d := (TpDice.random(4, "cure") + 1) if TpDice.on else _rng.randi_range(1, 4)
+			_pools_restore(m, 0 if m.hp + d > m.hp_max else m.hp_max - m.hp - d)
+			_drop_affects(m, _fx([BLIND, FEEBLEMIND]))
+			m.refresh_cache()
+		"NEUTRALIZE POISON":
+			if _has_any(m, _fx([SpellCaster.POISONED])):
+				if m.hp == 0:
+					m.hp = 1
+				_drop_affects(m, _fx([SpellCaster.POISONED, SpellCaster.SLOWED_POISON, SpellCaster.POISON_TICK]))
+				_up(m)
+		"RAISE DEAD":
+			# The spell (magic.pas SpellRaiseDead): poison lifted, HP 1, a point of Constitution and no maximum HP lost
+			# (DOSBox: LUNA TICK, a poked half-elf, CON 18 to 17 and 17 to 16, max HP 33 kept both times, f/p0, r0).
+			if m.status in [PartyMember.STATUS_DEAD, PartyMember.STATUS_ANIMATED] and m.race_id != PartyMember.RACE_ELF \
+					and m.stats[4] > 0:
+				_drop_affects(m, _fx([SpellCaster.POISONED]))
+				_up(m)
+				m.hp = 1
+				m.stats[4] -= 1
+				if m.raw.size() > 0x14:
+					m.raw[0x14] = m.stats[4]
+				var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+				var base_at := int(String(_page.get("con_base_at", "")).hex_to_int()) if _page.has("con_base_at") else -1
+				if base_at >= 0 and base_at < g.size() and g[base_at] > 0:
+					g[base_at] -= 1
+					m.set_meta(PartyMember.GAME_RECORD_META, g)
+				m.refresh_cache()
+				words = ["IS RAISED"]
+		"REMOVE CURSE":
+			# The spell (magic.pas SpellRemoveCurse): the curse's effect, else the first cursed item unreadied.
+			if _drop_affects(m, _fx([0x24])):
+				words = ["IS UN-CURSED"]
+			else:
+				for it in m.items:
+					if it.cursed:
+						it.readied = false
+						m.refresh_cache()
+						words = ["HAS AN ITEM UN-CURSED"]
+						break
+		"STONE TO FLESH":
+			if m.status == SpecialAffects.STONED:
+				_up(m)
+				m.hp = 1
+		"RESTORATION":
+			_restore_level(m)
+	_note.text = "%s %s" % [m.name, " ".join(words)] if not words.is_empty() else ""
+	_mode = "list"
+	if words.is_empty():
+		_lines = []
+		_refresh()
+	else:
+		_say_cure(m, words)
+
+
+func _up(m: PartyMember) -> void:
+	m.status = PartyMember.STATUS_OKAY
+	if m.raw.size() > 0x10D:
+		m.raw[0x10D] = 1
+
+
+## RestoreHitPoints out of a fight: the okay, animated, unconscious and dying gain `n` to the maximum; the fallen get up.
+func _pools_restore(m: PartyMember, n: int) -> void:
+	if not m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED, PartyMember.STATUS_UNCONSCIOUS,
+			PartyMember.STATUS_DYING]:
+		return
+	m.hp = mini(m.hp + n, m.hp_max)
+	if m.status in [PartyMember.STATUS_UNCONSCIOUS, PartyMember.STATUS_DYING]:
+		_up(m)
+
+
+## The classes below their old peak (heal_page "peak_levels_at": the game record's eight old levels, Death Knights' 0x4D):
+## {class: peak}.
+func _lost_levels(m: PartyMember) -> Dictionary:
+	var out := {}
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if not _page.has("peak_levels_at"):
+		return out
+	var at := String(_page.peak_levels_at).hex_to_int()
+	for c in ClassTables.CLASS_COUNT:
+		if at + c < g.size() and m.level_in(c) < int(g[at + c]):
+			out[c] = int(g[at + c])
+	return out
+
+
+## Restoration (magic.pas SpellRestoration, read only; DOSBox Combat 228 f/i0: SIR LOIN, knight 7 with a poked old level 8:
+## knight 8, highest level 8, XP 407,990 to 425,000, base THAC0 46 to 47, the saves and max HP kept): of the lost classes
+## the one whose next level needs the least experience gains a level; the maximum HP back by the lost share while below the
+## old maximum (heal_page old_hp_at); THAC0 and saves worked out (KrynnTraining's recompute); the experience that level's,
+## or the old experience (old_xp_at) when a single level was lost and it is more.
+func _restore_level(m: PartyMember) -> void:
+	var lost := _lost_levels(m)
+	if lost.is_empty():
+		return
+	var path := CharacterSheet.game_path if CharacterSheet.game_path != "" else SpellTable._shared_path
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var levels_lost := 0
+	var cls := -1
+	var min_xp := 0x7FFFFFFF
+	for c in lost:
+		levels_lost += int(lost[c]) - m.level_in(c)
+		var need := KrynnTraining.needed(KrynnTraining.row(m, c), m.level_in(c) + 1, path) if KrynnTraining.active() else -1
+		if need >= 0 and need <= min_xp:
+			min_xp = need
+			cls = c
+	if cls < 0:
+		return
+	var old_hp_at := String(_page.get("old_hp_at", "")).hex_to_int() if _page.has("old_hp_at") else -1
+	var old_hp := int(g[old_hp_at]) if old_hp_at >= 0 and old_hp_at < g.size() else 0
+	if m.hp_max < old_hp:
+		var gain := (old_hp - m.hp_max) / levels_lost
+		m.hp += gain
+		m.hp_max = (m.hp_max + gain) & 0xFF
+		m.raw[0x32] = m.hp_max
+	var old_levels := []
+	for c in ClassTables.CLASS_COUNT:
+		old_levels.append(m.level_in(c))
+	m.set_level(cls, m.level_in(cls) + 1)
+	m.raise_highest()
+	KrynnTraining._thac0_saves(m, old_levels, path)
+	KrynnTraining._thief_skills(m, path)
+	var old_xp_at := String(_page.get("old_xp_at", "")).hex_to_int() if _page.has("old_xp_at") else -1
+	var old_xp := g.decode_u32(old_xp_at) if old_xp_at >= 0 and old_xp_at + 4 <= g.size() else 0
+	m.experience = old_xp if levels_lost == 1 and m.experience < old_xp else min_xp
+	m.refresh_cache()
 
 
 ## HEAL's "IS CURED" first when it lifted something (temple.pas CureWounds 4).
@@ -887,6 +1110,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Esc from the page, then HEAL lit).
 	var keeps_lit := _mode in ["appraise", "value"] and ShopScreen.appraise_page() and key in [KEY_ESCAPE, KEY_LEFT, KEY_RIGHT, KEY_KP_4,
 			KEY_KP_6, KEY_HOME, KEY_KP_7]
+	# Death Knights' HEAL page: Esc leaves it with the shared light where it was (DOSBox Combat 228 f/k0, l0, q0: HEAL lit
+	# after Esc with HEAL lit; f/j4: Enter on a lit EXIT leaves VIEW lit, the light's place kept).
+	keeps_lit = keeps_lit or (_pools and _mode == "list" and key == KEY_ESCAPE)
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	match _mode:
@@ -955,7 +1181,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_close()
 		"list":
-			if choice == "HEAL" and _free and _cure < cures.size():
+			if choice == "HEAL" and _pools and _cure < cures.size():
+				pools_cure()
+			elif choice == "HEAL" and _free and _cure < cures.size():
 				free_cure()
 			elif choice == "HEAL":
 				_ask()
@@ -964,7 +1192,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_lines = []
 				_refresh()
 		"anyway":
-			if choice == "YES":
+			if choice == "YES" and _pools:
+				_lines = []
+				_mode = "list"
+				_pools_work(_party[_who], String(cures[_cure][0]))
+			elif choice == "YES":
 				_ask_price()
 			else:
 				_mode = "list"

@@ -511,7 +511,7 @@ TAKHISIS.' DO IT?, 'SORRY, BUT...', JOURNAL ENTRY 47, WHO WILL BUY?, 'LAST DOOR 
 stays on row 17 over HEAL VIEW POOL APPRAISE EXIT (f/t24y0, t24c0; game.json temple open_keeps_text, Champions'), and
 VIEW opens the sheet on ITEMS and Esc comes back on HEAL (f/t24c1, t24c2, t24r1, t24r2; menus first_word_on_open
 temple_view, temple_back); ours had cleared the box and kept the shared light (TRADE, then APPRAISE). After: t24y0,
-t24c1, t24c2 pixel-equal (oursT24f). **The temple's HEAL page differs (open, not built):** the original's is Pools'
+t24c1, t24c2 pixel-equal (oursT24f). **The temple's HEAL page differed (built by Combat 228, below):** the original's is Pools'
 HealMenu (Talonius' Pools temple.pas, read only): "<NAME>, HOW CAN WE HELP YO" on row 1 (the game's own string: AXEL
 GREASE's is 31 characters, f/th42; SIR LOIN's f/th1), the eleven cures on rows 3-13 (CURE BLINDNESS ... HEAL, NEUTRALIZE
 POISON, RAISE DEAD, REMOVE CURSE, STONE TO FLESH, **RESTORATION**; no EXIT line), the member and HP on row 19, HEAL
@@ -519,6 +519,25 @@ EXIT; free (SIR LOIN's 1,360 steel kept) with Pools' question (IS NOT BLIND. CAS
 Ours draws Pool's page (the title at col 1 with YOU?, the list from row 4 with EXIT, no HEAL, no RESTORATION, no row
 19; oursTH/th1). Champions' temple settings (free, exit_row, title_rule, cures) cover most of it; RESTORATION's cure
 and the title string need code. Not compared: Sebas' hideout, the shops' buying.
+
+**The temple's HEAL page, built (Combat 228, lab combat228; the original on :90 from slot E at 2,5, poked in memory; ours
+on combat228/gameW, combat225's gameR with the same pokes):** Pools' HealMenu (Talonius' Pools temple.pas, magic.pas, read
+only), seen cure by cure: the wound cures and HEAL work at once and say nothing (SIR LOIN 50 to 58 by CURE LIGHT WOUNDS,
+f/c0; 58 to 90 of 94 by HEAL, all but a d4, f/d3), the HP on row 19 magenta below the maximum; CURE DISEASE asks nothing
+(its line is gone at the saves' game speed 0, f/e_q*); a cure not needed asks: IS NOT BLIND. (combat227 f/th20), HAS NO
+LOST LEVELS. (g1), IS NOT STONED. (j1), CANNOT BE RAISED. for a dead Qualinesti elf (m0) with CAST CURE ANYWAY? and NO
+lit; NO leaves the shared light on EXIT (f/j3) so the next Enter leaves the page with VIEW lit (j4); Esc keeps the light
+(HEAL lit after, k0, l0, q0); the page opens at its top each time (j10, k2). **RAISE DEAD** on a poked half-elf: HP 1,
+CON 18 to 17 (both bytes), the maximum HP kept (33), again 17 to 16 kept (Silver's rule would cut one: Pools' spell has no
+cut) (p0, r0). **RESTORATION** with SIR LOIN's old knight level (the record's 0x4D + 7) poked 8: knight 8, highest 8, XP
+407,990 to 425,000 (the level's), base THAC0 46 to 47, the saves and maximum HP kept, the old level kept (i0). At the
+temple's menu Up steps the member and Home does nothing, Enter takes the lit word (plain_menu). Ours: game.json temple
+heal_page (title, list_row, prompt, peak_levels_at, old_xp_at, old_hp_at, con_base_at), free, plain_menu, the eleven
+cures; temple_screen.gd pools_cure. After: f/b0, c0, g1, l1 (LUNA's page), j4, k0 pixel-equal to oursW w0, w1, w5, w8,
+w7, w10 but HP from the dice and the party list's HP; the saved F: SIR LOIN knight 8, 425,000, THAC0 47, saves 10 11 12
+12 13; LUNA TICK OKAY, HP 1, CON 17 17, max 33: the original's. Not seen: CURE DISEASE's and REMOVE CURSE's lines (game
+speed 0 hides them; Pools' words used), a real blindness, curse, poison or stoning (no save has one), RESTORATION's HP
+back (old maximum 0x6A is 0 in every save).
 
 **The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
 slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
