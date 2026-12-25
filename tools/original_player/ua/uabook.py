@@ -6,9 +6,11 @@ Every square's event chain, its conditions in words, its texts, its monsters by 
   uabook.py area N [--short]      one area (GEO00N): zones and their rest rule, entry points, then every event square
                                   (x,y: the chain); --short: one line a square (first text, fights, transfers)
   uabook.py event N E [--save S]  area N's event E: its chain in full, each condition in words; --save S (a slot letter
-                                  or a .CSV path): the save's values for the conditions' keys / items / quests (when
-                                  the save's state bytes are known: see UA_STATE below)
-  uabook.py square N X Y          the chain that runs on area N's square X,Y
+                                  or a .CSV path): each event marked [ran] / [not run], and the save's value of every
+                                  var the chain tests or writes
+  uabook.py state SLOT [N]        the save: area, square, every var not 0 by name, the events that ran per area
+                                  (N: only area N, each event's kind and words)
+  uabook.py square N X Y [--save S]  the chain that runs on area N's square X,Y
   uabook.py rest N                area N's zone map: '.' safe, 'c' rest with a chance of a wanderer, 'X' forbidden
   uabook.py find TEXT             every area text holding TEXT (any case): area, text number, the events and squares
   uabook.py monsters [N]          monster names by number (MONST.GLB with the design's MONSTnnn overrides); N: one
@@ -21,8 +23,9 @@ Conditions (the reader's converter, strongbox-dataset ua/convert.py): 1 var held
 12 / 13 trap sensed or not, 14 / 15 invisible seen or not, 16 class, 17 race. Vars: 0-7 the keys, 8-19 the special
 items (names in GAME001.DAT), 20-63 the quests and flags. After an event: chain_when 0 always on to its chain, 2 on to
 its chain only when the event did not run (its condition failed: the 'else'), 1 only when it ran (inferred).
-The save's vars (--save): one byte a var from 0x44 (UA_STATE overrides). TENTATIVE (Coach 44): one var seen, var 13
-the keep pass at 0x51, 0 before Sir Dutiocs writes it and 1 after (saves B / D / E); 0x42-0x43 hold the square.
+The save (uacore.py, seen by save diffs, Coach 44-45): one byte a var from 0x44 (var 13 the keep pass, var 29 flag 10,
+var 22 Yemandra's quest: 0 before, 1 at stage 1); a quest_stage's 'quest' is the var itself (20-63); one 'ran' bit an
+event from byte 524: bit area*100 + event-1, set when the event runs (once or not, chain members too).
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -179,7 +182,7 @@ def body(n, a, e):
 		if txt(a, g('text_failure')): s += ' | failure: ' + txt(a, g('text_failure'))
 		subs += [('success', g('event_success')), ('failure', g('event_failure'))]
 	elif k == 'quest_stage':
-		s = '%s stage %d (accept on %d%s%s)' % (var_name(g('quest', 0) + 20) if g('quest', 0) < 44 else 'quest ?', g('stage', 0) + 1, g('accept_on', 0),
+		s = '%s stage %d (accept on %d%s%s)' % (var_name(g('quest', 0)), g('stage', 0) + 1, g('accept_on', 0),
 			', completes' if g('complete_on_accept') else '', ', fails on no' if g('fail_on_reject') else '')
 		if txt(a, g('text')): s += ' | ' + txt(a, g('text'))
 		subs += [('accepted', g('event_accept')), ('refused', g('event_reject'))]
@@ -312,23 +315,45 @@ def cmd_area(argv):
 			print('%d,%d (zone %d):' % (x, y, c['zone'] + 1)); print('\n'.join(out))
 
 
-def save_state(save):
-	off = os.environ.get('UA_STATE', '0x44')
-	if not save: return None
-	p = save if os.path.exists(save) else os.path.join(u.DSN, 'SAVE', 'SAVGAM%s.CSV' % save.upper())
-	return open(p, 'rb').read()[int(off, 0):int(off, 0) + 64]
+def state_var(e):
+	"""The var an event writes (quest stage, set state, special item), or None."""
+	k = ua.EVENTS[e['type']][0]
+	return {'quest_stage': e.get('quest'), 'set_state': e.get('state'), 'special_item': e.get('item')}.get(k)
 
 
 def cmd_event(argv):
 	n, e = int(argv[0]), int(argv[1]); save = argv[argv.index('--save') + 1] if '--save' in argv else None
-	out = []; chain(n, e, out, set()); print('\n'.join(out))
+	out = []; seen = set(); chain(n, e, out, seen)
+	sb = u.save_bytes(save) if save else None
+	if sb:	# mark each line's event: [ran] / [not run] from the save's bits
+		for j, l in enumerate(out):
+			m = re.match(r'(\s*(?:[^:]*: )?)e(\d+) ', l)
+			if m and int(m.group(2)) in seen: out[j] = l.replace('e%s ' % m.group(2), 'e%s %s ' % (m.group(2), '[ran]' if u.ran(sb, n, int(m.group(2))) else '[not run]'), 1)
+	print('\n'.join(out))
 	where = [(x, y) for x, y, c in squares(n) if c['event'] == e]
 	if where: print('on squares: ' + ' '.join('%d,%d' % w for w in where))
-	vs = sorted({v for i, ev in area(n)['events'].items() for v in [cond_var(ev)] if v is not None and any(('e%d ' % i) in l for l in out)})
-	if vs:
-		st = save_state(save)
-		for v in vs:
-			print('  var %d = %s: %s' % (v, var_name(v), ('the save: %d (byte 0x%02X; tentative layout)' % (st[v], int(os.environ.get('UA_STATE', '0x44'), 0) + v)) if st else 'use --save SLOT'))
+	evs = area(n)['events']
+	vs = sorted({v for i in seen if i in evs for v in (cond_var(evs[i]), state_var(evs[i])) if v is not None})
+	for v in vs:
+		print('  var %d = %s: %s' % (v, var_name(v), ('the save: %d (byte 0x%02X)' % (sb[u.SAVE_VARS + v], u.SAVE_VARS + v)) if sb else 'use --save SLOT'))
+
+
+def cmd_state(argv):
+	"""uabook.py state SLOT [N]: the save's area, square, the vars that are not 0 (by name), and the events that
+	ran in each area (N: only area N, with each event's kind and first words)."""
+	sb = u.save_bytes(argv[0]); only = int(argv[1]) if len(argv) > 1 else None
+	print('%s: area %d %s at %d,%d, %02d:%d%d' % (u.save_path(argv[0]), sb[u.SAVE_AREA], aname(sb[u.SAVE_AREA]), sb[1024], sb[1025], sb[7], sb[6], sb[5]))
+	if only is None:
+		for v in range(64):
+			if sb[u.SAVE_VARS + v]: print('  var %2d = %3d  %s' % (v, sb[u.SAVE_VARS + v], var_name(v)))
+	for n in area_numbers():
+		if only is not None and n != only: continue
+		evs = area(n)['events']; r = [i for i in sorted(evs) if u.ran(sb, n, i)]
+		if not r: continue
+		if only is None: print('  GEO%03d %-18s ran %d of %d: %s' % (n, aname(n), len(r), len(evs), ' '.join('e%d' % i for i in r)))
+		else:
+			for i in r:
+				k, s, _ = body(n, area(n), evs[i]); print('  e%-3d %s%s: %s' % (i, k, ' once' if evs[i].get('once') else '', s[:90]))
 
 
 def cmd_square(argv):
@@ -336,7 +361,7 @@ def cmd_square(argv):
 	c = a['cells'][y * W + x]
 	print('GEO%03d %s %d,%d zone %d (%s, rest %s); walls N%s E%s S%s W%s' % (n, aname(n), x, y, c['zone'] + 1, zones(n)[c['zone']]['name'],
 		zones(n)[c['zone']]['rule'], *[c[s][1] for s in ua.SIDES]))
-	if c['event']: cmd_event([n, c['event']])
+	if c['event']: cmd_event([n, c['event']] + argv[3:])
 	else: print('no event')
 
 

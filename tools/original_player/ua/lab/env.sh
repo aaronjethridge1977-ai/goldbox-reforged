@@ -15,6 +15,7 @@ R=$UA_LAB/runs/${LEAD_RUN:-run}   # this run's folder (screens, logs, plans)
 mkdir -p "$R"
 uab() { python3 "$T/uabook.py" "$@"; }    # the Heirs book: areas | area N | event N E | graph | route
 uaw() { python3 "$T/uawalk.py" "$@"; }    # where | go X Y | route X Y | steps NESW | map
-uac() { python3 "$T/uacamp.py" "$@"; }    # party | fix | rest | memorize | spells | buffs | save SLOT NAME | leave
+uac() { python3 "$T/uacamp.py" "$@"; }    # party | fix | rest | memorize | spells | buffs | save SLOT NAME | load SLOT | leave
+uae() { python3 "$T/uaedit.py" "$@"; }    # ran SLOT AREA EVENT [1|0] | var SLOT V VALUE | copy FROM TO
 ual() { python3 "$T/dqlook.py" --png "$R/look.png" "$@"; }   # keys, then the screen's text
 cd "$UA_LAB"

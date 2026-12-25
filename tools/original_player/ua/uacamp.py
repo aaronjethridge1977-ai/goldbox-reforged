@@ -20,6 +20,8 @@ command starts from the walking menu or anywhere in camp and ends on the camp me
                                 a member's name (when the spell asks CAST SPELL ON WHOM; default the caster)
   uacamp.py save SLOT NAME      SAVE to SLOT (A-J), EXIT PLAY? NO; checks the file changed; copies SAVGAM<S>.CSV and
                                 VAULT<S>.DAT to $UA_LAB/saves/NAME/ and notes it in $UA_LAB/saves/index.tsv
+  uacamp.py load SLOT           LOAD the slot (A-J) from camp, then the hall's BEGIN ADVENTURING; ends walking (after uaedit.py, load the
+                                edited slot: the running game keeps its own copy until then)
   uacamp.py leave               back to the walking menu
 Exit: 0 done; 3 a menu or text not expected (printed); 4 no REST / FIX here; 6 memorize refused; 7 rest refused.
 
@@ -298,12 +300,30 @@ def cmd_save(m, a):
 	return 0
 
 
+def cmd_load(m, a):
+	"""LOAD from camp: the camp bar's LOAD, the slot letter; ends on the walking menu (the game asks nothing more)."""
+	if not a: sys.exit('usage: uacamp.py load SLOT')
+	S = a[0].upper(); f = os.path.join(u.DSN, 'SAVE', 'SAVGAM%s.CSV' % S)
+	if not os.path.exists(f): print('no save in slot %s (%s)' % (S, f)); return 3
+	to_camp(); t, bar, box = press('l')
+	if 'LOAD ANYWAY' in bar: t, bar, box = press('y')	# GAME NOT SAVED. LOAD ANYWAY? (seen): what is unsaved is lost
+	if 'WHICH' not in bar: print('STOP: the bar after LOAD: %s' % bar); return 3
+	t, bar, box = press(S.lower(), hold=1.0, t_max=30)
+	for i in range(20):
+		if u.walking(bar): break
+		if any('BEGIN ADVENTURING' in x for x in u.lines(t)): t, bar, box = press('b', hold=1.0, t_max=20); continue	# the hall (seen)
+		if 'PRESS RETURN' in bar or 'RETURN' in bar.split(): t, bar, box = press('Return', hold=0.8)
+		else: time.sleep(0.5); t, bar, box = look()
+	if not u.walking(bar): print('STOP: after loading %s the bar: %s' % (S, bar)); [print('  ' + x) for x in box]; return 3
+	x, y, fc = m.square(); print('loaded %s: GEO%03d at %d,%d %s' % (S, uawalk.loaded_area(m) or 0, x, y, u.FACING.get(fc))); return 0
+
+
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	cmd, a = argv[0], argv[1:]; walk = '--walk' in a; a = [x for x in a if x != '--walk']
 	m = u.Mem()
 	f = {'party': cmd_party, 'fix': cmd_fix, 'rest': cmd_rest, 'memorize': cmd_memorize, 'spells': cmd_spells,
-		'buffs': cmd_buffs, 'save': cmd_save, 'leave': lambda m, a: 0}.get(cmd)
+		'buffs': cmd_buffs, 'save': cmd_save, 'load': cmd_load, 'leave': lambda m, a: 0}.get(cmd)
 	if not f: sys.exit('uacamp: unknown command %s' % cmd)
 	r = f(m, a) or 0
 	if (walk or cmd == 'leave') and r in (0, 4, 7):

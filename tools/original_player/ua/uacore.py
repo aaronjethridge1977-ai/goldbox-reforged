@@ -115,3 +115,34 @@ class Mem:
 
 
 FACING = {0: 'N', 2: 'E', 4: 'S', 6: 'W'}
+
+
+# --- the save (HEIRS.DSN/SAVE/SAVGAMx.CSV, 10285 bytes) -----------------------------------------------------------
+# Seen in coach_ua (Coach 44-45, save diffs round single events):
+#   0x05 minutes (units), 0x06 minutes (tens), 0x07 the hour (0-23); 0x12 the area; 0x26 the difficulty;
+#   0x42-0x43 and 0x16-0x17 the square (x, y); 1024-1026 x, y, facing (as DQK);
+#   VARS: one byte a var from 0x44 (var 13 the keep pass, var 29 flag 10, var 22 Yemandra's quest: three seen);
+#   RAN: one bit an event, bit RAN*8 + area*100 + (event-1), low bit first; set when the event runs (once or not,
+#   chain members too: the caravan's e2-e4, the chapel's e78 / e35 / e9, Dutiocs' e64 / e65 all seen).
+SAVE_VARS, SAVE_RAN, SAVE_AREA = 0x44, 524, 0x12
+
+
+def save_path(s):
+	"""A slot letter (A-J) or a path."""
+	return s if os.path.exists(s) else os.path.join(DSN, 'SAVE', 'SAVGAM%s.CSV' % s.upper())
+
+
+def save_bytes(s):
+	p = save_path(s)
+	if not os.path.exists(p): sys.exit('uacore: no save %s (%s)' % (s, p))
+	return open(p, 'rb').read()
+
+
+def ran_bit(area, event):
+	"""(byte, mask) of the save's 'ran' bit for AREA's EVENT."""
+	b = SAVE_RAN * 8 + area * 100 + event - 1
+	return b // 8, 1 << (b % 8)
+
+
+def ran(sb, area, event):
+	i, m = ran_bit(area, event); return bool(sb[i] & m)
