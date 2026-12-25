@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 622 (2026-12-25): the five-headed dragon won by hand, first try; the ending's Grathanich chase begins
+
+- **Run `player_623`, 12:06 - 12:45, unattended.** DOSBox :96 **pid 3463167** (start.sh restarted it). Run folder
+  `runs/player_623/` (`plan_final.md`, `heal.sh`, `item.py`, `hit.py`, `buffs.log`, `f_watch1.log`, `ending.log`).
+- **Door (slot D, no rest: [00BB] 1):** camp CAST cures (CSW x14, CLW x2: all but 1-2 HP back), slot E `tof623_healed`.
+  PR (`dqrace.py pr SAVE id74 id56 id62 id67 id65 id71`) 0.9. Resist Fire x7, Resist Cold (LUNA), PfE (SIR AXEL GRUN),
+  Bless. **AXEL's pack was full (16)**: a trade to him is refused silently; he passed a Bracers AC 6 to GRUNSCHKA first.
+  GRUNSCHKA (NPC) has no TRADE, so his Boots of Speed stay; **BAND's Potion of Speed** went to AXEL. Scroll and potion
+  must be READIED before USE ('MUST BE READIED'): the scroll gave effect 73 (immune to dragon breath, dur 6), the potion
+  effect 39 (haste, dur 11). Slot F `tof623_door`.
+- **The fight** (LOOK re-runs the tripod; GRUNSCHKA climbed): breaths before AXEL's first turn took BAND 94->54, GRUNSCHKA
+  143->63. **AXEL (hasted, lance damage = his HP 138) killed BLUE, RED, WHITE and GREEN in his first turn** (*seen*: the
+  book's "four of five in round 1"), BLACK the next round. BAND, sent in at 54 HP, fell to BLACK's two bites (bandaged by
+  MOONSHINE, BOO's HEAL after). The body (no squares) needs no killing: CONTINUE BATTLE? NO -> won, **8,333 XP each**,
+  no treasure. Then A96C on: the gnomes, the Grathanich rises, floats, sinks through the floor, 'THE STAIR!'.
+  **Slot G `tof623_dragonwon`** (block 17, 5,25 S).
+- Next: the Grathanich chase (the gnomes' stair; read on in b44/b17 for where it goes). No difference from the
+  original; no code change.
+
 ## Player 621 (2026-12-25): A1 passed by live edit; Raistlin freed; the Dark Queen's chamber passed; out of the Abyss to the last fight's door
 
 - **Run `player_622`, 11:50 - 12:05, unattended.** DOSBox :96 **pid 3430218** (start.sh restarted it). Run folder
