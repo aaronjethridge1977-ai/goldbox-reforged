@@ -37,6 +37,8 @@
 			"size": "0x1",
 			"what": "the party size (the engine's PARTY_SIZE: = the member count in all 642 of the Player's saves)"
 		},
+		{"game": "0x0023", "engine": "0x49EA", "size": "0x1", "what": "the party's raw facing, 0-7 (the read answers mapState.facing: Talonius' Pools eclmenu.pas ReadGbvm, read only; ECL1.17's on-move reads it on the area map for the step's cell; the bank's own byte is a tail the save image keeps: game.json save raw_facing; Champions' heading cell, main chat 305)"},
+		{"game": "0x0003", "engine": "0x6DC9", "size": "0x1", "what": "the movement state (movementState: 255 refuses the step the menu asked for, ECL1.17's on-move writes it on the area map; MapMainMenu zeroes it before each menu; Talonius' Pools types.pas TGbvmBank0, explore.pas ResolveMovement, read only); the engine's MOVEMENT_BLOCK (main chat 305)"},
 		{
 			"game": "0x0022",
 			"engine": "0x49E6",

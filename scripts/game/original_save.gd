@@ -196,12 +196,22 @@ static func bank_save() -> bool:
 
 
 ## The save's bank 0 image from the engine's memory (see _write_bank_pty).
+## Pools (main chat 305; game.json save raw_facing): the engine cell bank 0's 0x23 is routed to, the party's raw facing
+## 0-7 (Talonius' Pools eclmenu.pas ReadGbvm answers 0x23 with mapState.facing, read only; the bank's own byte is a
+## tail the image keeps). The load puts the save's 0x402 there; a save on the area map writes it back at 0x402 (the
+## original's 642 saves hold odd, diagonal values there only on the area map). -1: none.
+static func raw_facing_cell() -> int:
+	var c := String(GameData.game().get("save", {}).get("raw_facing", ""))
+	return c.hex_to_int() if c != "" else -1
+
+
 static func bank_image(mem: PackedByteArray, party_size: int) -> PackedByteArray:
 	var b := PackedByteArray()
 	b.resize(0x400)
+	var raw := raw_facing_cell()
 	for i in 0x400:
 		var e := EclScript.to_engine(i + 1)
-		if e in BANK_SQUARE or e < 0 or e >= mem.size():
+		if e in BANK_SQUARE or e == raw or e < 0 or e >= mem.size():
 			e = EclVM.BYTE_BANK + i
 		b[i] = mem[e] if e < mem.size() else 0
 	var ps := EclScript.to_engine(0x20)
@@ -222,6 +232,10 @@ static func bank_from_pty(s: PackedByteArray, vm: EclVM) -> Dictionary:
 			vm.mem[e] = v
 			vm.hi.erase(e)
 	var p := pos_at()
+	var raw := raw_facing_cell()
+	if raw >= 0 and raw < vm.mem.size() and p + 2 < s.size():
+		vm.mem[raw] = s[p + 2] & 7
+		vm.hi.erase(raw)
 	var ws := GameData.save_offset("wall_set_at", p + 7)
 	var t := {"x": s[p], "y": s[p + 1], "facing": (s[p + 2] >> 1) & 3, "ahead": s[p + 3], "square": s[p + 4],
 		"states": [s[p + 5], s[p + 6]], "wall_set": s.decode_u16(ws), "wall_slot": s.decode_u16(ws + 2),
@@ -249,6 +263,9 @@ static func _write_bank_pty(game_path: String, letter: String, mem: PackedByteAr
 	s[pos + 4] = square & 0xFF
 	# (4, 2) in a 3D area and (3, 2) on the area map, as the 3D flag says (575 and 60 of the 642 saves).
 	var in_3d := mem[EclVM.VIEW_3D] != 0 if EclVM.VIEW_3D < mem.size() else true
+	var raw := raw_facing_cell()
+	if not in_3d and raw >= 0 and raw < mem.size():
+		s[pos + 2] = mem[raw] & 7     # the area map's eight headings (raw_facing)
 	s[pos + 5] = int(states[0]) if states.size() == 2 else (4 if in_3d else 3)
 	s[pos + 6] = int(states[1]) if states.size() == 2 else 2
 	var ws := GameData.save_offset("wall_set_at", pos + 7)
