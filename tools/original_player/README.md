@@ -14703,6 +14703,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 610 (2026-12-25): T21 won, the dragonloft (fight 26), try 2, nobody dead
+
+- **Run `player_611`, 06:06 - 06:46, unattended.** DOSBox :96 **pid 2582306**. Run folder `runs/player_611/` (`try1.txt` the
+  lost try's record, `plan_try2.md`, `t.py` one turn by hand: `hit ID` / `chain ID...`, `drive.py` fighters' turns on a
+  priority list, stopping at a caster's turn; `fx.py` the foes' effects: 52 = HELD).
+- **Try 1 lost:** round 4 the west BLUE DRAGON breathed lightning, 80 to BOO (26,11) and BAND (28,12) in a line: BAND
+  killed (reload F, card 14). Try 2 kept the clerics east and Held the blue before it breathed again.
+- **What won:** MOONSHINE's PWK on priest #16 round 1; AXEL's Footman's Dragonlance hits dragons for 131 and the
+  MOVE/ATTACK goes on after a kill (two dragons in one turn); Hold Monsters (LUNA, MOONSHINE: 1-2 of 3 held) then one
+  blow; METEOR SWARM at 22,6 on the west knot (red killed, priests and black hurt); PW Stun / Hold Person on priests.
+- **The aurak at 0 "RISES IN A NEW FORM"** (20 HP) that weapons hit for 0: magic finishes it.
+- Multi-target holds: aim each target (T), then EXIT twice to cast; EXIT with none left asks ABORT SPELL.
+- **Slot G `tof611_f26won`** (L2 11,2 W; SIR 30, BOO 5, AXEL 69 HP: heal before walking). 8,686 XP each. An ELIXIR OF
+  YOUTH left in the treasure (TAKE did nothing). fight.py's `memorized()` reads LUNA's list empty (CAST shows it full).
+- No difference from the original; no code change.
+
 ## Player 609 (2026-12-25): T21 the dragonloft started, unfinished at the context line
 
 - **Run `player_610`, 05:24 - 06:05, unattended.** DOSBox :96 **pid 2453274** (left in fight 26). Run folder
