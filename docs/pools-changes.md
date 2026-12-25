@@ -1189,6 +1189,24 @@ until Pools' fights run.
   after the load still 1,024 of 1,024 for `p231_inn3` and `p168u_overland_71`; the round trip (`t305a/rt5.gd`,
   `rt5_all2.txt`) .PTY 642 of 642 **with the 18 area-map saves' diagonal facings now compared**, and main 303's
   101 effect end-flag differences gone (Combat 232's `effects_own`).
-- **Open:** the area map's screen (the original: the whole-width map picture with the party's mark, no party list;
-  ours' windowed shots under GBR_GAME=pools still come out blank on :89, chat 304's note, so not compared).
+- **The new game's tour to its end** (*seen*: pdlab from `p163a_start`, `data/c305/pd305/runtour.sh` + `tour.py`,
+  `tour.txt`; ours headless `t305a/tour1.log`): after 7,3 N 00:09 YES, the temple of Sune 3,2 N 00:14, YES, the
+  fountain 3,6 E 00:18, RETURN, the park 3,6 W 00:18 (Rolf leaves: THE COUNCIL'S CHAMBERS ARE NOW DUE EAST), RETURN,
+  the walking menu: squares, place lines and pages equal. **One difference, fixed:** the prompt under a page reads
+  PRESS BUTTON OR ENTER TO CONTINUE in Pools (ecl.json `press_text`, as Death Knights'); ours had Pool's. The inn
+  (`p231_inn3`) walked two ways (`pd305/w3d_`, `w3e_`; ours `inn1.log`, `inn2.log`): 11 places equal, no pages.
+- **Pictures** (game.json `pictures` "vga"; scripts/formats/ega_picture.gd `decode_vga`; Talonius' Pools blit.pas
+  PreparePic, read only): the plain blocks (height byte, width byte, x, y, frame count word, the palette's first slot
+  and count, RGB triples, a nibble each, 32 bytes of padding for slots 32-143 else 4, a byte a pixel) decode in every
+  file but the animated ones (BIGPIC1 7, TITLE 3, CPIC1 244, 8X8D1 6, CURSOR, BORDERS 4, SKYGRND 4, BACK1 6, CBODY 128,
+  CHEAD 28, COMSPR 44: `t305a/pic5.gd`). BIGPIC1 240 against the original's area map (`pd305/walk4_.../end.png`, 2x):
+  36,199 of 36,480 pixels equal once the 6-bit colours are scaled as DOSBox does (c x 255 / 63, rounded); the rest
+  are the party's mark and the spots the picture's palette cycling changes (portrait.pas SelectPicturePalettePreset:
+  240-246 have presets). Ours' picture viewer shows them (the title, `t305a/v0.png`). **Not yet:** PIC and SPRIT
+  (portrait.pas LoadAnimation: a header with byte frame count, the palette, a key frame and first frame byte, each
+  frame's size word and delay byte, RLE frames XORed on the key frame), the font (8X8D0 201, 1,416 bytes = 177 glyphs
+  of 8 bytes?), the palette cycling.
+- **Open:** the area map's screen and the walking screen: ours' windowed shots under GBR_GAME=pools come out blank
+  after a load (the frame, the font and the text are drawn by scripts/ui/game_screen.gd from EGA art, Combat's files:
+  the font and the frame's symbols in Pools' format are the next display step).
 
