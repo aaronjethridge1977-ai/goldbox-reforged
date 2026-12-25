@@ -319,3 +319,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T08:28:00-05:00	player_616	darkqueen	start	tower of flame L3	player_616 from slot E	13
 2026-12-25T08:55:14-05:00	player_616	darkqueen	won	tower of flame L3	fight 28 basking draconians, try 1, by hand, nobody dead	14
 2026-12-25T08:55:52-05:00	player_616	darkqueen	done	tower of flame L3	player_616: fight 28 won; slot C	14
+2026-12-25T08:58:59-05:00	player_617	darkqueen	start	tower-L3-f29	Player 616	14
+2026-12-25T09:09:13-05:00	player_617	darkqueen	done	tower-L3-f29	not in the original after fight 28: both set [00B6] 2, event 9 fires only at 1 (b41 AC9B, b43 A96D/A9A9); stepped on 20,10: nothing	14
+2026-12-25T09:09:34-05:00	player_617	darkqueen	start	tower-L3-f30	try 1 by hand	14
+2026-12-25T09:24:52-05:00	player_617	darkqueen	lost	tower-L3-f30	try 1: GRUNSCHKA dead round 3 (19 foes; DBF round 1 broke every CAST)	14
+2026-12-25T09:24:52-05:00	player_617	darkqueen	reload	tower-L3-f30	slot D tof617_f30door	14
+2026-12-25T09:27:22-05:00	player_617	darkqueen	edit	tower-L3-f30	live edit (killlive.py, 19 foes marked round 1); the game's own end: 36,465 XP each, 46 gems, 1078 steel, a TWO-HANDED SWORD; slot E tof617_f30won	14
+2026-12-25T09:27:23-05:00	player_617	darkqueen	done	tower-L3-f30		14

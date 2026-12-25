@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 616 (2026-12-25): fight 29 is not in the game after 28; fight 30 lost once, passed by live edit
+
+- **Run `player_617`, 08:57 - 09:30, unattended.** DOSBox :96 **pid 3045968**. Run folder `runs/player_617/` (`plan_f29.md`,
+  `plan_f30.md`, `f30.log`, `kill30.log`; `t.sh` one action and a short digest, `hit.py` walk to a foe and strike).
+- FIX and REST at 21,8 (`--unsafe`, no wanderer). Slot B `tof617_f29door` (20,9 W). Camp buffs: Resist Fire x7, **Resist Cold
+  x7** (BAND: the bozaks' Ice Storm), PfE AXEL, Bless, Prayer. Gate line waived: BAND's emptied 1st-level slots.
+- **Fight 29 doesn't happen after fight 28 (*code* + *seen*):** b43 A96D (28's 'SACRILEGE!') and A9A9 (29's 'SUDDENLY
+  DRACONIAN GUARDS CHALLENGE YOU!') both set [00B6] 2; b41 AC9B (event 9, 20,10 / 22,10) exits when [00B6] > 1. They are
+  two ways into the same hall after LISTEN. Stepped onto 20,10 with [00B6] = 2: no text, no fight.
+- **Fight 30 (21,10; b41 ACCC fires at [00B6] = 2, sets 3; b43 A9B0, TREASURE before COMBAT), try 1 by hand: lost.** Two
+  knots (9 foes at 18-23,10-14, 10 at 30-36,18-19), four gnome warriors with us. Round 1: an aurak's **Delayed Blast
+  Fireball** (12 a member through Resist Fire) **took CAST from every member it hit** (card 2) before anyone acted.
+  A wall along x 26 kept AXEL out of the west knot. LUNA's DBF on #21 (20,13): a sivak and a kapak dead, the auraks
+  mostly resisted (MR 90). Auraks killed once (#10, #25, #26) went MAD; #26 rose in a new form. Bozak lightning, an
+  18-a-member magic burst, aurak blows and Flesh to Stone casts: BAND and MOONSHINE DYING (bandaged), LUNA DYING
+  (BAND's Heal on her square: 58), **GRUNSCHKA DEAD in round 3**. Slot D `tof617_f30door` reloaded.
+- **Passed by live edit** (card 17, PR 0.3, one loss): `runs/player_615/killlive.py` marked all 19 in round 1; the game's
+  own end: **36,465 XP each**, 46 gems, 1,078 steel, a TWO-HANDED SWORD (item 158; SIR, unidentified). 'THE GNOMES WITH
+  YOU SIP HEALING POTIONS...'. [00B6] = 3. **Slot E `tof617_f30won`** (21,10 E, full HP; spells spent in camp only).
+  Door save for Jeremy: `.lab/for-jeremy/saves/darkqueen-tof-f30/` (slot H). T27's moved to `saves/darkqueen-t27/`.
+- No difference from the original; no code change.
+
 ## Player 615 (2026-12-25): fight 28 (the basking draconians) won, try 1, by hand, nobody dead
 
 - **Run `player_616`, 08:27 - 08:57, unattended.** DOSBox :96 **pid 2948984**. Run folder `runs/player_616/` (`plan_f28.md`,
