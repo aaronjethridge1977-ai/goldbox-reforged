@@ -572,6 +572,13 @@ LOOKING FOR SOMEONE? YES, 'WHO?' SEBAS DREAM MERCHANT OTHER: DREAM MERCHANT, HIS
 OTHER, ENTER A NAME., ARIELA typed letter by letter, 'SHE'S NOT HERE YET. PASS, FRIENDS.' (lo0-lo9). All equal but the
 mini-map (ours by the dice, rerun until the same branch). Not compared: event 36's DARK FIGURES LURK HERE. (RANDOM 30, 1 in 31,
 the first time only), LIE's fight (set 6), SEBAS' 'ISN'T EVERYONE?'.
+**The bar (event 23 at 5,11, entered from 5,10 S; facing north it says nothing: [4C05] is the facing):** A NOISY BAR. (at night;
+SLEEPY by day) WHAT DO YOU DO TALK DRINK LEAVE (f/br_1), TALK: PEOPLE ARE WORRIED ABOUT SOTH. (bs0), WHAT DO YOU DO (bs1),
+YOU DRINK. NOW WHAT DO YOU DO (bs2), LEAVE: 'COME AGAIN SOON.' (bs3): equal but the mini-map. At night each choice that
+matches RANDOM 2 brings YOU DO IT TOO LOUDLY. and fight set 7 with [7EE6] 1 (the fifth DRINK in the original, bl4): the
+arena's 1,250 cells and the fifteen places equal, the foes far off at 31-36, 18-19 (places_bar_*, arena_bar_*). Signs (events
+1-11 on bytes 1-11, entered from the north): A SIGN SHOWS A FLUFFY PILLOW. (0,2), A HALF-CLOSED EYE. (9,14), A LIT CANDLE.
+(4,9): equal (h1_1, h6_1, h7_1).
 
 **The temple's cure lines (Combat 229, lab combat229; the original on :90 from slot E at 2,5, the game speed DS:0x8C3D
 poked to 200 so each line holds 20 s; ours on combat229/gameW2, Combat 228's gameW with SIR LOIN's shield cursed, .JNK
