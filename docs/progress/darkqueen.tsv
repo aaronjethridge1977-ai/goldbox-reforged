@@ -304,3 +304,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T06:23:42-05:00	player_611	darkqueen	reload	tof-t21	slot F	12
 2026-12-25T06:45:10-05:00	player_611	darkqueen	won	tof-t21	fight 26 try 2, nobody dead (BOO 5, SIR 30 HP); 8,686 XP each	12
 2026-12-25T06:45:10-05:00	player_611	darkqueen	done	tof-t21	dragonloft won; slot G tof611_f26won	12
+2026-12-25T07:20:12-05:00	player_614	darkqueen	start	tof-l3	Player 613	13
+2026-12-25T07:39:29-05:00	player_614	darkqueen	won	tof-l3	T27 draconian guards (event 1, 21,1), try 1, AXEL at 0 (unconscious), 2 gnome NPCs died	13
+2026-12-25T07:43:49-05:00	player_614	darkqueen	lost	tof-l3	T27 event 1 (21,1) try 1: wave 1 (12 draconians) won, wave 2 (3 iron golems, 4 fire giants, 3 ettins, 3 shamans, 2 mages) at once, no rest: lost	13
+2026-12-25T07:43:50-05:00	player_614	darkqueen	reload	tof-l3	slot A tof613_l3 (16,1)	13

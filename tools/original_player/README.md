@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 613 (2026-12-25): T27 (L3 event 1) found on the walk; wave 1 won, wave 2 lost; reloaded slot A
+
+- **Run `player_614`, 07:19 - 07:46, unattended.** DOSBox :96 **pid 2825213**. Run folder `runs/player_614/` (`plan_t27.md`;
+  `t.py` from 611; `f.sh` a short-log wrapper for fight.py).
+- **Walk to 21,6:** the short way crosses shafts (event 100 at 17,8 16,9 18,9 17,10: JUMP INTO THE SHAFT? NO leaves the
+  party in place, the walk can't pass); the long way north crosses 20,1 / 21,1 = **event 1, a set fight (T27)**: 'DRACONIANS
+  STAND GUARD AS FIRE GIANTS DO SOME MASONRY WORK' (after 'SECTIONS OF THE LAVA FLOOR SINK' at 18,0, event 104).
+- **Wave 1** (3 ench. sivaks 63, 5 ench. traags 36, 2 ench. bozaks 54, a bozak 18, an ench. kapak 45; one knot at
+  range 6-9): LUNA's Fireball at 33,18 killed 6; Meteor Swarm, Ice Storm, MMs (sivaks resisted 2 of 4), melee. A sivak's
+  death blast hits adjacent members up to 4 times (BAND 65; AXEL to 0, bandaged). **Won, 14,588 XP each**; both
+  gnome warriors died (no BANDAGE on the bar for NPCs; cures can't aim at a body). Coins only (6 gems, 315 steel).
+- **Wave 2 began at once, no camp:** 3 iron golems 80, 4 fire giants 54, 3 ettins 45, 3 fire giant shamans 59, 2 fire
+  giant mages 59 (Fireballs on the party, 10-16 each). Prayer, Hold Monsters on the shamans (no hold seen), Ice Storm
+  (18 on 5). **Lost** (try 1) at the context line: LUNA 11, MOONSHINE 14, SIR 35, AXEL down. Reload slot A.
+- Next try: rest full, save at 19,1, buffs at the door (Prayer, Bless, Resist Fire x7, Minor Globes on the mages); spend
+  least on wave 1 (one Fireball at the knot, then melee and MMs), keep Cone of Cold, Ice Storm, Hold Monsters, PWK
+  (giants and shamans max HP 45-59: PWK takes them) for wave 2. PR to check (`dqrace.py pr`).
+- No difference from the original; no code change.
+
 ## Player 612 (2026-12-25): T24 Dahmia done, up the bed shaft to level 3; L3's fights read from code
 
 - **Run `player_613`, 07:07 - 07:18, unattended.** DOSBox :96 **pid 2701874**. Run folder `runs/player_613/`. No fight.
