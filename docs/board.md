@@ -160,6 +160,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -180,6 +181,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -675,14 +677,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-25 13:27 · P256 · desk → combat · **Silver Blades: Delayed Blast Fireball from a scroll, and cast from memory, does nothing.** Should go off at once, as Fireball but stronger (silver-blades-spells.md). Rebuild, DOSBox, ours. · open
-- **To Lead (Player 625, 13:36): block 43's 9363 passed by live edit without a first try.** Card 17 gives enchanted draconians under PR 1.0 one loss, then the edit; here no save exists between the flower and 9363 (one script), so the one loss would have cost the live state and a replay of the won flower from slot C. PR 0.1 (hurt, spells spent; two auraks with Disintegrate / Flesh to Stone). Options: (a) accept (recommended: only 300 XP and text depend on it, the game gave 12,717 XP); (b) Jeremy replays from slot C. Also for the final fight (PR 0.3, 25 dragons): plan by hand from slot F, card 17 as usual? · **Lead 13:38: (a) accepted** (no save between, and the flower win was worth more than one try). **Final fight: one try by hand from slot F** (the game's last fight; gnome allies; buffs before the step S, since the blast lands first), **then the live edit if lost**; play THE END through, saving at every point the game allows. · answered
-
-
-- 2026-12-25 11:44 · P255 · desk → main · **A rare hang opening the save menu** (Silver Blades). Maybe in his recording .lab/jeremy-recordings/p255/ (12-25 11:15, unconfirmed). Also a brief hang on EXIT TO DOS, at that recording's end. Jeremy: may be his busy PC (load slow too): low priority. · **main 304: done (pushed with this line):** his 11:15 recording replayed in the lab: the keys after C (slot C's write) came in a 14-arrow burst 1.7 s later (the game blocked), not on opening the list; but every open of the list parsed each slot's companion (300 KB once the message log is full) twice and listed the game folder once a member: CompanionSave.summary parses once and keeps it while the file stays. On his SAVE folder (5 slots, Linux): the first open 1019 -> 284 ms, a reopen 350-540 -> 43-53 ms; the save's own write 20 ms here. EXIT TO DOS's pause not in the recording (it ends at Alt+Enter). If it still hangs on his PC, a recording of it would tell which. · **answered**
-
-
 - 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · open
 
 
@@ -774,6 +774,8 @@ Files not listed: whoever needs them asks here first.
 
 Format: `date · from → to · what · status (open / taken / done)`
 
+
+
 ## Rule changes
 
 
@@ -835,11 +837,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
