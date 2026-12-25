@@ -799,6 +799,13 @@ func _draw_original(field: Image) -> void:
 		g.text(0, 23, _flame_row23(), GameScreen.GREEN)
 		g.text(0, 24, "FLAME TYPE:", MAGENTA)
 		g.menu_line(24, ["HOT", "COLD"], 12, _lit(["HOT", "COLD"]))
+	elif _asking_blast:
+		# InputNumberMax(50, 'Blast Delay in segments (1-50)? ', LightGreen): the question from column 0, the digits in
+		# white after it; row 23 keeps SPELL: (DOSBox, Combat 233, lab combat233 f/db13, dc3, dc4).
+		var bq := _blast_prompt()
+		g.text(0, 23, "SPELL:" + _combat.magic.table.name_of(int(_combatants[_combat.active].get("blast_wait", {}).get("id", 0))), GameScreen.GREEN)
+		g.text(0, 24, bq, GameScreen.GREEN)
+		g.text(bq.length(), 24, _blast_typed, GameScreen.WHITE)
 	elif _asking_flame_abort:
 		g.text(0, 23, _flame_row23(), GameScreen.GREEN)
 		g.text(0, 24, "ABORT SPELL?", MAGENTA)     # MenuHorizontal('Abort spell? ', 'Yes No', LightMagenta, ...)
@@ -1270,6 +1277,8 @@ var _move_start := {}          # where MOVE began (Esc puts the figure back ther
 var _asking_abort := false     # ABORT SPELL? (EXIT from a spell's aim)
 var _asking_flame := false     # Curse's Fire Shield: FLAME TYPE: HOT COLD (CombatSpells.flame_wait)
 var _asking_flame_abort := false     # its other keys: ABORT SPELL? YES NO
+var _asking_blast := false     # Silver Blades' Delayed Blast Fireball: BLAST DELAY IN SEGMENTS (1-50)? (blast_wait)
+var _blast_typed := ""
 var _ally_target := -1
 var _asking_flee := false      # Combat Chat 40: "FLEE:" YES NO, a MOVE step off the field's edge (GAME.OVR 0xA413)
 var _ally_from_move := false   # asked from MOVE (a step onto a teammate): NO stays in MOVE, YES strikes as a step does
@@ -1495,7 +1504,7 @@ func _show_messages() -> void:
 		var who := _attacker(msg)
 		if _skip_miss(msg, who):
 			continue
-		if msg.ends_with(" IS GUARDING") or msg == "ESCAPE IS BLOCKED":
+		if msg.ends_with(" IS GUARDING") or msg == "ESCAPE IS BLOCKED" or msg == _blast_off_words():
 			# The original has no "<name> is guarding": a computer-run figure's guard prints "Guarding" (START.EXE
 			# 0x32E2) on row 24 under its own panel, the panel's lines kept (DOSBox, Combat Chat 49, tu_spec5: a
 			# turned SPECTRE's run counts MOVE LEFT down to 4, then GUARDING; none of the lab's original screen logs
@@ -2070,6 +2079,9 @@ func _advance() -> void:
 		await SafeWait.secs(self, 0.5 * CampScreen.delay_scale())
 		if _draining:
 			await messages_shown
+		if _combat != null and _combat.active == i and _combatants[i].has("blast_wait"):
+			_ask_blast()
+			return
 		if _combat != null and _combat.active == i and _combatants[i].has("flame_wait"):
 			# Curse's Fire Shield: FLAME TYPE: HOT COLD after the cast's lines (magic.pas SpellFireShield); the turn
 			# ends after the answer (_flame_answer).
@@ -3036,6 +3048,46 @@ func _flame_answer(hot: bool, aborted := false) -> void:
 		_advance()
 
 
+## Silver Blades' Delayed Blast Fireball (game.json delayed_blast; P256): the delay's question, its answer, the line.
+static func _blast_cfg() -> Dictionary:
+	var d = GameData.game().get("delayed_blast", {})
+	return d if d is Dictionary else {}
+
+
+static func _blast_prompt() -> String:
+	return String(_blast_cfg().get("prompt", "BLAST DELAY IN SEGMENTS (1-50)? "))
+
+
+static func _blast_most() -> int:
+	return int(_blast_cfg().get("most", 50))
+
+
+static func _blast_off_words() -> String:
+	return String(_blast_cfg().get("off_words", "\u0001none"))     # no line matches when the game has none
+
+
+func _ask_blast() -> void:
+	_flame_panel()
+	_asking_blast = true
+	_blast_typed = ""
+	_refresh()
+
+
+func _blast_answer(segs: int) -> void:
+	var i: int = _combat.active
+	var w: Dictionary = _combatants[i].get("blast_wait", {})
+	_combatants[i].erase("blast_wait")
+	if not w.is_empty():
+		_combat.magic.delayed_blast(i, segs, w)
+	_refresh()
+	await SafeWait.secs(self, 0.5 * CampScreen.delay_scale())
+	if _draining:
+		await messages_shown
+	if _combat != null and _combat.active == i:
+		_combat.done()
+		_advance()
+
+
 ## The hot letter or Enter on the lit item ("" for neither).
 ## A YES / NO question's key (0x2D9A0 through the menu 0x2CC8C): 1 YES, 0 NO, -1 none. Only Y and N answer: the
 ## question asks again until the menu returns one of them (the set at 0x2D980), so Enter (0x2CC8C returns 0x0D) and
@@ -3538,6 +3590,13 @@ func _finish_cast(by_target := false) -> void:
 	_spell_resolving = false
 	_use_item = null
 	_refresh()
+	if _combatants[me].has("blast_wait"):
+		# Silver Blades' Delayed Blast Fireball: the delay asked after the cast's lines (_blast_answer ends the turn).
+		if _draining:
+			await messages_shown
+		if _combat != null and _combat.active == me:
+			_ask_blast()
+			return
 	if _combatants[me].has("flame_wait"):
 		# Curse's Fire Shield going off: FLAME TYPE: HOT COLD after the cast's lines (_flame_answer ends the turn).
 		if _draining:
@@ -3717,7 +3776,7 @@ func _refresh() -> void:
 		var at: Vector2i = (e.cell - _view) * CELL
 		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
 				and not (_cmode == "move" and _move_stepped) \
-				and not _asking_flame and not _asking_flame_abort:
+				and not _asking_flame and not _asking_flame_abort and not _asking_blast:
 			if box_footprint:
 				# DisplayMapViewCentered sets the cursor's size to the figure's, and DrawCursorCell draws the cursor on
 				# each square of the footprint (Talonius' Pools cbtmap.pas, read only). DOSBox, Combat 226 (combat224
@@ -3918,6 +3977,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _announcing:
 		get_viewport().set_input_as_handled()
 		return
+	if _asking_blast:
+		# InputNumberMax: digits (past 50, 50), Backspace, Enter the number, Esc 0 (Talonius' Silver Blades money.pas,
+		# read only).
+		get_viewport().set_input_as_handled()
+		if key >= KEY_0 and key <= KEY_9:
+			_blast_typed = TreasureScreen.amount_digit(_blast_typed, char(key), _blast_most())
+		elif key >= KEY_KP_0 and key <= KEY_KP_9:
+			_blast_typed = TreasureScreen.amount_digit(_blast_typed, str(key - KEY_KP_0), _blast_most())
+		elif key == KEY_BACKSPACE:
+			_blast_typed = _blast_typed.left(-1)
+		elif key in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
+			_asking_blast = false
+			_blast_answer(0 if key == KEY_ESCAPE else _blast_typed.to_int())
+			return
+		_refresh()
+		return
 	if _asking_flame:
 		get_viewport().set_input_as_handled()
 		var w := _menu_choice(event, key, ["HOT", "COLD"])
@@ -4032,7 +4107,7 @@ const _DIR_KEYS := [KEY_UP, KEY_PAGEUP, KEY_RIGHT, KEY_PAGEDOWN, KEY_DOWN, KEY_E
 
 func _field_click(p: Vector2i, _double: bool) -> void:
 	if _combat == null or _combat.active < 0 or _result != 0 or _combatants[_combat.active].get("quick", false) \
-			or _flash != "" or _asking_ally or _asking_flee or _asking_abort or _asking_flame or _asking_flame_abort or _casting != "":
+			or _flash != "" or _asking_ally or _asking_flee or _asking_abort or _asking_flame or _asking_flame_abort or _asking_blast or _casting != "":
 		return
 	var cell := _view + Vector2i(p.x / CELL, p.y / CELL)
 	var me: Dictionary = _combatants[_combat.active]

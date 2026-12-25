@@ -411,7 +411,17 @@ func tick() -> void:
 		if fear_id > 0 and (c.combatants[k].who as PartyMember).has_affect(fear_id):
 			feared.append(k)
 	var ch_ends := c.ch_clocks()     # Champions' aurak's clocks with their end handlers
+	# Silver Blades' delayed blasts: the effects (100) on their casters before the clock, to see which run out.
+	var blast_fx := {}
+	var blast_id := SpecialAffects.own_id(int((GameData.game().get("delayed_blast", {}) as Dictionary).get("effect", 100)))
+	for k in c.combatants.size():
+		if not (c.combatants[k].get("blasts", []) as Array).is_empty():
+			blast_fx[k] = (c.combatants[k].who as PartyMember).affects.filter(func(a): return int(a.effect) == blast_id)
 	SpellCaster.pass_time(people, 1)
+	for k in blast_fx:
+		for a in blast_fx[k]:
+			if not (c.combatants[k].who as PartyMember).affects.has(a):
+				blast_goes_off(k, int(a.value) >> 4)
 	for k in feared:
 		# Curse's effect 142 (Fear, a confusion's RUNS AWAY) ends (content game.json fear_effect; Talonius' Curse
 		# effhndlr.pas EffFear, removed, read only): a control byte of 0xB3 back to 0 with quick fight off, and the
@@ -1717,6 +1727,15 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == int((GameData.game().get("death_spell", {}) as Dictionary).get("id", -1)):
 		death_spell(targets)
 		return
+	if id == int((GameData.game().get("delayed_blast", {}) as Dictionary).get("id", -1)):
+		# Silver Blades' Delayed Blast Fireball (P256): a player's caster answers the delay on row 24 (the fight screen
+		# asks, then calls delayed_blast); a computer's goes off at once (the original asks whoever casts; code only).
+		var w := {"id": id, "lvl": lvl, "targets": targets.duplicate(), "cell": _cast_cell}
+		if me.team == 0 and not me.get("quick", false) and flame_menu and me.get("resolving", false):
+			me.blast_wait = w
+		else:
+			delayed_blast(i, 0, w)
+		return
 	if id == int(GameData.game().get("fire_shield_id", -1)):
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
@@ -2278,6 +2297,76 @@ func disintegrate(i: int, id: int, targets: Array) -> void:
 		c._ray_kill(j, PartyMember.STATUS_DEAD, "DISINTEGRATES")
 
 
+## Silver Blades' Delayed Blast Fireball (game.json delayed_blast; P256, Combat 233; Talonius' Silver Blades magic.pas
+## SpellDelayedBlastFireball and effhndlr.pas EffDelayedBlastFireball, read only). The delay answered in segments
+## (BLAST DELAY IN SEGMENTS (1-50)?, Esc 0) is rounded to rounds, (segs + 5) / 10. None: the caster's level + that many
+## d6 of fire on the aim's figures at once, half on a save. Otherwise SETS A DELAYED BLAST FIREBALL., the blast kept
+## with its cell and the caster's count of blasts already set, and the effect (100, its own) on the caster for the
+## rounds with strength level + count x 16; when the effect runs out in the fight, that blast goes off (blast_goes_off).
+## DOSBox (Combat 233, save J's commander fight, 115 poked into NESSA; lab combat233 f/db13, db14, dc4): the prompt
+## after TARGET; Enter (0): DURGIN TAKES 24 POINTS OF DAMAGE FROM FIRE that turn; 10: the blast at the round's end
+## (ALWYN 66 -> 7, NESSA 56 -> 5). Ours before: nothing (the table's effect, none).
+func delayed_blast(i: int, segs: int, w: Dictionary) -> void:
+	var db: Dictionary = GameData.game().get("delayed_blast", {})
+	var me: Dictionary = c.combatants[i]
+	var m: PartyMember = me.who
+	var lvl := int(w.lvl)
+	var rounds := (segs + 5) / 10
+	if rounds <= 0:
+		var dmg := lvl + c.roll(lvl, 6, "delayed blast damage")
+		_blast_damage(i, int(w.id), w.targets, dmg, lvl, table.field(int(w.id), 9))
+		return
+	var blasts: Array = me.get("blasts", [])
+	var cnt := blasts.size()
+	blasts.append({"cell": w.cell, "cnt": cnt, "lvl": lvl, "id": int(w.id)})
+	me.blasts = blasts
+	# Appended as Silver's AddEffect does (a second blast's effect beside the first; Pool's add_affect would end it).
+	var eff := SpecialAffects.own_id(int(db.get("effect", 100)))
+	SpecialAffects.note_effect(eff)
+	m.affects.append({"effect": eff, "spell": int(w.id), "minutes": rounds, "value": (lvl + cnt * 16) & 0xFF})
+	c.message.emit("%s %s" % [m.name, String(db.get("set_words", "SETS A DELAYED BLAST FIREBALL."))])
+
+
+## A delayed blast whose effect ran out (strength / 16 its count): DELAYED BLAST FIREBALL GOES OFF on row 24, then every
+## figure within 3 of its cell (line of sight from it) takes the level + level d6 of fire, one roll, half on a save vs
+## spells. The original takes the caster's magic-user level then; ours the casting level kept with the blast.
+func blast_goes_off(k: int, cnt: int) -> void:
+	var db: Dictionary = GameData.game().get("delayed_blast", {})
+	var blasts: Array = c.combatants[k].get("blasts", [])
+	var b: Dictionary = {}
+	for x in blasts:
+		if int(x.cnt) == cnt:
+			b = x
+			break
+	if b.is_empty():
+		return
+	blasts.erase(b)
+	var at: Vector2i = b.cell
+	var r := int(db.get("radius", 3))
+	var cells: Array[Vector2i] = []
+	for y in range(at.y - r * 2 - 1, at.y + r * 2 + 2):
+		for x in range(at.x - r * 2 - 1, at.x + r * 2 + 2):
+			var p := Vector2i(x, y)
+			if c.field.in_bounds(x, y) and c.range_between(at, p) <= r and c.line_steps(at, p).y == 1:
+				cells.append(p)
+	var targets := _people_in(cells)
+	c.by_distance_from(at, targets)
+	c.message.emit(String(db.get("off_words", "DELAYED BLAST FIREBALL GOES OFF")))
+	var lvl := int(b.lvl)
+	var dmg := lvl + c.roll(lvl, 6, "delayed blast damage")
+	_blast_damage(k, int(b.id), targets, dmg, lvl, 4)
+
+
+func _blast_damage(i: int, id: int, targets: Array, dmg: int, lvl: int, save_kind: int) -> void:
+	var m: PartyMember = c.combatants[i].who
+	for j in targets:
+		if c.combatants[j].down:
+			continue
+		var t: PartyMember = c.combatants[j].who
+		var sv := save(t, save_kind, element_save_bonus(t, SpecialAffects.FIRE), m)
+		_damage(i, id, j, dmg / 2 if sv else dmg, lvl, sv)
+
+
 ## Silver Blades' Death Spell (game.json death_spell; P247, Combat 222; Talonius' Silver Blades magic.pas
 ## SpellDeathSpell, read only): one budget of 4d20 x 2 is spent on the area's figures in the list's order (the 3 x 3
 ## round the aim, area 9), each costing by its record's highest level (death_spell level_at, 0xEE): 0 1, 1 2, 2-3 8,
@@ -2630,6 +2719,8 @@ static func kind_of(id: int) -> int:
 			return SpecialAffects.FIRE
 		74 when SpellTable.named_count() > 56:
 			return SpecialAffects.FIRE      # Curse's Flame Strike (element 9)
+		115 when SpellTable.named_count() > 112:
+			return SpecialAffects.FIRE      # Silver Blades' Delayed Blast Fireball (element 9)
 		20, 51, 60:
 			return SpecialAffects.ELECTRIC
 		87, 92:     # Curse's Ice Storm, Cone of Cold (element 10)
