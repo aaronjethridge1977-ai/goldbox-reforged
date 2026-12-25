@@ -901,11 +901,17 @@ func run(max_steps: int = 20000) -> State:
 
 # ---------------------------------------------------------------- memory
 
+## The character window's addresses: Pool's 0x300 from CHAR_WINDOW; Pools' window (rule window_raw) is its 510-byte record,
+## 0x200, so the engine cells past it (0x6DD2 REST_PERIOD, 0x6DD3 REST_PERCENT...) stay cells (main chat 302).
+static func _in_window(addr: int) -> bool:
+	return addr >= CHAR_WINDOW and addr < CHAR_WINDOW + (0x200 if EclScript.rule("window_raw") else 0x300)
+
+
 func read_byte(addr: int) -> int:
 	addr &= 0xFFFF
 	if addr == PARTY_SIZE and party != null:
 		return party.size()
-	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300:
+	if _in_window(addr):
 		var v := _char_get(addr - CHAR_WINDOW)
 		if v >= 0:
 			return v & 0xFF
@@ -914,7 +920,7 @@ func read_byte(addr: int) -> int:
 
 func write_byte(addr: int, value: int) -> void:
 	addr &= 0xFFFF
-	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300 and _char_set(addr - CHAR_WINDOW, value & 0xFF):
+	if _in_window(addr) and _char_set(addr - CHAR_WINDOW, value & 0xFF):
 		return
 	_note_redraw(addr, value)
 	mem[addr] = value & 0xFF
@@ -943,7 +949,7 @@ func read_var(addr: int) -> int:
 	addr &= 0xFFFF
 	if addr == PARTY_SIZE and party != null:
 		return party.size()
-	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300:
+	if _in_window(addr):
 		var v := _char_get(addr - CHAR_WINDOW, true)
 		if v >= 0:
 			return v & 0xFFFF
@@ -987,7 +993,7 @@ func write_var(addr: int, value: int) -> void:
 	if addr == VIEW_3D and mem[addr] != (value & 0xFF):
 		prev_ifc = ifc_state
 		ifc_state = 3 if value == 0 else 4
-	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300 and _char_set(addr - CHAR_WINDOW, value, true):
+	if _in_window(addr) and _char_set(addr - CHAR_WINDOW, value, true):
 		return
 	if not is_cell(addr):
 		write_byte(addr, value)
@@ -1997,7 +2003,7 @@ func _write(dest: Dictionary, value: int, offset: int = 0) -> void:
 	var t: int = dest.get("type", -1)
 	var addr: int = int(dest.get("value", 0)) + offset
 	if (t == 0x01 or t == 0x03 or t == 0x81) and _in_byte_bank(addr & 0xFFFF):
-		if (addr & 0xFFFF) >= CHAR_WINDOW and EclScript.rule("window_raw"):
+		if _in_window(addr & 0xFFFF):
 			_char_set_raw((addr & 0xFFFF) - CHAR_WINDOW, value & 0xFFFF)     # Pools' window: once, the whole value
 			return
 		write_byte(addr, value & 0xFF)     # Pools: a byte, and a word's high byte into the next address
