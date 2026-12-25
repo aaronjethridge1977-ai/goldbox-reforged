@@ -127,3 +127,6 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-25T02:06:09	player_603	darkqueen	wander	block 17	FIRESHADOW x4		1	handback	0.7	auto	6	
 2026-12-25T02:09:26	player_603	darkqueen	wander	block 17	FIRESHADOW x4		1	won	3.3	auto	25	
 2026-12-25T02:47:27	player_604	darkqueen	set	Tower of Flame L1 draconians (fight 14)	SIVAK DRACONIAN x3, BOZAK DRACONIAN x2, ENCHANTED KAPAK x3, ENCHANTED BOZAK x2, AURAK DRACONIAN x2	2.8	1	won	13.0	hand		two Fireballs r1; auraks rise invulnerable after 2nd death and blow up: step away
+2026-12-25T03:03:42	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x4, FIRE MINION x2, FIRESHADOW x3, SALAMANDER x4		1	handback	5.3	auto	36	
+2026-12-25T03:14:20	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x4, FIRE MINION x2, FIRESHADOW x3, SALAMANDER x4		1	handback	2.9	auto	19	
+2026-12-25T03:39:09	player_605	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRESHADOW x1, SALAMANDER x3		1	won	11.9	auto	88	

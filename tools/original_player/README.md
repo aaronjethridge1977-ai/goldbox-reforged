@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 604 (2026-12-25): the siege ports opened; the ring's fire creatures won (one reload)
+
+- **Run `player_605`, 02:50 - 04:25, unattended.** DOSBox :96 **pid 2013952** (restarted on the reload). Run folder
+  `runs/player_605/` (`auto*.log`). FIX at 26,26 (`--unsafe`, card 18) healed all, uninterrupted.
+- **The ports (27,27):** UNLOCK? YES, then texts, LET THEM? YES: 'THEY FALL IN BEHIND YOU'. **[00A8] 1 -> 5** (bit 4),
+  **[00A4] = 6** (six gnome warriors join every fight; they are ours to command: GUARD them, `local/gnomeguard.sh`).
+- **The walk W to the arbalest meets a scripted fight at 18,27** ('FIRE BEINGS STORM OUT OF THE ARCHES', every time):
+  4 fire elementals, 3 fireshadows, 4 salamanders, 2 minions, in a knot NW with short sight lines. **Fireball does
+  nothing; Ice Storm (10 each), Cone of Cold (30) and Magic Missile (25) work**, aimed by hand (`dqf aim X,Y --dry`
+  finds a square in sight). Try 1 had the bows readied: stalled 15 min, reloaded slot B (`progress.sh reload`). Try 2,
+  melee readied: won, nobody down (8,892 XP each); after it 'OTHER FIRE CREATURES ... DISAPPEAR'.
+- **Bows:** SIR SHORT BOW +3 (unready LONG SWORD and SHIELD +3 first), AXEL FINE LONG BOW + 80 ARROWS (unready sword,
+  shield), GRUNSCHKA LIGHT CROSSBOW +2 + BOLTS +4; **BAND can't ready the composite bow** (cleric). `local/rdy586.py`.
+- **The beholders** (*code*, ECL 41 9B27 and block 43's tables, `local/fighttab.py N`): the arbalest (12,27) YES and a
+  member 'SKEWERS THE EYE TYRANT', then fight 20 (1 beholder); NO = fight 19 (2). Beholder: 75 HP, AC 0, move 3,
+  spells do nothing. **[00A8] bit 2** comes from the lair (13,20, fight 11: 4 beholders) or event 21 (25,14, fight 18:
+  4 beholders + 11 of id 72 + 1 of id 20): one of them is required. Event 16 (22,25, on the route W) only sets flags
+  ([009E] 64: arms the blue dragon at event 15 and the lair's second form).
+- **The party gate** blocks `dqf cast` mid-wanderer (unidentified ring, wand, spent slots): waived for this fight.
+- Slots: A `tof605_fixed` (26,26), B `tof605_ports` (27,27), **C `tof605_firewon`** (18,27 W; hurt, spells spent).
+- No difference from the original; no code change.
+
 ## Player 603 (2026-12-25): down the shaft into level 1's ring; the draconians won by hand (fight 14, one try, nobody down)
 
 - **Run `player_604`, 02:18 - 02:50, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_604/`
