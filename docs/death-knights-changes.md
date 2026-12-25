@@ -557,8 +557,12 @@ taken 0x24 with IS UN-CURSED). After: c1 (but SIR LOIN's poked HP), k11, m0, h10
 oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
 (square byte 150) at 12,14, entered only from the east (13,14 facing W). **0x4C57 = 3:** KILL THE FRIENDS OF SEBAS! (gone
 at once: no WAIT_KEY), [4BF0] into the party's x puts it back on 13,14 (both: 13 14), LOAD_MON 33 and COMBAT: the arena in
-memory (far DS:0xBD7A) against ours' all 1,250 cells equal (arena_sebas_orig.txt, arena_sebas_ours.txt); the figures' places
-and the first to act not compared (the dice). **4 and 5:** YOU ENTER SEBAS' HIDEOUT., IT IS EMPTY..., the earring, ARIELA'S!
+memory (far DS:0xBD7A) against ours' all 1,250 cells equal (arena_sebas_orig.txt, arena_sebas_ours.txt). **The figures'
+places (Combat 229, lab combat229):** the original's arena slots in memory (DS:0xB58F, 4 bytes a slot: x, y, slot, size;
+Pools' arenaSlots), read in two runs with the same 17: the party's six at 28,13 27,12 29,14 30,13 29,12 31,14 and eleven
+SIVAKs at 34,13 32,18 26,12 33,12 33,18 27,13 35,13 33,19 25,12 34,12 34,19; ours' places the same, slot for slot
+(places_sebas_orig.txt, places_sebas_ours.txt: a C229POS print in a lab copy). Equal, no change. The first to act not
+compared (the dice). **4 and 5:** YOU ENTER SEBAS' HIDEOUT., IT IS EMPTY..., the earring, ARIELA'S!
 with PICTURE 6, 0x4C57 5; the next visit the first two pages and CLEAR_TEXT_EXIT: f/u_1-u2, v0-v5 equal to oursU but the
 QoL mini-map. **The weapons shop** (15,11 from 14,11 facing E; SHOP 3): BUY's list, a SHIELD bought by SIR LOIN (1,360 to
 1,348 steel, the page kept, PERSONAL FUNDS updated), POOL (the menu with TAKE and SHARE, PERSONAL 0, POOLED 7,933) and a
