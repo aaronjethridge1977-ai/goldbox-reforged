@@ -2027,6 +2027,14 @@ func _advance() -> void:
 	_ai_cast_at = -1
 	_turn_weapon_of = i
 	_turn_weapon = _weapon_text(_combatants[i].who)
+	if bool(_fight_menu().get("turn_clears_panel", false)):
+		# Silver Blades (P254, Combat 233): each figure's turn start draws its panel with the box cleared (Talonius'
+		# Silver Blades combat.pas, read only: panelDirty at the turn's start, CombatPrintCreatureInfo's ClearBox
+		# 23,1-38,21). DOSBox, Combat 175 (lab combat175/sb/filmp/q f032-f033): MEDUSA / IS TURNED TO STONE gone at
+		# the FIRE GIANT's turn. Ours kept a saved gaze's GAZES... (kept for its flight) into the next figure's turn.
+		_panel_msgs.clear()
+		_skulls.clear()
+		_turn_cleared = true
 	if _combat.curse_view() and _combat.view_on:
 		# Curse's turn start (Talonius' Curse combat.pas, read only: DisplayMapViewCentered, then CombatPrintCreatureInfo
 		# with combatRedraw set clears the whole panel, ClearBox 23,1-38,21): the view is the model's (combat.gd view),
