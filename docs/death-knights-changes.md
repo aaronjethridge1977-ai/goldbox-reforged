@@ -747,10 +747,7 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
   AIM gives 2, 6, 8 as the original's (combat225 ours/h1-h3 against combat224 f/e21-e23; the first view d40 equal but
   who acts). Before: the three in a row before the party. After the won fight THE PARTY HAS WON, A MOCKING LAUGH,
   VEXED ... VANISHES equal but the QoL mini-map (ours/d70-d90 against f/d70-d90), and EVIL ATTACKS' fight every cell
-  equal but the lit member (initiative's dice; ours/da0 against f/da0). **Open (display):** AIM's view on the W dragon:
-  the original's origin 20,8 (the dragon at the view's column 0, row 4; f/e22, the blue (85,85,255) pixels x 12-55, y
-  104-148), ours' 17,9 (centred); Pools' cbtmap.pas BuildViewBuffer (threshold 3) would give 17,10: none agree, so
-  DKK's GAME.OVR decides (the E dragon's view, 31,10, is equal in all three).
+  equal but the lit member (initiative's dice; ours/da0 against f/da0). **AIM's view (Combat 226, lab combat226):** GAME.OVR 0x3C19F is DKK's BuildViewBuffer (the arena at DS:0xBD7A; the centre 3..46 / 3..21), Pools' own; NEXT / PREV first fly the aim from the last figure to the new one (AdvanceAimTarget's CombatAnimateMovingIcon, the flight's view rule: both ends in view, it stays; within 6, centred between them; farther, on the end), then DisplayMapViewCentered brings the view within 3 and sizes the box to the figure (Talonius' Pools cbtacts.pas, cbtmap.pas DrawCursorCell, read only). f/e22: N 26,11 to W 20,12 gives the midpoint 23,11, the view 20,8; e23: W to E 34,13 (14 apart) gives 31,10; a dragon has four boxes, one a square (e210, e220: the top-left's black right edge at x 30-31, the top-right's white left edge at 32-33). Ours had centred on W (17,9) with one box: fixed (fight_menu aim_flight, box_footprint); combat226 fix2/h0, h1 pixel-equal to e210, e220, h2 to e230 but the wall picture at 34,10 on the view's top row (the original's starts lower; the baseline's too: open). Pool's, Curse's and Silver's rebuilds animate the aim and size the box the same (code only; ours unchanged there).
 - **Training (Combat 224, lab combat224; the original on :90 from slot E, Vingaard's hall at 11,5: ECL1.33 0x85D4
   'WELCOME. WILL YOU TRAIN?' YES, [7EA8] 127, PROGRAM 0; saved to F, the files compared with E's, then F put back):**
   the party menu is Pools' vertical one (column 9 from row 12, the lit line inverse, row 24 SELECT alone; f/t30) with
@@ -793,13 +790,30 @@ routines (*rebuild*, read only), which agree.
   members poked in memory in Vingaard's hall):** a class at or past its name level (START.EXE's image 0x12F84, DS:0x72A4,
   by the new level: cleric 10, druid 15, fighter 10, paladin 10, ranger 11, mage 12, thief 11, knight 10) gains a fixed 3
   (fighter, paladin, knight), 2 (cleric, ranger, thief) or 1 (mage) and no CON bonus; the fixed value replaces the sum
-  of the classes before it (a multi-class: not seen); below it the best of two dice and CON as before. Seen: AXEL
+  of the classes before it (a multi-class: seen by Combat 226, next bullets); below it the best of two dice and CON as before. Seen: AXEL
   GREASE 9 to 10 and 10 to 11 +3 rolled and max (f/q4, u5), BAND AIDA 9 to 10 +2 (w3), MOONSHINE 11 to 12 +1 after the
   spell pick (x5), LUNA TICK 10 to 11 a die and CON (+2, max +4; y6). Ours (krynn_training name_levels_at, fixed_hp):
   AXEL and MOONSHINE trained the same in ours (oursT: rolled 71 / max 103, 24 / 38; THAC0 49, 43). The saves after a
   poked level: the original's own recompute set the table's values for the new level, ours moved the record's by the
   table's change (equal from a record whose saves fit its level, as Combat 224's AXEL 8 to 9); open whether DKK keeps
   a member's own offsets (Champions' KILDIRF did).
+- **The recompute after training (Combat 226, lab combat226; GAME.OVR 0x36602; DOSBox on :90, slot E's members poked
+  in memory in Vingaard's hall):** THAC0 is the best of the classes' rows (DS:0x71F2, 19 a class), **one better for god 3,
+  or for god 6 and a mountain or hill dwarf** (BAND AIDA poked god 3, cleric 9 to 10: 47 where the row gives 46, f/u0);
+  **the attacks** (record 0x57, half-attacks): fighter, paladin and knight above level 6 three, above 12 four, ranger
+  above 7 three, never lowered (AXEL GREASE poked 12, trained to 13: 4, THAC0 52, +3 HP, f/r0); then the .WIZ slots
+  (0x360F4), the saves (0x369F3, not read), the thief skills, the class mask 0x6B (the sum of DS:0x728A by class: mage 1,
+  cleric 2, fighter 8, knight 16; record.json's names for 1 and 8 are swapped) and items the new mask can't use
+  unreadied, the highest level. Ours (krynn_training thac0_plus, attack_levels) now the same (oursX, oursY); before: the
+  rows alone and the attacks as loaded. **The saves are absolute** (two looks): MOONSHINE poked fighter 9 / mage 11
+  (mage 7's saves) to 10 / 12 got [8,9,7,9,8], the lowest of the two rows; poked a mountain dwarf with saves 20 and
+  trained to fighter 11 she got [12,8,7,8,8]: the rows' lowest but the first column 5 above it (a racial term, CON 18).
+  Ours moves the record's saves by the rows' change, which equals the original's from any record the original wrote
+  (the racial term rides along) and differs only on a poked record: no change. **Also seen, ours already equal:** SIR
+  LOIN Rose 7 to 8 (XP 900,000 cut to 799,999, THAC0 47, HP +11: +7 rolled and CON +4; the Rose's 2nd-level cleric spells
+  95-101 flagged, slots 2 to 2 1; the .WIZ byte-equal, oursS), and a multi-class past both name levels (MOONSHINE
+  fighter 9 / mage 11 to 10 / 12: +1 HP after the spell pick, the fixed 3 then 1 replacing the sum, 1 / 2 raised to 1;
+  the .WIZ byte-equal with 161 learnt, oursM). A mountain dwarf fighter / mage at mage 12 was offered the fighter alone.
 - **A neutral god's and a Red robe's training (Combat 225, DOSBox as above, slot E reloaded):** BOO BEGONE poked to god 5
   (neutral) with 500,000 XP, 8 to 9: slots 5 5 4 3 to 7 6 4 3 1 (the good clerics 6 6 4 3 1), spells 144 146 147 148
   known; LUNA TICK poked to robe 2 (Red), 7 to 8 at 355,759: the experience cut to 349,999 (the Red row's level 9 less
