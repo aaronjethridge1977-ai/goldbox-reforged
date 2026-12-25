@@ -187,7 +187,12 @@ func _blit_part(px: PackedByteArray, wall: Dictionary, part_index: int, tile_x: 
 	for ty in size.y:
 		for tx in size.x:
 			var ti := cells[ty * size.x + tx]
-			var tile: PackedByteArray = tiles[ti] if ti < tiles.size() else tiles[0]
+			if ti == 0 or ti >= tiles.size():
+				# Tile 0 is never drawn (Talonius' Pools view3d.pas DrawWallSlice, read only: a slice of 0 is skipped). Pool's
+				# list has a clear tile there anyway; Death Knights' own tiles (8X8D<n>) have a real tile 0, a "C" on black:
+				# Combat 233, DOSBox the Cerberus graveyard (ECL2.64, wall set 4: walls 8 and 9 use it), f/ga2-gc12: the sky.
+				continue
+			var tile: PackedByteArray = tiles[ti]
 			for py in 8:
 				var sy := top + ty * 8 + py
 				if sy < 0 or sy >= SIZE:
