@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 619 (2026-12-25): fight 43 passed by live edit; the Sanctum read, saved at its door
+
+- **Run `player_620`, 11:09 - 11:35, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_620/` (`kill43.log`,
+  `after43.log`, `plan_f43.md`, `b41.txt` ECL 62, `b43.txt` ECL 64, `wander1.log`, `wander1b.log`).
+- **Fight 43 passed by live edit** (Lead 11:08, card 17): slot E, `dqwalk.py go 25 9 --keep 25,9 --through 0`, Return,
+  `l`, Return x12, `u d c y`, Return, `killlive.py` started, `a`, Return; it marked all 11 at the first menu; GUARD,
+  CONTINUE BATTLE? NO: **15,000 XP each**, 12 gems, 500 steel (SHARE). Then Daenor carries Crysia to the windship, kicks
+  the grapple free, and both leave on it (no GIVE_EXP text). **Slot F `tof620_f43won`** (9,24 W).
+- **ECL ids are not GLB block numbers:** ECL.GLB's header after the 47 offsets is a table of (ECL id, block + 1) pairs;
+  `glbecl.py dis ... N` takes the 0-based block: **ECL 62 = block 41, ECL 63 = 42, ECL 64 = 43** (the area is save
+  byte 0x15). Players 616-618's "b42"/"b43" were blocks 42/43 (ECL 63/64). ON_GOTO is 0-based (checked on ECL 62's fight
+  table: [019E] 33 -> 8CE5, 34 -> 8CF4).
+- **The arch level (ECL 62, [019B] 4; *code*):** the square events go through A396 while [003D] is 0: 1 ambience,
+  **2 the Sanctum (NEW_ECL 64)**, 3 a fire platform, 4 fight 42 (done: [00A0] bit 8), 7-11 the shrine fights 28-31 (done),
+  12 a shaft text, 100/101 shafts. **The Sanctum** (ECL 64 804A): the Grathanich in its cauldron, then wave 1 and wave 2
+  back to back (board, Requests), a lost wave 2 loops to wave 3; then the Abyss (NEW_ECL 66).
+- **A rest at 9,24 broken** (8.5 h asked; "FLAMING CREATURES FLY UP THE SHAFT"): 3 fireshadows, 2 fire minions, 3 fire
+  elementals, won on `fight.py auto --fb 99` (7,620 XP each; the first auto call hit my 580 s timeout, the second
+  finished it: fights.tsv has only its line). FIX to full. **Slot G `tof620_sanctumdoor`** (8,24 W; the route on is
+  W S W W through 8,25 and 7,25 to 6,25).
+- Next: the Lead's call on the Sanctum (board). No difference from the original; no code change.
+
 ## Player 618 (2026-12-25): fight 31 passed by live edit; the windship; fight 43 lost once by hand
 
 - **Run `player_619`, 10:36 - 11:10, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_619/` (`kill31.log`,
