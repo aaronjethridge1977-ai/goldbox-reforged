@@ -4570,7 +4570,8 @@ func _on_temple_closed() -> void:
 		_vm.list_lit = _vm.selected
 		_vm.selected_creature = -1
 	_vm.close_temple()
-	_drop_event_picture()
+	if not _closing_keeps_picture():
+		_drop_event_picture()
 	_after_vm()
 	_show()
 
@@ -4580,6 +4581,16 @@ func _on_temple_closed() -> void:
 ## after a fight, the original goes back to the walking screen and draws the 3D view, so the script's picture is gone.
 ## Taking it down sets _pic_drawn as PICTURE 255 would (Pool's scripts take it down right after: no change there).
 ## On Curse's overland the village picture stays (DisplayNoncombatInterface's OVERLAND case): not touched.
+## Death Knights (game.json closing_keeps_picture_off_3d; Combat 231): with the 3D view off (the map of the lands) the shop
+## and the temple leave the screen as it is on EXIT, so the script's picture stays (DOSBox lab combat231 f/p32, r42: the
+## merchants' PIC 83 under THE MERCHANTS DISMANTLE THE WALLS., the pilgrims' 85 under THEY BLESS YOU AND MOVE ON., until
+## ECL1.17's PICTURE 112; Talonius' Pools ShopMainMenu and EclCombat, read only: no redraw out of a dungeon). Ours dropped
+## it and drew the last 3D square.
+func _closing_keeps_picture() -> bool:
+	return bool(GameData.game().get("closing_keeps_picture_off_3d", false)) \
+			and (_vm.view_held if _vm.view_held >= 0 else _vm.mem[EclVM.VIEW_3D]) == 0
+
+
 func _drop_event_picture() -> void:
 	if _vm.on_overland:
 		return
@@ -5390,7 +5401,8 @@ func _on_shop_closed() -> void:
 		_vm.selected_creature = -1
 	_message.text = ""
 	_vm.close_shop()
-	_drop_event_picture()
+	if not _closing_keeps_picture():
+		_drop_event_picture()
 	_after_vm()
 	_show()
 
