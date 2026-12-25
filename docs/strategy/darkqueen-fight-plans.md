@@ -535,6 +535,45 @@ beholders), the mace of disruption (fireshadows), spare +3 weapons (enchanted ba
 - **Rounds 2+:** lances on the free, blows on the held, Heal before each lancer's turn.
 - **Round-1 condition:** half the dragons held or dead, no member hit by two breaths. **Optional?** No (the end).
 
+### 7.9 Enchanted draconians: what the game does (Strategist 11, 2026-12-25, *code*)
+
+Read in DQK.EXE (file offsets; disassembled in `~/gbr/strat_lab/s11/`, data segment at file 0x63A20) and checked
+against the Pools rebuild's routines of the same shape (read only, nothing copied). The doctrine's entry
+(`dqk-combat-doctrine.md`, "Enchanted draconians") is the short form; the fights ahead and their PRs are there too.
+- **"Enchanted" is magic resistance, not a weapon bar.** The record's byte +204 (MONCHA.GLB) is the resistance: enchanted
+  traag 40, baaz 50, kapak 60, bozak 70, sivak 80, aurak 90; plain aurak 30, bozak and sivak 20; dark wizard and lich 0;
+  beholder 255 (the spells-immune beholder we saw). The roll (0x6FDD, as the Pools rebuild's): a spell is **resisted when
+  d100 <= MR + 5 x (11 - caster level)**: no damage, no effect. Our casters are level 17-18, so a spell fails on a
+  kapak 25-30%, bozak 35-40%, sivak 45-50%, aurak 55-60% of the time; never resisted from level 11 + MR/5 (baaz 21,
+  kapak 23, bozak 25, sivak 27, aurak 29: the cluebook's "under 20th / under 30th"). No record carries a weapon
+  immunity: **every weapon hurts them**.
+- **Spells with their own bars** (DQK's routines, same as the rebuild's): **Death Spell never kills over 8 HD** (cost 162
+  against a 2 x 4d20 budget: 0x587C0); every enchanted draconian is 9-16 HD. **Power Word Kill takes max HP 11-60**
+  (0x59588): kapak 45 and bozak 54 yes, **sivak 63 and aurak 72 never**. Power Word Stun goes by current HP (1d4 rounds
+  at 61-90). Hold Person: not on draconians (not persons, *seen* Player 548). Hold Monsters: the MR roll, then the save.
+- **Enchanted bozak:** starts with Fire Shield (hot) and Fire Shield (cold), 10 rounds each (the record). The hot shield
+  zaps an adjacent attacker for **twice the damage he dealt**, magic (0x4F9C9, as the rebuild's EffZapAttacker); the
+  cold one doubles cold damage on it. **Dispel Magic strips them** (50% + 5% a level over its 12: 80% from our clerics).
+  Its death burst is cast as **Ice Storm** (spell 87) on its square, radius 2 (queued at death, 0x51FD7; cast 0x993F).
+- **Enchanted sivak:** its death burst is cast as **Meteor Swarm** (spell 124: fire, two hits; queued 0x52037, cast
+  0x9A8B); 9th level, so no Globe stops it; Resist Fire halves (*seen*: 3-17 through it). Reach seen 2.
+- **Enchanted aurak** (three stages; the record carries 151, 152, 191 = the enchanted marker):
+  1. **First death -> GOES MAD** (0x5070D): it is back on its feet, **its memorized spells are wiped** (Meteor Swarm, DBF,
+     Disintegrate, Flesh to Stone, Otto's) and its fire bolts (152) removed; a madness timer of 6 rounds starts
+     (effect 163). *Seen:* 20 HP.
+  2. **Second death, or the 6 rounds running out -> RISES IN A NEW FORM** (0x50CF0; the timer's end, 0x50F52, does the same:
+     *code*, which effect carries that handler is inferred, not seen yet). The new form takes no blows, Flame Strike,
+     PWS or Dispel (*seen*), and a **3-round timer** starts (effect 166).
+  3. **The timer ends -> EXPLODES** (0x5100F): **16d8 (avg 72, max 128) to every creature on the 8 squares round it**,
+     its own side too, no save; then a spell save or STUNNED. A plain aurak's is 3d6.
+  - **Its zap** (0x512D1, "gets zapped!"): **one enemy on the 8 squares round it**, the first the scan finds, **8d8**
+    (avg 36, max 64) magic; a plain aurak 2d6. Radius 1, the same reach as the explosion (seen: "2 away nothing").
+    The A39 report's "zap at range" was an aurak that had moved (move 15, flies) beside its target first.
+- **Kapak:** acid where it dies (3-6 a round, *seen*); PWK works on it. **Baaz:** turns to stone on death (weapons stick,
+  *book*); spare weapons.
+- **`dqrace.py pr` doesn't count any of this** (it lets our spells hurt them in full, and Hold Person them): read its
+  ratio with `--no-spells` beside it for these fights (request to Rematch on the board).
+
 ## 8. What to carry through the game (from the plans above)
 
 Spare +3 weapons (enchanted baaz); bows and arrows (beholders); the mace of disruption (fireshadows); the Restoration
