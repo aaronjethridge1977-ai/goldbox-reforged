@@ -2505,7 +2505,10 @@ func load_original_save(letter: String) -> bool:
 	# cells comes 0x1E00 bytes earlier, the square at OriginalSave.pos_at() (0x1401) and the interface bytes after it.
 	var pos_at := OriginalSave.pos_at()
 	var min_size := 0x3300 - (OriginalSave.SCRIPT_BYTES - OriginalSave.script_bytes())
-	if OriginalSave.cell_bytes():
+	# Pools of Darkness' .PTY (game.json "save" layout byte_bank; main chat 304, docs/pools-changes.md 7.7): bank 0 as
+	# bytes, then the square; one data set (ECL1), no set byte.
+	var bank := OriginalSave.bank_save()
+	if OriginalSave.cell_bytes() or bank:
 		min_size = GameData.save_offset("size", min_size)     # Death Knights' .PTY, 2,913 bytes (Combat Chat 210)
 	_menu_was_wild = false
 	CurseTraining.victory_start = false   # and by a load
@@ -2515,7 +2518,7 @@ func load_original_save(letter: String) -> bool:
 	if s.size() < min_size:
 		_status.text = "No saved game %s." % letter.to_upper()
 		return false
-	var set_no := s[0]
+	var set_no := 1 if bank else s[0]
 	var ecl := DaxFile.open(_game_path.path_join("ECL%d.DAX" % set_no))
 	if ecl == null:
 		return false
@@ -2581,7 +2584,13 @@ func load_original_save(letter: String) -> bool:
 	# 0x49F2), 0 before the adventure starts (the game then begins at ECL 17 on disk 2).
 	var no_image := OriginalSave.script_bytes() == 0
 	var saved_block := OriginalSave.cell_at(s, 0x49F2)
-	if no_image:
+	if bank:
+		# Pools (Talonius' Pools saveload.pas LoadGame and eclvm.pas GameLoop, read only): the block is the area script
+		# bank 0's 0x16 names (areaScriptId, the save's byte 0x15), and 0 is the start script 16; the game loop runs it
+		# whatever the save, so there is no party-menu save to go back to.
+		saved_block = s[0x15] if s[0x15] != 0 else 16
+		started = true
+	elif no_image:
 		started = saved_block != 0
 	# Our additions from the companion file (CompanionSave): none, or a stale one, gives an
 	# empty map.
@@ -2620,7 +2629,11 @@ func load_original_save(letter: String) -> bool:
 	# The three cell arrays, a word each (OriginalSave.cell_address), straight into memory (the
 	# character window's cells too, not through its fields).
 	_vm.hi.clear()
-	for k in OriginalSave.CELLS:
+	if bank:
+		# Pools: bank 0 into the byte bank and each routed cell into its engine home (the clock, the speed, the map id
+		# 0x13, the area script 0x16 ...: content/pools/ecl.json "banks"); the square from the save's 0x400.
+		OriginalSave.bank_from_pty(s, _vm)
+	for k in (0 if bank else OriginalSave.CELLS):
 		var a := OriginalSave.cell_address(k)
 		var c := OriginalSave.cell_of(s, k)      # a word, or Death Knights' byte (Combat Chat 210)
 		_vm.mem[a] = c[0]
@@ -6525,6 +6538,7 @@ func _draw_screen() -> void:
 	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas
 	# EclParlay, read only; Pool's the same, seen in DOSBox main chat 198, 4:21's dead elf): game.json parlay_col, both 1.
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
+	_screen.message_colour = _vm.text_colour if _vm.text_colour >= 0 else GameScreen.GREEN   # Pools' PRINT colour
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	if vertical_word != "" and not menu.is_empty():
 		_screen.forget_menu(24)     # the list's lines take the clicks; SELECT is the keys' (S, Enter)
