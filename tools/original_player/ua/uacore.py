@@ -90,24 +90,35 @@ def _fight():
 	return fight
 
 
+def ckit_psp(m):
+	"""CKIT's PSP (linear) from its DOS memory block (named CKIT, owned by itself)."""
+	low = m.rd(0, 0xA0000); i = low.find(b'CKIT\0')
+	while i >= 0:
+		mm = i - 8
+		if mm % 16 == 0 and low[mm] in (0x4D, 0x5A):
+			owner = struct.unpack_from('<H', low, mm + 1)[0]
+			if owner == mm // 16 + 1: return owner * 16
+		i = low.find(b'CKIT\0', i + 1)
+	sys.exit('uacore: CKIT is not running in this DOSBox (no memory block named CKIT)')
+
+
+def mem_class():
+	"""fight.py's Mem (the DOSBox on $DISPLAY, /proc/PID/mem) with CKIT's PSP."""
+	F = _fight()
+	class _M(F.Mem):
+		def _psp(self_): return ckit_psp(self_)
+	return _M
+
+
 class Mem:
-	"""The DOSBox on $DISPLAY: rd(linear, n); psp = CKIT's PSP (linear) from its memory block."""
+	"""The DOSBox on $DISPLAY: rd(linear, n); far(linear); psp = CKIT's PSP (linear) from its memory block."""
 	def __init__(self):
-		M = _fight().Mem
-		class _M(M):
-			def _psp(self_):
-				low = self_.rd(0, 0xA0000); i = low.find(b'CKIT\0')
-				while i >= 0:
-					mm = i - 8
-					if mm % 16 == 0 and low[mm] in (0x4D, 0x5A):
-						owner = struct.unpack_from('<H', low, mm + 1)[0]
-						if owner == mm // 16 + 1: return owner * 16
-					i = low.find(b'CKIT\0', i + 1)
-				sys.exit('uacore: CKIT is not running in this DOSBox (no memory block named CKIT)')
-		self.m = _M()
+		self.m = mem_class()()
 		self.psp = self.m.psp
 
 	def rd(self, lin, n): return self.m.rd(lin, n)
+
+	def far(self, lin): return self.m.far(lin)
 
 	def square(self):
 		"""(x, y, facing) from RAM."""

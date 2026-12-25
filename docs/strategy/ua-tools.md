@@ -132,7 +132,10 @@ found (bit 524*8 + area*100 + event-1; a once event with its bit set does not ru
 `quest` is the var itself (uabook fixed); `uabook state`, `event --save` marks [ran] / [not run]; `uaedit.py` (ran,
 var, xp, hp, copy) and `uacamp load`. Row 8 **done**: `uasheet.py` (the records mapped against VIEW / CAST; HP now
 and max; items and spells by name from CKIT.EXE's tables; treasure ids named in the book); `uacamp party` shows HP
-max from RAM. Detail in the tools' README, "What was seen".
+max from RAM. Row 13 **done** (`uafight.py`: fight.py with UA's tables, found in the Dutiocs fight and run through
+it to THE PARTY HAS WON: list, map, status, adj, aim, turn, bandage, auto; UA's 0-moves bar and end-prompt sides
+handled); row 15 **done** (`uafight turn`); row 14 **open** (outdoor arenas don't block; walls need an indoor fight).
+Detail in the tools' README, "What was seen".
 
 ## Open points for the build run
 
