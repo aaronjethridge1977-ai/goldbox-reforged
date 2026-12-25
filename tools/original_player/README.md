@@ -14703,6 +14703,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 627 (2026-12-25, run player_628): DQK closed; Heirs to Skull Crag begun (the Dutiocs fight won first try)
+
+- DQK close-out: `docs/progress/darkqueen.md` (areas, 47 won / 43 first try, 27 edits: 14 save, 13 live; Jeremy's
+  door saves listed). Player 626's two tool fixes (campcast's 's', Meteor Swarm's ~1.5 s aim) sent to the Coach.
+- **Heirs** (UA lab `~/gbr/player_lab/ua/`, :95, VETERAN, the shipped party): `start.sh A`; the purse: SHARE (money),
+  TAKE ITEMS a RING (RING OF PROT +1 by the file: readied on BARBARUS; VIEW ITEMS: `End` there does not move the light,
+  it un-readied the shield; use `Down`). Inn GEO005 11,9 (via the 12,9 teleport). **The Dutiocs fight (GEO005 3,17
+  e30, uapr 3.3, no THREATS): won first try by `uaf auto`** (10.8 min, 66 turns, 2,394 XP each, nobody down; the
+  pursuers met 13-21 squares off). Then GEO006: the tunnel's 2d6+2 at 9,11 (story), the inn 11,9: `uac fix` (3
+  passes) and `uac rest` (STRANILLA's MMs). The keep (GEO006 14,4 E then N, YES): 15,18's stair up, **Morudel at
+  16,14 (flag 10: Dazmilar's quest opens)**; **the keep chapel 17,20 heals free by day** (temple cost 0). Kallithrea
+  (19,20, GEO025): the shield quest, YES: **ARDERIEL joins** (cleric 5 / fighter 7 / mage 7, all +2 gear unidentified:
+  waived, the file names them).
+- Slots (lab `saves/index.tsv`): B 10,8 purse done; C GEO005 inn; D GEO006 3,17 Dutiocs won; E GEO006 inn rested;
+  **F GEO008 18,20, ARDERIEL in, gate clear** (the next run's start). DOSBox :95 pid 3833560 at F.
+
 ## Player 626 (2026-12-25): the last fight (try 1 lost, live edit); THE END
 
 - **Run `player_627`, 13:39 - 14:30, unattended.** DOSBox :96 **pid 3796341** (`start.sh H` restarted it). Run folder
