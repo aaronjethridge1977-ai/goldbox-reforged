@@ -315,6 +315,7 @@ func copy_from(src: EclVM) -> void:
 	figure_head_shown = src.figure_head_shown
 	figure_kept = src.figure_kept
 	white_from = src.white_from
+	text_colour = src.text_colour
 	row24_left = src.row24_left
 	row24_words = src.row24_words.duplicate()
 	row24_lit = src.row24_lit
@@ -388,9 +389,20 @@ func entry_offset(index: int) -> int:
 	return int(ins.args[0].value) - EclScript.BASE
 
 
+## The colour PRINT draws in now (text_colour): the cell ecl.json's rule print_colour names (a game address), 10 when
+## it holds 0 or more than 15; -1 when the game has no such rule.
+func _print_colour() -> int:
+	var at := String(EclScript.rule_value("print_colour", ""))
+	if at == "":
+		return -1
+	var c := read_byte(EclScript.to_engine(at.hex_to_int()))
+	return 10 if c == 0 or c > 15 else c
+
+
 func clear_output() -> void:
 	text = ""
 	white_from = -1
+	text_colour = -1
 	damage_page = false
 	picture = -1
 	menu = []
@@ -1442,6 +1454,11 @@ var _drawn_snap: Array = []
 ## the printer's PRESS ANY KEY TO CONTINUE in colour 13, and its party redraw after a hit blanks the place line.
 ## white_from: the shown text's first white row (-1 none); damage_page: a page with hits is up.
 var white_from := -1
+## Pools of Darkness (main chat 304; ecl.json rules print_colour; Talonius' Pools eclvm.pas EclPrint, read only): PRINT
+## and PRINT_CLEAR draw in the colour bank 0's 0x39 holds as they run (10 when 0 or over 15; the scripts write 14 for
+## a speaker's words 778 times, 0 698 times). The colour of the PRINT that began the shown text; -1 the game's green.
+## Not yet: a PRINT appended in another colour keeps the box's.
+var text_colour := -1
 const PARTY_KILLED := "THE ENTIRE PARTY IS KILLED!"
 ## Chat 122: the page on show is the original's whole-party-killed screen (see _damage); its key ends the game.
 var killed_page := false
@@ -2744,6 +2761,7 @@ func _exec(ins: Dictionary) -> void:
 				msg_log.script_text(_print_string(a[0]), text.strip_edges() == "")
 			if text == "":
 				_seams = PackedInt32Array()
+				text_colour = _print_colour()
 			else:
 				if _seams_text != text:
 					_seams = PackedInt32Array()
@@ -2773,6 +2791,7 @@ func _exec(ins: Dictionary) -> void:
 				msg_log.script_text(_print_string(a[0]), true)
 			text = _print_string(a[0])
 			white_from = -1
+			text_colour = _print_colour()
 			print_chars += typed_chars(_print_string(a[0]))
 			typewriter = false
 			text_changed = true
