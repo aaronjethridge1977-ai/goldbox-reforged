@@ -3,7 +3,7 @@
 the screen (dqtext: exact), the square from RAM, the rest rule from the area's files (the zone of the square). Every
 command starts from the walking menu or anywhere in camp and ends on the camp menu, unless --walk (then it leaves).
 
-  uacamp.py party               the camp list (name, AC, HP), the square, the zone's rest rule and the game's time
+  uacamp.py party               the camp list (name, AC, HP now / max: max from RAM), the square, the zone's rest rule and the game's time
   uacamp.py fix [--times N]     FIX while someone's HP rose with the last FIX (up to N, default 4). UA shows FIX
                                 only where the zone allows rest (absent: says so, exit 4)
   uacamp.py rest [--hours N] [--unsafe "REASON"]
@@ -92,7 +92,11 @@ def rule_here(m):
 
 def cmd_party(m, a):
 	t = to_camp()
-	for n, ac, hp, l in party(t): print('%-16s AC %3d HP %3d%s' % (n, ac, hp, '  (lit)' if l else ''))
+	try:	# HP max from the game's RAM (the 398-byte records' chain: uasheet.ram_party)
+		import uasheet; mx = {nm.upper(): (h, x) for o, nm, h, x, ac, th in uasheet.ram_party(m)}
+	except (Exception, SystemExit) as e: mx = {}
+	for n, ac, hp, l in party(t):
+		h = mx.get(n.upper()); print('%-16s AC %3d HP %3d%s%s' % (n, ac, hp, ('/%d' % h[1]) if h else '', '  (lit)' if l else ''))
 	z, x, y, n = rule_here(m)
 	print('at %d,%d GEO%s, zone %s: rest %s; time %s' % (x, y, '%03d' % n if n else '?', z['name'] if z else '?', z['rule'] if z else '?', clock(t)))
 	return 0

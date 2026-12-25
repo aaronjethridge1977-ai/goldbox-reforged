@@ -122,6 +122,13 @@ def cond_words(e):
 	return 'condition %d (%d)' % (c, v)
 
 
+def item_s(n):
+	"""Treasure item N with its name (uasheet: ITEM.DAT record N-1, words from CKIT.EXE)."""
+	try:
+		import uasheet; return '%d %s' % (n, uasheet.item_name(n))
+	except (Exception, SystemExit): return str(n)
+
+
 def cond_var(e):
 	c = e.get('condition', 0)
 	return e.get('condition_value', 0) if c in (1, 2, 9, 10, 11) else None
@@ -144,7 +151,7 @@ def body(n, a, e):
 		s += ' | distance %d morale %d%s' % (g('distance', 0), g('morale', 0), (' ' + ' '.join(fl)) if fl else '')
 		if txt(a, g('text')): s += ' | ' + txt(a, g('text'))
 	elif k in ('treasure', 'combat_treasure'):
-		its = [str(g('item_%d' % i)) for i in range(1, 9) if g('item_%d' % i)]
+		its = [item_s(g('item_%d' % i)) for i in range(1, 9) if g('item_%d' % i)]
 		s = ', '.join(x for x in ('%d platinum' % g('platinum') if g('platinum') else '', '%d gems' % g('gems') if g('gems') else '',
 			'%d jewelry' % g('jewelry') if g('jewelry') else '', ('items ' + ' '.join(its)) if its else '') if x) or 'nothing'
 		if g('identified'): s += ' (identified)'

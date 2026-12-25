@@ -130,7 +130,9 @@ seen, the keep pass at 0x51). Next: order 3 (row 8 save reader, row 13 the fight
 **Coach 45 (2026-12-25):** row 9 **done**: the vars at 0x44 + var confirmed (three vars: 13, 29, 22); the 'ran' bits
 found (bit 524*8 + area*100 + event-1; a once event with its bit set does not run: tested both ways); a quest_stage's
 `quest` is the var itself (uabook fixed); `uabook state`, `event --save` marks [ran] / [not run]; `uaedit.py` (ran,
-var, copy) and `uacamp load`. Detail in the tools' README, "What was seen".
+var, xp, hp, copy) and `uacamp load`. Row 8 **done**: `uasheet.py` (the records mapped against VIEW / CAST; HP now
+and max; items and spells by name from CKIT.EXE's tables; treasure ids named in the book); `uacamp party` shows HP
+max from RAM. Detail in the tools' README, "What was seen".
 
 ## Open points for the build run
 

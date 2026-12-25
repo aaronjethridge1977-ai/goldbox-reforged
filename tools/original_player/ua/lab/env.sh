@@ -16,6 +16,7 @@ mkdir -p "$R"
 uab() { python3 "$T/uabook.py" "$@"; }    # the Heirs book: areas | area N | event N E | graph | route
 uaw() { python3 "$T/uawalk.py" "$@"; }    # where | go X Y | route X Y | steps NESW | map
 uac() { python3 "$T/uacamp.py" "$@"; }    # party | fix | rest | memorize | spells | buffs | save SLOT NAME | load SLOT | leave
-uae() { python3 "$T/uaedit.py" "$@"; }    # ran SLOT AREA EVENT [1|0] | var SLOT V VALUE | copy FROM TO
+uas() { python3 "$T/uasheet.py" "$@"; }   # [SLOT] | show SLOT MEMBER | items SLOT [MEMBER] | item N | ram
+uae() { python3 "$T/uaedit.py" "$@"; }    # ran SLOT AREA EVENT [1|0] | var SLOT V VALUE | xp SLOT WHO +N | hp | copy
 ual() { python3 "$T/dqlook.py" --png "$R/look.png" "$@"; }   # keys, then the screen's text
 cd "$UA_LAB"
