@@ -25,7 +25,7 @@ bytes as DQK.EXE's), a cleric at its level and a paladin at its level - 2 (the A
 the snake nest with the snakes' undead byte set by a lab override): level 1, LADY ILLIS (turns as 4): all six IS TURNED
 (RUNNING, off the field, 0 XP); level 10, CLARANA (5): NOTHING HAPPENS; TURN only in a fight with undead. SURPRISE
 (Coach 48): a --fight's SURPRISED flag (1 the party: their free round, poison deaths counted; 2 the monsters) and its
-turning penalty (flagged, not counted). The rating reads as dqrace's:
+turning penalty (Coach 51: counted, the table's column that much lower). The rating reads as dqrace's:
 (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk.
 Settings: uacore.py (UA_ROOT, UA_LAB).
 """
@@ -145,7 +145,9 @@ def surprise_lines(ev, party, groups):
 		out.append('SURPRISE the monsters are surprised (the event\'s flag): our round 1 comes free (buffs, or blasts at distance %d)' % dist)
 	if ev.get('turning_harder'):
 		out.append('TURN   this fight makes undead harder to turn by %d (the event\'s; UAHELP: "above 20 is practically '
-			'impossible"): not counted above, the TURN line is the best case' % ev['turning_harder'])
+			'impossible"): counted above as the table\'s column %d lower (the PoD rebuild\'s rule; seen in UA, Coach 51: '
+			'penalty 3 on undead 3, CLARANA (cleric 5, sure at 0) and LADY ILLIS: NOTHING HAPPENS twice; at 0 she turned '
+			'5 of 6)' % (ev['turning_harder'], ev['turning_harder']))
 	return out
 
 
@@ -198,6 +200,9 @@ def main(a):
 	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
 	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) flagged only' % (
 		'read' if dqrace._TT[0] else 'NOT FOUND: no turning counted'))
+	pen = max([ev.get('turning_harder', 0) for ev in evs] or [0])
+	if pen:	# the event's turning penalty (Coach 51, seen to matter): the table's column that much lower
+		col0 = dqrace.turn_col; dqrace.turn_col = lambda lv: max(0, col0(lv) - pen) if col0(lv) else 0
 	rc = dqrace.cmd_pr([pj] + margs + opts)
 	if any(m['undead'] for m in rows):
 		print('TURN   seen in UA (Coach 48): the menu offers TURN only in a fight with undead (read from the monsters\' files at '
