@@ -570,8 +570,9 @@ NO: THUGS ACCOST YOU! and fight set 3 on the street: the arena's 1,250 cells and
 KNOW YOU A MAN IN DARK ROBES, NAMED SEBAS? YES, 'WHERE BE HE?' TELL TRUTH LIE, 'THANKS. PASS, FRIENDS.' (lk_1-lk1);
 LOOKING FOR SOMEONE? YES, 'WHO?' SEBAS DREAM MERCHANT OTHER: DREAM MERCHANT, HIS SIGN IS A HALF-CLOSED EYE. (lf1_1-lf1);
 OTHER, ENTER A NAME., ARIELA typed letter by letter, 'SHE'S NOT HERE YET. PASS, FRIENDS.' (lo0-lo9). All equal but the
-mini-map (ours by the dice, rerun until the same branch). Not compared: event 36's DARK FIGURES LURK HERE. (RANDOM 30, 1 in 31,
-the first time only), LIE's fight (set 6), SEBAS' 'ISN'T EVERYONE?'.
+mini-map (ours by the dice, rerun until the same branch); LIE: 'LIARS!' and fight set 6 (five EVIL WARRIORs, four ROGUEs, two
+BLACK MAGEs, a BLACK WIZARD): the arena and the eighteen places equal (places_liars_*, arena_liars_*). Not compared: event 36's
+DARK FIGURES LURK HERE. (RANDOM 30, 1 in 31, the first time only), SEBAS' 'ISN'T EVERYONE?'.
 **The bar (event 23 at 5,11, entered from 5,10 S; facing north it says nothing: [4C05] is the facing):** A NOISY BAR. (at night;
 SLEEPY by day) WHAT DO YOU DO TALK DRINK LEAVE (f/br_1), TALK: PEOPLE ARE WORRIED ABOUT SOTH. (bs0), WHAT DO YOU DO (bs1),
 YOU DRINK. NOW WHAT DO YOU DO (bs2), LEAVE: 'COME AGAIN SOON.' (bs3): equal but the mini-map. At night each choice that
