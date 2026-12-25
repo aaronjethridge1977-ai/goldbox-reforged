@@ -30,7 +30,7 @@ PSP, uacore.ckit_psp):
   trees 44 cost 2 (Coach 45's tree step). `map` marks '#' walls and ':' double cost; the walls go into step_to's
   BLOCKED before the first step, so auto's walk-in plans round them (it no longer learns them by refusals).
 The status byte: name-2 (0 OKAY, 4 UNCONSCIOUS, 5 DYING, 6 DEAD: DQK's numbers; seen on four fallen foes).
-No party gate yet for UA (fight.py's is Dark Queen's dqsheet): aim, cast, use and do act at once.
+The party gate (Coach 46): aim, cast, use, do and turn run uasheet's gate first (uasheet.py gate / waive).
 Settings: uacore.py (DISPLAY: the lab's DOSBox).
 """
 import os, re, struct, sys, time
@@ -45,7 +45,19 @@ STATUS_AT = -2	# from the name (seen, Coach 45: a minotaur 'GOES DOWN AND IS DYI
 fight.STATUS = {0: 'OKAY', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCONSCIOUS', 5: 'DYING', 6: 'DEAD',
 	7: 'STONED', 8: 'GONE'}
 fight.Mem = u.mem_class()
-fight.gate_check = lambda: None
+
+
+def gate_check():
+	"""The party gate (dqsheet's shape, Coach 46): uasheet.gate() on $UA_SAVE or the newest slot written; refuses (exit
+	7, the lines) while DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged (uasheet.py waive). Before
+	aim, cast, use, do and turn; not auto (a wanderer comes unprepared: the gate is the set fight's door, as DQK)."""
+	import uasheet
+	ok, t = uasheet.gate()
+	if not ok: print(t); sys.exit(7)
+	if len(t.splitlines()) > 1 and not os.environ.get('UA_GATE_QUIET'): print(t, file=sys.stderr)
+
+
+fight.gate_check = gate_check
 
 
 class Who(fight.Who):
@@ -255,7 +267,7 @@ def cmd_turn(m, a):
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	if argv[0] == 'help': print(fight.__doc__); return 0
-	if argv[0] == 'turn': return cmd_turn(fight.Mem(), argv[1:])
+	if argv[0] == 'turn': gate_check(); return cmd_turn(fight.Mem(), argv[1:])
 	if argv[0] == 'auto':	# an aim left open (a killed run, a dry aim: 'AIM: RANGE = 30 CENTER EXIT') blocks auto's first watch
 		bar = fight.screen()[1]
 		if 'CENTER' in bar and ('AIM' in bar or 'SPELL:' in bar or 'ITEM:' in bar): fight.back_to_menu()
