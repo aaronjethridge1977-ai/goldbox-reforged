@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 620 (2026-12-25): the Sanctum passed by live edit (both waves); into the Abyss, saved at A1's door
+
+- **Run `player_621`, 11:35 - 11:50, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_621/` (`kill_w1.log`,
+  `kill_w2.log`, `b45.txt` ECL 66).
+- **The way in:** from slot G (8,24 W) S through a flaming wall (YES; 4-9 HP to five members), W to 7,25 (text), W to 6,25:
+  the Sanctum's texts run straight into wave 1's COMBAT (the menu came up with no Return after 'RED CARPET').
+- **Both waves passed by live edit** (Lead 11:34, (a), card 17): `runs/player_615/killlive.py` at the first menu, GUARD,
+  CONTINUE BATTLE? NO, SHARE (money only, no items). Wave 1: 13 foes, **17,496 XP each**; 'A SECOND WAVE OF EVIL SERVANTS',
+  Return, wave 2: 17 foes, **19,504 XP each**. Then Raistlin's voice, the jaw, the Abyss (ECL 66 = GLB block 45, map 19).
+  Door save for Jeremy: `.lab/for-jeremy/saves/darkqueen-tof-sanctum/` (slot G as H).
+- **Slot A `tof621_abyss`** (6,21 N). FIX to full. Party check (`dqsheet.py`): all seven **5 levels waiting** (no hall);
+  SIR and AXEL READY the Footman's Dragonlance (by hand in VIEW ITEMS: shield and sword off first; `dqsheet.py ready`
+  refuses while gives or unidentified items are listed, even waived).
+- **The Abyss (ECL 66, *code*):** the per-square table is 0-based on the info byte & 127 (`dqwalk.py map` shows them;
+  Raistlin's 13 at 15,2 is inside the block 14-16,1-3, behind an illusory wall from 13,2). 0 a 1-in-140 wanderer (disir,
+  skeletons); 1-4 NEW_ECL 64 (gated); 5 the Thenolians (17,8-9: SAY NOTHING = they wander off); 6 sahuagin (17-18,13);
+  7 dragons (9,16-17: TAKE COVER passes 2 in 3); 10 the borders; 13 **A1** (3 ench. sivaks, 5 ench. bozaks, 2 amphi
+  dragons, 2 eyes of the deep, a death dragon, 2 fire minions; mage spells blocked); 14 the portal 27,4: **[00A0]**
+  (save byte 0x9F) counts steps, 220 at the first border square after he's freed, at 255 the doom ending, else NEW_ECL 67.
+  Walked `NNNNNNNNNNNNNENNENENNNEEEE` from 6,21 (events 1-9 avoided) to **A1's door: slot B `tof621_a1door`** (13,2 E,
+  [00A0] 27). PR 0.4 all spells, 0.1 weapons only. Not started (wrap line).
+- Next: the Lead's call on A1 (board). No difference from the original; no code change.
+
 ## Player 619 (2026-12-25): fight 43 passed by live edit; the Sanctum read, saved at its door
 
 - **Run `player_620`, 11:09 - 11:35, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_620/` (`kill43.log`,
