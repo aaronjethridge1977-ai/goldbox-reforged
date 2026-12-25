@@ -1,5 +1,5 @@
 {
-	"_about": "Pools of Darkness' character record (CHRDAT<x><n>.SAV and a single character's .PC, 510 bytes; items in .THG, 63 bytes each, Curse's size again, no scroll bundles; effects in .EFX, 9 bytes) moved into the engine's (Pool's 285-byte) record as a party loads (scripts/game/record_map.gd), as content/silverblades/record.json. Main chat 300 (the Lead's 12:57 item, Jeremy: Pools ahead of the rest of Krynn): research only, no engine work yet; the offsets worked out from Talonius' Pools of Darkness rebuild's record type (v1.1, read only) and checked on the GOG copy's CHRDATA1-2.SAV (BINKY, half-elf, 750,000 XP, 200 platinum; Guy de Valois, human paladin 12, 1,500,001 XP). docs/pools-changes.md section 2 has the whole layout. Money: only platinum, gems and jewellery remain (3 words at 0x14B), the engine's coins 4-6. Races renumbered (elf 0 ... human 5, monster 6). Spell slots are 3 lists of 9 levels (cleric 0x17D, druid 0x186, magic-user 0x18F). Not moved yet: memorized spells past 21, spells known past 56 (to 125), spell slots 4-9, the druid's list, the highest level (0x130), hit dice (0x138), the dual level (0x139), turn-undead level (0x13A), old class levels (0x158), peak levels (0x15F), XP and max HP before a drain (0x176, 0x17A), creature type and immunities (0x1A4, 0x1A5), magic resistance (0x1EB), the can-level flag (0x1EC). Unchecked in play.",
+	"_about": "Pools of Darkness' character record (CHRDAT<x><n>.SAV and a single character's .PC, 510 bytes; items in .THG, 63 bytes each, Curse's size again, no scroll bundles; effects in .EFX, 9 bytes) moved into the engine's (Pool's 285-byte) record as a party loads (scripts/game/record_map.gd), as content/silverblades/record.json. Main chat 300 (the Lead's 12:57 item, Jeremy: Pools ahead of the rest of Krynn): research only, no engine work yet; the offsets worked out from Talonius' Pools of Darkness rebuild's record type (v1.1, read only) and checked on the GOG copy's CHRDATA1-2.SAV (BINKY, half-elf, 750,000 XP, 200 platinum; Guy de Valois, human paladin 12, 1,500,001 XP). docs/pools-changes.md section 2 has the whole layout. Money: only platinum, gems and jewellery remain (3 words at 0x14B), the engine's coins 4-6. Races renumbered (elf 0 ... human 5, monster 6). Spell slots are 3 lists of 9 levels (cleric 0x17D, druid 0x186, magic-user 0x18F). Not moved yet: memorized spells past 21, spells known past 56 (to 125), spell slots 4-9, the druid's list, 0x130 (1 in 198 of 4,503 records, all magic-users past 22: open), the dual level (0x139), turn-undead level (0x13A), old class levels (0x158), peak levels (0x15F), XP and max HP before a drain (0x176, 0x17A), creature type and immunities (0x1A4, 0x1A5), magic resistance (0x1EB), the can-level flag (0x1EC). Main chat 302 (the Player's 642 DOSBox saves, 4,503 records; docs/pools-changes.md 7.1): 0x138 is the highest class level in every record (section 2's 'hit dice' is Silver's 0xEE, the same field), moved to the engine's 0x73; 0x139 and 0x158 the dual level and old levels (ABAGAIL cleric 11 to magic-user, PAINE and NACACIA ranger 9); 0xAF 1 for the paladin Guy de Valois (Cure Disease uses, as Silver's 0x6D); 0x15F, 0x176 and 0x17A set once (GARRET from p231_inn3: his levels, his XP then, 150; the event not identified); 0x13A 0 in every record; kept in the game record as loaded (no engine field). Unchecked in play.",
 	"size": 510,
 	"items": "THG",
 	"item_size": 63,
@@ -69,6 +69,12 @@
 			"movement",
 			"0x72",
 			"0x137",
+			1
+		],
+		[
+			"highest level",
+			"0x73",
+			"0x138",
 			1
 		],
 		[
