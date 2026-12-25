@@ -553,6 +553,18 @@ the spell (0x2CD27) takes effect 0x2B, saying IS CURED. (0x3113D, DS:0x19F3) and
 so a member cursed by the spell alone is asked nothing and stays cursed: heal_page curse_spell_drops 43, uncursed (ours had
 taken 0x24 with IS UN-CURSED). After: c1 (but SIR LOIN's poked HP), k11, m0, h10, p11, p12, q0 pixel-equal to oursC3.
 
+**The dread wolf at 11,10 (Combat 229, lab combat229; the original on :90 from slot E, entered from 10,10 facing E; ours on
+combat225's gameR):** event 42 (square byte 170; ECL1.33 0x9A70, once: [4C12], and only while [4C81] is 0): PICTURE 24,
+THE FELL DREAD WOLF SPEAKS! (f/z0 equal to oursY but the QoL mini-map), WAIT_KEY, then 'MINIONS! REAP MORE DEATH KNIGHTS
+INTO SOTH'S SERVICE!' (gone at once at the save's game speed 0, in both) and set 9 of the fight tables (0x9AD5, [4C58] 9):
+SPRITE_START 70, 1, two HELLHOUNDs, two EVIL WARRIORs and a BLACK WIZARD. **The arena** (far DS:0xBD7A, the tile + 1 in
+memory) against ours' all 1,250 cells equal (arena_wolf_orig.txt, arena_wolf_ours.txt); **the places** (DS:0xB58F) all
+eleven the same, slot for slot: the party at 26,12 27,13 25,11 24,12 25,13 23,11, the hounds (size 3) at 28,13 27,12, the
+warriors 29,14 30,14, the wizard 27,11 (places_wolf_orig.txt, places_wolf_ours.txt); the field view the same (f/z10 against
+oursY/z10 but the first to act: SIR LOIN in the original, MOONSHINE in ours, the dice). Equal, no change. Not compared: the
+pages after the fight ('BRING MORE COURAGE NEXT TIME!' on a loss, 0x9B8E). Lab note: a step blocked by a wall runs the
+square's own event again in the original (oent2.sh at 11,10 facing N, f/y_1), which is how the fight was first found.
+
 **Sebas' hideout, a shop's BUY and the leave question (Combat 228, lab combat228; the original on :90 from slot E with
 oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
 (square byte 150) at 12,14, entered only from the east (13,14 facing W). **0x4C57 = 3:** KILL THE FRIENDS OF SEBAS! (gone
