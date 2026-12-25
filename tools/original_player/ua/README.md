@@ -93,8 +93,17 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   cleric / 1 druid / 2 magic-user / 3 special, the level) and the XP tables (7 classes x 12 dwords, AD&D's). The record:
   +243 the known spells' bits, +259 the slots (cleric, druid, magic-user rows of nine, the Wisdom bonus in), a cast
   spell's id + 128 until a rest. **Checked in the game:** BARBARUS edited to exactly 70,001 XP in slot I, the road
-  guards' hall (GEO008 e12 at 6,24 hands on to e13) offered "A LEVEL 7 FIGHTER" (declined; slot I put back). The race's
-  level limit is not read.
+  guards' hall (GEO008 e12 at 6,24 hands on to e13) offered "A LEVEL 7 FIGHTER" (declined; slot I put back). The
+  thief's row has a stray 12th dword (1): a row ends where it stops rising (Coach 48).
+- **The race's level limits and a multi-class member's training (Coach 48):** not in CKIT.EXE as a plain table
+  (searched by the fighter's shape at any stride); uasheet takes the Rule Book's "Maximum Level Limits by Race,
+  Class, and Prime Requisite" (Manual.pdf p. 46: half-elf cleric 5, elf magic-user 9 / 10 / 11 by INT, fighters by
+  STR ...; humans and thieves none) and LEVELS WAITING stops at the limit. **Seen in the game** (slot I, CLARANA, a
+  half-elf cleric 5 / magic-user 5, edited to 45,000 XP): the road guards' hall (6,24) offered "A LEVEL 6
+  MAGIC-USER" alone; the cleric hall (GEO008 e15 at 16,19) said NOT ENOUGH EXPERIENCE. Second look, her race byte
+  (name-8) set to Human (5): both halls offered "A LEVEL 6 CLERIC AND A LEVEL 6 MAGIC-USER", though the road guards'
+  hall trains no clerics. So a hall trains a member when one of its classes has a level waiting, then raises every
+  class waiting. (Declined each time; slot I put back.)
 - **UNCONSCIOUS and DYING in the save (Coach 47):** in the snake nest TORNILEE was set UNCONSCIOUS (HP 0) and
   STRANILLA DYING (HP -2) in RAM, then the fight was won by uakill: both shared the XP (2,940 / 6: only the dead
   NIVLOC left out), and the save (`saves/c47_down`) held 4 UNCONSCIOUS at name-2 for both, STRANILLA's HP still -2:
