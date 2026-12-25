@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 593 (2026-12-24): the inn swaps made (LOSE IT in camp); A39 try 1 stopped at the context line in fight 1
+
+- **Run `player_594`, 20:50 - 21:30, unattended.** DOSBox :96 restarted (`./start.sh D`; pid in `$DQ_LAB/run/dq.pid`).
+  New tools in `tools/original_player/dqk/player594/` (copies in the lab's `runs/player_594/`): `campcast.py WHO SPELL
+  [TARGET] [--lose]`, `cure.py WHO N`, `buff.py WHO SPELL [TARGET]` (waits for the late target list; stops on FLAME
+  TYPE HOT COLD), `walkin.py ID` (fight.step_to for the member whose turn it is).
+- **Swapping a memorized spell:** cast it in camp; a combat-only spell asks CAN'T BE CAST HERE... LOSE IT? YES NO
+  (YES frees the slot); a CLW on a member at full HP is spent (IS FULLY HEALED). `dqc memorize` then drops whatever
+  is queued and keeps the list given (EXIT at SPELLS OK? drops the queue: answer KEEP). Made: LUNA and MOONSHINE
+  Fire Shield x2 + Minor Globe, MOONSHINE Globe x2, **Power Word Kill** (both books have it) for one Meteor each;
+  BAND Resist Cold x7, Resist Fire x5 (CLW and 4 Hold Person dropped); BOO Resist Cold. **Slot D `ald594_inn_swapped`.**
+- **Door save: slot I `ald594_a39door`** (1,7 N, full HP and spells, no buffs). Camp buffs all landed (Resist Cold x8,
+  Resist Fire x7, PfE LUNA, Globe, Minor Globe, Fire Shield COLD on both mages, Prayer, Bless dur 6).
+- **Try 1:** the 8d6 opening did 33 (BAND and BOO 16); a DBF landed before our first turn (SIR 50). LUNA's DBF on
+  34,13 went off at once, 70 to each of kapak (dead), sivak (dead), aurak (2), but not the wizard at 34,12 nor the bozak
+  at 33,12. MOONSHINE's PWK: no TARGET at range 5 (abort = spent, and the turn). `fight.py use` acts for whoever's
+  turn it is (BAND's turn went on a necklace abort: read the watch's `member:` line first). The NW knot (aurak, sivak)
+  closes fast on BAND. DAENOR, SIR and AXEL killed the wizard in melee, **his Fire Shield returning 32 and 36**: SIR
+  18 then DYING, AXEL DYING (bandaged). `fight.py auto` (used at the context line) ran 12 turns. Stopped there (5 foes
+  left, fight 2 with no rest to come): **reload I; the Lead to say if try 1 counts as a loss.**
+- **Try 2's change:** no melee on the wizard while his Fire Shield is up: LUNA PWS on him from turn 1; BAND Dispel on
+  him; PWK only after a step into 4 squares (AIM first); fighters on the NW knot (auraks, sivak) coming at BAND;
+  LUNA's DBF aimed 34,12 to catch him.
+- No difference from the original; no code change.
+
 ## Player 592 (2026-12-24): trained (six levels, Fire Shield for both mages); A39's trigger found (guest 1,6); a fresh planner's plan; A39 not started
 
 - **Run `player_593`, 20:29 - 20:49, unattended; wrapped at the context line before A39.** DOSBox :96 **pid 848281**
