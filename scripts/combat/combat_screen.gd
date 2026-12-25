@@ -3715,7 +3715,8 @@ func _refresh() -> void:
 				# each square of the footprint (Talonius' Pools cbtmap.pas, read only). DOSBox, Combat 226 (combat224
 				# f/e210, e220): Kalaman's blue dragons aimed at, four boxes behind each (the top-left's black right
 				# edge at x 30-31, the top-right's white left edge at 32-33). Before: one box on the top-left square.
-				for p in _combat.cells(e):
+				# Combat.cells_at, not _combat.cells: _load_monsters draws before the fight exists (Combat 230).
+				for p in Combat.cells_at(e.cell, int(e.get("fp", 1))):
 					_bevel(img, (p - _view) * CELL)
 			else:
 				_bevel(img, at)
