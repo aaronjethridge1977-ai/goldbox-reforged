@@ -64,6 +64,7 @@ var _pick: int:
 		return EclVM.menu_hl
 	set(v):
 		EclVM.menu_hl = v
+var _menu_lit_asked := 0  # the menu's lit word when EXIT asked THERE IS STILL TREASURE LEFT (ask_yes_keeps_lit)
 var _cursor := 0         # the chosen coin or item
 var _top := 0            # the LOOT page's first item
 var _amount_coin := -1
@@ -746,6 +747,7 @@ func _exit() -> void:
 		_mode = "ask_exit"
 		# Death Knights lights NO (game.json loot ask_no_lit; Combat 212, DOSBox: lab combat212 o_ex1.png and
 		# film/exit.mkv frame 9, both NO lit as asked; Pools' postcbt.pas LootMenu, read only: YesNoMenu's default NO).
+		_menu_lit_asked = _pick
 		_pick = 1 if bool(_layout().get("ask_no_lit", false)) else 0
 		_refresh()
 		return
@@ -1013,6 +1015,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		"ask_exit":
 			if choice == "YES":
 				_mode = "menu"
+				# Combat 230 (Death Knights, game.json loot ask_yes_keeps_lit; DOSBox lab combat230 f/zu1): the menu comes
+				# back with its own lit word, EXIT, not the question's YES (Talonius' Pools postcbt.pas LootMenu, read only).
+				if bool(_layout().get("ask_yes_keeps_lit", false)):
+					_pick = _menu_lit_asked
 				_refresh()
 			else:
 				# With NO lit as asked (ask_no_lit), the walking menu after still opens on MOVE (DOSBox, Death Knights:
