@@ -1410,9 +1410,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			key = lit
 		if not _vm.place_blank.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and (key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END] or event.is_action("ui_up") \
-				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")):
+				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")) \
+				and not (_move_mode and key == KEY_E) \
+				and not (_move_game() and not _move_mode and (event.is_action("ui_left") or event.is_action("ui_right"))):
 			# The words that redraw the place line (main chat 111; chat 115: SEARCH at 5:6), and any step or turn,
 			# a refused step too (chat 115, DOSBox: 5:5, Up into the next hedge shows N 12:44 with its question).
+			# Combat 232 (Death Knights, DOSBox lab combat232 f/n2-o3: ECL2.50 0x8F84's DAMAGE at 15,14, then EXIT): in a
+			# move-mode game Enter on move mode's EXIT and Left / Right moving the walking menu's light leave the line
+			# blank (main chat 281's rule for _place_left below); Up, the member above, draws it (f/o3). Ours drew it.
 			_vm.place_blank = []
 		if not _place_left.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and (key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END] or event.is_action("ui_up") \
