@@ -36,7 +36,11 @@ import dqmon
 
 # Effect ids UA carries that dqmon.FX lacks or names only by the Krynn rule. *code*: the id's meaning in the Gold Box
 # numbering as Talonius' Pools of Darkness reconstruction gives it (read for the numbering only) and it fits UA's
-# carriers; *rule*: UA's own id (past PoD's list) or one PoD lacks: the AD&D rule for its carriers, a '?' in front.
+# carriers; *rule*: UA's own id (past PoD's list) or one PoD lacks: the AD&D rule for its carriers, a '?' in front;
+# *seen*: watched in a UA fight (Coach 48: the snake nest with a lab override MONST066.DAT carrying the id: 216 on six
+# snakes set to 5 HP: no healing while up; each one downed got a 218 entry (word 4-10, one off a round), and two rose
+# at 20 / 20 HP, OKAY, when it ran out, one DYING and one long DEAD; two others held at 1 for rounds, not seen to rise.
+# 224 on the same snakes: a hit on CLARANA (half-elf) paralysed nothing: left a '?').
 UA_FX = {
 	18: ('resists charm 30%', 'code'), 37: ('blinks (it phases about the arena)', 'code'),
 	40: ("the rakshasa's protection (by the rule: spells under 8th level do nothing)", 'code'),
@@ -44,7 +48,8 @@ UA_FX = {
 	59: ('? a petrifying-gaze trait (basilisk, medusa, dracolisk)', 'rule'), 65: ('petrifying touch', 'code'),
 	80: ('a luck stone', 'code'), 82: ('a blessed crossbow bolt kills it', 'code'), 89: ('a magic cloak', 'code'),
 	99: ("the bulette's rake", 'code'), 105: ("a ranger's bonus damage against giants", 'code'),
-	216: ('? the troll: regenerates', 'rule'), 217: ('? the troll: only fire or acid keeps it dead', 'rule'),
+	216: ('rises again: downed (dying or dead) it gets 218, and at full HP when that runs out', 'seen'),
+	218: ('the count to rising again (its word: rounds left, seen 4-10, one off a round)', 'seen'), 217: ('? the troll: only fire or acid keeps it dead', 'rule'),
 	219: ("? an efreeti's trait (fire)", 'rule'), 220: ("? the owlbear's hug", 'rule'),
 	223: ("? the hell hound's fire breath (not counted as breath by uapr)", 'rule'),
 	224: ("? the ghoul's paralysing touch (elves immune)", 'rule'),
