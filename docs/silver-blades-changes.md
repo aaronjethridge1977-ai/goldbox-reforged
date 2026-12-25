@@ -1895,7 +1895,17 @@ were not walked.
 DO? STAY RUN; RUN: YOU RUN AWAY. and the party back one square (50,50 E). Without it (the canary destroyed): THE AIR
 SEEMS TO BE TAINTED IN THIS AREA. / YOU CANNOT BREATHE ..., then every member IS HIT FOR n POINTS OF DAMAGE., the same
 lines in the same order and pages; the three frames that differ show only the dice (the damage rolled and the HP
-left). STAY was not taken.
+left). **Fixed, STAY's place line** (*seen* twice, `op_stay/st4` and a second boot's `op_stay2/st4b` 3 s after
+EXIT; display): STAY runs the tainted air's pages, DAMAGE, then 0x97F2's PICTURE 255, PRINT_CLEAR and CALL 0x2DCB;
+the first event after the level's arrival keeps the place line "51,50 E 18:28" at EXIT, the same event run again
+blanks it (`op/c33e4`; ours the same). The original's refresh redraws when a flag is up, and the flags for a move or
+turn, the sky or colours and a load or arrival (NewEclDone, EclInit) live across scripts until a refresh CALL clears
+them: block 51's step script reaches its events with no CALL, so the arrival's flag waits for the first event that
+refreshes (Talonius' Silver Blades eclvm.pas EclCall, NewEclDone, EclInit, eclmenu WriteGbvm, read only; Curse's
+NewEclDone sets none). Ours blanked it. ecl.json rule `refresh_flags_carry` (ecl_vm.gd `refresh_carry`: set by an
+arrival or load and a script's move, sky or colour write, cleared by the refresh; each script starts with it
+pending). After: `ours51sf/` st4 shows the line (rows 14-15: the wrap beside our automap), `ours51f/` c33e4 still
+blank.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
