@@ -14722,6 +14722,22 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 647 (2026-12-26, run player_648): the Pools finale, rung C lost twice (Squire), rung D one loss (Novice)
+
+- Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `finstart647.sh` (C) and
+  `finstart647d.sh` (D), `c647.sh` / `c647d.sh TAG` (a start + round 1 of `plan647_r1b.txt`), `board647.sh` (the live
+  board at the open turn, no key). Defeat report lab `notes/defeat_p647_rungCD.md`.
+- **Lead 05:08: (b)**, skip rung B. **Rung C (`p646_doorC_squire`): five restarts and two tries, both lost** (all
+  down by rounds 4-5). **Rung D's door save built: `p647_doorD_novice`** (`p645_doorA` + ALTER LEVEL NOVICE; byte
+  38 = 1). **Rung D try 1 lost** (all down in round 5); d2 restarted (two killed in round 1); stopped at the context line.
+- **The pets first works:** the start never changes; NESSA's Delayed Blast at **40,12** kills the four pets of the
+  north-east knot (a pet dies even on a save) when it goes off before they move (4 of 7 starts); then 36,19-36,21 for the
+  south knot. D try 1: all nine pets dead in round 2. **What still kills:** the Bits' stone (six petrifications in
+  four fights) and the Slows; bolts scale with the level (minion 33/16 Squire, 22/11 Novice; dracolich 60/30, 40/20).
+- Open: a Delayed Blast at 33,12 left the dracoliches listed at 32,11 / 34,13 untouched (D try 1). KELVAN ran out of
+  arrows in round 4. `fight.py` can't aim a Heal at a dying member (only a neighbour's BANDAGE).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 645 (2026-12-26, run player_645): the Pools finale replay begun: rung A's door save built, the fight loaded at 'many'; no try yet (context)
 
 - **The Lead's 03:55: the next game is the Pools of Darkness finale replay** (`docs/strategy/pools-finale-plan.md`, the
