@@ -58,6 +58,8 @@ var area_mods: Array[int] = [0, 0, 0]
 ## The area's ECL block (0x49F2, main sets it): the original's clutter skips bones and flowers
 ## in block 10 (GAME.OVR 0xC67B tests DS:0x84DC, its copy of the block).
 var area_block := 0
+## The loaded wall set (main sets it; Pools' dungeon field is DUNGCOM's block of this id: _field_block).
+var wall_set := -1
 ## Set by main before a scripted fight in the wilderness bands (the original's view DS:0x49FA
 ## 2-4): [band 0-2, x, y, ECL 0x4AB3]; empty elsewhere. See Battlefield.make_wild.
 var wild: Array = []
@@ -215,6 +217,19 @@ var _info: Label
 var _prompt: Label
 
 
+## The field's picture block in a VGA game (Pools; CombatArt.VGA_KEY's note, Talonius' Pools combatst.pas
+## LoadCombatTileSet, read only): in a dungeon the wall set's id (its low byte), outdoors the area's tile set (game.json
+## backdrop.tile_set_cell, engine 0xD039) when 1 or 2, else 0. Other games: block 1.
+func _field_block(outdoors: bool) -> int:
+	if not EgaPicture.vga_game():
+		return 1
+	if not outdoors:
+		return wall_set & 255 if wall_set > 0 else 1
+	var cell := String(GameData.game().get("backdrop", {}).get("tile_set_cell", ""))
+	var t := int(GameScreen.read_cell.call(cell.hex_to_int())) if cell != "" and GameScreen.read_cell.is_valid() else 0
+	return t if t == 1 or t == 2 else 0
+
+
 ## Starts a test battle at map square (px, py) facing `facing` (0..3 = N E S W) against
 ## the set battles in `script` (monsters from MON<mon_file>CHA).
 func open_test(game_path: String, map: GeoMap, px: int, py: int, facing: int,
@@ -224,7 +239,7 @@ func open_test(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 	_field = Battlefield.build(map, px, py)
 	_px = px
 	_py = py
-	_art = CombatArt.load_set(game_path)
+	_art = CombatArt.load_set(game_path, false, _field_block(false))
 	_party = party
 	_morale_base = 99
 	_surprise = 0
@@ -1138,19 +1153,19 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		# Death Knights' wilderness field (PoolsWild; GAME.OVR 0xCE4B: WILDCOM's set while ECL 0x49E6 is 0).
 		if PoolsWild.build(_field, _game_path, wild_river, func(n: int) -> int:
 				return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n)):
-			_art = CombatArt.load_set(_game_path, true)
+			_art = CombatArt.load_set(_game_path, true, _field_block(true))
 		_pools_wild = false
 	elif curse_wild >= 0:
 		# Curse's overland field (main chat 192): built where the original builds the arena, before the places.
 		if CurseWild.build(_field, _game_path, curse_wild, func(n: int) -> int:
 				return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n)):
-			_art = CombatArt.load_set(_game_path, true)
+			_art = CombatArt.load_set(_game_path, true, _field_block(true))
 		curse_wild = -1
 	elif not wild.is_empty():
 		# The wilderness field (GAME.OVR 0xD785) comes first, with the clutter on top.
 		_field.make_wild(_wild_terrain(), int(wild[3]), func(n: int) -> int:
 			return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n))
-		_art = CombatArt.load_set(_game_path, true)
+		_art = CombatArt.load_set(_game_path, true, _field_block(true))
 	# Curse has no clutter roll (content game.json "clutter": false; Combat Chat 92: Talonius' Curse combatst.pas
 	# BuildDungeonArena and BuildWildernessArena, read only, call no SprinkleRareFeatures; DOSBox, Player 113's h5 at
 	# Dexam: 51 draws to TOMAS's first menu, the 15 colours, 18 initiative and 18 places; ours drew 724 for clutter).
@@ -2561,6 +2576,19 @@ func _lit(items: Array) -> int:
 
 
 func _bevel(img: Image, at: Vector2i) -> void:
+	# Pools: the cursor is COMSPR's picture 15 in its own colours (Talonius' Pools combatst.pas CombatStart loads COMSPR
+	# 0-21 into icon slots 13-34, cbtmap.pas DrawCursorCell draws slot 28, read only; *seen*: main 309's pdlab frames
+	# c309/pd307/drag_p225_realm k06, the box's grey 150,166,178 is COMSPR's palette slot 87; Combat Chat 240).
+	if EgaPicture.vga_game() and _art != null:
+		var spr := _art.sprite(15)
+		if spr != null:
+			var inside := Rect2i(Vector2i.ZERO, img.get_size())
+			for y in mini(spr.get_height(), CELL):
+				for x in mini(spr.get_width(), CELL):
+					var c := spr.get_pixel(x, y)
+					if c.a > 0.0 and inside.has_point(at + Vector2i(x, y)):
+						img.set_pixelv(at + Vector2i(x, y), Color(c.r, c.g, c.b))
+			return
 	# The original's cursor square (lab): light grey, white along the top and the left two
 	# columns, black along the bottom and the right two columns.
 	img.fill_rect(Rect2i(at, Vector2i(CELL, CELL)), Color8(170, 170, 170))
