@@ -903,14 +903,25 @@ ALLOW LENORE TO REMAIN WITH THE PARTY? YES (she stays off the list); 8,10 THIS D
 the south only; 7,10 from the east fires nothing); 4,11 LENORE STOPS YOU ABRUPTLY ... THE KEEP IS FULL OF TRAPS.;
 4,13 the maid, TALK TO MAID: a key, 'OUR QUARTERS ARE ON THE WESTERN SIDE.'; 2,14 THIS GUARD ROOM OVERLOOKS THE
 DRAWBRIDGE. **No difference** but one: every frame equal outside ours' mini-map (the clock a minute behind after the
-Alt-X fight, as before) **except the lit member**. **Open:** after the guards' fight MOONSHINE is lit and current (VIEW,
-f/go4), and no key moves the light: Up twice on the maid's menu (gi3, gi4; ECL3.96 0x8D0C MENU_HORIZONTAL), Up, Down,
-End, Home on the welded door's PRESS BUTTON (gn0-gn6), End / Home on the walking menu (go2, go3, go6, go7). Ours
-steps it at the prompt and the menu (game.json menus press_steps_member, from Combat 213's Vingaard: Up BAND AIDA,
-Up AXEL GREASE). Pools' MenuHorizontalCharacterSelect steps only while its inDungeon byte is 1 (Talonius' eclmenu.pas,
-read only); DS:0xC061, that byte by Pools' layout, read 2, and poked to 1 it changed nothing (gn1, gn2; put back).
-Whether the fight's last member as the current one, LENORE, or the area blocks the step is still to find (a menu
-before and after a fight in the same area).
+Alt-X fight, as before) **except the lit member: difference (12), fixed.** After the guards' fight MOONSHINE is lit and
+current (VIEW, f/go4), and no key moves the light: Up twice on the maid's menu (gi3, gi4; ECL3.96 0x8D0C
+MENU_HORIZONTAL), Up, Down, End, Home on the welded door's PRESS BUTTON (gn0-gn6; the second look), End / Home on the
+walking menu (go2, go3, go6, go7: Combat 233's menu_keeps_member); six Ups on the drawbridge's PRESS before the fight
+kept SIR LOIN (ga0-ga5). The cause is Combat 219's step cell: [4CF7] reads 0 in the keep (peek, the original and ours'
+0x4AF7 alike: the map's script clears it before NEW_ECL), and off it Pools' MenuHorizontalCharacterSelect (Talonius'
+eclmenu.pas, read only) leaves the extended key unanswered, so the menu waits. Ours fell through to Pool's rule (any
+other extended key lights the first member) and lit SIR LOIN. Fixed (main.gd: with press_steps_cell set, a script
+menu's or prompt's extended keys do nothing unless the press_steps_member branch steps; a YES NO too, as Combat 213's
+o_u1-o_u3). A dead end on the way: DS:0xC061 (Pools' inDungeon by its layout) poked to 1 changed nothing (gn1, gn2;
+put back to 2).
+Ours after the fix (oursV): gi0-gn6 and go0-go1 equal but the mini-map. **Still open (13), the current member after
+LENORE joins:** the original's VIEW shows MOONSHINE (go4) and End on the walking menu redraws her lit (go2, go3, go6,
+go7); ours keeps SIR LOIN as the walking member (VIEW and End: oursV go2-go7), though it draws MOONSHINE lit at the
+list's next redraw like the original (gi0, M after LENORE's trap page). The join runs GOSUB 0x8484 (ECL3.96: LOAD_CHAR
+[7F79] from 0 up, looking for DURFEY's name, [4C03] 1 or 2 by his record; a plain EXIT at 0x8C89), and the original
+keeps the member that loop left; Pools resets the current member to the first only after a fight (postcbt.pas, read
+only). Why MOONSHINE (index 4, not DURFEY's 6) and why the exit doesn't put the walking member back here (Combat 223's
+EXIT did) are to find.
 
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY

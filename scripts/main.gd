@@ -1561,6 +1561,16 @@ func _unhandled_input(event: InputEvent) -> void:
 					var at := clampi(_vm.selected, 0, _party.size() - 1)
 					_vm.selected = posmod(at + (1 if key == KEY_DOWN else -1), _party.size())
 					_vm.list_lit = _vm.selected
+			elif bool(GameData.game().get("menus", {}).get("press_steps_member", false)) \
+					and String(GameData.game().get("menus", {}).get("press_steps_cell", "")) != "" and not _vm.menu_vertical \
+					and _vm._menu_kind != "who" and not _party.is_empty() \
+					and key in MENU_FIRST_MEMBER_KEYS + [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1]:
+				# Death Knights (Combat 234; Talonius' Pools eclmenu.pas MenuHorizontalCharacterSelect, read only: off its
+				# flag the extended key is no menu key, so the menu waits): with the step cell off (or on the map of the
+				# lands), or a YES NO, the extended keys do nothing; the lit member stays. DOSBox (lab combat234,
+				# [4CF7] 0 in Dargaard Keep): the maid's TALK TO MAID LEAVE (ECL3.96 0x8D0C), Up twice, MOONSHINE kept
+				# (f/gi3, gi4); the welded door's PRESS, Up Down End Home kept her (gn0-gn6). Ours lit the first (Pool's).
+				pass
 			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
 					and key in MENU_FIRST_MEMBER_KEYS + [KEY_HOME, KEY_END]:
 				# Main chat 260, Silver Blades (Talonius' Silver Blades eclmenu.pas MenuHorizontalCharacterSelect and
