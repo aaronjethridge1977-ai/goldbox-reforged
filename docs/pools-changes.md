@@ -1534,3 +1534,27 @@ boot.py's Returns walked into Elminster's HEAL, REPAIR and VIEW). Frames `pd/<ta
   7,12's scribbled-note roll, which the original passed): RUOLN's page, THIS IS RECORDED AS JOURNAL ENTRY 91., WILL YOU
   LET HIM JOIN YOUR GROUP? REFUSE AGREE KILL EVADE; REFUSE's grand mage page (`ru`; his giants' fight is Combat's), AGREE's
   'I WILL SERVE YOU WELL. ...' (`ra`), EVADE's YOU SLIP AWAY ... with the party moved to 8,11 E (`re`): **equal**.
+
+**7.17 Silk's pens, the prison post, Kalistes' Temple, the Web's drider (main chat 313; lab only, `GBR_GAME=pools`).** Lab
+`data/g313` (`prun313.sh`, `ours313.sh`, `cmp313.sh` as 312's; `reach.py <GEO> <map> x y [stop events]` floods a map from a
+square and prints the event bytes reached). Frames `pd/<tag>_<save>`, ours `o_<tag>`.
+- **Silk's room** (block 68, `H_p172s_silk`, 7,13 W, SILK in the party): the room's only way out is 9,12's patrol square
+  (37); the guard station at 2,13 (event 7, ECL1.68 0x896F with [025E] 1): SILK SPEAKS. 'THIS IS THE WRONG WAY! THE
+  SWANMAYS ARE HELD TO THE EAST.' DO YOU FOLLOW SILK?, YES back to 3,13 (`sk2`), NO: 'I MUST LEAVE YOU.' and SILK off the
+  list (`sk3`): **equal**. Ours' N at the walking menu in a lab run is the lab clock key (main.gd LAB_KEYS), not a difference.
+- **The prison post** (block 71 on map 68, `H_p172s_71_guards_door`, 14,13 E): only 14,12's post is reached without a
+  fight: THERE ARE A GROUP OF DROW GUARDS HERE., SILK WHISPERS, '...BEYOND THIS POST!' DO YOU ATTACK THEM?, NO (`gp`):
+  **equal** but the place line's width ("14,13 N 01:19" wraps; known-differences). The dice room (12,15) and the cells
+  are behind fights (Combat's).
+- **Kalistes' Temple** (block 69, `H_p173_69in`, 0,0 E; its rooms' text in block 72 by [027B]): the pet of Kalistes'
+  wanderer at 4,0 (ECL1.69 0x8EC6, the original's roll varies run to run; ours with a low `GBR_ROLLS`: the page equal,
+  `kt3`/`kt5` k05), the altar at 3,2 W (A DROW CANDIDATE ..., DO YOU TRY TO SAVE THE SLAVE?; both answers fight:
+  `kt5`), the cleansing room at 3,5 W (journal 42, the antidote vial; NO: YOU LEAVE. `kv2`; YES, WHO, YOU ARE SEEN! THE
+  ATTENDANTS ATTACK! `kv3`), the weapons room at 3,10 W ('DON'T WORRY. ...', DO YOU WANT THEM?, NO `ka`): **equal**
+  (ours `GBR_ROLLS=95,...`: no wanderer, as in those runs).
+- **The Web's drider** (block 83, `H_p175h_web_arrival`, 8,4 N; ours `g313/g_web`): 6,4's YOU HEAR HOOFBEATS. (SPRITE_START
+  41, no portrait), then ECL1.85's quote (RANDOM 4: `GBR_ROLLS=1` for the original's KNOW WELL THE VALUE OF NOTHING.) in
+  colour 14 and THE DRIDER GALLOPS OFF ..., then NEW_ECL 83 with the text up (`wb1`). **Fixed** (scripts, two lines each):
+  ours drew the kept quote green (the VM's clear_output at the new block dropped its colour; now `kept_colour_of` and the
+  runs stay with their text) and kept the drider standing (the arrival's DisplayMapView, Talonius' Pools eclvm.pas
+  NewEclDone, read only, takes the figure too: `_arrival_event` clears sprite_id). After: **0 cells** (`wb1b`).

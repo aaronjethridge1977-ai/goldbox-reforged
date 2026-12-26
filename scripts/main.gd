@@ -5748,6 +5748,10 @@ func _arrival_event(from_step: bool) -> bool:
 	# text shows over the street. Ours kept the barkeeper's picture up.
 	if not _vm.on_overland:
 		_event_image = null
+		# Main chat 313 (Pools, *seen*: pdlab from p175h_web_arrival, the Web's drider at 6,4, SPRITE_START 41 with no
+		# portrait, then ECL1.85's quote and NEW_ECL 83: frames wb1 k06-k07 show the view without the figure): the same
+		# DisplayMapView takes a figure standing in the view away too. Ours kept the drider.
+		_vm.sprite_id = -1
 	if from_step:
 		# The step goes on in the new area, starting again with its on-move script (lab,
 		# chat 13: a step that enters Podol Plaza shows its "HOW WILL YOU PROCEDE?" menu
@@ -6790,7 +6794,8 @@ func _draw_screen() -> void:
 	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas
 	# EclParlay, read only; Pool's the same, seen in DOSBox main chat 198, 4:21's dead elf): game.json parlay_col, both 1.
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
-	_screen.message_colour = _vm.text_colour if _vm.text_colour >= 0 else GameScreen.GREEN   # Pools' PRINT colour
+	var colour := _vm.text_colour if _vm.text_colour >= 0 else _vm.kept_colour_of(body)   # kept over a new block (main 313)
+	_screen.message_colour = colour if colour >= 0 else GameScreen.GREEN   # Pools' PRINT colour
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	if vertical_word != "" and not menu.is_empty():
 		_screen.forget_menu(24)     # the list's lines take the clicks; SELECT is the keys' (S, Enter)

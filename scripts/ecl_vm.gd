@@ -318,6 +318,7 @@ func copy_from(src: EclVM) -> void:
 	text_colour = src.text_colour
 	colour_runs = src.colour_runs.duplicate(true)
 	_runs_text = src._runs_text
+	_kept_colour = src._kept_colour.duplicate()
 	row24_left = src.row24_left
 	row24_words = src.row24_words.duplicate()
 	row24_lit = src.row24_lit
@@ -402,10 +403,14 @@ func _print_colour() -> int:
 
 
 func clear_output() -> void:
+	# Main chat 313 (Pools, *seen*: pdlab from p175h_web_arrival, the Web's drider at 6,4: ECL1.85's yellow quote, then
+	# NEW_ECL 83 with the text still up, frames wb1 k06-k07; Talonius' Pools eclvm.pas NewEclDone redraws the view, not
+	# the box, read only): text kept on screen over a new block keeps its colours. The runs stay with the text they were
+	# made for (colour_runs_of); the first colour is kept for a one-colour text (kept_colour_of). Ours drew it green.
+	_kept_colour = [text, text_colour] if text != "" and text_colour >= 0 else []
 	text = ""
 	white_from = -1
 	text_colour = -1
-	colour_runs = []
 	damage_page = false
 	picture = -1
 	menu = []
@@ -1473,6 +1478,14 @@ var _runs_text := ""
 ## The colour runs for a shown text (`s` the text or the part of it from its start); [] when one colour.
 func colour_runs_of(s: String) -> Array:
 	return colour_runs if s != "" and colour_runs.size() > 1 and _runs_text.begins_with(s) else []
+
+
+## The colour of a text clear_output took from the VM while it stays on screen (main chat 313); -1 none.
+var _kept_colour: Array = []
+
+
+func kept_colour_of(s: String) -> int:
+	return int(_kept_colour[1]) if s != "" and not _kept_colour.is_empty() and String(_kept_colour[0]).begins_with(s) else -1
 
 
 ## The colour at an offset of the text the runs were made for.
