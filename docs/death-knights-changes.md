@@ -848,6 +848,32 @@ and the place line (the logged wrap of a long line, known-differences; the clock
 the shovel comes first on this route), the whining at the woman's graves (the same), the mausoleums at 11,1 and 10,2
 (before the funeral only), the wandering undead (pinned off). **Next:** Cerberus at [4CA5] 1 (ECL3.80).
 
+**Cerberus under attack, [4CA5] 1 (Combat 234, lab combat234; the original on :90 from slot H with pokes overland 24,4,
+[4C7C] 255, [4CA5] 1; the town's wandering-monster RANDOM 0x83C5 pinned to 99; ours by the same keys, rnd=83C5:99):**
+ECL3.80's arrival (0x805A, outside the traced code: GOSUB 0x8230, the party to 7,15 N, CALL 0x2DCB) THE MAIN STREET ...
+SCREAMS AND FIGHTING FROM THE NORTH, UNDEAD CREATURES CHARGE FORWARD! (4 spectres, 4 wraiths: 1567 each; its YOU STILL
+HEAR FIGHTING line after the fight shows in neither), UNDEAD MARAUDERS FILL CERBERUS at 7,8, the giant zombies at the
+town hall (7,5 N stepping: the line, then the fight at once, 685 each; NOW THAT THE ZOMBIES ARE DEFEATED, YES), the
+townsfolk (journal 48), Zakarie's house at 1,0 W (SIGNS OF A STRUGGLE), the inn at 10,5 (THE WALLS ... BLOODSTAINED,
+the spectres, 2000 each), the signs and the bazaar on the way, the fortune teller's tent from 15,14 S (NO, then YES:
+the fortune teller and four of his men, 6394 each and their items; Zakarie's lines; GIVE_EXP's line cleared at once
+by the CLEAR_TEXT_EXIT after it), the town hall again (YOU BRING ZAKARIE ..., the armory's word), the armory from 13,0 E
+(THE MAGICAL BARRICADE HAS BEEN LOWERED, the treasure: 1000 steel and GAUNTLETS, RING, CHAIN MAIL, MACE), the tavern
+(A SHAMBLES), LEAVE CERBERUS at 15,8 E (NO, then YES: [4CA5] 2, the obelisk's pages). **Three differences, fixed:**
+(8) **the loot menu's keys** (f/cp2-cp3: Enter on the lit VIEW opened SIR LOIN's sheet, ours did nothing and went out
+of step; f/cr0-cr1, de1-de4: Right moved the light; f/dd0: End changed nothing): game.json loot plain_menu (Silver's
+keys) and the new plain_extended_keeps (Home / End and the other extended keys keep the member; Pools postcbt.pas
+LootMenu, menucore.pas MenuHorizontal, read only); (9) **a find's experience and the no-XP cell** (f/cz2: the armory's
+800 each, ours 514): the pile's money counts (1000 steel are 2000, as Champions'), and the rug's sale gave none
+because its script sets [4CF5] 1 first: Silver's no-XP cell (game.json no_xp_cell: nobody gains, no experience lines,
+cleared after; Talonius' Silver Blades postcbt.pas, read only; main.gd); Combat 233's money_xp false and
+xp_hidden_at_zero were that cell misread and are gone; (10) **back from the item list** (f/dc1: an item taken, Esc lit
+MONEY on TAKE: MONEY ITEMS EXIT, ours ITEMS): loot list_exit_keeps_light (Pools LootTakeMenu's one light). Equal
+besides (after the fixes): the treasure's item list re-ordered after a take (f/cs0), the fights' won pages, the walks
+(the 3D view's sky at 14:00 by each side's own clock; the clock one minute behind per Alt-X fight; the poke mark on
+the overland, Combat 233's). Not reached: the stocks (Dave), the shop (no rug), the fortune teller before the town hall
+(THE FORTUNE TELLER LOOKS SURPRISED), the wandering undead (pinned). **Next:** Cerberus at [4CA5] 2 (restored).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
