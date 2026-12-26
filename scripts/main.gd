@@ -1751,6 +1751,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key == KEY_F3:
 			_quick_load()
 		elif key == KEY_V:
+			if bool(GameData.game().get("menus", {}).get("walk_light_kept", false)):
+				# Death Knights (Combat 235, DOSBox Dargaard Keep, lab combat234 f/go5: MOONSHINE's VIEW left by E, VIEW lit
+				# again; ours lit ENCAMP, the place of her page's EXIT): the walking loop's own light across VIEW too
+				# (_on_walk_view_closed; Talonius' Pools explore.pas MapMainMenu's savedSel, read only).
+				_walk_light_at_camp = EclVM.menu_hl
 			EclVM.menu_first("walk_view")
 			for m in _party:
 				m.recalculate(_types)
@@ -4651,6 +4656,9 @@ func _on_walk_view_closed() -> void:
 	if not _walk_view_open:
 		return
 	_walk_view_open = false
+	if _walk_light_at_camp >= 0:
+		EclVM.menu_hl = _walk_light_at_camp
+		_walk_light_at_camp = -1
 	_event_image = null
 	_vm.sprite_id = -1
 	_rider_step()     # chat 120: back from VIEW the wilderness's view is drawn again
@@ -6424,6 +6432,13 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 		# ENCAMP, Down Down, ENCAMP VIEW showed SIR LOIN, f/W3; camp keeps its own member, BAND AIDA after camp's Down
 		# Down, EXIT, ENCAMP VIEW, f/Z61; Talonius' Pools explore.pas MapMainMenu, read only: the area map's menu does
 		# nothing with an extended key). Ours moved the member.
+		return true
+	if bool(GameData.game().get("menus", {}).get("walk_extended_keeps", false)) \
+			and (key in [KEY_HOME, KEY_END] or key in WALK_FIRST_MEMBER_KEYS):
+		# Death Knights (game.json menus walk_extended_keeps; Combat 235, DOSBox Dargaard Keep, lab combat234: Up Up Up on
+		# the walking menu at 4,11 stepped the lit member 0 -> 6 -> 5 -> 4, f/gh2-gh4; End twice, End and Home then kept
+		# MOONSHINE, f/go2, go3, go6, go7, VIEW hers f/go4; Talonius' Pools explore.pas MapMainMenu and viewchar.pas
+		# SelectPrevNextChar, read only: only Up and Down step the member). Pool's: these keys light the first member.
 		return true
 	var at := clampi(_vm.selected, 0, _party.size() - 1)
 	if event.is_action("ui_up"):
