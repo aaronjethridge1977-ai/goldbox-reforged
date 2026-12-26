@@ -5593,6 +5593,14 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 		# (whose scripts never write either): both 0 (lab data/c166/bank/o2step); a load keeps them (o17load).
 		for a in range(0x6E79, 0x6E83):
 			_vm.write_byte(a, 0)
+		# Main chat 309 (Pools, content/pools/ecl.json init_zeroes; Talonius' Pools eclmenu.pas EclInit and types.pas
+		# TAreaState, read only: bank 0's offsets 0x96-0xC7, ECL 0x97-0xC8). *Seen*: pdlab from p164f_thar_rested, the
+		# overland's search wrote the party's row (1) into [00C1]; Taydome's Keep's LEAVE (ECL1.22 0x82DF) went back to
+		# the overland, so [00C1] was 0 there; ours kept 1 and retreated into the keep.
+		var zr = EclScript.rule_value("init_zeroes")
+		if zr is Array and zr.size() == 2:
+			for a in range(String(zr[0]).hex_to_int(), String(zr[1]).hex_to_int() + 1):
+				_vm.write_byte(a, 0)
 	# The same routine zeroes the rest period and percent on every block load, a loaded game's too (v1.3 EclInit); ENCAMP
 	# doesn't: the area's on-rest sets them, and a path of it that writes neither keeps the last camp's (main chat 166).
 	_vm.write_byte(REST_PERIOD, 0)

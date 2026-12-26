@@ -3093,7 +3093,21 @@ func _exec(ins: Dictionary) -> void:
 			# own question added to the text window (START.EXE's length-prefixed string at game.json menu_box_prompt,
 			# "what do you do"), then a script menu as MENU_HORIZONTAL with its first word lit. DOSBox: ECL1.36 0x91CC,
 			# the outpost's bar: NOW WHAT DO YOU DO above TALK DRINK LEAVE, TALK lit (lab combat213 o_r3.png).
-			text += _exe_string(String(GameData.game().get("menu_box_prompt", ""))).to_upper()
+			var box_q := _exe_string(String(GameData.game().get("menu_box_prompt", ""))).to_upper()
+			# Main chat 309 (Pools, *seen*: pdlab, Taydome's Keep's giants, ECL1.22 0x80F8, lab c309/pd307 thar k07): the
+			# question is drawn in colour 10 after a speaker's yellow words (EclHMenu's DisplayMessageWindow, read only).
+			if box_q != "" and _print_colour() >= 0:
+				if text == "":
+					colour_runs = [[0, 10]]
+				else:
+					if _runs_text != text or colour_runs.is_empty():
+						colour_runs = [[0, text_colour]]
+					if int(colour_runs[-1][1]) != 10:
+						colour_runs.append([text.length(), 10])
+				if text == "":
+					text_colour = 10
+			text += box_q
+			_runs_text = text
 			text_changed = true
 			var items := []
 			for i in range(2, a.size()):

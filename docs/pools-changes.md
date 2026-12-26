@@ -1371,3 +1371,25 @@ aren't 0, as ours' step).
   colours (Combat's) and ours' mini-map. **The fight** (k06 on): the original's field shows the city wall and the
   Phlanerians; ours' combat art can't read Pools' DUNGCOM.DAX (an empty frame), the field grey, no figures (Combat's,
   board). After the fight (not reached): YOU MAKE IT THROUGH KUTO'S GATE., the warrior and the town hall (0x85D7-0x86AA).
+- **Taydome's Keep's giants, a SPRITE_ADVANCE with no fight** (Player's `p164f_thar_rested` on the overland at the
+  keep's door; keys `Enter Left Left Left y Enter Enter`, `c309/pd307/thar_keys.txt`): A STOCKADE MANNED BY GIANTS
+  AND OGRES. DO YOU ENTER? YES, ECL1.22's init: YOU ENTER AN ANCIENT FORTRESS., then 0x8082 SPRITE_START 23, 2,
+  DELAY, SPRITE_ADVANCE, DELAY, SPRITE_ADVANCE, GIANTS SURROUND YOU. ... LEAVE WAIT ATTACK GREET; LEAVE back to the
+  overland's question (0x82DF). Three fixes, each *seen* (frames `thar_p164f_thar_rested` k07, k09; the approach
+  by Enter sent and shots at once, `thar2`, `thar3` and `data/pdsnd/thar_p164f_thar_rested`: three runs, two
+  setups):
+  - **The menu's question:** MENU_HORIZONTAL_BOX (0x31) adds WHAT DO YOU DO? in colour 10 after the speaker's
+    yellow words (Talonius' Pools eclvm.pas EclHMenu, read only; GAME.OVR's string at 0x1212): game.json
+    `menu_box_prompt` "GAME.OVR:0x1212", and ecl_vm.gd gives it its colour run (games with print_colour).
+  - **LEAVE:** 0x82DF retreats into the keep when [00C1] is 1, else NEW_ECL 17. The overland's search writes the
+    party's row into [00C1] (1 here), but an area's script load zeroes bank 0's area state, ECL 0x97-0xC8, unless a
+    save is resuming (Talonius' Pools eclmenu.pas EclInit and types.pas TAreaState, read only): ecl.json rule
+    `init_zeroes` (engine 0xD096-0xD0C7, main.gd beside Pool's 0x4A00-0x4A1F). Ours had retreated, YOU RETREAT INTO
+    THE KEEP. at 7,14.
+  - **The DELAY:** the giant at 2, 1 and 0 about 0.1-0.2 s apart (0.13 s on the mean) in all three runs; ours waited
+    0.9 s each (Pool's speed x 225 ms). Pools' DELAY is Crt.Delay(600) (eclvm.pas EclDelay), calibrated against a
+    BIOS tick the music driver runs five times as fast (7.10): game.json `delay_ms` 120. Ours now about 0.2 s for
+    the approach (`g309/o_tharc`, a capture loop: `g309/capb.sh`).
+  - Equal after: k01-k09 but the overland's cycled river (the phase) and the can-level-up colours (Combat's).
+    **Logged:** the original's row 24 reads LOADING...PLEASE WAIT while the figure's picture loads (b00-b02); ours'
+    row stays blank.
