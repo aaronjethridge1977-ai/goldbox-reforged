@@ -66,6 +66,10 @@ var _exit_row := true
 ## the first grab (0.12 s), so main 258's frames showed none.
 var _free := false
 var _said_id := 0
+## Pools: the script's text kept under the menu in its PRINT colours (main.gd sets note_runs, as the shop's; main 312's
+## request: Elminster's 'ANYTHING ELSE?' yellow, pdlab data/g312/pd/lb2 k01, ours green).
+var note_runs: Array = []
+var _runs_text := ""
 ## ... and its menu a plain horizontal one (game.json temple "plain_menu"; MenuHorizontal): Enter takes the lit word,
 ## Left / Right move the light, Up / Down (scan codes H / P with the extended flag) step the member, Home / End nothing.
 var _plain_menu := false
@@ -157,6 +161,7 @@ func open(party: Array[PartyMember], who: int = 0, text: String = "") -> void:
 	# after VIEW's exit) keeps the script's text as the temple opens, as the shop's open_keeps_text; the next choice
 	# clears it (as APPRAISE's words). Pool's opens with the box empty.
 	_app_text = text if bool(tc.get("open_keeps_text", false)) else ""
+	_runs_text = _app_text if not note_runs.is_empty() else ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 	_rng.randomize()
 	if _scr == null:
@@ -186,6 +191,8 @@ func _refresh() -> void:
 				lines.append_array(PrintWrap.lines(l, 38))
 		Automap.mini_blocked = true     # no mini-map over the temple: Curse's place line is whole (main chat 185)
 		var flash := _flash != "" and _mode == "menu"     # APPRAISE's refusal on row 24 in place of the menu
+		if _runs_text != "" and _app_text == _runs_text and _mode != "ask_leave":
+			_scr.message_runs = ShopScreen.line_runs(note_runs, lines, _app_text)
 		_scr.draw_walk(OverlayLook.last_view, _party, _who, OverlayLook.shop_place, lines, [] if flash else _menu_items(),
 			false, false, EclVM.menu_lit(_menu_items().size()))
 		Automap.mini_blocked = false
@@ -265,6 +272,11 @@ func _menu_items() -> Array:
 		return ShopScreen.appraise_words(_app_counts) if ShopScreen.appraise_page() else ["GEMS", "JEWELRY", "EXIT"]
 	if _mode == "value":
 		return ["SELL", "KEEP"] if _keep_ok else ["SELL"]
+	# Pools' menu (game.json temple menu; Talonius' Pools temple.pas TempleMainMenu, gdconsts healBuildingMenu, read only;
+	# main 312, pdlab data/g312/pd/lb2 k01): HEAL VIEW REPAIR EXIT, no pile.
+	var own: Array = GameData.game().get("temple", {}).get("menu", [])
+	if not own.is_empty():
+		return own
 	return POOL_MENU if CoinPile.has_money(pile) else MENU
 
 
@@ -696,6 +708,117 @@ func _pools_work(m: PartyMember, name: String) -> void:
 		_refresh()
 	else:
 		_say_cure(m, words)
+
+
+## Pools' REPAIR (Talonius' Pools temple.pas RepairParty, read only; main 312's request, pdlab data/g312/pd/lb, k06: 578 ->
+## 626 HP over the party): no page and no question; every member in turn loses feeblemind, blindness and the four
+## diseases; poison (HP 0 -> 1, okay); the dead but elves raised (Resurrection: okay, poison gone); stone okay; each lost
+## level restored (RESTORATION, heal_page peak_levels_at); the abilities worked out again; HP to the maximum unless gone
+## (the dead elf too, as the code); unconscious okay.
+func _repair() -> void:
+	for m in _party:
+		_drop_affects(m, _fx([FEEBLEMIND, BLIND] + POOLS_DISEASES))
+		if _has_any(m, _fx([SpellCaster.POISONED])):
+			if m.hp == 0:
+				m.hp = 1
+			_drop_affects(m, _fx([SpellCaster.POISONED, SpellCaster.SLOWED_POISON, SpellCaster.POISON_TICK]))
+			_up(m)
+		if m.status == PartyMember.STATUS_DEAD and m.race_id != PartyMember.RACE_ELF and m.stats[4] > 0:
+			_drop_affects(m, _fx([SpellCaster.POISONED, SpellCaster.SLOWED_POISON, SpellCaster.POISON_TICK]))
+			_up(m)
+		if m.status == SpecialAffects.STONED:
+			_up(m)
+		for _i in 40:
+			var before := _lost_levels(m).size()
+			if before == 0:
+				break
+			var levels := []
+			for c in ClassTables.CLASS_COUNT:
+				levels.append(m.level_in(c))
+			_restore_level(m)
+			var same := true
+			for c in ClassTables.CLASS_COUNT:
+				same = same and m.level_in(c) == levels[c]
+			if same:
+				break
+		m.refresh_cache()
+		_con_hp(m)
+		if m.status != 8:      # GONE
+			m.hp = m.hp_max
+		if m.status == PartyMember.STATUS_UNCONSCIOUS:
+			_up(m)
+	_lines = []
+	_refresh()
+
+
+## REPAIR's Constitution again (game.json temple repair_con_hp; Combat 242, *seen*: pdlab data/g312/pd/lb2 k05, the
+## Player's limbo party after REPAIR: GARRET 123 to 141, KELVAN 106 to 117, TOMAS 71 to 80, ALWYN 84 to 93, each its rolled
+## HP plus the bonus; Talonius' Pools temple.pas RepairParty and fxengine.pas RecalcAbility, read only): the maximum HP
+## rebuilt from the rolled HP (rolled_at) and the Constitution bonus (the base score, con_base_at) for each class's levels
+## (levels_at; the earlier class's, old_levels_at, too; a human's new class only above its highest old level) up to
+## the level before the class's fixed-HP level (GAME.EXE's image, fixed_level_at; a ranger one level more), per level
+## warrior[Con] for fighter, paladin and ranger, else other[Con]; over the classes held; the HP moved by the change.
+func _con_hp(m: PartyMember) -> void:
+	var rc: Dictionary = GameData.game().get("temple", {}).get("repair_con_hp", {})
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rc.is_empty() or g.size() < 0x180:
+		return
+	var fixed := _fixed_levels(rc)
+	if fixed.size() < 7:
+		return
+	var at := func(k: String) -> int: return String(rc.get(k, "0")).hex_to_int()
+	var con: int = g[at.call("con_base_at")]
+	var lv_at: int = at.call("levels_at")
+	var old_at: int = at.call("old_levels_at")
+	var dual := 0
+	for c in 7:
+		dual = maxi(dual, g[old_at + c])
+	var human := g[at.call("race_at")] == int(rc.get("human", 5))
+	var accum := 0
+	var count := 0
+	for c in 7:
+		if g[old_at + c] > 0:
+			accum += _con_share(rc, fixed, c, g[old_at + c], con)
+		var lv: int = g[lv_at + c]
+		if lv > 0:
+			count += 1
+			lv = mini(lv, fixed[c])
+			if not human:
+				accum += _con_share(rc, fixed, c, lv, con)
+			elif lv > dual:
+				accum += _con_share(rc, fixed, c, lv - dual, con)
+		accum &= 0xFF
+	if count == 0:
+		return
+	var before := m.hp_max
+	m.hp_max = (int(g[at.call("rolled_at")]) + accum / count) & 0xFF
+	m.raw[0x32] = m.hp_max
+	if m.hp_max > before:
+		m.hp += m.hp_max - before
+	elif m.hp_max < before:
+		m.hp = m.hp - (before - m.hp_max) if m.hp > before - m.hp_max else 0
+
+
+func _con_share(rc: Dictionary, fixed: Array, c: int, b: int, con: int) -> int:
+	if fixed[c] <= b:
+		b = fixed[c] - 1
+	if c == 4:      # ranger
+		b += 1
+	var per: Array = rc.get("warrior" if c in [2, 3, 4] else "other", [])
+	return b * int(per[clampi(con, 0, per.size() - 1)]) if not per.is_empty() else 0
+
+
+static var _fixed_cache: Array = []
+
+
+func _fixed_levels(rc: Dictionary) -> Array:
+	if _fixed_cache.is_empty():
+		var path := CharacterSheet.game_path if CharacterSheet.game_path != "" else SpellTable._shared_path
+		var img := Exepack.unpack(GameData.read_bytes(path.path_join(String(rc.get("exe", "GAME.EXE")))))
+		var at := String(rc.get("fixed_level_at", "0")).hex_to_int()
+		if at > 0 and at + 7 <= img.size():
+			_fixed_cache = Array(img.slice(at, at + 7))
+	return _fixed_cache
 
 
 func _up(m: PartyMember) -> void:
@@ -1156,6 +1279,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				"POOL": _pool()
 				"SHARE": _share()
 				"APPRAISE": _appraise()
+				"REPAIR": _repair()
 				"EXIT": _leave()
 		"appraise":
 			match choice:

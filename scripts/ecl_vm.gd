@@ -1475,9 +1475,16 @@ var colour_runs: Array = []
 var _runs_text := ""
 
 
-## The colour runs for a shown text (`s` the text or the part of it from its start); [] when one colour.
+## The colour runs for a shown text (`s` the text or the part of it from its start); [] when all of it is green
+## (a wholly yellow text, the temple's 'ANYTHING ELSE?', keeps its one run; Combat 242).
 func colour_runs_of(s: String) -> Array:
-	return colour_runs if s != "" and colour_runs.size() > 1 and _runs_text.begins_with(s) else []
+	if s == "":
+		return []
+	if colour_runs.is_empty():     # a cleared window's one PRINT keeps its colour in text_colour only
+		return [[0, text_colour]] if text_colour >= 0 and text_colour != 10 and text.begins_with(s) else []
+	if not _runs_text.begins_with(s):
+		return []
+	return colour_runs if colour_runs.size() > 1 or int(colour_runs[0][1]) != 10 else []
 
 
 ## The colour of a text clear_output took from the VM while it stays on screen (main chat 313); -1 none.
