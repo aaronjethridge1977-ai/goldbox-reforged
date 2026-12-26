@@ -3151,6 +3151,12 @@ func _exec(ins: Dictionary) -> void:
 				area_map = [m, 0, 0]
 				write_byte(AREA_MAP_ID, m)
 				on_overland = false
+			if EclScript.rule("load_files_walls") and a.size() > 1:
+				# Pools (main chat 306; Talonius' Pools eclvm.pas EclLoadFiles, read only): the second operand is the wall
+				# set, 255 keeps the loaded one.
+				var pws := _value(a[1])
+				if pws != 255:
+					wall_set = pws
 			_arrival_load(3)
 		"LOAD_WALLS":
 			# Death Knights' 0x37 (Combat 212; GAME.OVR 0x164C-0x1717, 0x21's handler): with 0x4BE7 and 0x4BE8 set

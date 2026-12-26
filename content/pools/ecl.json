@@ -156,7 +156,7 @@
 		"0x0002": "0xC01E"
 	},
 	"divide_remainder": "0x0029",
-	"rules": {
+	"rules": {"load_files_walls": true, "_load_files_walls": "Main chat 306 (Talonius' Pools eclvm.pas EclLoadFiles, read only): LOAD FILES (0x21) <map> <wall set>: the second operand loads the wall set (WALLDEF1 and 8X8D1 by id, game.json wall_sets), 255 keeps the loaded one.", 
 		"picture_blocks_monster": true,
 		"give_exp_text_40": true,
 		"_picture_blocks_monster": "Combat 232's request (board 2026-12-25 10:56; Death Knights seen in DOSBox, docs/death-knights-changes.md): SPRITE_START draws nothing over a script PICTURE (Talonius' Pools eclvm.pas ShowPicture / DisplayMonster, read only); give_exp_text_40: GIVE_EXP's line cut to 40 characters (the same request).",
