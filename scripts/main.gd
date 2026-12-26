@@ -6190,9 +6190,13 @@ func _show() -> void:
 	# Chat 121 (GAME.OVR 0x2ED72): the view reads off-map squares at the map's other edge but in blocks 0 and 10.
 	# Death Knights: 0 and 80 (game.json view_unwrapped_blocks; Combat 233, DOSBox Cerberus ECL3.80: 11,2 E and 13,1 W
 	# show no far wall past the north edge, f/q17, f/r2; Talonius' Pools and Silver view3d.pas GetWallType, read only).
+	# Combat 237: the loaded script's block, not the map's (Talonius' Pool MapSquare and Pools GetWallType test the
+	# ECL script id, read only; DOSBox Death Knights' Dulcimer, ECL3.81 on Cerberus' map 80, 2,13 N: the far row's
+	# filler at view x 0-7 from the wrapped 15,11, combat236 f/b126 and combat237 f/j126). Map id only before a script.
 	_dungeon.wrap = true
+	var script_block: int = _vm_block if _vm_block >= 0 else int(e.id)
 	for b in GameData.game().get("view_unwrapped_blocks", [0, 10]):
-		if int(b) == int(e.id):
+		if int(b) == script_block:
 			_dungeon.wrap = false
 	_dungeon.set_backdrop(_vm.backdrop_ground, _vm.backdrop_line)
 	_dungeon.sky_pics = DungeonView.load_sky(_game_path)    # Curse's backdrop pictures (main chat 192)
