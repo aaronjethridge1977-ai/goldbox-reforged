@@ -72,6 +72,8 @@ var _typed := ""
 var _won_text := ""
 var _hides := PackedStringArray()   # the hirelings' lines (main chat 104), a page before the results
 var _share_xp := 0
+## The results page's experience lines (main.gd: off when the script's no-XP cell is set; game.json no_xp_cell).
+var _xp_lines := true
 var _note := Label.new() # the last thing that happened (the bot logs it)
 var _detect_line := ""   # DETECT's line while it shows (keys wait)
 var _rng := RandomNumberGenerator.new()
@@ -102,7 +104,8 @@ func _init() -> void:
 
 
 func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: int,
-		hides := PackedStringArray()) -> void:
+		hides := PackedStringArray(), xp_lines := true) -> void:
+	_xp_lines = xp_lines
 	_vault = false
 	_vault_saved = -1
 	_place = ""
@@ -445,10 +448,9 @@ func _draw_mode() -> void:
 			var row3 := found_text % "" if _won_text == FOUND_TEXT and _layout().has("found_text") else _won_text
 			if found_row <= 0 or _won_text != FOUND_TEXT or bool(_layout().get("won_row_always", false)):
 				_scr.text(1, 3, row3, GameScreen.GREEN)
-			# Death Knights (game.json loot xp_hidden_at_zero; Combat 233, DOSBox Cerberus' rug, two runs pixel-equal, f/v0
-			# and f/S0): a treasure find worth no experience has no experience lines, only the found line on rows 3 and 10.
-			# The commander's gift (80 each, combat212 o_tr.png) has them.
-			if not (_share_xp == 0 and _won_text == FOUND_TEXT and bool(_layout().get("xp_hidden_at_zero", false))):
+			# Death Knights (game.json no_xp_cell; Combat 233, DOSBox Cerberus' rug, two runs pixel-equal, f/v0 and f/S0: no
+			# experience lines, only the found line on rows 3 and 10; Combat 234 found the script's cell behind it).
+			if _xp_lines:
 				_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 				_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
 			if found_row > 0:
@@ -839,6 +841,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		"items": items = _list_menu()
 		"coins": items = coin_menu()
 		"ask_exit": items = ASK_MENU
+	var was_lit := _pick
 	var choice := ""
 	if _plain() and _mode in ["menu", "take"] and not _vault:
 		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
@@ -1028,6 +1031,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					# EXIT leaves ITEMS lit (TAKE when the list came straight from the menu).
 					_mode = "menu" if _items_only() else "take"
 					_pick = maxi((_menu() if _mode == "menu" else TAKE_MENU).find("TAKE" if _mode == "menu" else "ITEMS"), 0)
+					if _mode == "take" and bool(_layout().get("list_exit_keeps_light", false)):
+						# Death Knights (Combat 234, DOSBox lab combat234 f/dc0-dc1: an item taken, Esc from the list lit
+						# MONEY; Talonius' Pools postcbt.pas LootTakeMenu and menucore.pas, read only: one shared light, which
+						# Esc leaves where the list had it and EXIT puts on its own place; past the menu's end the first).
+						var at := was_lit if key == KEY_ESCAPE else items.find("EXIT")
+						_pick = at if at >= 0 and at < TAKE_MENU.size() else 0
 					if _mode == "menu":
 						_vault_light()
 					_refresh()
