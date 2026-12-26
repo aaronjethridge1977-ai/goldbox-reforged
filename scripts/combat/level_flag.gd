@@ -23,7 +23,8 @@ static func cfg() -> Dictionary:
 static func _img() -> PackedByteArray:
 	var path := CharacterSheet.game_path
 	if _image_path != path:
-		_image = Exepack.unpack(GameData.read_bytes(path.path_join("START.EXE"))) if path != "" else PackedByteArray()
+		var exe := String(cfg().get("exe", "START.EXE"))     # Pools: GAME.EXE
+		_image = Exepack.unpack(GameData.read_bytes(path.path_join(exe))) if path != "" else PackedByteArray()
 		_image_path = path
 	return _image
 
@@ -55,6 +56,8 @@ static func _row(m: PartyMember, c: int) -> int:
 
 
 static func can_level_up(m: PartyMember) -> bool:
+	if cfg().has("class_xp_at"):
+		return _pools_can_level_up(m)
 	for c in ClassTables.CLASS_COUNT:
 		var lv := m.level_in(c)
 		if lv <= 0:
@@ -72,3 +75,53 @@ static func refresh(m: PartyMember) -> void:
 	var at := String((GameData.game().get("name_level_up", {}) as Dictionary).get("at", "")).hex_to_int()
 	if at > 0 and at < m.raw.size():
 		m.raw[at] = 1 if can_level_up(m) else 0
+
+
+
+## Pools of Darkness (game.json level_up_table with class_xp_at; Combat 239, main 308's request; Talonius' Pools
+## charhlp.pas CanLevelUp and classcal.pas XpForLevel, read only): for each class 0-6 the member has at a level under
+## level_max, the experience for the next level is the class's row of the unpacked GAME.EXE (class_xp_at, a row of
+## class_xp_stride bytes from level 2, 4 bytes a level to class_xp_last), past it the last total plus (level - last)
+## times the class's increment (xp_increment_at, 4 bytes a class); the next level is barred at the race's cap
+## (race_caps_at, 7 bytes a race by the record's own race byte race_at) and by stat_caps ([race, class, stat index or -1
+## for the level alone, level, "eq" / "lt" / "ge", value]: Strength and Intelligence exceptions). Set when any class
+## reaches its total (a total of 0 or less, the druid's -1, never does).
+static func _pools_can_level_up(m: PartyMember) -> bool:
+	var c := cfg()
+	var img := _img()
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var race_at := String(c.get("race_at", "")).hex_to_int()
+	var race: int = g[race_at] if race_at > 0 and race_at < g.size() else -1
+	var xp_at := String(c.class_xp_at).hex_to_int()
+	var stride := int(c.get("class_xp_stride", 0))
+	var last := int(c.get("class_xp_last", 11))
+	var inc_at := String(c.get("xp_increment_at", "")).hex_to_int()
+	var caps_at := String(c.get("race_caps_at", "")).hex_to_int()
+	for cls in int(c.get("classes", 7)):
+		var lv := m.level_in(cls)
+		if lv <= 0 or lv >= int(c.get("level_max", 40)):
+			continue
+		var next := lv + 1
+		var need := -1
+		var at := xp_at + cls * stride + (mini(next, last) - 2) * 4
+		if at >= 0 and at + 4 <= img.size():
+			need = img.decode_s32(at)
+			if next > last and inc_at > 0 and inc_at + cls * 4 + 4 <= img.size():
+				need += (next - last) * img.decode_s32(inc_at + cls * 4)
+		var capped := false
+		if race >= 0 and caps_at > 0 and caps_at + race * 7 + cls < img.size():
+			capped = img[caps_at + race * 7 + cls] <= lv
+		for e in c.get("stat_caps", []):
+			if int(e[0]) != race or int(e[1]) != cls or int(e[3]) != lv and String(e[4]) != "ge":
+				continue
+			var v := lv if int(e[2]) < 0 else (m.stats[int(e[2])] if int(e[2]) < m.stats.size() else 0)
+			match String(e[4]):
+				"eq":
+					capped = capped or v == int(e[5])
+				"lt":
+					capped = capped or v < int(e[5])
+				"ge":
+					capped = capped or lv >= int(e[3])
+		if need > 0 and not capped and m.experience >= need:
+			return true
+	return false
