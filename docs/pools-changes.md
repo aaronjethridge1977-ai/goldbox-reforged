@@ -1222,8 +1222,14 @@ until Pools' fights run.
   record's cache (`list_ac_from_cache`: ours' own figures can't read ITEM0). **Equal:** the 3D view (walls, ceiling,
   floor), the frame, the party list, the menu, pixel for pixel at boot and after Enter, Esc, Right. **Still
   different:** ours' mini-map beside the view (QoL) and the place line (known-differences.md, Pools).
-- **Open:** the area map's screen after a load (`p168u_overland_71`: the 3D flag 0, ours still blank: Pools draws
-  BIGPIC1's picture by tile set, 240 241 242 242 245, whenever bank 0's 0x22 is 0: Talonius' Pools mapview.pas
-  DisplayMapView and saveload.pas, read only), the party's mark on it, the animated PIC / SPRIT blocks and the palette
-  cycling.
+- **The area map draws (main chat 306)** (*seen*: pdlab from `p168u_overland_71` at boot,
+  `data/c306/pd306/shot_p168u_overland_71/boot.png`; ours `data/r306/c5.png`): **0 of 64,000 pixels differ.** With
+  bank 0's 0x22 (ours' VIEW_3D) 0 the top is BIGPIC1's area picture by the tile set (game.json `overland` `pictures`
+  240 241 242 242 245 by `picture_cell` 0xD039; curse_overland.gd `picture_id`; Talonius' Pools mapview.pas
+  DisplayMapView, read only), drawn even with no wall set loaded (main.gd `_show`); the party's mark CURSOR.DAX 1 at
+  cell (1 + [0x25], 1 + [0x26]), its light magenta clear (game.json `big_pictures.marker` `pictures`, `clear_13`).
+  Fixed on the way: a VGA picture's slots 0-15 are the standard 16 colours (ega_picture.gd `decode_vga`: BORDERS'
+  white and yellow are slots 15 and 14; ours drew them black).
+- **Open:** the animated PIC / SPRIT blocks, the area picture's palette cycling (a walk's later frames), the place
+  line (known-differences.md, Pools).
 

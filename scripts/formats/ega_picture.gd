@@ -143,7 +143,9 @@ static func decode_vga(block: PackedByteArray) -> EgaPicture:
 	var l := vga_layout(block)
 	if l.is_empty():
 		return null
-	var rgb := PackedByteArray()
+	# Slots 0-15 the standard 16 colours under the block's own (main chat 306, *seen*: pdlab's area map frame, BORDERS'
+	# white and yellow are slots 15 and 14, which no BORDERS palette holds; ours drew them black).
+	var rgb := PackedByteArray(PALETTE_RGB)
 	rgb.resize(768)
 	for i in int(l.count):
 		for c in 3:
