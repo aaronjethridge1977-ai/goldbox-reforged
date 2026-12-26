@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 638 (2026-12-26, run player_639): Heirs, Dazmilar paid, five members trained, at the Fire Pass door
+
+- No install needed (no Coach tools since 21:27); `start.sh D`. GEO011 9,4 -> 9,0 (YES: the drow gear dissolves in the
+  sunlight) -> overland 13,4, Down x3 -> town 13,7 (YES) -> `uaw go 9 6 --through`.
+- **Dazmilar (GEO006 9,6, e29):** 5,000 XP each; LONG SWORD +3 to BARBARUS (THAC0 6, 1D8+14; he was full at 16 items:
+  DROP the DAGGER +1; his plain-named "10 ARROWS" are ARROW +3, keep), ELFIN CHAIN +3 and CLOAK OF DISPLACEMENT on
+  NIVLOC (AC 0 -> -4; PERIAPT OF HEALTH readied too); the cursed crossbow left. **KRONDASZ could not be stripped: an NPC
+  has no TRADE** (RDY USE DROP HALVE JOIN), so his +2 sword, banded, helm and sling left with him.
+- Selecting a member on the 3D screen: **End / Home** (Down turns the party); in treasure, training and items lists
+  Up / Down. TRADE target: Up / Down, then S.
+- **Trained** at GEO008 6,24 (town 14,4 YES -> keep 9,27): BARBARUS fighter 8, LADY ILLIS paladin 8, MALTIER ranger 8
+  (a druid slot: ENTANGLE), NIVLOC thief 10, STRANILLA magic-user 9 (learnt **CONE OF COLD**). Inn rests at GEO006 11,9.
+- Gate: the three reward items and the WAND waived (no Skull Crag shop identifies). **`uas waive` with the gate's
+  printed line ("UNIDENTIFIED: X: Y") fell through to a substring match on an older slot and waived the wrong line**
+  (removed by hand); with `UA_SAVE=...SAVGAMD.CSV` and the text after the heading it works (Coach request).
+- **The next step (`notes/p639_fire_pass_plan.md`):** the three keys open GEO011 9,8 into GEO013 FIRE PASS (no rest in
+  any zone). Its way to 23,23 crosses a floor trap (13,15), **14,23 8 salamanders (surprise)** and **23,16 8 efreeti +
+  fire elemental**; 23,23 is one way into GEO010 KEEP -- ENDGAME. uapr: slam dunks, but it crashes on e20 (Coach).
+- **Slot E `p639_door_fire_pass_9_8` (GEO011 9,7, the key door south, full HP and spells, gate clear): the next
+  start.** Slot D `p639_trained_rested_inn_11_9`. Stopped at the CONTEXT line before the door. DOSBox :95 pid 1072953.
+- No difference from the original; no code change.
+
 ## Player 637 (2026-12-25, run player_638): Heirs, 13,2 won: the sword of the Roadwarden and Xelez-dar
 
 - No install needed (Coach tools unchanged); `start.sh D`; walked 9,4 -> 22,4 -> 15,3 -> 15,2 -> door 14,2 (each leg

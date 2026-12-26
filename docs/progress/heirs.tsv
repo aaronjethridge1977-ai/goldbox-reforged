@@ -61,3 +61,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T23:36:11-05:00	player_638	heirs	start	GEO011 13,2	slot D 9,4 -> door 14,2 via 22,4, 15,3	25
 2026-12-25T23:36:11-05:00	player_638	heirs	won	GEO011 13,2 six drow	3 priests + 3 priestesses, 7,707 XP each; WAND (OF LIGHTNING) to NIVLOC	25
 2026-12-25T23:36:11-05:00	player_638	heirs	won	GEO011 13,2 Xelez-dar	sword of the Roadwarden (+5,000 XP), then XELEZ-DAR + priestess + priest + champion, 5,292 XP each; KEY OF RAGE; by hand after BARBARUS confused	25
+2026-12-25T23:51:26-05:00	player_639	heirs	reward	GEO006	9,6 Dazmilar e29: 5,000 XP each, LONG SWORD +3 (BARBARUS), ELFIN CHAIN +3 + CLOAK OF DISPLACEMENT (NIVLOC, AC -4), crossbow cursed left; KRONDASZ left (NPC: no TRADE, his +2 gear lost)	25
+2026-12-26T00:04:37-05:00	player_639	heirs	trained	GEO008	6,24: BARBARUS fighter 8, LADY ILLIS paladin 8, MALTIER ranger 8 (ENTANGLE), NIVLOC thief 10, STRANILLA magic-user 9 (CONE OF COLD); inn rest GEO006 11,9; slot D p639_trained_rested_inn_11_9	25
