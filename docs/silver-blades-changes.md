@@ -2069,3 +2069,22 @@ content/silverblades/game.json with a comment key:
   wraps round the 16 x 16 map (Death Knights' the same code, seen by Combat 233).
 - **`share_clamps`**: a member already over the coin ceiling takes nothing from SHARE, never a wrapped amount (before:
   Pool's wrap, bug #9; Death Knights' the same rule, seen by Combat 233).
+
+## 57. The Dungeon's level 2: the trap illusion and the screaming illusion (main chat 311, 2026-12-26)
+
+From the Player's partly index (`docs/progress/silver-partly-index.md`, row 13), no pokes; olab by `c311/st310/sorun.sh`,
+ours by `g311/sbours311.sh`, compared by `st282/cmpdir.sh`; paths by `c310/st310/bfs.py` on GEO2 66.
+- **The trap illusion** (event 6, 4,0; ECL2.66 0x8564, [4C9A] bit 16): from `H_p141ad_d2_cache` (12,6 W: the patrol's
+  and the cells' flags already set) by `g311/trap_keys.txt` through 11,4 and 6,3 (spent). The madman's PIC and words,
+  GARRET RECOGNIZES THAT THE ILLUSION IS HIDING A TRAP!., DISARM TRAP / LEAVE, WHO WILL DISARM THE TRAP?, THE IMAGE LETS
+  OUT A SCREECH OF TRIUMPH! THE WALLS FALL ON TOP OF YOU!, the hit lines, EVIL LAUGHTER: **equal** (frames
+  `c311/st310/trap`, `g311/s_trap`, 38), but for the damage dice and ours' SEARCH on the row above the place line (the
+  mini-map, QoL). The original's k32 shot was taken while it was busy (the madman's page came up after it; the next
+  key's frames agree).
+- **The screaming illusion** (event 13, 15,3; 0x8E7C, [4C9B] bit 64): from `H_p141ah_d2_mages` (13,1 W) by
+  `g311/scream_keys.txt`: the madman's words, THE SHRILL SCREAMING GETS LOUDER ..., the hit lines over two pages,
+  GARRET MANAGES TO GET FREE OF THE WALL OF SOUND!, ATTACK IMAGE / RUN AWAY: **equal** but for the dice (the first page
+  breaks a row early in the original because DURGIN's line, 10 points, is 38 characters and moves the cursor on, as
+  ours does for a full line; frames `scream`, `s_scream`).
+Left in row 13: the hydras' large treasure (a fight first), the gold key (after its fight), the blind mage's cells.
+
