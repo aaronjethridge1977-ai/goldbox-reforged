@@ -874,6 +874,27 @@ besides (after the fixes): the treasure's item list re-ordered after a take (f/c
 the overland, Combat 233's). Not reached: the stocks (Dave), the shop (no rug), the fortune teller before the town hall
 (THE FORTUNE TELLER LOOKS SURPRISED), the wandering undead (pinned). **Next:** Cerberus at [4CA5] 2 (restored).
 
+**Cerberus restored, [4CA5] 2 (Combat 234, lab combat234; slot H with pokes overland 24,4, [4C7C] 255, [4CA5] 2,
+[4CA7] 3, [4CA9] 1, [4CAA] 2, the cells the original held after the run above; ours by the same keys):** the arrival
+(CERBERUS IS BEING RESTORED ...), YOU'RE GIVEN A HERO'S WELCOME at 7,8, THE TOWN HALL LOOKS DARK. ENTER? at 7,5 N (NO,
+then YES: TOWNSPEOPLE CHEER AS YOU ENTER.), ZAKARIE IS ASLEEP at 1,0 W, the inn's new keeper, the signs, the tavern's
+cheers, the bazaar and the garden being restored, the rutabaga, the tent (YOU FACE AN ORNATE FORTUNE TELLER'S TENT,
+YES: nothing inside), LEAVE CERBERUS and the obelisk. **No difference:** 146 frames equal outside ours' mini-map (eb0:
+the poke mark). **Next:** the next place on the map of the lands in the game's order (Zakarie's word: Dargaard Keep;
+from the graveyard's tunnel with Ariela's key, [4C4A], or the map's 22,3).
+
+**Dargaard Keep's gate (Combat 234, lab combat234 f/fb0-fi0; the original on :90 from slot H, the map's 22,3 by pokes
+[4BC3] 23, [4BC4] 3; ours by the same keys, oursQ2):** YOU ARE AT THE ENTRANCE TO DARGAARD KEEP. DO YOU ENTER? YES:
+without the password ([4C4A] 0) LEAVE NOTHING; NOTHING brings ARROWS RAIN DOWN ON YOU FROM ABOVE! (ECL3.96 DAMAGE 210,
+5, 3, 3, 2: one 5d3+3 roll for the party, the save bonus 2, **0x10: a member who saves takes half, rounded down**),
+SIR LOIN and AXEL 17, the other five 8 (f/fd2, fe0, a second look fe1); the question again, LEAVE back to the map.
+With [4C4A] 1: SPEAK, the word typed on row 24 after one blank (DENISSA), the drawbridge, the party in the keep at 8,15
+N 13:26 (fi0). **Difference (11), fixed:** ours read 0xD2's low five bits as Pool's save bonus (18), so everyone saved
+and nobody was hurt (oursQ fd2). Pools' EclDamage (Talonius' eclvm.pas, read only) takes bits 0-3 and halves on a save
+with 0x10, Curse's 0x10 hurts in full: ecl.json damage_half_on_save (ecl_vm.gd _damage, every 0x80 form). After the
+fix ours' 23 frames equal the original's but the HP digits (the dice: 12 full, 6 halved) and the mini-map. **Next:**
+inside Dargaard Keep from 8,15 N.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
