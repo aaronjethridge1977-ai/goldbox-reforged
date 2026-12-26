@@ -1331,3 +1331,12 @@ aren't 0, as ours' step).
   Pools menucore.pas MenuHorizontal: delay x 10 hundredths since the last turn, read only): 1.66 s a cycle
   (`data/g308/o_ptc`). Every game's animated pictures share the code (Pool's and Curse's frames stood up to 1.7 times
   long at 60 fps).
+- **Equal, frame by frame: Phlan's shops, inns and tavern** (block 17, from `p163b_phlan_camp` by w17's keys then
+  legs: `data/c307/pd307/shop_keys.txt`, `inn_keys.txt`, `buy_keys.txt`): the armory's shop (event 37, 0x9126: PIC
+  145, 'WILL YOU BUY?', NO back to 10,12), Ohlo's Mystic Devices (event 36, 0x908F: PIC 144, A YOUNG, YET
+  DISTINGUISHED WOMAN GREETS YOU.), the Lakeside and Spendthrift inns' insides (events 51 E and 50 W, 0x9141: PIC
+  146, 'WELCOME. THE COMMON ROOM IS FREE.'), the Troll Toss Tavern's sign (event 33; the tavern has no inside in the
+  script), the signs between: `shop` 157 frames and `inn17` 195, equal but k29 (the PIC phase), k83-84 (the
+  fountain's random line, ECL1.16's) and one blank DOSBox capture each (k87, k168; walk.txt shows the screen).
+  After YES: the thank-you page's text equal; **logged**: the shop's screen (the original's menu keeps the picture,
+  the greeting and the place line, and the picture stays after EXIT; ours has no Pools shop table yet: Combat's).
