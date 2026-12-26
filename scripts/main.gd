@@ -5835,7 +5835,7 @@ func _event_picture(head: int, id: int) -> Image:
 	if p == null:
 		return img
 	_start_picture_animation(id)
-	return _anim_frames[0] if _anim_frames.size() > 1 else p
+	return _anim_frames[0] if _anim_frames.size() > 1 or not _pic_preset.is_empty() else p
 
 
 # --- Animated event pictures ----------------------------------------------------------------
@@ -5924,6 +5924,8 @@ func _start_picture_animation(id: int) -> void:
 	_anim_delays = []
 	_anim_i = 0
 	_anim_loop = 0
+	_pic_parts = {}
+	_pic_preset = []
 	if Engine.time_scale > 1.0:
 		return        # the lab's fast runs: no animation
 	var order := [_vm_file]
@@ -5940,11 +5942,30 @@ func _start_picture_animation(id: int) -> void:
 			# only): the VGA block's frames whole; after the last the menu goes back to the block's loop frame, and a
 			# frame whose delay is 99 stands (_next_picture_frame). The delays' unit is Pool's (tenths of a second).
 			var v := EgaPicture.decode_vga_anim(dax.blocks[id])
-			if v == null or v.frames.size() < 2 or not CampScreen.pictures_animate():
+			if v == null:
 				return
-			_anim_frames = v.frames
+			# Main chat 307 (*seen*: pdlab from p163b_phlan_camp at the temple of Sune, 2,1 N, PIC 149 at YES NO:
+			# its two ranges turned every 0.11 and 0.22 s, data/c307/pd307/temple_p163b_phlan_camp, cyc/anpic.py):
+			# a PIC with a palette preset (EgaPicture.cycle_preset) turns it in the menus as the overland's picture.
+			var preset := EgaPicture.cycle_preset(_game_path, id) if GameData.game().has("palette_cycling") else []
+			var moves := v.frames.size() >= 2 and CampScreen.pictures_animate()
+			if not moves and preset.is_empty():
+				return
+			if moves:
+				_anim_frames = v.frames
+			else:
+				_anim_frames.append(v.frames[0])
 			_anim_delays = v.delays
 			_anim_loop = clampi(v.loop_first, 0, v.frames.size() - 1)
+			if not preset.is_empty():
+				_pic_parts = EgaPicture.vga_anim_parts(dax.blocks[id])
+				_pic_preset = preset
+				_pic_steps = []
+				_pic_last = []
+				for r in preset:
+					_pic_steps.append(0)
+					_pic_last.append(Time.get_ticks_msec())
+				_pic_menu_key = ""
 			break
 		if dax != null and dax.blocks.has(id):
 			var pic := EgaPicture.decode_animated(dax.blocks[id])
@@ -5955,7 +5976,7 @@ func _start_picture_animation(id: int) -> void:
 			_anim_frames = EgaPicture.xor_frames(dax.blocks[id])
 			_anim_delays = pic.delays
 			break
-	if _anim_frames.size() < 2:
+	if _anim_frames.size() < 2 and _pic_preset.is_empty():
 		return
 	if _anim_timer == null:
 		_anim_timer = Timer.new()
@@ -5974,10 +5995,19 @@ func _frame_seconds(i: int) -> float:
 
 
 func _next_picture_frame() -> void:
-	if _anim_frames.size() < 2 or not _event_image in _anim_frames:
+	if (_anim_frames.size() < 2 and _pic_preset.is_empty()) or not _event_image in _anim_frames:
 		_anim_frames = []
+		_pic_preset = []
 		return
 	_anim_timer.start(ANIM_POLL)
+	if not _pic_preset.is_empty() and _pic_cycle_tick():
+		# Pools: the palette turned; the frame on show drawn again with it (kept in _anim_frames, so it stays "ours").
+		var img := EgaPicture.anim_frame(_pic_parts, _anim_i, _pic_preset, _pic_steps)
+		_anim_frames[_anim_i] = img
+		_event_image = img
+		_show()
+	if _anim_frames.size() < 2:
+		return
 	if not _picture_menu_animates():
 		_anim_elapsed = 0.0
 		return
@@ -5990,8 +6020,43 @@ func _next_picture_frame() -> void:
 	_anim_i += 1
 	if _anim_i >= _anim_frames.size():
 		_anim_i = _anim_loop
+	if not _pic_preset.is_empty():
+		_anim_frames[_anim_i] = EgaPicture.anim_frame(_pic_parts, _anim_i, _pic_preset, _pic_steps)
 	_event_image = _anim_frames[_anim_i]
 	_show()
+
+
+## Pools' PIC palette cycling (main chat 307): the block's parts, its preset, each range's turns and last turn, and the
+## menu they count in (a new menu restarts the counts, as MenuHorizontal's animTicks).
+var _pic_parts: Dictionary = {}
+var _pic_preset: Array = []
+var _pic_steps: Array = []
+var _pic_last: Array = []
+var _pic_menu_key := ""
+
+
+## Moves the PIC's turns on while a menu waits (any horizontal menu, the walking menu too); true when a range turned.
+func _pic_cycle_tick() -> bool:
+	var now := Time.get_ticks_msec()
+	var waiting := (_vm.state == EclVM.State.MENU and not _vm.menu_vertical) \
+			or (_vm.state in [EclVM.State.IDLE, EclVM.State.DONE] and not _busy)
+	var key := "%d|%d|%s" % [_vm.state, _vm.pc, str(_vm.menu)] if waiting else ""
+	if key != _pic_menu_key:
+		_pic_menu_key = key
+		for k in _pic_last.size():
+			_pic_last[k] = now
+		return false
+	if not waiting:
+		return false
+	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
+	var turned := false
+	for k in _pic_preset.size():
+		var period := roundi((int(_pic_preset[k][2]) * mult * 100 / 549 + 1) * 54.925)
+		if now - int(_pic_last[k]) >= period:
+			_pic_steps[k] = int(_pic_steps[k]) + 1
+			_pic_last[k] = int(_pic_last[k]) + period if now - int(_pic_last[k]) < 2 * period else now
+			turned = true
+	return turned
 
 
 ## The script waits at a menu that turns a picture's frames: MENU_HORIZONTAL (PRESS <RETURN> too) or ENCOUNTER_MENU.

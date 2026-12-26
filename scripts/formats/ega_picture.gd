@@ -267,6 +267,40 @@ static func decode_vga_anim(block: PackedByteArray) -> EgaPicture:
 	return pic
 
 
+## Frame `i` of an animated VGA block's parts (_vga_anim_parts) as an image, the preset's ranges turned `steps[k]` times
+## (vga_cycled's turn; main chat 307: Pools' PICs with a palette preset, PIC 149 the temple of Sune's).
+static func anim_frame(parts: Dictionary, i: int, preset: Array, steps: Array) -> Image:
+	var rgb := PackedByteArray(PALETTE_RGB)
+	rgb.resize(768)
+	var first: int = parts.first
+	var pal: PackedByteArray = parts.rgb
+	for k in pal.size():
+		rgb[(first * 3 + k) % 768] = pal[k]
+	var turned := rgb.duplicate()
+	for k in mini(preset.size(), steps.size()):
+		var f: int = preset[k][0]
+		var count: int = preset[k][1]
+		var s := posmod(int(steps[k]), count)
+		for j in count:
+			for c in 3:
+				turned[((f + (j + s) % count) & 255) * 3 + c] = rgb[((f + j) & 255) * 3 + c]
+	var w: int = parts.w
+	var h: int = parts.h
+	var px: PackedByteArray = parts.frames[clampi(i, 0, parts.frames.size() - 1)]
+	var data := PackedByteArray()
+	data.resize(w * h * 3)
+	for n in w * h:
+		var c := px[n] * 3
+		data[n * 3] = turned[c]
+		data[n * 3 + 1] = turned[c + 1]
+		data[n * 3 + 2] = turned[c + 2]
+	return Image.create_from_data(w, h, false, Image.FORMAT_RGB8, data)
+
+
+static func vga_anim_parts(block: PackedByteArray) -> Dictionary:
+	return _vga_anim_parts(block)
+
+
 ## A VGA SPRIT block's frames for the 3D view (main chat 307; Talonius' Pools portrait.pas LoadAnimation and Show3DSprite,
 ## read only): each frame as DungeonView.draw_sprite takes it, palette indices with 0 clear and 13 black (the original
 ## swaps the two keys of a sprite's frames), at the block's x and y in cells; "pal_first" and "pal" the slots the block
