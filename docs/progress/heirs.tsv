@@ -32,3 +32,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T18:13:38-05:00	player_632	heirs	wander	GEO012 DRAGON CAVE	8,19: 5 hill giants + 3 shamans, uaf auto, won; BARBARUS held and dropped (bandaged, not dead)	21
 2026-12-25T18:25:59-05:00	player_632	heirs	won	GEO012 DRAGON CAVE	10,12 obese giant: 11 hill giants + shaman, uaf auto --kind set, first try, 4,669 XP each; BARBARUS dropped, bandaged	21
 2026-12-25T18:29:57-05:00	player_632	heirs	item	GEO012 DRAGON CAVE	11,12 the lance taken (e47), 35,234 plat shared (25,526 left: weight), 54 gems, 23 jewelry, 5,000 XP each	21
+2026-12-25T18:48:39-05:00	player_633	heirs	won	GEO012 DRAGON CAVE	5,17 displacer beasts + giant (set, first try, auto); ring of fire resistance on BARBARUS	21
+2026-12-25T19:15:17-05:00	player_633	heirs	wander	GEO012 DRAGON CAVE	1,10 patrol: 5 hill giants + shaman, won by auto; MALTIER held, Dispel Magic by hand	22
+2026-12-25T19:19:04-05:00	player_633	heirs	reload	GEO012 DRAGON CAVE	basilisk wanderers (2) on the way 1,10 -> 3,23 stoned CLARANA and STRANILLA: start.sh C	22
+2026-12-25T19:29:51-05:00	player_633	heirs	done	GEO012 DRAGON CAVE	left by 23,9; the ring of fire resistance taken	22
+2026-12-25T19:29:52-05:00	player_633	heirs	start	GEO008 SKULL CRAG KEEP	Yemandra (3,27): the lance given; PLATE MAIL +3, HELM +3 (LADY ILLIS), TWO-HANDED SWORD +3 (MALTIER); TORNILEE left	22

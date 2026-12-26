@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 632 (2026-12-25, run player_633): Heirs, GEO012 done (the ring of fire resistance); the lance back to Yemandra
+
+- Coach 50-52's tools installed at 18:33 (:95 closed by pid, `install.sh`, `start.sh D`).
+- **13,12 is a gate needing three keys** (blocked: "THREE ODD KEYHOLES"): `uaw route` from 11,12 east to 5,16 goes that
+  way and stops; walk by 3,23 instead (`uaw go 3 23 --through`, then `go 5 16`). **5,17's door is 5,16** (from the N).
+- **5,17 ring fight** (e34: 8 displacer beasts + hill giant, distance 0, uapr 5.2): Bless, Prayer, Mirror Image at
+  5,16, `uaf auto --kind set`: **won first try** (5.7 min, nobody down, 1,436 XP each). The RING (OF FIRE RESISTANCE):
+  every member OVERLOADED (the coins): BARBARUS dropped his spare SHIELD +1, took it, readied it beside RING OF PROT +3.
+- **1,10 patrol again** (5 giants + shaman, a wanderer on the way out): MALTIER held; `uaf turn` was refused mid-fight
+  by the party gate (spells cast = SPELLS lines): `UA_SAVE=<a full slot's CSV> UA_GATE_QUIET=1` passes it; CLARANA's
+  Dispel Magic freed him; auto then chased the fleeing shaman (11 HP) for 10 min aiming at range 19 (killed it, run
+  again): won. **Basilisks (2) on the way back to 3,23 stoned CLARANA and STRANILLA**: reloaded C (`start.sh C`), two
+  Cure Light Wounds, out by 23,9 at once (YES).
+- Overland: Right, Down = the town (YES). Inn 11,9: `uac fix`, `uac rest`. Keep 14,4 E, 15,4 N, YES. 6,23 asks to
+  train (NO for now). **Yemandra 3,27**: POOL first (frees weight), LADY ILLIS took PLATE MAIL +3 and HELM +3 (old
+  +1s unreadied and dropped: AC -4 -> -8), MALTIER the TWO-HANDED SWORD +3 (not readied), SHARE (707 plat left for
+  weight); 5,000 XP; TORNILEE left. A readied item can't be dropped: RDY it off first.
+- Not done (context line): training (6,23 / 6,24: all six have a level waiting), Dazmilar (GEO006 9,6).
+- Slots: F door 5,16; E ring won; C patrol won 1,10; **D `p633_yemandra_done_3_27` (GEO008 3,27): the next start.**
+  DOSBox :95 pid 270462.
+- No difference from the original; no code change.
+
 ## Player 631 (2026-12-25, run player_632): Heirs, GEO012: the lance taken (three set fights won first try)
 
 - **8,17 cooks** (e41: 12 hill giants + shaman, uapr 2.2; on the only way to 10,12): door 8,18 (Minor Globe, Bless,
