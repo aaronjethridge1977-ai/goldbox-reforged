@@ -1017,6 +1017,36 @@ item on the pile (Talonius' Silver and Pools postcbt.pas DetermineLootExp, read 
 as ours' Curse and Silver Blades already do: game.json `monster_items_all` true (spoils.gd). Dulcimer's and Voice
 Wood's piles (monster 68: every item priced) were equal before. After the fix (oursE2, the same keys) all 230 frames d1-d240 equal (d0 as above).
 
+**The keep's third floor and the game's end (Combat 237, lab combat237; the original on :90, ours by the same keys
+from the original's own save):** the original saved at the second floor's stairs up (ECL3.97 8,14 E; slot G, the old
+SAVE folder in combat237/savebak; ours combat237/dkgameG), the wanderers 0x82D6 pinned; ECL3.98 has no RANDOM. Walked
+(g0-g176): out and back onto 8,14 (CLIMB THE STAIRS? YES, NEW_ECL 98: YOU REACH THE TOP FLOOR ...; the stairs down's
+prompt at once, NO); the voice at 5,13 (TWO OF THESE DOORS LEAD TO DEATH); the south door to 3,14 (A FLASH OF LIGHT
+... SOLID ROCK, [4C07]); the voice again at 1,12; the door north at 2,10 (the flash); 'SOOO,' at 2,6; **Lenore** at
+1,4 (four pages, LENORE FALLS IN PLACE BEHIND THE PARTY: no line in the party list); the flash at 1,3 (Up at its PRESS
+BUTTON page ignored); the arrow slits at 1,2; east along row 1 and south to 7,6, where a step south into **the spiked
+doors** (a blocked move: the event tests the wall's facing, [C04D]) gives Lenore's warning and OPEN DOOR / LEAVE
+(LEAVE: YOU LEAVE THE DOOR ALONE.; Enter in move mode at 7,6 first gave the walking menu); the secret way by 8,5 north
+to the dirty passage (10,3, 9,6, 10,7: three pages); the statues at 10,11 (IGNORE THEM); **Durfey** at 11,11 (two
+pages, THE STATUES ... LUMBER THROUGH THE DOORWAY!, the fight: 6913 XP each; the pile LONG SWORD, SHIELD, SOLAMNIC
+PLATE; EXIT, NO; his last page); **Soth** at 12,6 (the page, the fight, no pile; DO YOU STRIKE HIM WITH THE ROD OF
+OMNISCIENCE? YES; two pages; LENORE LEAPS ... STOP HER? YES; three pages: Kitiara); NEW_ECL 48: the High Clerist's
+Tower, the Knights' Council (eight pages), then the walking menu at 2,1. **No difference:** all 173 of ours' frames
+equal the original's (oursG g0-g142, oursG2 g0-g176; fights by autowin, so the original's fight screen and Alt-X
+frames g134-g135, g157-g158 have no counterpart). Not walked: the weretigers' doors (3,13, 3,10), the false doors'
+burst (4,12, 1,11 north), OPEN DOOR at the spikes, ATTACK and TALK at the statues, the dead end's wraiths (9,14),
+14,13 and 13,2, NO at the rod or at Lenore, ECL3.99.
+
+**b126, closed (Combat 237): the 3D view wraps by the loaded script, not the map.** Second look: slot J again by
+Combat 236's keys (j0-j126 pixel-equal to b0-b126, so the same state), at 2,13 turning W to N the stripe at screen x
+24-31, y 64 again (f/j126, and f/j126b three seconds later). It is the far row's filler at view x 0-7 between the far
+walls of 0,11 and -1,11: the original reads -1,11 as 15,11 (wall 8 facing N) and draws it. Ours did not wrap because
+game.json `view_unwrapped_blocks` [0, 80] (Combat 233, from Cerberus) was matched against the map's id, and Dulcimer
+(ECL3.81, likewise ECL3.84) runs on Cerberus' map 80. The rebuilds test the loaded script's id (Talonius' Pool
+view3d.pas MapSquare, Curse, Silver and Pools GetWallType, read only), so Cerberus (script 80) stays unwrapped and
+Dulcimer wraps. Fixed in main.gd (the script's block; the map's id only before any script). Ours' view at 2,13 N with
+the wrap differs only in view row 40, x 0-7: 6 4 8 0 6 4 8 0, the original's pixels (combat237/probe).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
