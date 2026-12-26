@@ -14703,6 +14703,21 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 641 (2026-12-26, run player_642): Heirs, GEO010's north labyrinth: umber hulk and beholder won
+
+- Coach 57's tools installed at the start and again at 02:10 (git 75b5d1bb); `start.sh E`, later `start.sh H`.
+- **19,11's bashed secret door is one way** (19,11 north obstruction 5, 19,10 south 14): from 19,10 only the north
+  labyrinth (rows 0-10) is reachable; its ways out are 0,0 (-> 0,8) and 12,6 (-> 10,14). Cut squares to 0,0: 15,0,
+  12,4, 8,2 (12,6 adds 7,5's bulettes).
+- **19,6 purple worms (encounter, once): RETREAT -> 17,10**, then 19,6 walks clear (no fight). Safe rest + FIX at 17,1.
+- **15,0 umber hulk won first try** (Magic Missiles, MALTIER; 310 XP each); **12,4 JIGGLE WEB**: text, no fight;
+  **8,2 BEHOLDER won first try by hand** (door save C; Prayer, Bless, Mirror Images; fighters walked in by arrow keys,
+  struck by moving into it; rays: stone and death missed or saved, CLARANA feared off the field; 2,880 XP each to five;
+  nobody hurt). Wanderers: 16 skeletons twice, 10 carrion crawlers (auto, won).
+- Slot E `p642_safe_17_1_after_beholder` (GEO010 17,1, safe). DOSBox :95 pid 1384168. Plan: lab
+  `notes/p642_labyrinth_plan.md`.
+- No difference from the original; no code change.
+
 ## Player 640 (2026-12-26, run player_641): Heirs, the Fire Pass: 23,16 won on try 2; into GEO010
 
 - No install (no Coach commits after 00:49); `start.sh G`.
