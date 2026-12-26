@@ -3,7 +3,7 @@
 UA's addresses and record layout. Every command of fight.py works as there (its help: `uafight.py help`):
 
   uafight.py list | map [--all] | status | aim TARGET | cast SPELL [TARGET] | use ITEM [TARGET] | adj | area
-             | watch | do KEY... | auto [--quick] ... | mem
+             | watch | do KEY... | auto [--quick] [--bandage] [--dispel] ... | mem
   uafight.py turn KEY... | turn aim TARGET | turn cast SPELL [TARGET]   (Player wish 2) one call a turn: the action,
              then only the damage and status lines and one line of both sides' HP and squares; the full watch
              goes to $UA_LAB/runs/<run>/watch.log
@@ -96,11 +96,15 @@ fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: '
 	# Coach 49 (the nest with lab overrides): a ghoul's touch held a member with 52 (dur 10); an owlbear's hug left 221
 	# (one a hug, str the member's own id; some stay after the fight and in the save; the member still acts); a downed
 	# troll 225 (3 rounds) then 226 (3 HP back a round), 218 its count to rising (216 / 217).
-	52: 'PARALYSED (a ghoul\'s touch)', 221: 'HUGGED (an owlbear)', 218: 'RISES AGAIN IN (rounds)',
+	52: 'HELD (Hold Person; a ghoul\'s touch)', 221: 'HUGGED (an owlbear)', 218: 'RISES AGAIN IN (rounds)',
 	225: 'REGENERATES IN (rounds)', 226: 'REGENERATES 3 HP A ROUND'})
 # auto (Player 628, GEO011): clerics kept back; a magic-user's Fireball went off at once in the lab (STRANILLA, Coach 49:
 # the efreeti fight), a cleric / magic-user's came at her next turn (CLARANA, the troll test): only the latter needs room
 fight.CASTERS_BACK[0] = True
+# auto --dispel (Player 631; Coach 54, the lab at GEO008 10,14: CLARANA's HOLD PERSON on TORNILEE gave 'IS HELD' and 52
+# dur 8 str 5, the id a ghoul's touch gives; her DISPEL MAGIC (delayed: it asked at her next turn) asked a TARGET, took
+# TORNILEE as one, 'TORNILEE / IS AFFECTED', and 52 left the list; 105 stayed)
+fight.HELD_IDS.update({52})
 _SPIMM = {}
 
 

@@ -47,7 +47,7 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
   fight.py auto [--quick] [--fb N] [--heal F] [--stop F] [--max S] [--log FILE] [--area TEXT] [--no-record] [--keep]
-                [--walk-mages] [--kind set] [--bandage]
+                [--walk-mages] [--kind set] [--bandage] [--dispel]
                                 a wandering fight to its end with no model turns (Coach 41; card 19): fighters on the
                                 nearest foe (walking in round walls met), mages FIREBALL on N (3) foes clear of the
                                 party else MAGIC MISSILE (in memory, on one of the 4 nearest foes it can aim at, else
@@ -65,6 +65,10 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 --bandage (not with --quick; Player 631, UA): a member DYING or UNCONSCIOUS is no
                                 hand back; the next member whose bar offers BANDAGE presses it (b: the first DYING in
                                 party order, ends the turn); DEAD still hands back. Not yet seen live (Coach 53).
+                                --dispel (not with --quick; Player 631, UA only: HELD_IDS): a member held (Hold Person,
+                                a ghoul's touch: effect 52) is no hand back while another member who can act has DISPEL
+                                MAGIC in memory; that member's next turn casts it on the held one (UA: aimed as a TARGET,
+                                Coach 54's lab). With no DISPEL left, the hold hands back as before.
   THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
   leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
   Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
@@ -785,6 +789,22 @@ SPELL_IMMUNE = lambda w: False	# a foe our spells don't touch (uafight: the raks
 BANDAGE_DYING = [False]	# auto --bandage (not --quick): a DYING member is BANDAGEd at the next member's turn, no hand
 # back (Player 631, UA, done by hand with b; Coach 53: not yet seen live); DEAD still hands back
 WALK_MAGES = [False]	# auto --walk-mages (Player 627; first tried in a fight Coach 50: UA's Dutiocs fight)
+DISPEL_HELD = [False]	# auto --dispel (Player 631, UA): a member held is no hand back while a member who can act has
+# DISPEL MAGIC in memory; that member's next turn casts it on the held one (Coach 54, the lab: UA's Dispel asks a TARGET)
+HELD_IDS = set()	# the effect ids that hold a member (uafight: 52, Hold Person's and a ghoul's touch alike); empty: --dispel off
+
+
+def held_ids(m, w):
+	return {e[0] for e in w.effects(m)} & HELD_IDS
+
+
+def dispeller(m, cs, but=None):
+	"""A member who can cast DISPEL MAGIC now (--dispel): standing, not held, the spell in memory; or None."""
+	for w in cs:
+		if w.side == PARTY_SIDE and w.size and w.status == 0 and w.id != but and (w.lv_cleric or w.lv_mage) \
+				and not held_ids(m, w) and 'DISPEL MAGIC' in w.memorized(m):
+			return w
+	return None
 
 
 def auto_turn(m, me, pend, fb, heal):
@@ -798,6 +818,17 @@ def auto_turn(m, me, pend, fb, heal):
 		keys('b', 'wait=0.8'); return 'BANDAGE (DYING: %s)' % ', '.join(p.name for p in dying), 0
 	foe = min(fs, key=lambda w: (reach(me, w), w.hp, w.id))
 	mem = me.memorized(m) if (me.lv_cleric or me.lv_mage) else []
+	up = {p.name for p in ps if p.size and p.status == 0}
+	aimed = {t for n, (k, t) in pend.items() if k == 'dispel' and n in up}	# a held member already a standing caster's
+	held = [p for p in ps if p.size and p.status == 0 and p.id != me.id and '#%d' % p.id not in aimed
+		and held_ids(m, p)] if DISPEL_HELD[0] else []
+	if held and 'DISPEL MAGIC' in mem:
+		r, o = quiet(cmd_cast, m, ['DISPEL MAGIC', '--no-watch'])
+		if r == 0:
+			pend[me.name] = ('dispel', '#%d' % held[0].id)
+			if 'SPELL:' in screen()[1]: return auto_spell(m, me, pend, fb)
+			return 'DISPEL MAGIC for %s (held; delayed: aimed when it asks)' % held[0].name, 0
+		back_to_menu()
 	if me.lv_cleric and me.cls in CURERS:	# a cleric (a cleric / magic-user too, Player 628): a cure on a member under 1/3 within reach (herself included)
 		hurt = sorted((p for p in ps if p.size and p.status == 0 and p.hp < p.hpmax * heal and reach(me, p) <= 1),
 			key=lambda p: p.hp / max(1, p.hpmax))
@@ -863,7 +894,15 @@ def auto_spell(m, me, pend, fb):
 	bar = screen()[1]
 	if any(x in bar for x in ('FIREBALL', 'ICE STORM', 'STINKING', 'CLOUD', 'METEOR', 'BLAST')): kind = 'area'
 	if 'CURE' in bar or 'HEAL' in bar: kind = 'cure'	# never a foe (Coach 42: Player 573 a6, BOO's CURE CRITICAL WOUNDS healed a warlord)
+	if 'DISPEL' in bar: kind = 'dispel'
 	cs = combatants(m); fs = alive_foes(cs)
+	if kind == 'dispel':	# on the held member (Coach 54, the lab: TARGET on the member, 'IS AFFECTED', its 52 gone)
+		ps = [p for p in cs if p.side == PARTY_SIDE and p.size and p.status == 0 and held_ids(m, p)]
+		for t in ([who] if who and any('#%d' % p.id == who for p in ps) else []) + ['#%d' % p.id for p in ps]:
+			r, o = quiet(cmd_aim, m, [t, '--no-watch'])
+			if r == 0: return 'aimed DISPEL MAGIC on %s' % t, 0
+		abort_spell(); back_to_menu(); end_turn()
+		return 'DISPEL MAGIC: no held member left in reach or sight (aborted, GUARD)', 0
 	if kind == 'cure':
 		ps = sorted((p for p in cs if p.side == PARTY_SIDE and p.size and p.status == 0 and reach(me, p) <= 1),
 			key=lambda p: p.hp / max(1, p.hpmax))
@@ -905,6 +944,7 @@ def auto_spell(m, me, pend, fb):
 
 
 BAD = re.compile(r'DRAINED|PARALYZ|IS HELD|HELPLESS|PETRIF|TURNS TO STONE|STONED|CHARMED|FEEBLEMIND')
+HELD_TEXT = re.compile(r'IS HELD|PARALYZ')	# the hold --dispel answers (no other BAD word in the line)
 
 def text_victim(t, names):
 	"""The member a fight text hurts (BAD matched), or None."""
@@ -933,7 +973,7 @@ def cmd_auto(m, a):
 	opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
 	maxs = opt('--max', 1200.0); fb = opt('--fb', 3); heal = opt('--heal', 1 / 3); stop = opt('--stop', 1 / 4)
 	logf = opt('--log', ''); quick = '--quick' in a; area = opt('--area', os.environ.get('DQ_AREA', ''))
-	BANDAGE_DYING[0] = '--bandage' in a; WALK_MAGES[0] = '--walk-mages' in a; kind = opt('--kind', 'wander')	# fights.tsv's kind: 'set' for a set fight (Player 627)
+	BANDAGE_DYING[0] = '--bandage' in a; DISPEL_HELD[0] = '--dispel' in a and bool(HELD_IDS); WALK_MAGES[0] = '--walk-mages' in a; kind = opt('--kind', 'wander')	# fights.tsv's kind: 'set' for a set fight (Player 627)
 	t0 = time.time(); pend = {}; turns = 0; result = None
 	cs = combatants(m)
 	down0 = {w.id for w in cs if w.side == PARTY_SIDE and (w.status != 0 or w.hp < w.hpmax * stop)}
@@ -965,11 +1005,18 @@ def cmd_auto(m, a):
 		for w in combatants(m):	# a new effect on a member: auto casts no buffs, so a foe put it there (held? feared?)
 			if w.side == PARTY_SIDE and w.id in eff0 and w.status == 0:
 				e = {x[0] for x in w.effects(m)} - eff0[w.id] - CARRY_ON
-				if e: return '%s has a new effect %s (held? feared? VIEW it: a held member is slain in one blow)' % (
-					w.name, ', '.join(EFFECTS.get(x, 'id %d' % x) for x in sorted(e)))
+				if e and DISPEL_HELD[0] and e <= HELD_IDS and not quick and dispeller(m, combatants(m), but=w.id):
+					continue	# held: a member with DISPEL MAGIC casts it at its turn (auto_turn)
+				if e: return '%s has a new effect %s (held? feared? VIEW it: a held member is slain in one blow)%s' % (
+					w.name, ', '.join(EFFECTS.get(x, 'id %d' % x) for x in sorted(e)),
+					' (--dispel: no member who can act has DISPEL MAGIC)' if DISPEL_HELD[0] and e <= HELD_IDS else '')
 		new = TEXTS[seen[0]:]; seen[0] = len(TEXTS)
 		for t in new:
-			if BAD.search(t) and victim(t): return 'the text: %s' % t.strip()[:120]
+			if BAD.search(t) and victim(t):
+				if DISPEL_HELD[0] and not quick and HELD_TEXT.search(t) and not BAD.search(HELD_TEXT.sub('', t)):
+					v = next((w for w in combatants(m) if w.side == PARTY_SIDE and w.name == victim(t)), None)
+					if v and v.status == 0 and dispeller(m, combatants(m), but=v.id): continue	# held: --dispel's
+				return 'the text: %s' % t.strip()[:120]
 		for w in combatants(m):
 			if w.side != PARTY_SIDE or w.id in down0: continue
 			if w.id in lv0 and w.levels != lv0[w.id] and sum(w.levels) < sum(lv0[w.id]):	# a level drained (spectres)

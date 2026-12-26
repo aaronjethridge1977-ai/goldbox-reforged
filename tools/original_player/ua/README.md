@@ -30,11 +30,20 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
 
 ## What was seen (coach_ua lab, GOG build, 2026-12-25)
 
+- **Dispel Magic on a held member (Coach 54, Player 631's request):** `uafight.py auto --dispel` (opt-in, not with
+  `--quick`; pairs with `--bandage`): a member held (effect 52: Hold Person and a ghoul's touch alike, dur 8-11) is no
+  hand back while another member who can act has DISPEL MAGIC in memory; that member's next turn casts it on the held
+  one by its id. UA's Dispel **asks a TARGET** (NEXT PREV MANUAL TARGET, not Pools' ground aim) and takes a member as
+  one. Seen twice in the lab (GEO008 10,14 nest): CLARANA's own HOLD PERSON held TORNILEE (IS HELD, 52 dur 8 str 5),
+  her DISPEL MAGIC (delayed that time: asked at her next turn) gave TORNILEE IS AFFECTED and 52 left the list (105
+  stayed); then live in `auto --dispel` against six drow priestesses: MALTIER held at the start, CLARANA's DISPEL
+  aimed on #3 at once, (HELPLESS) MALTIER IS AFFECTED, 52 gone. With no DISPEL left (CLARANA, BARBARUS, STRANILLA
+  held next) the hold hands back as before, saying so. Our own HOLD PERSON can aim a member (TARGET on the member).
 - **Player 631's requests (Coach 53):** (1) `uafight.py auto --bandage`: a member DYING or UNCONSCIOUS no longer
   hands back; the next member whose bar offers BANDAGE (on every bar while a comrade is DYING: "A COMRADE IS DYING",
   seen) presses b; DEAD still hands back. **Not yet seen live:** three lab tries made no DYING member (efreeti hits
   left them DEAD or at 0 = UNCONSCIOUS; bugbears never hit); a status set in RAM doesn't put BANDAGE on the bar.
-  Dispel Magic on a held member: still by hand (auto hands back on the new effect). (2) `uacamp.py buffs` reads the
+  Dispel Magic on a held member: `--dispel` (Coach 54, below). (2) `uacamp.py buffs` reads the
   CAST list afresh after the cast and prints `BLESS x1 -> x0 (spent)` (the screen just after the cast still showed a
   spent BLESS; PRAYER goes back to the camp menu, so the list is opened again). (3) `uawalk.py steps` / `go`: a refused
   step says the map's wall code on that side (14 a wall, 15 a false door, else open in the map: a locked door or an
