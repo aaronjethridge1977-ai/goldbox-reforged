@@ -1482,4 +1482,6 @@ differs (dice, not compared).
   write: THE PARTY HAS FOUND TREASURE alone, ours gave 514 each). Talonius' Pools (read only) agrees on each:
   eclvm.pas EclAwardExperience, charhlp.pas RecalcMovement, postcbt.pas PostCombatSummary. After: NO (`sk2b`, `skv3b`)
   and YES (`skv2b`) equal but for the rocks' damage number.
+- **A dusty room** (event 16, 6,13; ECL1.66 0x9CD9 while [0032] is 0) from `sv/md13z` by `dust_keys.txt`: A THICK LAYER OF
+  DUST COATS THE FLOOR. ... and back to the walking menu: **equal** (16 frames, `pd/dust_md13z`, `o_dust`).
 
