@@ -4134,6 +4134,7 @@ func _after_vm() -> void:
 				m.recalculate(_types)
 			_sync_shell()
 			_shop_look()
+			_temple.note_runs = _vm.colour_runs_of(_vm.text)     # Pools' PRINT colours in the kept text (Combat 242)
 			_temple.open(_party, _vm.selected, _vm.text)   # opens on the selected member (combat lane, Combat Chat 7); the script's text (Champions: Combat 186)
 			_dev_reseed([_temple._rng])
 			return

@@ -1008,6 +1008,11 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Per wrapped line, [column, colour] where each colour of note_runs begins (as main.gd _message_runs: the lines'
 ## characters found in turn in the text).
 func _line_runs(lines: PackedStringArray, shown: String) -> Array:
+	return line_runs(note_runs, lines, shown)
+
+
+## The same for any screen keeping a script's text (`runs`: EclVM.colour_runs_of; the temple's too, Combat 242).
+static func line_runs(runs: Array, lines: PackedStringArray, shown: String) -> Array:
 	var out: Array = []
 	var t := 0
 	for line in lines:
@@ -1016,7 +1021,7 @@ func _line_runs(lines: PackedStringArray, shown: String) -> Array:
 		for col in line.length():
 			while t < shown.length() and shown[t] != line[col]:
 				t += 1
-			var c := EclVM.colour_at(note_runs, t)
+			var c := EclVM.colour_at(runs, t)
 			if c != last:
 				row.append([col, c])
 				last = c
