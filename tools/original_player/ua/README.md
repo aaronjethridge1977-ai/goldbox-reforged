@@ -30,6 +30,14 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
 
 ## What was seen (coach_ua lab, GOG build, 2026-12-25)
 
+- **Player 632's requests (Coach 54):** (1) the party gate (`uaf turn` / `aim` / `cast` / `use` / `do`) leaves the
+  SPELLS lines out while a foe stands (spells cast in the fight are not a gate line; DOWN, UNIDENTIFIED, UNREADIED still
+  refuse): no more `UA_SAVE=... UA_GATE_QUIET=1` round it. (2) `uaf auto` hands back **CHASE** (exit 3, as STALLED)
+  after three rounds with no member attacking or casting on a foe (moved toward, GUARD, an aborted Magic Missile): a
+  fleeing shaman's spells kept the HP changing, so STALLED never came. The aim left open ("CENTER EXIT") was not seen in
+  the lab: CLARANA's aim at a square 19 away (no line of sight, rc 5) was closed by auto's back-to-menu in 2.8 s; a
+  killed auto leaves its aim open, and the next `uaf auto` closes it first. A regression fight (six bugbears, `--dispel
+  --bandage`): WON in 5.6 min, four idle turns in a row (the last bugbear out of reach) under the line of 18.
 - **Dispel Magic on a held member (Coach 54, Player 631's request):** `uafight.py auto --dispel` (opt-in, not with
   `--quick`; pairs with `--bandage`): a member held (effect 52: Hold Person and a ghoul's touch alike, dur 8-11) is no
   hand back while another member who can act has DISPEL MAGIC in memory; that member's next turn casts it on the held
