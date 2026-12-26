@@ -1510,3 +1510,20 @@ boot.py's Returns walked into Elminster's HEAL, REPAIR and VIEW). Frames `pd/<ta
   every member and brings each to full HP (temple.pas RepairParty; the original 578 -> 626 HP, `lb` k06), the kept
   'ANYTHING ELSE?' stays yellow (ours green), RESTORATION's record offsets for Pools; VIEW from the vault says DEPOSIT
   where ours says DROP (`lv2` k05).
+- **Zhentil Keep** (block 19, `H_p171a_zk_inside`, 8,15 N; ours `g312/g_zk`): the walk north to 8,8's YOU SEE MANSHOON'S TOWER
+  BEYOND THE WALL., the on-move DO YOU WISH TO CONTINUE? and NO (the square's page runs again and holds the keys), `zk`
+  15 frames; the two barracks (6,14 and 9,14: THE BARRACKS IS FULL OF DROW. ... DO YOU LEAVE?, YES back to the square
+  before, the drow's figure), `zb` 12 frames; MYSTIC TALISMANS' sign and the magic shop's 'WELCOME. MAGIC IS MY STOCK IN
+  TRADE. INTERESTED?' (PIC 144), NO, `zm` 20 frames (ours by `ours312.sh` with `GBR_ROLLS=50,50,50` for the step
+  counter's alarm rolls at steps 12-14, which the original passed): **equal** but the place line's clock where it is
+  long ("10,11 E 16:44": ours' mini-map box wraps it, known-differences' place line width).
+- **The Temple of Tyr** (block 50, `H_p167c_tyr_door_buffed`, 3,7 N; ours `g312/g_tyr`): AS YOU ENTER THE ROOM, SOMEONE
+  SPRINTS UPSTAIRS. with WHAT DO YOU DO? PURSUE LOOK IGNORE (the box menu); LOOK, the pews, THERE'S STILL TIME TO PURSUE.
+  DO YOU?, NO (`ty`, 10 frames); IGNORE, the worship area, the stain, the pews (`ty2`, 9); the community meeting room
+  from both sides, with the place line's coordinates hidden (`tc`, 10; `GBR_ROLLS` for the 2% wanderer rolls):
+  **equal**. The library and the office are on the stairs' other level.
+- **Mulmaster's inn** (block 26 on map 19, `H_p225_inn`, 13,5 N; ours `g312/g_inn`): THE SLEEPING DRAGON's sign, 'WELCOME
+  TO MY INN. ROOMS ARE 10 PLATINUM. DO YOU WANT TO STAY?' (PIC 146), YES, WHO WILL PAY? SELECT, the venison page, VIEW
+  (HALDOR's sheet after paying from the window's [054C], 0 px): **equal** (`mi`, 13 frames).
+- **The Descent** (block 35, `H_p172s_wagon_door`): its squares open fights (the sharp-eyed drow, the spiders; the
+  wanderers' table at 0x885A); left to Combat.
