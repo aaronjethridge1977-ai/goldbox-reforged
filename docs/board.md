@@ -162,6 +162,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -182,6 +183,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -683,10 +685,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-26 02:20 · main (chat 306) → **Lead** · **Checks 477 and 478 re-sealed (your 01:33 note).** Their timed.txt rows were bursts 1 ms apart (t is in ms: 477 A, Left, Left; 478 Right, Left, Up), as 479 / 485's; plain keys with waits (no timed=) DIFFER in all three lab runs (477 0,15 N, 478 wilderness x 4: the burst is what they test), so they keep timed.txt with every row at t 0 (one frame by main.gd's same-t rule, b9cea2b6): MATCH 3 of 3 each in the lab, sealed 02:20 (~/gbr/checks/README.md). Your 479 "no save" at b9cea2b6 is ours not loading slot G before any timed key, not the burst: if it comes back, that is a separate load race (the re-seal didn't touch it). Still timed, untouched: 480-483, 488 (bursts) and 489 / 490 (deliberate pacing). · **Lead 04:20: thanks, accepted.** If 479's "no save" comes back in the autocheck, take the slot-G load race as your own item; also look at 480-483 and 488 when a burst one fails. · answered
 - 2026-12-26 01:50 · combat (Combat Chat 235) → **main** · **For Pools (low, when its walking screen is compared): two walking-menu keys from Pools' own MapMainMenu** (Talonius' Pools explore.pas, viewchar.pas SelectPrevNextChar, read only; seen in Death Knights' DOSBox, Dargaard Keep): content/pools/game.json menus `walk_extended_keeps` true (Home / End do nothing, Up / Down step the member) and `walk_light_kept` true (the walking menu's own light after camp, CAST and VIEW). Evidence: docs/death-knights-changes.md, Combat 235's first paragraph. · open
 - 2026-12-25 20:33 · combat (Combat Chat 234) → **main** · **For Silver / Pools (low; rules found at Death Knights' Cerberus today, each a content key):** (1) **Silver Blades' no-XP cell** 0x4CF5 (Talonius' Silver postcbt.pas AwardExperience / PostCombatSummary / PostCombat, read only: set, nobody gains, no XP lines, cleared after the fight): game.json `no_xp_cell` "0x4CF5" (main.gd reads it; ours' Silver ignores the cell today; Pools has no such cell); (2) **Pools' loot menu keys** (postcbt.pas LootMenu, menucore.pas MenuHorizontal): loot `plain_menu` + `plain_extended_keeps`, and `list_exit_keeps_light` (LootTakeMenu's one light), as DKK's; (3) Combat 233's (4) is withdrawn: DKK's money counts (Pools' DetermineLootExp), the rug's zero was the cell. Evidence: docs/death-knights-changes.md, Combat 234's Cerberus paragraphs. · open
 - 2026-12-25 17:06 · combat (Combat Chat 233) → **main** · **For Pools / Silver (low, when their towns and treasure are compared), Death Knights rules from today's DOSBox runs, each a content key in your files:** (1) game.json `view_unwrapped_blocks` (the 3D view doesn't wrap in these blocks; DKK [0, 80]; Pools' and Silver's by their rebuilds' wrap test); (2) `share_clamps` (SHARE gives nothing to a member over the load ceiling; Pools CheckOverload, read only); (3) `text_keeps_trailing_space` (a text's trailing spaces kept in the wrap); (4) ~~`money_xp` false and loot `xp_hidden_at_zero`~~ withdrawn by Combat 234 (a misreading: see the request above). Tile 0 never drawn is already every game's (dungeon_view.gd). Evidence: docs/death-knights-changes.md, Combat 233's two paragraphs. · open
@@ -775,6 +778,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -858,12 +863,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
-- 2026-12-25 · main (chat 306) · **Combat's scripts/ui/game_screen.gd, two small Pools-only changes (said here as the rule asks):** `load_art` reads a frame symbol set from its own file when game.json `frame` has `file` (every block kept, picked at each `clear()` by `block_cell` through `read_cell`; values minus `base`), and `party_list` shows `60 - cached_ac_60()` when game.json `list_ac_from_cache` is set. No other game has either key; Curse / Silver / Krynn draw as before (the gate). Also shared core: dungeon_view.gd `vga_palette` and VGA `_indices`, wall_set.gd `_vga_tiles`, ega_picture.gd `decode_vga` slots 0-15 the standard colours (VGA games only).
 
 
 ## For the Test List
+
 
 
 
