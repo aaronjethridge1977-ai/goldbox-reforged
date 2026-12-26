@@ -5996,7 +5996,11 @@ func _next_picture_frame() -> void:
 
 ## The script waits at a menu that turns a picture's frames: MENU_HORIZONTAL (PRESS <RETURN> too) or ENCOUNTER_MENU.
 func _picture_menu_animates() -> bool:
-	return _vm != null and _vm.state == EclVM.State.MENU and not _vm.menu_vertical and _vm._menu_kind in ["", "encounter"] \
+	# Pools (game.json menus press_animates; main chat 307, Talonius' Pools eclvm.pas EclContinuePrompt and
+	# EclJournalEntry, read only: the PRESS prompt is MenuHorizontalCharacterSelect with the picture's animate flag).
+	var kinds := ["", "encounter", "press"] if bool(GameData.game().get("menus", {}).get("press_animates", false)) \
+			else ["", "encounter"]
+	return _vm != null and _vm.state == EclVM.State.MENU and not _vm.menu_vertical and _vm._menu_kind in kinds \
 			and not _vm.menu.is_empty() and _pic_drawn
 
 
