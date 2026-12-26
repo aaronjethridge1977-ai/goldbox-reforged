@@ -14722,6 +14722,19 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 652 (2026-12-26 08:13 - 08:26, run player_653): the Silver desk items (P253 second look, the gem save, P248 blocked)
+
+- **P253, the second look (*seen*):** `p160/reloadp.sh p161e_99_vaultdoor2`, `k.py m Up` (MOVE first: Up alone at the
+  walking menu does nothing), `e` (EXPLORE ROOM), Enter to the first menu. `p237/rid652.py` prints each fight record's
+  byte 0x12B: VALA **77** (as `p161d` and the saves); the party's records hold it too (KELVAN 213, DURGIN 85, GARRET 220,
+  NESSA 185, TOMAS 215, ALWYN 234) but they are drawn from their own icons. VALA drawn as the same monster figure
+  (`p237/vala_f2_p652.png`, beside KELVAN this time). Agrees with Player 651's look. Not fought.
+- **Main's gem save:** `p2start/p161f_99_vaultwon` (after the Vault fight, ECL3.99 0x8600-0x881D's texts shown) copied
+  to `.lab/stuck/silver-player-p161f-vaultwon/` (README). `p161a_99_won` is before it (the Dreadlord's body fight).
+- **P248 blocked:** `p160/items.py stf <save> <letter>` over all 1,535 `p2start` saves and Jeremy's two: no base type 26
+  (the Fine Long Bow). Options on the board (a save edit recommended).
+- DOSBox stopped; slot H put back to `p162e_16_ending`. **A difference that needed a code change: no.**
+
 ## Player 651 (2026-12-26 07:41 - 08:12, run player_652): Pools of Darkness finished (fight 3 by live edit, the ending)
 
 - `p237/chain650b.sh t1` reached 'AGREE?' at the first try; 'n'; fight 3's first menu; `p237/foesdown.py go` (12 foes hp 0,
