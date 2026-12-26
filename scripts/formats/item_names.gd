@@ -28,7 +28,9 @@ static func shared(game_path: String) -> ItemNames:
 
 static func load_from(game_path: String) -> ItemNames:
 	var n := ItemNames.new()
-	var exe := GameData.read_bytes(game_path.path_join("START.EXE"))
+	# Pools of Darkness keeps the words in GAME.EXE (game.json item_words_exe; main chat 311: without them ours showed
+	# the plus after every name, "SCIMITAR +4" where the original's unidentified word stays hidden, "SCIMITAR").
+	var exe := GameData.read_bytes(game_path.path_join(String(GameData.game().get("item_words_exe", "START.EXE"))))
 	var image := Exepack.unpack(exe)
 	if image.is_empty():
 		return n
@@ -100,6 +102,13 @@ func name_of(it: GameItem) -> String:
 	# Silver Blades (game.json item_plural; Talonius' Silver Blades charhlp.pas PrintItemString, read only; DOSBox main
 	# chat 270): the missiles' clause is word 3 alone, for its own types, unless word 3 is a skipped word; no 0x56 clause;
 	# a scroll bundle (count_word_type, 73) shows no count in front, its count stands for word 2 and word 1 takes the s.
+	# Pools of Darkness (game.json item_plural_pool; Talonius' Pools charhlp.pas PrintItemString, read only; main chat 311):
+	# Pool's rule with its own numbers: type 55 where Pool's is 0x56, and the missiles' clause for types 30, 5, 7, 12
+	# unless word 3 is 93.
+	var pp: Dictionary = GameData.game().get("item_plural_pool", {})
+	var whole_type := int(pp.get("whole_type", 0x56))
+	if pp.has("missile_types"):
+		missile = float(type) in pp.missile_types and not float(it.raw[49]) in pp.get("missile_skip", [])
 	var pl: Dictionary = GameData.game().get("item_plural", {})
 	var bundle := false
 	if not pl.is_empty():
@@ -111,8 +120,8 @@ func name_of(it: GameItem) -> String:
 		var w := word(ids[v - 1])
 		var s_rule: bool
 		if pl.is_empty():
-			s_rule = (1 << (v - 1)) == shown or (v == 1 and shown > 4 and type != 0x56) \
-					or (v == 2 and (shown & 1) == 0) or (v == 3 and type == 0x56) or missile
+			s_rule = (1 << (v - 1)) == shown or (v == 1 and shown > 4 and type != whole_type) \
+					or (v == 2 and (shown & 1) == 0) or (v == 3 and type == whole_type) or missile
 		else:
 			if bundle and v == 2:
 				w = str(it.count)

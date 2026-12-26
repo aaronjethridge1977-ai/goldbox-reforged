@@ -106,6 +106,13 @@ static func to_engine(d: PackedByteArray) -> PackedByteArray:
 				out[e + i] = d[g + i]
 	for v in _table.get("values", []):
 		_renumber(out, String(v[1]).hex_to_int(), v[3], true)
+	# An engine byte the game's record doesn't hold (record.json "constants": [what, engine offset, value]; Pools has no
+	# "use strength" byte and counts Strength for everyone: Talonius' Pools charhlp.pas StrToHitAdjust, read only; main
+	# chat 311, Combat 240's sheet: ours had THAC0 4 and 1D8+4 where the original has 1 and 1D8+10).
+	for c in _table.get("constants", []):
+		var at := String(c[1]).hex_to_int()
+		if at < ENGINE_SIZE:
+			out[at] = int(c[2])
 	return out
 
 

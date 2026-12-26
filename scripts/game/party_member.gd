@@ -1349,6 +1349,11 @@ func recalculate(types: ItemTypes) -> void:
 		weight += money[i]
 	var ring_plus := 0           # best ring/protection plus (slot 9); doesn't stack
 	var other_plus := 0          # helms, cloaks, bracers... (plus only)
+	# Pools of Darkness keeps the cloak's plus apart (game.json armor_cloak_slot; Combat 240's sheet, main chat 311;
+	# Talonius' Pools charhlp.pas AddItemArmorAdjust / RecalcStats, read only): the last readied cloak's plus, which
+	# magic body armour cancels as it does a ring's. Pool, Curse and Silver Blades add a cloak's plus to the rest.
+	var cloak_slot := int(GameData.game().get("armor_cloak_slot", -1))
+	var cloak_plus := 0
 	var armor_60 := 0            # best body armour, 60-based, including its plus
 	var magic_armor := false
 	var shield_bonus := 0
@@ -1378,6 +1383,8 @@ func recalculate(types: ItemTypes) -> void:
 			var sb := it.raw[51] - 256 if it.raw.size() > 51 and it.raw[51] > 127 else (it.raw[51] if it.raw.size() > 51 else 0)
 			if slot == 9:
 				ring_plus = maxi(ring_plus, it.plus)
+			elif slot == cloak_slot:
+				cloak_plus = it.plus
 			else:
 				other_plus += it.plus
 			item_save += sb
@@ -1387,10 +1394,11 @@ func recalculate(types: ItemTypes) -> void:
 			magic_armor = it.plus > 0 and slot == ItemTypes.SLOT_ARMOR
 	if magic_armor:
 		ring_plus = 0   # magic armour and a ring of protection don't combine
+		cloak_plus = mini(cloak_plus, 0)
 	var body := maxi(armor_60, base_ac_60)
-	ac = 60 - (body + shield_bonus + other_plus + ring_plus + dex_ac_bonus())
+	ac = 60 - (body + shield_bonus + other_plus + ring_plus + cloak_plus + dex_ac_bonus())
 	# From behind, the shield and DEX don't help, and the defender is 2 worse.
-	rear_ac = 60 - (body + other_plus + ring_plus - 2)
+	rear_ac = 60 - (body + other_plus + ring_plus + cloak_plus - 2)
 
 	# To hit and damage
 	var hit_60 := base_thac0_60

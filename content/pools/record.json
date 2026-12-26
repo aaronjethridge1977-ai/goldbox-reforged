@@ -361,6 +361,7 @@
 			141
 		]
 	],
+	"constants": [["use strength (Pools has no such byte: Strength always counts; main chat 311)", "0xAA", 1]],
 	"values": [
 		[
 			"race",
