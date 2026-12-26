@@ -14703,6 +14703,34 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 635 (2026-12-25, run player_636): Heirs, Morudel home, NIVLOC and CLARANA trained, Dazmilar's quest taken
+
+- Coach 54's tools installed at 20:57 (:95 closed by pid, `install.sh`, `start.sh D`).
+- **Out of the village:** 3,11 `uaw steps WSSEEEEEENNNN` -> 8,9 (YES). Overland from 5,13: Up, Right x8 (9,12's
+  cave asks: NO), Up x5 -> SKULL CRAG (YES) = GEO007 9,0. The secret doors on GEO007's route (7,4, 7,5): PICK fails,
+  BASH opens.
+- **The necklace:** no Skull Crag shop identifies (general store 5,9: BUY VIEW POOL APPRAISE; the armourer 5,10;
+  the magic shop 4,10 "out to lunch"): it stays waived. **RING OF PROT +2** to STRANILLA (TRADE from BARBARUS's
+  items, RDY): AC 1 -> -1 (it stacks with her cloak and bracers). BARBARUS's readied RING is the fire ring.
+- **Morudel home:** keep gate GEO007 14,4 N YES -> GEO009 9,27; `uaw go 14 19 --through` ran the council (quest 4
+  stage 4) straight to the treasure: POOL, TAKE (BARBARUS took two, then could take no more: the next member took the
+  rest), SHARE. The game then moved the party to **GEO008 14,19** (the keep after the kidnapping); MORUDEL gone from
+  INV. LADY ILLIS: BOOTS OF SPEED + RING OF BLINKING (AC -10, move 18). BARBARUS: GIRDLE OF GIANT STRENGTH (STR 23,
+  THAC0 8, 1D8+12); LONG SWORD VS GIANTS carried, LONG SWORD +1 kept readied.
+- **Trained** at GEO008 6,24 (hall: Down to the member, T, YES): NIVLOC thief 9 (HP 70), CLARANA magic-user 7
+  (learnt **ICE STORM**: Down x6, C, L); `uac memorize CLARANA "ICE STORM*1" "MIRROR IMAGE*1"`; inn rest GEO006 11,9.
+- **Dazmilar** (GEO006 9,6, e70: a quest offer, not a fight): YES; **KRONDASZ joined** (AC -1, 56 HP).
+- **The sword is in GEO011's drow half**, reached only from **overland 13,4** (e28, needs quest 1): the shield's hole
+  (15,7 -> 23,12) has no way to 13,2. Overland from the town 13,7: Right x2 (15,7 asks: YES to leave is the hole;
+  answer as needed), then 14,7 Up to 14,5, Left to 13,5 (ARELIN'S LAST STAND: an old man's riddle; he hands
+  KRONDASZ a **STONE**: CLARANA took it), Up -> 13,4 YES = GEO011 **9,0 (zone 4: rest safe)**.
+- `uaw route 13 2` from 9,0 crosses seven set fights (2,0 10 minotaurs; 22,1; 17,1; 22,4; 17,5 6 driders; 15,3; then
+  13,2's drow, the sword, Xelez-dar): table in the lab's `notes/p636_sword_plan.md`. Not started (the run's second
+  half; Lead's rule).
+- **Slot D `p636_geo011_drow_entry_9_0` (GEO011 9,0, full HP and spells): the next start.** Earlier D saves this run:
+  `p636_morudel_home_inn_11_9`, `p636_dazmilar_quest_krondasz`. DOSBox :95 pid 662567.
+- No difference from the original; no code change.
+
 ## Player 634 (2026-12-25, run player_635): Heirs, GEO015 done: the three set fights won first try, Morudel freed
 
 - **GEO015 walk (checked):** 8,9 `steps SSSSWWWWWWNNEN` -> 3,10 tunnel (YES) -> 14,11; `steps ESSS` -> 15,14. Back up:
