@@ -25,7 +25,6 @@ import fight
 PRE = uafight.PRE
 CONFUSED = {35, 77, 111}	# uafight's confusion ids (party records are kept on the party's side by uafight.combatants)
 EDITS = ((PRE - 2, 6, 'status'), (PRE + 299, 0, 'HP'), (PRE + 286, 0, 'can act'))
-STUCK = {124}	# Coach 58: a fight of these did not end when marked (seen; Heirs' Khulzond, mordroka, VIDRUAND, keremish)
 
 
 def walking():
@@ -38,7 +37,7 @@ def main(a):
 	if a and a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
 	wait = float(a[a.index('--wait') + 1]) if '--wait' in a else 180.0
 	dry = '--dry' in a
-	t0 = time.time(); done = {}; first = None; stuck = set()
+	t0 = time.time(); done = {}; first = None
 	while time.time() - t0 < wait:
 		try:
 			m = fight.Mem(); cs = [c for c in fight.combatants(m) if c.side == 1 and c.status == 0 and c.hp > 0 and c.size
@@ -58,17 +57,20 @@ def main(a):
 					if w: w.seek(m.base + c.rec + off); w.write(bytes([val]))
 					print('#%d %s rec %05X %s %d -> %d%s' % (c.id, c.name, c.rec, what, old, val, ' (dry)' if dry else ''))
 				done[c.rec] = '#%d %s' % (c.id, c.name)
-				if STUCK & {e[0] for e in c.effects(m)}: stuck.add(c.name)
 			if w: w.close()
 			sys.stdout.flush()
 		if first is not None and time.time() - first > 6: break
 		time.sleep(0.1)
 	print('marked %d foes: %s' % (len(done), ', '.join(done.values()) or 'none (no fight loaded in %.0f s)' % wait))
-	if stuck:
-		print('WARNING: %s carry effect 124 (the vampire trait): in coach_ua (Coach 58) a fight of Khulzond\'s record marked '
-			'this way never ended (six marked at the load, four mid-fight, and again taken off the field: 12-22 ENDs, no '
-			'CONTINUE BATTLE; a member was TURNED, fleeing, each time, so the cause is not pinned); snakes marked the same '
-			'way ended at once. Check the bar: a member\'s menu after a round of ENDs means the edit did not take' % ', '.join(sorted(stuck)))
+	try:	# a member on the foes' side (uafight's TURNED: confused, or charmed) is a foe to the game: no end while it lasts
+		time.sleep(1.0); m = fight.Mem(); turned = [c.name for c in fight.combatants(m) if c.turned and c.hp > 0]
+	except (Exception, SystemExit):
+		turned = []
+	if done and turned:
+		print('WARNING: %s TURNED (on the foes\' side: confused or charmed): the game counts a member there as a foe, so '
+			'the fight does not end while it lasts (seen in coach_ua, Coach 58: Khulzond\'s record marked DEAD at the load '
+			'and mid-fight, a member TURNED each time: 12-22 ENDs, no CONTINUE BATTLE; Player 644\'s e12 and e39 of the '
+			'same undead ended at once). END turns until it wears off, then END again' % ', '.join(turned))
 	return 0 if done else 1
 
 
