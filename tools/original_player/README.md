@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 642 (2026-12-26, run player_643): Heirs, out of the labyrinth; trained, rested; at the final fight's door
+
+- No install (no Coach commits after 02:10); `start.sh E`.
+- `uaw go 0 0 --through`: wanderer at 9,2, 2 SHAMBLING MOUNDS (auto, 2,333 XP each); locked doors 5,3 W (PICK failed,
+  BASH) and 1,0 W (PICK); 0,0 YES -> 0,8 (slot F). 4,8 E and 5,8 S locked too (PICK). 5,14 S -> 5,15 YES -> ground 6,27
+  (slot G).
+- **Trained CLARANA magic-user 8 at 6,24** (by day: 5:33 PM worked): learnt MINOR GLOBE OF INVULNERABILITY. Temple
+  17,20 FIX healed all. **The ground level's safe rest: the southeast guest rooms 18,25, 19,25, 17-19,27 (zone 6)**;
+  17,26 "GUEST QUARTERS" itself is zone 3 (66% every 8 min). Rested at 18,27 (slot H).
+- **`uac memorize MEMBER SPELL` drops the member's whole relearn queue** ("queued before (dropped)"): list every spell
+  to relearn in the one call (Coach request).
+- Roadwarden's quarters 16,11: no events in GEO010 (a small suite, 17,14 the far end). Armory 7,26: plain gear only.
+- **The final fight read (GEO018):** 12,18 -> 9,18, texts, KALLITHREA and YEMANDRA join, **fight 1 e12** VIDRUAND + 20
+  MOBAT + 20 GIANT RAT (allies DAZMILAR, SIR DUTIOCS, 3 ROAD GUARD; PR 4.0), temple e33 (HP only), **fight 2 e39**
+  Khulzond + mordroka (caster 13) + VIDRUAND + 20 MOBAT (PR 1.8), 20,000 XP. Planner's plan: lab
+  `notes/p643_final_fight_plan.md`.
+- **Slot J `p643_door_final_13_18` (GEO010 13,18, one step E of 12,18; full HP and spells, gate clear).** Stopped at
+  the CONTEXT line before the fight. DOSBox :95 pid 1433631.
+- No difference from the original; no code change.
+
 ## Player 641 (2026-12-26, run player_642): Heirs, GEO010's north labyrinth: umber hulk and beholder won
 
 - Coach 57's tools installed at the start and again at 02:10 (git 75b5d1bb); `start.sh E`, later `start.sh H`.
