@@ -2558,6 +2558,22 @@ func _exec(ins: Dictionary) -> void:
 				who = 1
 			_write(a[1], place)
 			_write(a[2], who)
+		"FIND_NPC":
+			# Pools' 0x37 <name> <address> (main chat 310; only Pools' table names it): the first party member with that
+			# name who is an NPC (record npc byte 128 and up) answers its place from 0, plus 0x80 when out of play (+0x10D
+			# 0); none answers 255 (Talonius' Pools EclFindNpc, read only). DOSBox pdlab, Myth Drannor ECL1.66 0x8F55 from
+			# the Player's p194_md_in at 13,6 (frames c310/pd307/mdw_p194_md_in k08): NACACIA BENDS TO ONE KNEE ... with
+			# her PIC; ours said NOT BUILT YET.
+			var want := _string(a[0])
+			var place := 255
+			for i in party.size():
+				var m := party[i] as PartyMember
+				if m.name == want and m.npc >= 0x80:
+					place = i
+					if m.raw.size() > 0x10D and m.raw[0x10D] == 0:
+						place |= 0x80
+					break
+			_write(a[1], place)
 		"FIND_ITEM":
 			# Sets the comparison: equal if anyone carries an item of that type.
 			var kind := _value(a[0])

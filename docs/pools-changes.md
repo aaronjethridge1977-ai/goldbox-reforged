@@ -1414,3 +1414,19 @@ aren't 0, as ours' step).
   `name_level_up` (0x10B, colour 13) and `level_up_table` (GAME.EXE's class XP and race caps; stat caps from Talonius'
   Pools charhlp.pas CanLevelUp, read only), record.json's can-level byte 0x1EC to the engine's 0x10B. After: k03-k46
   all equal (`o_mul3`).
+
+**7.13 Myth Drannor's streets, FIND_NPC (main chat 310; lab only, `GBR_GAME=pools`).** Lab `data/c310/pd307`
+(`mdw_keys.txt`, `mde_keys.txt`; frames `mdw_p194_md_in`, `mde_p194_md_in`), ours `data/g310` (`o_mdw` before,
+`o_mdw2`, `o_mde` after).
+- **Where** (*code*, ECL1.66): block 66's step table (0x8B2B, 18 entries over GEO1 66's events): 2 the elf at the
+  table (10,7: FIND_NPC "NACACIA", then DETECT MAGIC / APPROACH / CHARGE / LEAVE, a rakshasa), 4 Nacacia's tracks
+  (13,6: 0x8F55), 12 the knights' bodies (2,9: Nacacia's LEAVE HER / COMFORT HER / STAND HER UP), 14 the fine home
+  (12,1), 16 the dusty rooms, the rest fights. The narrow passage north of 10,8 (0x880A, CONTINUE?: a roll for the
+  rocks). Random dracolisks only after 25 steps ([00A1], 3 in the Player's `p194_md_in`). The overland walk from
+  `p194_realms` to the ruins (seven steps south) met a random fight in one run of two: not used.
+- **Fixed, FIND_NPC** (Pools' 0x37, *seen*: `mdw` k08 at 13,6, NACACIA BENDS TO ONE KNEE ... with her PIC, in
+  colour 14; ours printed it green with NOT BUILT YET: UNHANDLED FIND_NPC): the first party member of that name whose
+  npc byte is 128 or more answers its place from 0, plus 0x80 when out of play (+0x10D 0); none 255 (Talonius' Pools
+  EclFindNpc, read only). After: `mdw` 24 of 24 frames equal. **Second look** (`mde`, to the elf by 10,8 and the
+  passage's YES): k23 the elf's page with NACACIA STEPS FORWARD. 'DEAR FRIEND ... WHAT DO YOU DO? and its menu
+  equal; k22 (the passage's YOU MAKE IT THROUGH WITHOUT MISHAP.) equal by the original's row text (its shot failed).
