@@ -938,6 +938,30 @@ SIR LOIN's EXIT is the fourth, VIEW's place, which hid it in Combat 234's run). 
 both: all 51 frames gi0-go7 equal the original's outside ours' mini-map but go4's HP digits (the dice). A first run went
 off at gl7 on the patrol's RANDOM (ECL3.96 0x854A, 99: under 8 brings YOU HEAR A PATROL APPROACHING!, the dice); pinned.
 
+**The rest of Dargaard Keep's ground floor (Combat 235, lab combat235 f/ha0-jo2; ours oursH, oursH2, oursJ, oursK by
+the same keys, keysH*.txt / keysJ.txt / keysK.txt):** from 8,10 N: the walking menu's Right moving its light and Up
+stepping the member (hb); move mode west and north to the servants' door at 1,9, YOU UNLOCK THIS DOOR WITH THE KEY THE
+MAID GAVE YOU. (the arrows on its PRESS BUTTON do nothing); a patrol at 2,8 (ECL3.96 0x854A: from the ninth step, d99
+under 8), HIDE ATTACK (Left / Right move its light, Up keeps the member), ATTACK: A VAMPIRE PATROL ATTACKS!, the
+leadership page, won by Alt-X (1856 XP each, no treasure); the servants' quarters at 1,4 (JOURNAL ENTRY 22, the
+passage to the orb); the orb at 3,1 smashed; [4CC3] poked from 1 to 3 in both games, a walk until the next patrol
+(WRAITHS AND WERETIGERS MOVE IN FOR THE KILL!), won: the geas lifted (MAGIC SHIMMERS ..., GIVE_EXP 50000 cut to
+EXPERIEN), three steps later the servants' skull; 4,2's bedroom silent entered facing south ([C04D] the facing: it
+speaks facing north only); 4,3 GUARDS CLOSE IN ON YOU!, won, MORE GUARDS ... WILL YOU RETREAT? NO, the second fight,
+won; 7,3 the throne room's two pages (no patrols once [4CC3] reaches 4); 8,2 the chandelier; 8,1 Soth's throne, the
+skull, the panel, the tunnel declined; east: 11,2 YOU HEAR MANY VOICES ... LISTEN ENTER (Up keeps the member, Right
+lights ENTER), the clerics' altar room and fight (4098 XP each, treasure: the loot menu, VIEW, TAKE's item list, THERE
+IS STILL TREASURE LEFT ... NO), THE PRIESTS LIE DEAD ...; 13,3 the huge sword (TREASURE 0,0,0,1,18: a find page, 171 XP
+each; TAKE straight to the list, TWO-HANDED SWORD taken by SIR LOIN); 13,6 the coffins, 12,7 the fastened coffin, YES:
+the vampire's fight (2493 XP each, no treasure); the barracks: 13,9 facing south, 12,9 the straw and S.A.'s amulet;
+13,14 the vinegar room (facing east only); 14,0 the staircase: A MAGICAL BARRIER REPELS YOU (the second floor waits for
+[4CB8], a powerful magical item from elsewhere); back to the throne: the tunnel, LENORE leaves, DURFEY goes with her
+(REMOVE_MEMBER), NEW_ECL 64: THE TUNNEL ENDS INSIDE A COFFIN in the Cerberus graveyard's mausoleum (ECL2.64, compared
+by Combat 234). After DURFEY's removal the current member is LUNA TICK, the one above him (lit row 5, her VIEW f/jo1;
+Pools' REMOVE_MEMBER keeps the member that becomes current). **No difference:** every frame of ha0-jg1 (417 in oursH, oursH2, oursJ) equals the original's outside ours'
+mini-map but the HP digits (the gate's DAMAGE dice: the list and two VIEW pages, go4 and if3). The tunnel's frames
+(jh-jo) by keysK: see the board's Combat line.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
