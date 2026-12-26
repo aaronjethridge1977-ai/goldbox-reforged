@@ -85,3 +85,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-26T03:23:10-05:00	player_644	heirs	lost	GEO018 e12 final fight 1	try 1: VIDRUAND (in-fight AC -7, not the record's 1) drained NIVLOC (AC -4) round 2; ILLIS AC -10 safe vs THAC0 12; allies on QUICK	26
 2026-12-26T03:24:25-05:00	player_644	heirs	fight	GEO018	e12 final fight 1 try 2 (MMs on Vidruand, only ILLIS in contact)	26
 2026-12-26T03:29:00-05:00	player_644	heirs	lost	GEO018 e12 final fight 1	try 2: MMs took Vidruand 44->18 round 1 (10+16); ILLIS (2 attacks) and MALTIER missed AC -7; Vidruand drained MALTIER (AC -4) round 2. Two losses: defeat report, live edit next run	26
+2026-12-26T03:35:46-05:00	player_645	heirs	edit	GEO018 e12	live edit (uakill, 41 foes DEAD); THE PARTY HAS WON, 1105 XP each by the game; Player 644	27
+2026-12-26T03:36:56-05:00	player_645	heirs	fight	GEO018 e39	try 1 by hand (Lead 03:33: once, then live edit)	27
+2026-12-26T03:39:17-05:00	player_645	heirs	lost	GEO018 e39	try 1: round 1, MORDROKA (gaze, then a hit for 9) drained LADY ILLIS (AC -10; max HP 109 -> 84); a drain = a loss (Lead 03:33: one try, then live edit)	27
+2026-12-26T03:46:15-05:00	player_645	heirs	edit	GEO018 e39	live edit after try 1's drain loss (Lead 03:33 (b)): uakill 23 foes DEAD; THE PARTY HAS WON, 6900 XP each by the game, treasure taken (8 items, jewelry 4, gems 10)	27
+2026-12-26T03:48:50-05:00	player_645	heirs	game-done	GEO019	Morudel 16,14: accepted, STRANILLA made Roadwarden (SELECT took the lit row, not ILLIS), e46 ENDS THE GAME -> the UA title menu; last save slot B p644_won_geo019_16_11	27

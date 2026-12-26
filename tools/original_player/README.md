@@ -14703,6 +14703,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 644 (2026-12-26, run player_645): Heirs to Skull Crag finished (both final fights by live edit)
+
+- Coach 58's tools installed (03:32, :95 closed first); `start.sh J`.
+- **Fight 1 (GEO018 e12) by live edit:** `uakill --wait` in the background, `uaw steps W` (it presses through the texts
+  itself); at the first member's menu all 41 foes read DEAD; GUARD -> CONTINUE BATTLE? N -> THE PARTY HAS WON, 1105 XP
+  each. Temple e33: LEAVE (full HP already), texts e36-e38, e39 at once: **no camp and no bridge round for buffs**.
+- **Fight 2 (e39) once by hand** (Lead 03:33): it opens at distance 0, KHULZOND (AC -8 in the fight) on BARBARUS and
+  NIVLOC, MORDROKA (AC -5) on ILLIS and BARBARUS, VIDRUAND (AC -7) on NIVLOC. Round 1: CLARANA Magic Missile 59 -> 46 on
+  mordroka; three sword misses; each vampire GAZES first (a charm: unaffected each time); **MORDROKA hit LADY ILLIS
+  (AC -10) for 9: drained** (max 109 -> 84). Loss; defeat report lab `notes/defeat_p644_final_fight2.md`.
+- Reloaded J; both fights by live edit (a second `uakill` started at the temple menu, after fight 1's had ended): e39
+  23 foes DEAD, 6900 XP each, treasure (8 items to the first member until full, jewelry 4, gems 10).
+- GEO019 16,11 saved in slot B (`p644_won_geo019_16_11`). Morudel 16,14: YES, then **SELECT takes the lit row (it was
+  STRANILLA, the last), not the first**: move the cursor first. e46 ENDS THE GAME: back at the UA title menu.
+- No difference from the original; no code change.
+
 ## Player 643 (2026-12-26, run player_644): Heirs, the final fight's first half lost twice by level drain
 
 - No install (no Coach commits after 03:10); `start.sh J`. Plan section 3's swap skipped: a full memory can't take new
