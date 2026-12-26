@@ -968,6 +968,55 @@ chargen.pas RemoveCreature, read only) is Curse's DUMP: ours' NPC_REMOVE arm now
 name in Death Knights' and Pools' ecl.json). After the fix (oursK2) all 45 frames jh0-jo2 equal but one HP digit on LUNA TICK's VIEW (jo1, the dice). ECL2.67
 0x9C9F (the graveyard) is the only other REMOVE_MEMBER in Death Knights' scripts.
 
+**What sets [4CB8], and the way to the keep's second floor (Combat 236, lab combat236; the original on :90, ours by
+the same keys from the original's own saves):** Combat 235's "no block sets it" was a misreading: **ECL3.82 0x8C97
+WRITE_MEM 1, [4CB8]** (with 0x8C91 [4BFB] 1, no area map) is the voice in Voice Wood's hall (12,7, event 10): 'WELCOME.
+I HAVE WATCHED YOU.', journal 39, DO YOU AGREE TO DESTROY SOTH? YES: the word DENISSA, 'WITH THE ROD GOES SOME OF THE
+MAGIC ...', GIVE_EXP 50,000. The "powerful magical item" is that rod (the Rod of Omniscience, ECL3.82 0x8926). **The
+game's order:** Voice Wood opens from Dulcimer (ECL3.81, the "strange town" at the map's 31,5) once its lich is gone
+([4CAF] 2; the gateway at 15,8 facing E, 0x96F7), and its hall only with the chant ([4C4A] 2, ECL3.82 0x8D1D, else
+'YOU DON'T KNOW THE CHANT' and out to a random map square), which Kalaman gives (ECL1.32 0x8EB5: Ariela's troops'
+captive, after the Ariela fight's [4C4A] 1 at 0x94B6). Slot H's [4C4A] 1 was a poke (Combat 233), so Kalaman's Ariela
+fight and captive are not compared yet (main path, open); here [4C4A] was poked to 2 in both on entering Voice Wood.
+**Walked and compared** (the map's encounter RANDOM 0x8B20, Dulcimer's town fights 0x86DD, the keep's patrols 0x854A
+and the second floor's wanderers 0x82D6 pinned off in both; fights won by Alt-X / autowin): from the graveyard's exit
+(8,15 S; it leaves to the map at Dargaard Keep's 22,3, where the party came in by the tunnel) to the map, saved there
+(slot J); the map to Dulcimer (Cerberus' and the graveyard's prompts, NO); **Dulcimer** (b0-b149): the entry text, the
+lich mayor's greeting on the 5th step (7,11; YES, its rules), the gateway's barrier and the spectre (YES: [4CB4] 2),
+the tavern and inn signs, the town hall door (7,5 facing N, YES), the mayor's sign, his door (6,0 facing W: AND
+CONFRONT THE LICH?), the lich's fight (9579 XP each; loot: VIEW, TAKE's list, EXIT, THERE IS STILL TREASURE LEFT ...
+NO; THE LICH'S BODY LIES IMMOBILE ... [4CAF] 1), the wind's three lines by its step count (A BRISK BREEZE at 7,8: arrows
+ignored at its prompt), the garden, the asparagus, the mound at 2,13 (DIG? YES: the phylactery, the undead collapse,
+GIVE_EXP 50,000: CONGRATULATIONS ... EXPERIEN kept, [4CAF] 2), back to the gateway (ENTER VOICE WOOD? YES); **Voice
+Wood** (b149-b209): the entry text, the sprite at 1,8 (journal 4), the black wizard's mages and undead at 8,7 (fight,
+loot as above), the vines at 9,7 and 9,6 (DAMAGE 208,1,6,3,0 on all six, PRESS ANY KEY between pages; LUNA TICK's
+line has two spaces, her name's own), the forest chamber at 10,6 (ATTACK MOVE: MOVE, 'YOU HAVE PROVEN YOUR VIRTUE'),
+the voice (above), Enter in move mode to the walking menu. **No difference:** all 206 of ours' frames of b0-b209 equal
+the original's outside ours' mini-map, the place line (the clock a minute behind per Alt-X fight, known) and the
+vines' damage digits (the dice, b183-b192), but one: **b126 (open, display, main path)**: at Dulcimer's 2,13 turning
+from W to N (the fence ahead), the original draws the fence top's stripe from the view's left edge (x 24-31, y 64:
+brown, red, grey, black); ours starts it at x 32 (sky to its left); b125 and b127 equal. Not seen again yet: wants a
+second DOSBox look at 2,13 N before any change. Then out of Voice Wood by 13,0 (THROUGH THIS ARCH ... THE FOREST NORTH
+OF DULCIMER, the map's 31,3; the hall's events silent with the rod) to the keep's 22,3, saved there (slot I; the SAVE
+asked the Rule Book's word, answered); **the keep** from slot I (d0-d110): in by the drawbridge, the walk to 14,0, A
+CURVING STAIRCASE ... CLIMB THE STAIRS? YES: NEW_ECL 97 (no barrier now). **No difference:** 110 frames d1-d110 equal
+(d0: the original had just come back from SAVE, ENCAMP lit; ours had just loaded, MOVE lit: not a difference).
+**The second floor (ECL3.97)** in the original (d110-d240): the guards' fight at the stairs (the rest retreat west),
+the portcullis at 5,3 (A HUGE PORTCULLIS ... IMPERVIOUS; the step dropped), the vampires at 4,2 (SNEAK PAST: the
+script moves the party to 3,2 and 2,2 with CALL 0x2DCB, the lever room's text; [4CCC] 1), the floor lever at 1,1
+(PULL? YES: [4CCC] 2), the portcullis passed (its line not left on screen after the step), the guards at 5,5 (fight;
+the freed clerics), the flesh golems at 3,5 (fight; [4CCC] 3), the wall lever at 3,3 ([4CCC] 4), the second portcullis
+at 2,7, the cell guards at 5,9 (fight), Sturm's altar at 14,13 (two pages, the priests' fight, loot, the body to the
+clerics: a page broken by PRESS ANY KEY TO CONTINUE, [4CCB] 4), then to the stairs up at 8,14 (A DARK STAIRCASE
+SPIRALS UPWARD ... CLIMB THE STAIRS? NO). Ours from slot I by the same keys (oursE, 231 frames of d0-d240): equal but
+**difference (16), main path, fixed: the pile after the guards at 5,5** (d164, d165; ECL3.97 0x851C LOAD_MON 66, 2):
+the original lists BRACERS, QUARTER STAFF, 8 DARTS, 8 DARTS, QUARTER STAFF, BRACERS; ours had no darts. Monster 66's
+third item (MON1ITM 66 #2) is 8 DARTS of price 0, and ours ran Pool's rule (Pool's GAME.OVR 0x5693-0x56B3: a price-0 item goes on
+the pile only on a d10 of 1-3, at most 8; both kept is 9 in 100). The rebuilds of Death Knights' neighbours put every
+item on the pile (Talonius' Silver and Pools postcbt.pas DetermineLootExp, read only; Pools leaves out item type 73),
+as ours' Curse and Silver Blades already do: game.json `monster_items_all` true (spoils.gd). Dulcimer's and Voice
+Wood's piles (monster 68: every item priced) were equal before. After the fix (oursE2): RESULT_E2.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
