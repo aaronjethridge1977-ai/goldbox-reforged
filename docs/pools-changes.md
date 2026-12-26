@@ -1393,3 +1393,24 @@ aren't 0, as ours' step).
   - Equal after: k01-k09 but the overland's cycled river (the phase) and the can-level-up colours (Combat's).
     **Logged:** the original's row 24 reads LOADING...PLEASE WAIT while the figure's picture loads (b00-b02); ours'
     row stays blank.
+
+**7.12 Mulmaster's gate and streets, the can-level-up colours (main chat 310; lab only, `GBR_GAME=pools`).** Lab
+`data/c310/pd307` (`mul_keys.txt`, frames `mul2_p225_mulgate`, `cmp_mul2.txt` / `cmp_mul3.txt`), ours
+`data/g310/ours310.sh` (`o_mul2` before, `o_mul3` after), map 19's squares by `data/c310/st310/bfs.py`.
+- **Where** (*code*, ECL1.17 and 1.26 by `tools/ecl.py --pools`): the overland's site 15 (0x879F) is THE BLACK CITY
+  OF MULMASTER. / DO YOU ENTER?, YES NEW_ECL 26 (map 19). Block 26's step table (0x812E, 27 entries): 13 the gate's
+  guards (0x83B3: GUARDS LOOK YOU OVER SUSPICIOUSLY. MENU_HORIZONTAL_BOX MOVE ON / ATTACK / LEAVE; GLARE BACK in place
+  of ATTACK after a fight at the gate), 1 the Banites' chant (0x92EA, JOURNAL_ENTRY 24 once), 2-7 the signs (A SIGN
+  OVER THIS DOOR READS 'ANIMAL PITS' ...), 9 the recruiter (0x8F0A), 12 the shop's 'WANT ANYTHING?' (0x8504, SHOP 6),
+  16 the officious man (the arena's sentence), 20-23 the arena and pens (fights). The bar (8) and the inn (10) were
+  not reached from the gate without crossing other events' squares (not tried this run).
+- **Equal, frame by frame** (from the Player's `p225_mulgate` by `Enter Up Enter Enter m ...`, 46 frames): the site's
+  question, the guards' page and MOVE ON, the walk to 3,4 (the chant, JOURNAL ENTRY 24's page), the sign at 3,6, the
+  recruiter's two pages at 1,6, back east along row 2 to the signs at 12,1 and 12,0, the shop's question at 13,0 and NO
+  (the party put back to 12,0). Move mode survives every page in both. Differences: k01-k02 the overland's cycled water
+  (the phase), and the party list's names (below).
+- **Fixed, the can-level-up colours** (*seen*: the original draws ALWYN, GARRET and TOMAS light magenta from the
+  guards' page on, ours light cyan): Combat 239's keys (board 12:09; tested on Sasha's frames): game.json
+  `name_level_up` (0x10B, colour 13) and `level_up_table` (GAME.EXE's class XP and race caps; stat caps from Talonius'
+  Pools charhlp.pas CanLevelUp, read only), record.json's can-level byte 0x1EC to the engine's 0x10B. After: k03-k46
+  all equal (`o_mul3`).
