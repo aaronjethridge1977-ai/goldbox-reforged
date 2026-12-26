@@ -135,7 +135,9 @@ def monster_row(r, dat=False):
 	return dict(name=f['name'], hp=f['hp'], ac=f['ac'], thac0=f['thac0'], hd=f['level'], levels=list(f['lv'].values()),
 		cls=(next(iter(f['lv'])) if f['lv'] else None), spells=f['spells'], undead=f['undead'], immune=f['immune'],
 		half=f['half'], effects=f['effects'], xp=f['xp'], person=f['person'], dat=dat,
-		saves=uamon.DAT_SAVES if dat else f['saves'],	# Coach 57: a design file's monster fights with saves 0
+		saves=uamon.DAT_SAVES if dat and f['person'] else f['saves'], dat0=bool(dat and f['person']),
+		# Coach 57: a design file's monster of a character race fights with saves 0; Coach 58: a race-6 one with its
+		# class table's (seen: Khulzond 5 6 7 5 8), which the file holds
 		attacks=[dict(n=a[0], dice='%dd%d%s' % (a[1], a[2], ('%+d' % a[3]) if a[3] else ''), avg=a[1] * (a[2] + 1) / 2 + a[3])
 			for a in at if a[0] and a[1] and a[2]], class_built=built)
 
@@ -178,10 +180,11 @@ def surprise_lines(ev, party, groups):
 
 def ua_hold(dqrace):
 	"""UA's Hold Person (Coach 57, seen: uamon's PERSON_RACES): a person by the record's race (no name guess), and a
-	design file's monster (saves 0 in a fight) fails no save: no control spell counted on it."""
+	design file's monster of a character race (saves 0 in a fight) fails no save: no control spell counted on it
+	(Coach 58: only those; a race-6 one from a design file fights with its class table's saves)."""
 	isp, fl = dqrace.is_person, dqrace.fails
 	dqrace.is_person = lambda m: m['person'] if 'person' in m else isp(m)
-	dqrace.fails = lambda m: 0.0 if m.get('dat') else fl(m)
+	dqrace.fails = lambda m: 0.0 if m.get('dat0') else fl(m)
 
 
 def main(a):
@@ -261,9 +264,10 @@ def main(a):
 		if 223 in ids: print('THREATS %s: breathes fire every round at one member, %d damage (its level), half on a save (seen): counted' % (m['name'], m['hd']))
 		if 219 in ids: print('THREATS %s: resists fire: 1 less a die of a fire spell, never under the dice (seen, effect 219): '
 			'a Fireball does about 70%%; counted' % m['name'])
-		if m.get('dat') or (not m.get('person', True) and holders):
-			print('THREATS %s: %s' % (m['name'], 'a design file\'s monster (MONSTnnn.DAT): it fights with saves 0: Hold Person UNAFFECTED '
-				'9 of 9 (seen; saves 25 IS HELD); its other saves likely made too (not seen): no Hold, Sleep or Stinking Cloud counted' if m.get('dat') else
+		if m.get('dat0') or (not m.get('person', True) and holders):
+			print('THREATS %s: %s' % (m['name'], 'a design file\'s monster of a character race (MONSTnnn.DAT): it fights with saves 0: '
+				'Hold Person UNAFFECTED 9 of 9 (seen; saves 25 IS HELD); no Hold, Sleep or Stinking Cloud counted (Sleep and the cloud not '
+				'seen); a Fireball still hurts it in full at times (saves 0 seen: full damage 2 of 3)' if m.get('dat0') else
 				'race: a monster, not a character type: Hold Person and Charm Person do nothing (Rule Book; seen: race 6 UNAFFECTED with saves 25)'))
 		if 220 in ids: print('THREATS %s: hugs after its claws hit (2D6, its second attack form, counted)' % m['name'])
 	return rc

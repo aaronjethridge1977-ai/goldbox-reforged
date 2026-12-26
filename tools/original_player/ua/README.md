@@ -113,7 +113,7 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   saves:** a monster from a design file (MONSTnnn.DAT) loads into a fight with **saves 0** (seen: a library thug and
   Heirs' own MONST109 xelez-dar copied to MONST066.DAT; the library's snakes loaded 13 14 15 16 16), and saves 0 is
   UNAFFECTED every time (9 of 9). Heirs' own design files: 101 Khulzond, 102 mordroka, 108 keremish, 109 xelez-dar.
-  **Lab caveat:** a MONST066.DAT override fights with saves 0 (every save test with one is void unless the RAM saves
+  **Lab caveat (Coach 58: only a character-race record, name-8 under 6; a race-6 one loads its class table's saves):** a MONST066.DAT override fights with saves 0 (every save test with one is void unless the RAM saves
   are set). uamon gives `race` / `person`; uapr counts Hold Person only on persons and no control spell on a design
   file's monster (its saves 0; its other saves likely made too, not seen), with a THREATS line; uapr now also takes
   each monster's own spell save for Sleep / Hold / Stinking Cloud (dqrace's fails) instead of the flat guess;
@@ -141,6 +141,24 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   the whole list); a part of the old queue that found no slot is printed as NOT KEPT. Seen: Mirror Image cast in camp
   (queued), `memorize STRAN MAGIC_MISSILE*5` with 4 level-1 slots free: MAGIC MISSILE x4 of 5 (NO FREE SLOT for the
   5th), MIRROR IMAGE x1 of 1 (the old queue); MEMORIZE again showed MAGIC MISSILE (4) and MIRROR IMAGE queued.
+- **Which monsters fight with saves 0 (Coach 58, gate item 1, coach_ua's nest, RAM saves read at the fight's load):**
+  only a design file's monster of a character race. Seen: Heirs' xelez-dar (109, race 0) copied to MONST066.DAT: 0 0 0
+  0 0 (its file 8 9 7 10 8); **Khulzond (101, race 6): 5 6 7 5 8**, the fighter-14 table (its file holds the same);
+  the snake's record (race 6, fighter 4) with the file's saves set to 25: 13 14 15 16 16, the table, not the file. So
+  Heirs' Khulzond, mordroka, keremish (race 6) fight with their saves; uapr now gives saves 0 (and no control spell)
+  only to a design file's person, and its THREATS line says so. **Saves 0 is no sure save against a Fireball** (all
+  five saves set in RAM; the same Fireball hits every target with one roll): saves 0 took full damage twice (17 and
+  17 beside a saves-25 target: snake, Khulzond) and half once (7 beside a saves-2 target's 7); saves 2 took 9 beside a
+  saves-25 target's 19. uapr's Fireball keeps its flat 50% save (dqrace), so the ratings don't change. Sleep and
+  Stinking Cloud on saves 0: not seen.
+- **uakill and the vampire trait (Coach 58, coach_ua): a fight of Khulzond's record did not end.** Six marked at the
+  load (all of them), and four marked mid-fight in another load: they lay DEAD at 0 HP on the field, 12 to 22 ENDs
+  brought no CONTINUE BATTLE; taking them off the field too (the arena slot's size to 0) changed nothing. Snakes
+  marked the same way, mid-fight, ended at once (THE PARTY HAS WON). Each time a member was TURNED (fleeing in fear,
+  effect 11, from the Khulzonds), so the cause isn't pinned: effect 124 (the vampire trait, on all of Heirs' 101,
+  102, 106 VIDRUAND, 108) or the fleeing member. The lab fights ended only when the marked foes were set back to 1 HP
+  and the party fought on (it ended THE PARTY HAS FLED, the members in fear). uakill now prints a WARNING when a
+  marked foe carries 124. **For the final fight (GEO018 e12, e39): card 17's live edit may not end it.**
 - **Player 642's request (Coach 58): `uaw route` named one event a square.** GEO010 8,12 printed 'text' (e85, if
   facing S) though its chain goes on to e67, the IRON GOLEM fight. The kinds come from the files: every event the
   square's chain can reach (its next events and branches), each once: 8,12 is now 'text+combat', 12,4 (the web)
