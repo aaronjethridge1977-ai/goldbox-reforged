@@ -2,10 +2,13 @@
 """uapr.py: the Power Rating for Unlimited Adventures (Heirs to Skull Crag) (Coach 46, row 12): Dark Queen's
 `dqrace.py pr` fed UA's party (uasheet: the save) and UA's monsters (uamon: MONST.GLB and the design's overrides).
 
-  uapr.py SLOT MONSTER[xN] ... [--fight AREA EVENT] [dqrace pr's options: --area N --no-area --no-spells --front N
+  uapr.py SLOT [MONSTER[xN] ...] [--fight AREA EVENT] [dqrace pr's options: --area N --no-area --no-spells --front N
           --thac0 10|foes|own --level N --field TEXT]
   MONSTER: a uamon name (any part; '_' for a space) or number, xN for N of them; --fight AREA EVENT adds a set fight's
   groups (uamon.py fight AREA EVENT; its friendly groups, e.g. Sir Dutiocs, are named and left out). SLOT: a save letter or a .CSV path.
+  With --fight no MONSTER is needed (`uapr.py H --fight 18 39`); every MONSTER given is added as a foe, and a part of a
+  name needs 3 letters or more and must fit one monster (Player 642: a placeholder 'x' was taken for xelez-dar);
+  uapr prints which monster each given name became.
 
 What goes in (each side's rows are written to $UA_LAB/runs/<run>/pr/, party.json and one file a monster):
 - the party: each member who is OKAY with HP above 0 (the others are listed and left out): HP now, AC, THAC0 (the
@@ -196,7 +199,7 @@ def main(a):
 		if x in ('--area', '--field', '--front', '--level', '--thac0'): opts += a[i:i + 2]; i += 2; continue
 		if x.startswith('--'): opts.append(x); i += 1; continue
 		pos.append(x); i += 1
-	if not pos or not isinstance(pos[0], str): sys.exit('usage: uapr.py SLOT MONSTER[xN] ... [--fight AREA EVENT]')
+	if not pos or not isinstance(pos[0], str): sys.exit('usage: uapr.py SLOT [MONSTER[xN] ...] [--fight AREA EVENT]')
 	p = u.save_path(pos[0]); d = open(p, 'rb').read()
 	run = os.path.join(u.LAB, 'runs', os.environ.get('LEAD_RUN', 'run'), 'pr'); os.makedirs(run, exist_ok=True)
 	party, left = party_rows(d)
@@ -204,7 +207,7 @@ def main(a):
 	pj = os.path.join(run, 'party.json'); json.dump(party, open(pj, 'w'), indent=1)
 	lib, over = uamon.library(); margs = []; built = []; allies = []
 
-	rows = []; groups = []; evs = []
+	rows = []; groups = []; evs = []; named = []
 
 	def add(k, cnt):
 		row = monster_row(lib[k], k in over); rows.append(row); groups.append((row, cnt)); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
@@ -220,12 +223,14 @@ def main(a):
 				elif c and mk in lib: add(mk, c)
 			continue
 		nm, cnt = (x.rsplit('x', 1) if 'x' in x and x.rsplit('x', 1)[1].isdigit() else (x, '1'))
-		add(uamon.find(lib, nm.replace('_', ' ')), int(cnt))
+		k = uamon.find(lib, nm.replace('_', ' ')); add(k, int(cnt))
+		named.append('%r -> %d %s x%s' % (nm, k, uamon.fields(lib[k])['name'], cnt))
 	if not margs: sys.exit('uapr: no monsters given (a --fight event with no foes? see uabook.py event AREA EVENT: the fight may be its chain\'s next event)')
 	if '--level' not in opts:
 		lv = d[0x26]; opts += ['--level', str(lv if 1 <= lv <= 5 else 3)]
 	print('uapr: %s (GEO%03d) %d members%s' % (os.path.basename(p), d[u.SAVE_AREA], len(party),
 		('; left out: ' + ', '.join(left)) if left else ''))
+	if named: print('uapr: foes given by name (added to any --fight): ' + ', '.join(named))
 	if allies: print('uapr: on the party\'s side (the event\'s friendly groups; not counted for us): ' + ', '.join(allies))
 	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
 	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) flagged only' % (

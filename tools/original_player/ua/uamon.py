@@ -149,8 +149,15 @@ def line(k, f, over=False):
 
 def find(lib, spec):
 	if spec.isdigit(): return int(spec)
-	w = spec.upper(); hit = [k for k, r in lib.items() if fields(r)['name'].upper() == w] or [k for k, r in lib.items() if w in fields(r)['name'].upper()]
+	w = spec.upper(); hit = [k for k, r in lib.items() if fields(r)['name'].upper() == w]
+	if not hit and len(w) < 3:	# Player 642: a placeholder 'x' was taken for xelez-dar (the one name holding an X)
+		sys.exit('uamon: no monster named %r; a part of a name needs 3 letters or more (or give its number)' % spec)
+	hit = hit or [k for k, r in lib.items() if w in fields(r)['name'].upper()]
 	if not hit: sys.exit('uamon: no monster %s' % spec)
+	names = sorted({fields(lib[k])['name'].upper() for k in hit})
+	if len(names) > 1:	# Player 642: `uapr H x --fight 18 12` took 'x' for xelez-dar (a part of its name) and rated it a foe
+		sys.exit('uamon: %r is part of %d monster names (%s%s): give more of the name or its number' % (
+			spec, len(names), ', '.join(names[:8]), ', ...' if len(names) > 8 else ''))
 	return sorted(hit)[0]
 
 
