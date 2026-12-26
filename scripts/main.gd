@@ -4901,6 +4901,7 @@ func _start_event_fight() -> void:
 	_combat.area_mods = [_vm.read_byte(0x6E70), _vm.read_byte(0x6E71), _vm.read_byte(0x6E72)]
 	_combat.anti_magic = _vm.read_byte(0x49E5) > 0   # the shell (combat lane, Combat Chat 2)
 	_combat.area_block = _vm.read_byte(CURRENT_BLOCK)   # the clutter rule (combat lane, Combat Chat 5)
+	_combat.wall_set = _vm.wall_set   # Pools' dungeon field by wall set (combat lane, Combat Chat 240)
 	# The wilderness field (combat lane, Combat Chat 30): in the bands' blocks (the view DS:0x49FA
 	# 2-4) the band, the party's band square (ECL 0x49C3 / 0x49C4) and ECL 0x4AB3.
 	_combat.wild = [_vm_block - 25, _vm.read_var(0x49C3), _vm.read_var(0x49C4), _vm.read_var(0x4AB3)] \

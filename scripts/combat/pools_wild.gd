@@ -41,7 +41,8 @@ static func _load(game_path: String) -> bool:
 	_for = game_path
 	_classes = PackedByteArray()
 	_terrain = PackedByteArray()
-	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join("START.EXE")))
+	# Pools of Darkness keeps the tables in GAME.EXE ("exe"; Combat Chat 240).
+	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join(String(_cfg().get("exe", "START.EXE")))))
 	var anchor := String(_cfg().get("terrain_bytes", "")).hex_decode()
 	if image.is_empty() or anchor.is_empty():
 		return false
