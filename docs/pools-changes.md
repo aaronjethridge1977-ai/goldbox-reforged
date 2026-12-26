@@ -1527,3 +1527,10 @@ boot.py's Returns walked into Elminster's HEAL, REPAIR and VIEW). Frames `pd/<ta
   (HALDOR's sheet after paying from the window's [054C], 0 px): **equal** (`mi`, 13 frames).
 - **The Descent** (block 35, `H_p172s_wagon_door`): its squares open fights (the sharp-eyed drow, the spiders; the
   wanderers' table at 0x885A); left to Combat.
+- **Manshoon's Tower** (block 48, `H_p171c_tower_court`, 1,11 E; ours `g312/g_mt`): THE FRONT COURT OF MANSHOON'S TOWER.
+  GUARDS PROWL ABOUT THE NORTH GATE. at 3,11 under the restricted place line: **equal** (`mt` k01-k04); 5,11 raises the main
+  gate's alarm and a fight (Combat's).
+- **Taydome's Keep after the hall** (block 22, `H_p164g_thar_hall_won`, 7,15 N; ours `g312/g_thar`, `GBR_ROLLS=10` for
+  7,12's scribbled-note roll, which the original passed): RUOLN's page, THIS IS RECORDED AS JOURNAL ENTRY 91., WILL YOU
+  LET HIM JOIN YOUR GROUP? REFUSE AGREE KILL EVADE; REFUSE's grand mage page (`ru`; his giants' fight is Combat's), AGREE's
+  'I WILL SERVE YOU WELL. ...' (`ra`), EVADE's YOU SLIP AWAY ... with the party moved to 8,11 E (`re`): **equal**.
