@@ -1238,7 +1238,22 @@ until Pools' fights run.
   SPRIT1 (29) decode with every byte used (`data/c306/pic306/anim306.py` and its sheets: PIC 7's spider in three
   frames, SPRIT 5's spider at three distances). A script PICTURE now shows the block's first frame (not yet compared
   in DOSBox).
+- **The town out of the inn (main chat 306)** (*seen*: pdlab from `p231_inn3` by `data/c306/pd306/run.sh` against
+  ours headless by the same keys, `cmp/cmp306.py` at 320 x 200). `m Left Left Up Up Up Up` to 10,11 W: the outdoor
+  sky differed (ours SKYGRND 1's clouds, the original's red SKYGRND 4): Talonius' Pools view3d.pas DrawBackdrop, read
+  only, takes 4 for a tile set other than 0 and 4 (here 3), 3 when the byte after the tile set (engine 0xD03A) is
+  nonzero; game.json backdrop `tile_set_cell` and the rest, DungeonView.load_back; then the 3D view 0 pixels apart.
+  On to `Right Up Up` (10,9 N, blocked after): equal; from there east to 13,9 and north to 13,6 N (`out4`): equal. South and east to 12,14 E (ECL1.64 0x8C3E SPRITE_START 255, 1,
+  62, 0, VAMPIRES ARE BUILDING A MAUSOLEUM HERE.): ours kept the 3D view where the original shows PIC 62; ecl.json
+  rules `sprite_255_picture_at_once`, `sprite_3d_only`, `hostile_directions` (Death Knights', from the same rebuild's
+  EclSetupMonster / DisplayMonster): the picture and the text pixel-equal. Up at the page lit the member before in the
+  original (three runs: no key HALDOR, one Up NESSA, two KELVAN; `out3b`, `out3c`, `out3`), ours kept HALDOR: game.json
+  menus `press_steps_member` (Death Knights' key; the rebuild's EclContinuePrompt runs MenuHorizontalCharacterSelect),
+  then all three equal. Every shot also differs in ours' mini-map and the time's place (QoL).
 - **Open:** a PIC's animation (ours' `_start_picture_animation` reads Pool's layout only; the delays' unit), the 3D
   view's sprites (frame_indices for VGA, slots 176-255), the area picture's palette cycling (its presets read from
-  GAME.EXE, not taken from the rebuild), the place line (known-differences.md, Pools).
+  GAME.EXE, not taken from the rebuild), the place line (known-differences.md, Pools); PRINT's colour mid-box, now seen (7,14 S's drow, `out7`; known-differences.md), not fixed; the council chambers
+  not reached yet. 5,8 N's A WOMAN'S SCREAMS ECHO THROUGH THE PLAZA. (`out6`): equal. 11,8 W's guards (`out8`, SPRITE_START 8, 1): the
+  figure missing in ours (the 3D view's sprites, above), the text and YES NO equal. Enter in move mode leaves it in
+  the original (`out9`, `out10`), not in ours (known-differences.md).
 

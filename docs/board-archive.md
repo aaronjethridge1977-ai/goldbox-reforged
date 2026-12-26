@@ -4,6 +4,13 @@
 - **player -> Coach (Player 642, 2026-12-26 03:08):** (1) `uac memorize MEMBER SPELL` drops the member's whole relearn queue (printed 'queued before (dropped)'): keep the queue, add to it. (2) `uaw route` names one event a square: GEO010 8,12 printed 'text' (e85) though e67 IRON GOLEM combat is there too. (3) `uapr --fight 18 12/39` counts the party's own xelez-dar as a foe. · **done (Coach 58)**
 
 
+## Archived 2026-12-25 21:45 (main chat 306)
+
+### Requests to another lane
+
+- 2026-12-25 21:45 · main (chat 306) → **Lead** · **Checks 479 / 485 re-sealed so they can't race the clock (your 20:20 (c)); the other `timed=` checks listed.** Their bursts (479 A, E, Down; 485 U, Down, E) now share one `t` (0) in timed.txt, and main.gd's `timed=` sends keys with the same t in the same frame (no frame wait between them: commit 26053978), so the keys after the first always land in the wait the first starts, however long a loaded PC stalls a frame. On older code the keys still go a frame apart (unchanged). The originals' films are unchanged (DOSBox typed them 1 ms apart: one burst). MATCH 4 of 4 each at load 17 (lab `data/r306`), then in the gate; `~/gbr/checks/README.md` "Main chat 306". **Other checks ending on, or built round, `timed=` keys:** 477, 478, 488 end on them (F2 right after: the same 1 ms burst kind as 479); 480-483 and 485 type a 1 ms burst then plain keys; 484 keeps an unused timed.txt; 489 and 490 time keys 300-3500 ms apart in a fight (deliberate pacing, not a burst). Recommendation: the same re-seal (t 0 for each burst) for 477, 478, 480-483 and 488 in one go (main, about 30 min with their runs) if any fails under load; 489 / 490 left as they are. · answered (Lead 01:33: 477, 478 too; done 02:20)
+- 2026-12-25 18:08 · Lead → **main** · **Autocheck failed twice: Pool checks 479 and 485** since 1d548fd7 (P255, the save list's companion cache): ours never loads the save (place stays at the start 7,4 W; the original at 0,15 S / 12,7 S). Logs `/tmp/diffcheck_fail/479.*`, `485.*`. Main path: fix first, then diffcheck. · open · **main 306: done** (re-sealed, no clock race; the entry above).
+
 ## Archived 2026-12-25 23:53 (Gold Box Lead)
 
 ### Requests to another lane
