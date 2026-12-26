@@ -512,14 +512,19 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	var W := GameScreen.WHITE
 	var G := GameScreen.GREEN
 	_frame()
-	for r in [8, 16, 20]:
-		for c in 40:
-			_scr.tile(c, r, 22)
-	for r in range(9, 20):
-		if r != 16:
-			_scr.tile(19, r, 21)
 	var sheet: Dictionary = GameData.game().get("sheet", {})
-	if not bool(sheet.get("mid_pillar_caps", false)):
+	# Pools of Darkness (game.json sheet rules false; Combat 238, DOSBox main chat 307 lab data/c307/pd307/ext_p231_inn3
+	# k10: VIEW ALWYN; Talonius' Pools border.pas DrawCharViewFrame, read only: ClearBox and the outer frame only): the
+	# same rows and columns with no rules across and no upright.
+	var rules := bool(sheet.get("rules", true))
+	if rules:
+		for r in [8, 16, 20]:
+			for c in 40:
+				_scr.tile(c, r, 22)
+		for r in range(9, 20):
+			if r != 16:
+				_scr.tile(19, r, 21)
+	if rules and not bool(sheet.get("mid_pillar_caps", false)):
 		# Silver Blades: the middle pillar runs on through the stats box's bottom row and the next box's top row.
 		# Champions (game.json sheet mid_pillar_caps; Combat Chat 186, DOSBox, the Champions lab's save G, VIEW SIR LOIN):
 		# a base at row 15 and a top at row 17, as the frame puts them.
@@ -572,7 +577,9 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 		_t(20, 7, "EXPERIENCE %d" % m.experience, W)
 	else:
 		_t(24, 6, "EXPERIENCE:", W)
-		var xp := _with_commas(m.experience)
+		# Pools (game.json sheet xp_commas false; Talonius' Pools charhlp.pas Int32Str is a plain Str, read only; DOSBox
+		# main chat 307 ext_p231_inn3 k10: 4859820): no commas.
+		var xp := _with_commas(m.experience) if bool(sheet.get("xp_commas", true)) else str(m.experience)
 		_t(20 + (20 - xp.length()) / 2, 7, xp, G)
 	var names := ["STR", "INT", "WIS", "DEX", "CON", "CHA"]
 	for i in 6:
