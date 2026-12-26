@@ -720,10 +720,17 @@ func _replay_keys(names: PackedStringArray) -> void:
 			var tl := FileAccess.get_file_as_string(n.trim_prefix("timed=")).split("\n", false)
 			_keys_replay = false   # chat 128: paced as in play
 			var t0 := Time.get_ticks_msec()
+			var timed_rows := []
 			for li in range(1, tl.size()):
-				var d: Dictionary = JSON.parse_string(tl[li])
-				if not d.has("k"):
-					continue
+				var d0: Variant = JSON.parse_string(tl[li])
+				if d0 is Dictionary and (d0 as Dictionary).has("k"):
+					timed_rows.append(d0)
+			for li in timed_rows.size():
+				var d: Dictionary = timed_rows[li]
+				# Main chat 306 (the Lead's 20:20 answer on checks 479 / 485): keys with the same "t" go in the same
+				# frame, no wall clock between them, so a burst typed during a wait (a note, a text) can't miss it
+				# when a loaded PC stalls a frame past the wait's end; a later "t" is still due by the clock.
+				var same_frame: bool = li + 1 < timed_rows.size() and int(timed_rows[li + 1]["t"]) == int(d["t"])
 				var due := t0 + int(d["t"])
 				while Time.get_ticks_msec() < due:
 					await SafeWait.frame(self)
@@ -741,7 +748,8 @@ func _replay_keys(names: PackedStringArray) -> void:
 				print("   at ", _state_line())   # where the key finds the game (chat 109: where a replay parts)
 				print("timed %d %s" % [int(d["t"]), kn])
 				Input.parse_input_event(tev)
-				await SafeWait.frame(self)
+				if not same_frame:
+					await SafeWait.frame(self)
 				var tup := tev.duplicate()
 				tup.pressed = false
 				Input.parse_input_event(tup)
