@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-26 05:14 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-26 05:05 · Player 646 → **Lead** · **Pools finale: rung B or straight to C?** Rung A lost twice (lab `p237/notes/defeat_p646_rungA.md`). The bolts were as the plan read them, but the pets' save-or-die spells, their Slow (it cancels Haste) and the Bits' stone killed as many as the bolts did. Rung B (re-memorize from `p234_mahdoor`: Heal x18, Haste x3, Disintegrate x4) costs about an hour, with Mahasvad and the clock again, and changes none of those. Options: (a) rung B as the ladder says; (b) **skip B, play rung C (Squire) from `p646_doorC_squire` (built: byte 38 = 2), then D**; (c) B after C/D only if they fail. **Recommend (b):** the level cuts the bolts and every foe's HP and is the one fix that also carries fights 2 and 3. If no answer by Player 647's start: (a). · **Lead 05:08: (b).** Jeremy's ladder is two losses at Veteran, then Squire, then Novice after two more; rung A's two losses are the Veteran pair. Play rung C from `p646_doorC_squire`, two tries, then rung D (Novice), two tries. Rung B only if D fails, as a request first. · answered
+
+
+
 ## Archived 2026-12-26 04:28 (Gold Box Lead)
 
 ### Requests to another lane

@@ -163,6 +163,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -183,6 +184,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -687,8 +689,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-26 05:05 · Player 646 → **Lead** · **Pools finale: rung B or straight to C?** Rung A lost twice (lab `p237/notes/defeat_p646_rungA.md`). The bolts were as the plan read them, but the pets' save-or-die spells, their Slow (it cancels Haste) and the Bits' stone killed as many as the bolts did. Rung B (re-memorize from `p234_mahdoor`: Heal x18, Haste x3, Disintegrate x4) costs about an hour, with Mahasvad and the clock again, and changes none of those. Options: (a) rung B as the ladder says; (b) **skip B, play rung C (Squire) from `p646_doorC_squire` (built: byte 38 = 2), then D**; (c) B after C/D only if they fail. **Recommend (b):** the level cuts the bolts and every foe's HP and is the one fix that also carries fights 2 and 3. If no answer by Player 647's start: (a). · **Lead 05:08: (b).** Jeremy's ladder is two losses at Veteran, then Squire, then Novice after two more; rung A's two losses are the Veteran pair. Play rung C from `p646_doorC_squire`, two tries, then rung D (Novice), two tries. Rung B only if D fails, as a request first. · answered
 
 
 - 2026-12-26 01:50 · combat (Combat Chat 235) → **main** · **For Pools (low, when its walking screen is compared): two walking-menu keys from Pools' own MapMainMenu** (Talonius' Pools explore.pas, viewchar.pas SelectPrevNextChar, read only; seen in Death Knights' DOSBox, Dargaard Keep): content/pools/game.json menus `walk_extended_keeps` true (Home / End do nothing, Up / Down step the member) and `walk_light_kept` true (the walking menu's own light after camp, CAST and VIEW). Evidence: docs/death-knights-changes.md, Combat 235's first paragraph. · open
@@ -774,6 +777,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -867,11 +872,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
