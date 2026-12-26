@@ -1460,3 +1460,26 @@ After (`data/g311/kuto3`): k06-k09 0 px from the original. The dragons' fight (`
 rows as the original's but **no CAST** for TOMAS: ours has no spell table for Pools (scripts/formats/spell_table.gd reads
 START.EXE; Pools keeps its spells in GAME.EXE), so `_combat.magic` is null (Combat's, board); the field's placement
 differs (dice, not compared).
+
+**7.15 After the dragons' fight; Myth Drannor's knights' bodies and the skeleton; GIVE_EXP, the Boots, the no-XP cell
+(main chat 311; lab only, `GBR_GAME=pools`).** Lab `data/g311` (`prun311.sh`: pdlab with P= a saves folder; ours by
+`orun311.sh` from the checkout and `ours311.sh` from `r306/p` with `GBR_ROLLS`); saves are lab copies in `g311/sv`.
+- **After the dragons' fight** (ECL1.16 0x854C skips the fight when [00D3] is 255): `p225_realm` with [00D3] = 255
+  (`sv/p225_realm_d3`), the original's keys `kg_keys.txt` (frames `pd/kg_p225_realm_d3`, ours `o_kg`): YOU MAKE IT
+  THROUGH KUTO'S GATE., A WARRIOR RUSHES UP ... SHAL SENDS HER GREETINGS ..., back to 0,5 E: **equal** (k05-k10); the
+  overland frames before differ only in the river's palette cycling, at another phase in each game.
+- **The knights' bodies** (event 12, 2,9; `sv/md13z`, `p195_j_md13` with the step counter [00A1] 0, the path
+  `kb_<l|c|s>.txt` round the narrow passages): the bodies, Nacacia's words (PIC 112), SHE SHOWS NO SIGNS OF MOVING.,
+  REMOVE_MEMBER, WHAT DO YOU DO? LEAVE HER / COMFORT HER / STAND HER UP; LEAVE back to 1,9; COMFORT and STAND
+  NPC_ADD her again: **all three equal**, 25 frames each.
+- **The skeleton** (event 3, 3,10; `sv/md13s`: as md13z with [01D7] bit 8 set, the spectres' fight skipped; the
+  passage at 4,10 W rolls for rocks: ours given the original's outcome by `GBR_ROLLS`). **Fixed:** GIVE_EXP (0x41;
+  ours NOT BUILT YET): Pools' ecl.json `award_experience` with `award_experience_times` 100 (*seen*: HALDOR 4015223 ->
+  4065223 for GIVE_EXP 1, 500) and `award_redraws_list` (the list lit on the walking member again, HALDOR, where the
+  rocks' page left NACACIA lit; two runs, `sk2` and `skv3`); the line whole (the Death Knights rule
+  `give_exp_text_40` taken out). **Fixed:** the Boots of Speed (game.json `speed_effect` 74: HALDOR's MOVEMENT 18,
+  ours 9). **Fixed:** the no-XP cell (game.json `no_xp_cell` 0x001F, mirrorDuel; the armour's TREASURE after 0x8F18's
+  write: THE PARTY HAS FOUND TREASURE alone, ours gave 514 each). Talonius' Pools (read only) agrees on each:
+  eclvm.pas EclAwardExperience, charhlp.pas RecalcMovement, postcbt.pas PostCombatSummary. After: NO (`sk2b`, `skv3b`)
+  and YES (`skv2b`) equal but for the rocks' damage number.
+
