@@ -453,6 +453,11 @@ func _draw_mode() -> void:
 			if _xp_lines:
 				_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 				_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
+			# Pools (game.json loot found_row_after_fight; Combat 239, Talonius' Pools postcbt.pas PostCombatSummary, read
+			# only: the row-10 line only when monsters were killed; DOSBox main 308, Sasha's TREASURE with no fight,
+			# data/c308/pd307/bane_p163b_phlan_camp k105: rows 3, 5 and 7 only).
+			if found_row > 0 and bool(_layout().get("found_row_after_fight", false)) and _won_text == FOUND_TEXT:
+				found_row = 0
 			if found_row > 0:
 				# Silver Blades (game.json loot found_row; Talonius' Silver Blades postcbt.pas PostCombatSummary, read
 				# only): the won line on row 3 only after a fight, and the treasure's own line on row 10 every time, the
@@ -591,8 +596,11 @@ func _walk(menu: Array, lines: PackedStringArray, label: String = "") -> void:
 
 
 ## "THERE IS STILL TREASURE LEFT." in light green, the question in white, wrapped together.
+## Pools (game.json loot ask_question; Combat 239, DOSBox main 308 data/c308/pd307/bane_p163b_phlan_camp k107): the
+## game's own question, ... CLAIM IT?
 func _ask_text() -> void:
-	draw_ask(_scr, "THERE IS STILL TREASURE LEFT.", "DO YOU WANT TO GO BACK AND CLAIM YOUR TREASURE?")
+	draw_ask(_scr, "THERE IS STILL TREASURE LEFT.",
+			String(_layout().get("ask_question", "DO YOU WANT TO GO BACK AND CLAIM YOUR TREASURE?")))
 
 
 ## HOW MUCH's digit entry (GAME.OVR 0x24F1D, for TAKE, TRADE and DROP): a digit goes on the end (six at most);
