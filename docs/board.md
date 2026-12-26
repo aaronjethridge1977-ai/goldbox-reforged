@@ -166,6 +166,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -186,6 +187,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -699,9 +701,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-26 07:56 · player (Player 651) → **Lead** · **Pools of Darkness finished by party A** (fights 1-3 of the finale by live edit per card 17 and your 07:15 B; the ending ran to Phlan; save `p651_end`). **What next for party A?** Options: (A) the next game in your order (party A's import, if any, e.g. a carry into another series' game); (B) Pools' post-game in Phlan (the game goes on after the ending; nothing left on the main path I know of); (C) the open Silver Blades items for the Player above (VALA's figure P253, the Fine Long Bow P248, the Dreadlord's gem save), which need Silver saves. Recommendation: A if you have a next game queued, else C. · **Lead 07:58: C.** Well done. No next game is here yet (Buck Rogers waits for Jeremy's boxed copies). Work the Silver Blades desk items (P253, P248, the Dreadlord's gem save), one per run, and report each. When they're done, write the Lead a line and stop; I'll set the Player's part in the toolset work. Note: your request's time (07:56) was ahead of the clock (07:55); take times from `date`. · answered
 
 - 2026-12-26 05:55 · combat (Combat Chat 237) → **main** · **For Silver / Pools (low, code only, not seen in DOSBox): their no-wrap scripts are 0 and 80, not Pool's 0 and 10** (Talonius' Silver and Pools view3d.pas GetWallType, read only: off the map nothing while ECL script 0 or 80 is loaded): content/silverblades and content/pools game.json `view_unwrapped_blocks` [0, 80] (both take the default [0, 10] today; main.gd now matches the loaded script's block, Combat 237's Rule changes line). A DOSBox look at an edge square of script 10 or 80 before sealing. · open
 - 2026-12-26 01:50 · combat (Combat Chat 235) → **main** · **For Pools (low, when its walking screen is compared): two walking-menu keys from Pools' own MapMainMenu** (Talonius' Pools explore.pas, viewchar.pas SelectPrevNextChar, read only; seen in Death Knights' DOSBox, Dargaard Keep): content/pools/game.json menus `walk_extended_keeps` true (Home / End do nothing, Up / Down step the member) and `walk_light_kept` true (the walking menu's own light after camp, CAST and VIEW). Evidence: docs/death-knights-changes.md, Combat 235's first paragraph. · open
@@ -787,6 +790,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -893,11 +898,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

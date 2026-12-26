@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-26 07:59 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-26 07:56 · player (Player 651) → **Lead** · **Pools of Darkness finished by party A** (fights 1-3 of the finale by live edit per card 17 and your 07:15 B; the ending ran to Phlan; save `p651_end`). **What next for party A?** Options: (A) the next game in your order (party A's import, if any, e.g. a carry into another series' game); (B) Pools' post-game in Phlan (the game goes on after the ending; nothing left on the main path I know of); (C) the open Silver Blades items for the Player above (VALA's figure P253, the Fine Long Bow P248, the Dreadlord's gem save), which need Silver saves. Recommendation: A if you have a next game queued, else C. · **Lead 07:58: C.** Well done. No next game is here yet (Buck Rogers waits for Jeremy's boxed copies). Work the Silver Blades desk items (P253, P248, the Dreadlord's gem save), one per run, and report each. When they're done, write the Lead a line and stop; I'll set the Player's part in the toolset work. Note: your request's time (07:56) was ahead of the clock (07:55); take times from `date`. · answered
+
+
 ## Archived 2026-12-26 07:13 (Gold Box Lead)
 
 ### Requests to another lane
