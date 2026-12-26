@@ -960,7 +960,13 @@ the vampire's fight (2493 XP each, no treasure); the barracks: 13,9 facing south
 by Combat 234). After DURFEY's removal the current member is LUNA TICK, the one above him (lit row 5, her VIEW f/jo1;
 Pools' REMOVE_MEMBER keeps the member that becomes current). **No difference:** every frame of ha0-jg1 (417 in oursH, oursH2, oursJ) equals the original's outside ours'
 mini-map but the HP digits (the gate's DAMAGE dice: the list and two VIEW pages, go4 and if3). The tunnel's frames
-(jh-jo) by keysK: see the board's Combat line.
+(jh-jo) by keysK: equal up to LENORE's leaving (jk2). **Difference (15), main path, fixed:** DURFEY goes with her
+(ECL3.96 0x890C LOAD_CHAR [7F79], 0x8910 REMOVE_MEMBER): the original takes him off the list at once and LUNA TICK,
+the member above, is lit and current after the script (f/jl0, jn0, her VIEW jo1); ours printed NOT BUILT YET:
+UNHANDLED REMOVE_MEMBER and kept him (oursK jl0, his VIEW jo1). Pools' EclDump (Talonius' eclvm.pas with
+chargen.pas RemoveCreature, read only) is Curse's DUMP: ours' NPC_REMOVE arm now takes REMOVE_MEMBER (ecl_vm.gd; the
+name in Death Knights' and Pools' ecl.json). After the fix (oursK2) all 45 frames jh0-jo2 equal but one HP digit on LUNA TICK's VIEW (jo1, the dice). ECL2.67
+0x9C9F (the graveyard) is the only other REMOVE_MEMBER in Death Knights' scripts.
 
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
