@@ -1430,3 +1430,10 @@ aren't 0, as ours' step).
   EclFindNpc, read only). After: `mdw` 24 of 24 frames equal. **Second look** (`mde`, to the elf by 10,8 and the
   passage's YES): k23 the elf's page with NACACIA STEPS FORWARD. 'DEAR FRIEND ... WHAT DO YOU DO? and its menu
   equal; k22 (the passage's YOU MAKE IT THROUGH WITHOUT MISHAP.) equal by the original's row text (its shot failed).
+- **Fixed, the member a hit lights** (*seen*, `mdl` from the same save, the passage's YES: the rocks struck NACACIA in
+  both games, 5 and 8 points: dice): the original's hit page lights NACACIA (the LOAD_CHAR walk's member) and keeps her
+  lit over the elf's page and after LEAVE's CLEAR_TEXT_EXIT (k22-k25); ours kept HALDOR. Pools' ecl.json now takes
+  Curse's and Silver's `damage_lights_current` and `exit_keeps_list` (Talonius' Pools EclInflictDamage redraws the list
+  on the current member; EclExit, read only: only EXIT and PROGRAM put the loaded member back). After (`o_mdl2`): k23-k25
+  equal, k22 only the damage's number. The elf's LEAVE (k24: back to 10,8, EXIT; k25 Enter: the walking menu) equal.
+  Also equal: the fine home at 12,1 (`mdh`, 10 frames: its page, then Enter in move mode back to the walking menu).
