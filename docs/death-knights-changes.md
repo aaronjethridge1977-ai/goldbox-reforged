@@ -1121,6 +1121,23 @@ Blades'; (2) Esc from the coin list lit ITEMS on TAKE: MONEY ITEMS EXIT; the ori
 SELECT left the one shared light (f/p246), as Esc from the item list already did (treasure_screen.gd, loot
 list_exit_keeps_light). Else all of ours' frames equal but p2 (the map mark a position poke leaves, as Kalaman's k0).
 
+**The keep's untried branches (Combat 238, lab combat238 f/r, t, u; ours oursR, oursT, oursU by the same keys from slot
+G):** second floor (r0-r140): the lever room at 2,2 (its page only: [4C07] is already 1 in slot G, so not the vampires'
+line); **ATTACK at the prisoners** 14,2 (YOU RUSH FORWARD ..., the sprite's key, the fight at once with no leadership
+page (Durfey not in the party), the pile, EXIT, NO, the prisoners' two pages). Third floor (u0-u203): **the weretigers**
+behind the doors at 3,13 (DERISIVE LAUGHTER ..., HALF-STARVED WERETIGERS ..., the fight with no key after the sprite)
+and 3,10 (one page); the flash at 3,14 and at 2,10, the voice at 1,12; Lenore, the arrow slits, the dirty passage;
+**ATTACK at the statues** 10,11 (THE STATUES BECOME FULLY ANIMATE ..., the fight; again: THE STATUES THAT ONCE FLANKED
+THIS DOORWAY LIE IN PILES OF RUBBLE ...); **Durfey without the statues** ([4C02] 2: no LUMBER THROUGH page); **the
+wraiths' dead end** 9,14 (YOU'VE REACHED A DEAD END., WRAITHS SCREAM ..., the fight; again: the dead end's line only).
+**No difference:** all 137 + 194 of ours' frames equal (fight menus and Alt-X frames without counterpart). The false
+doors' burst (t0-t26: a blocked step west at 4,12; the on-move entry tests the facing): THIS FALSE DOOR GIVES OUT A
+BURST ..., DAMAGE 210 (the whole party, one 8d4 roll, a save for half: SIR LOIN and AXEL GREASE 15, BAND AIDA and BOO
+BEGONE 30, MOONSHINE (18 HP) and LUNA TICK (11) DIES: more than 10 past their HP), MAD LAUGHTER FILLS THE ROOM.; ours
+by the same keys: t0-t21 equal, then the dice (ours rolled 20 with other saves: one roll for all, half on a save, so
+nobody died and a third page of hits followed). Not walked: OPEN DOOR at the spikes (WHO, then razors), TALK at the statues, NO at the
+rod or at Lenore.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
