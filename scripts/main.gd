@@ -5859,6 +5859,11 @@ func _event_picture(head: int, id: int) -> Image:
 const ANIM_POLL := 0.02
 const BIOS_TICK := 0.0549
 var _anim_elapsed := 0.0
+## Main chat 308 (pdlab, Pools' PIC 7 at ECL1.82's pets, 0x9C39, from p180_torturer: frames 0, 1, 2 for 1.0, 0.3 and
+## 0.3 s, delays 10, 3, 3): the time a frame has stood is the clock's, not the polls counted. One poll of ANIM_POLL
+## fires at most once a drawn frame (every second frame at 60 fps), so counting polls ran the frames up to 1.7 times
+## slow (3.5 times under the lab's screenshots). The real time since the last poll, scaled as the timer is.
+var _anim_last_ms := 0
 
 var _anim_frames: Array[Image] = []
 var _anim_delays: Array[int] = []
@@ -5992,6 +5997,7 @@ func _start_picture_animation(id: int) -> void:
 		_anim_timer.timeout.connect(_next_picture_frame)
 		add_child(_anim_timer)
 	_anim_elapsed = 0.0
+	_anim_last_ms = Time.get_ticks_msec()
 	_anim_timer.start(ANIM_POLL)
 
 
@@ -6016,15 +6022,20 @@ func _next_picture_frame() -> void:
 		_show()
 	if _anim_frames.size() < 2:
 		return
+	var now_ms := Time.get_ticks_msec()
+	var polled := maxf(ANIM_POLL, (now_ms - _anim_last_ms) / 1000.0 * Engine.time_scale)
+	_anim_last_ms = now_ms
 	if not _picture_menu_animates():
 		_anim_elapsed = 0.0
 		return
-	_anim_elapsed += ANIM_POLL
-	if _anim_elapsed + 0.001 < _frame_seconds(_anim_i):
+	_anim_elapsed += polled
+	var stood := _frame_seconds(_anim_i)
+	if _anim_elapsed + 0.001 < stood:
 		return
 	if EgaPicture.vga_game() and _anim_i < _anim_delays.size() and _anim_delays[_anim_i] == 99:
 		return        # Pools: a frame with delay 99 stands (menucore.pas MenuHorizontal, read only)
-	_anim_elapsed = 0.0
+	# The original turns on the tick itself (it polls without pause): the time past it counts for the next frame.
+	_anim_elapsed = _anim_elapsed - stood if _anim_elapsed < 2.0 * stood else 0.0
 	_anim_i += 1
 	if _anim_i >= _anim_frames.size():
 		_anim_i = _anim_loop
