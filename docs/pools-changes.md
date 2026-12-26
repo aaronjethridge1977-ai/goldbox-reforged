@@ -1319,3 +1319,15 @@ aren't 0, as ours' step).
   eclvm.pas GameLoop, mapview.pas, read only). Ours kept block 16's gate (the script's move had no redraw op:
   `_stale_view`); now the refused step's path marks the stale view drawn (`_stale_view_done`) and keeps the old line.
   Ours again by w17's keys to k84 (`o_w17b`): 83 of 84 frames equal, k29 the logged PIC phase; k82 equal.
+- **Fixed, a PIC's frame animation by frame** (task from chat 307: no animated PIC on blocks 16 and 64): the animated
+  PICs of the scripts are 7 (3 frames, delays 10 3 3, palette row 0: ECL1.82's foyer and pets, 1.75), 47 (4, ECL1.53)
+  and 137 (8, ECL1.81); reachable: ECL1.82's wandering pets with the Ward (event 0, 0x9BC1: after 5 steps a d100 under
+  5, then a d100 to 50; 0x9C39 PICTURE 7, PETS SWARM ABOUT YOU, BUT, SENSING THE WARD, DO NOT ATTACK.), from
+  `p180_torturer` Enter Right Right Up Right Up (13,10 S), the roll hit in pdlab (`data/pdsnd/pets_p180_torturer`, 24
+  shots 0.15 s apart, `data/g308/pic/animf.py`: frame 0 1.0 s, frames 1 and 2 0.3 s each, a cycle of about 1.65 s;
+  the palette row turning a slot a tick). Ours (rolls forced in the lab copy, `GBR_ROLLS`) ran the cycle in about 6 s:
+  main.gd counted 0.02 s per poll of its one-shot Timer, which fires at most once a drawn frame. Now the clock's time
+  since the last poll (scaled as the timer), the overshoot carried as the original turns on the tick itself (Talonius'
+  Pools menucore.pas MenuHorizontal: delay x 10 hundredths since the last turn, read only): 1.66 s a cycle
+  (`data/g308/o_ptc`). Every game's animated pictures share the code (Pool's and Curse's frames stood up to 1.7 times
+  long at 60 fps).
