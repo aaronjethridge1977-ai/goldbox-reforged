@@ -1761,28 +1761,38 @@ func _damage(a: Array) -> void:
 	if flags & 0x80:
 		# Bits 0-4 are the save bonus (GAME.OVR 0x3570; chat 61: no separate 0x10 "always hurt", which ours had;
 		# no DAMAGE in Pool sets 0x80 and 0x10 together), 0x20 no save for the whole party, 0x40 the whole party.
-		var bonus := flags & 0x1F
+		# Death Knights (rule damage_half_on_save, Combat 234): bits 0-3 are the save bonus and 0x10 halves the
+		# damage of a member who makes the save (rounded down).
+		var half_rule := EclScript.rule("damage_half_on_save")
+		var bonus := flags & (0x0F if half_rule else 0x1F)
 		var kind := extra & 7
 		# Curse: 0x10 also hurts a member who made the save (the save is still rolled; content/<game>/ecl.json rules).
 		var full := (flags & 0x10) != 0 and EclScript.rule("damage_full_on_save")
+		var half := (flags & 0x10) != 0 and half_rule
 		if flags & 0x40:
 			for m in party.duplicate():
 				if per_member:
 					damage = roll.call()
 				if flags & 0x20 or not _save_roll(m, bonus, kind) or full:
 					_hurt(m, damage)
+				elif half:
+					_hurt(m, int(damage / 2.0))
 		elif extra & 0x80:
 			if per_member:
 				damage = roll.call()
 			var m := selected_member()
 			if m != null and (kind == 0 or not _save_roll(m, bonus, kind - 1) or full):
 				_hurt(m, damage)
+			elif m != null and half:
+				_hurt(m, int(damage / 2.0))
 		else:
 			if per_member:
 				damage = roll.call()
 			var m := picked
 			if m != null and (not _save_roll(m, bonus, kind) or full):
 				_hurt(m, damage)
+			elif m != null and half:
+				_hurt(m, int(damage / 2.0))
 	else:
 		for i in flags:
 			if per_member:
