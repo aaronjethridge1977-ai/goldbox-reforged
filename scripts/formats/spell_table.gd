@@ -68,7 +68,10 @@ static func load_from(game_path: String) -> SpellTable:
 	var t := SpellTable.new()
 	t.names.append("")
 	t.entries.append(PackedByteArray())
-	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join("START.EXE")))
+	# Pools of Darkness has no START.EXE: its table is GAME.EXE's (game.json spell_table "exe"; main chat 311's finding,
+	# Combat 241: 126 names of 35 bytes from Bless at 0xF260 of the unpacked image, then 126 entries at 0x1039A).
+	var exe := String(GameData.game().get("spell_table", {}).get("exe", "START.EXE"))
+	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join(exe)))
 	if image.is_empty():
 		return t
 	var at := ItemNames._find(image, "\u0005Bless".to_ascii_buffer())
