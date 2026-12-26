@@ -139,6 +139,7 @@ var _anim: Timer
 var _fire: Array[Image] = []
 var _fire_delays: Array[int] = []
 var _fire_frame := 0
+var _fire_loop := 0           # the frame after the last (a VGA block's loop frame; 0 for EGA)
 var _sheet: CharacterSheet
 
 var spells: SpellTable = null      # set by the game before opening
@@ -268,6 +269,7 @@ func open(party: Array[PartyMember], period: int, percent: int) -> void:
 	_walk = false
 	_plain_rope = false
 	_pick = 3                    # carried over from ENCAMP (lab: REST lit)
+	_own_light.clear()
 	EclVM.menu_first("encamp")   # Curse: SAVE lit (main chat 185, DOSBox); Silver too (site "encamp")
 	Rememorize.note_camp(party)
 	# Death Knights' line has no dots (game.json camp_text; Combat 212, DOSBox: lab combat212 o_c1.png).
@@ -374,6 +376,15 @@ func _build() -> void:
 		if not FileAccess.file_exists(path):
 			continue
 		var dax := DaxFile.open(path)
+		if dax != null and dax.blocks.has(fire_block) and EgaPicture.vga_game():
+			# Pools: PIC 128, a VGA block (Talonius' Pools charhlp.pas DisplayNoncombatInterface loads PIC 128 when
+			# camping, read only; DOSBox lab combat242 o4/k02): its frames whole, back to its loop frame after the last.
+			var v := EgaPicture.decode_vga_anim(dax.blocks[fire_block])
+			if v != null:
+				_fire = v.frames
+				_fire_delays = v.delays
+				_fire_loop = clampi(v.loop_first, 0, maxi(v.frames.size() - 1, 0))
+			break
 		if dax != null and dax.blocks.has(fire_block):
 			_fire = EgaPicture.xor_frames(dax.blocks[fire_block])
 			var pic := EgaPicture.decode_animated(dax.blocks[fire_block])
@@ -422,13 +433,13 @@ func _next_fire() -> void:
 	if not visible or _fire.is_empty():
 		return
 	if _mode == "quit" and _fire_fast:
-		_fire_frame = (_fire_frame + 1) % _fire.size()
+		_fire_frame = _fire_frame + 1 if _fire_frame + 1 < _fire.size() else _fire_loop
 		_anim.start(FIRE_FAST)
 	elif _mode in FIRE_STILL:
 		_anim.start(_fire_delay(_fire_frame))
 		return
 	else:
-		_fire_frame = (_fire_frame + 1) % _fire.size()
+		_fire_frame = _fire_frame + 1 if _fire_frame + 1 < _fire.size() else _fire_loop
 		_anim.start(_fire_delay(_fire_frame))
 	if _mode in ["camp", "save", "quit", "magic", "whom", "alter", "order", "speed", "pics"]:
 		_refresh()
@@ -1098,6 +1109,8 @@ func display_effect_name(effect: int) -> String:
 ## CAST's list EXIT MEMORIZE, MEMORIZE NEXT EXIT's EXIT SCRIBE).
 func _to_menu(mode: String, items: Array) -> void:
 	_mode = mode
+	if _own_light.has(mode):
+		_pick = _own_light[mode]
 	if _pick < 0 or _pick >= items.size():
 		_pick = 0
 	_refresh()
@@ -2348,8 +2361,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	_act(choice)
 
 
+## Pools (game.json menus camp_own_lights; Combat 242, DOSBox lab combat242 p2/k04: TOMAS's CAST from MAGIC, Esc from the
+## list: MAGIC's menu with CAST lit again, ours SCRIBE, the list's EXIT's place; Talonius' Pools camp.pas CampMainMenu,
+## CampMagicMenu, CampAlterMenu keep a savedChoice each, read only): the camp's, MAGIC's and ALTER's menus each come back
+## on their own light, the word last taken there; MAGIC and ALTER open on their first word.
+var _own_light := {}
+
+
 func _act(choice: String) -> void:
-	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE"]):
+	if bool(GameData.game().get("menus", {}).get("camp_own_lights", false)) and _mode in ["camp", "magic", "alter"]:
+		_own_light[_mode] = _pick
+		if _mode == "camp" and choice in ["MAGIC", "ALTER"]:
+			_own_light.erase(choice.to_lower())
+	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE", "REST"]):
 		# Curse's light back on the first word (main chat 185); Silver's by site: its camp VIEW keeps the light (main 267)
 		EclVM.menu_first(("camp_" if _mode == "camp" else "magic_") + choice.to_lower())
 	match _mode:
