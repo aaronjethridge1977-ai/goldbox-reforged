@@ -2346,6 +2346,13 @@ func _exec(ins: Dictionary) -> void:
 				# Combat 221 (DOSBox lab combat221 f/g34: ECL2.49 0x8E1E after DAMAGE's hit lines blanked it, PICTURE 78
 				# up): the redraw prints the place line again (UpdateEclDisplay's PrintMiscInfo); ours left it blank.
 				place_blank = []
+			# Main chat 309 (pdlab from p164b_kuto_gate, lab data/c309/pd307 kuto4 k02-k04: Sasha's SHALL WE GO NOW? at
+			# 0,4 W (event 44), NO: ECL1.16 0x8B79 writes 1,4 back, 0x8B87 CLEAR_TEXT_EXIT; the next step west runs
+			# Sasha's line again; ours kept 0,4's event, so the on-move's 0x8777 (event 44 facing W) ran the guard's ARE
+			# YOU LEAVING PHLAN? at 1,4): Pools' UpdateEclDisplay reads the square's event at the party's x, y every time
+			# (Talonius' Pools eclmenu.pas, read only; Silver's and Curse's don't). Rule exit_reads_square.
+			if EclScript.rule("exit_reads_square") and square_info.is_valid():
+				write_byte(SQUARE_INFO, int(square_info.call(read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15)))
 			text = ""
 			text_changed = true
 			draw_dirty = true

@@ -1344,3 +1344,30 @@ aren't 0, as ours' step).
   fountain's random line, ECL1.16's) and one blank DOSBox capture each (k87, k168; walk.txt shows the screen).
   After YES: the thank-you page's text equal; **logged**: the shop's screen (the original's menu keeps the picture,
   the greeting and the place line, and the picture stays after EXIT; ours has no Pools shop table yet: Combat's).
+
+**7.11 Kuto's gate and the gate's dragons (main chat 309; lab only, `GBR_GAME=pools`).** Lab `data/c309/pd307`
+(`kuto_keys.txt`, `drag_keys.txt`), ours `data/g309/ours309.sh` (`o_kuto5`, `o_drag`).
+- **Where they are** (*code*, ECL1.16 and 1.17 by `tools/ecl.py --pools`): Kuto's gate is map 17's event 44 (0,4 and
+  0,5, facing W): the step table's 0x92D7, Sasha's escort (her first words, then MY ESCORT IS PREPARED., then
+  'SHALL WE GO NOW?'; YES the advance, TREASURE 0, 0, 0, 3, 250 x 3, then the departure of 7.10; NO 0x8B79 puts the
+  party back). The guard (0x8826, A GUARD SALUTES AS YOU TRY THE GATE. 'ARE YOU LEAVING PHLAN?') is the on-move's
+  event 44 facing W, read from the square the party stands on before the step, so only a party left on 0,4 or 0,5
+  meets him. **The gate's dragons** (0x854C) are block 16's init with [0250] set (1 from `p207_marcus` on, Marcus'
+  choice) and [00D3] not 255: entered from the overland's red tower (block 17's site 26 at 5,10 and 5,11: the
+  ruined tower's warriors from Phlan, YES at 0x8962, NEW_ECL 16). The Player's `p225_realm` stands at 5,12: keys
+  `Enter Up Enter Enter y` reach DRAGONS DESCEND AS YOU APPROACH THE GATE. PHLANERIANS COME TO YOUR AID.
+- **Fixed, the second approach** (*seen*, `kuto4_p164b_kuto_gate`, keys `m Up n Up y`): after NO at 0,4 the original's
+  next step west runs Sasha's line again; ours ran the guard at 1,4 (k04) and on YES the overland's TAKE_ITEMS (not
+  built). 0x8B79 writes 1,4 back and 0x8B87 CLEAR_TEXT_EXIT; Pools' UpdateEclDisplay reads the square's event at the
+  party's x, y again (Talonius' Pools eclmenu.pas, read only; Silver's and Curse's refresh doesn't); ours kept 0,4's 44.
+  Now rule `exit_reads_square` (content/pools/ecl.json; ecl_vm.gd CLEAR_TEXT_EXIT). Ours again (`o_kuto5`): k01-k05
+  equal (the walk, both SHALL WE GO NOW?, NO, YES, the advance's page).
+- **Logged for Combat** (the TREASURE pages and the sheet, k06-k09): the original's THE PARTY HAS FOUND TREASURE (no
+  '!') EACH CHARACTER RECEIVES 200 with PRESS BUTTON OR ENTER TO CONTINUE (ours '!', 0, Pool's prompt); the items page's
+  picture (the hand and chest) and TAKE (ours none); the can-level-up colour; VIEW's sheet (ours AC 8, THAC0 3, no
+  damage, MIRROR as the weapon line, a '*' and pluses on every item name).
+- **The dragons, equal to the fight** (`drag_p225_realm` k01-k05): the red tower's three pages and the warriors'
+  question equal but the overland's cycled river and falls (the phase); the dragons' page equal but the can-level-up
+  colours (Combat's) and ours' mini-map. **The fight** (k06 on): the original's field shows the city wall and the
+  Phlanerians; ours' combat art can't read Pools' DUNGCOM.DAX (an empty frame), the field grey, no figures (Combat's,
+  board). After the fight (not reached): YOU MAKE IT THROUGH KUTO'S GATE., the warrior and the town hall (0x85D7-0x86AA).
