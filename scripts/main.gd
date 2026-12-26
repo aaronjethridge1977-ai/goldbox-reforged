@@ -4522,6 +4522,7 @@ func _open_shop() -> void:
 	# Curse's price scale cell (game.json shop.scale_cell; ShopScreen.price_scale); Pool has none.
 	var scale_cell := String(GameData.game().get("shop", {}).get("scale_cell", ""))
 	_shop.price_scale = _vm.read_byte(scale_cell.hex_to_int()) if scale_cell != "" else -1
+	_shop.note_runs = _vm.colour_runs_of(_vm.text)     # Pools' PRINT colours in the kept text (Combat 239)
 	_shop.open(stock, _party, "SHOP", _vm.selected, _vm.text)
 	_dev_reseed([_shop._rng])
 
@@ -5475,7 +5476,10 @@ func _on_shop_closed() -> void:
 		_vm.selected_creature = -1
 	_message.text = ""
 	_vm.close_shop()
-	if not _closing_keeps_picture():
+	# Pools (game.json shop close_keeps_picture; Combat 239): the shop's EXIT draws nothing, so the shop's PIC stays
+	# behind the script's next text (Talonius' Pools shop.pas ShopMainMenu, read only; DOSBox main 307 data/c307/pd307
+	# buy_p163b_phlan_camp k158: Ohlo's PIC behind 'THANK YOU AND GOOD DAY.'). Pool's redraws the 3D view.
+	if not _closing_keeps_picture() and not bool(GameData.game().get("shop", {}).get("close_keeps_picture", false)):
 		_drop_event_picture()
 	_after_vm()
 	_show()

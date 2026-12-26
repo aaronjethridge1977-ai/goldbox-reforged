@@ -139,6 +139,10 @@ var _pick: int:
 	set(v):
 		EclVM.menu_hl = v
 var _note := Label.new() # the text box's message (kept as a Label: the bot reads .text)
+## Pools (Combat 239): the kept text's PRINT colours (EclVM.colour_runs: [character, colour] over the text as opened;
+## main sets it before open); drawn only while the box still holds that text.
+var note_runs: Array = []
+var _runs_text := ""
 var _scr: GameScreen
 var _flash := ""       # QoL: row 24's message after BUY on the SHOP page
 var _flash_id := 0
@@ -167,6 +171,7 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	# SOMETHING, lab data/c203/ck156 a2; Talonius' Curse shop.pas ShopMainMenu draws through DisplayNoncombatInterface,
 	# which leaves the text box alone, read only); game.json shop open_keeps_text. Pool's opens with it empty.
 	_note.text = text if bool(GameData.game().get("shop", {}).get("open_keeps_text", false)) else ""
+	_runs_text = _note.text if not note_runs.is_empty() else ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 	_cursor = mini(_opens_at(), maxi(items.size() - 1, 0))
 	_top = _cursor
@@ -211,6 +216,8 @@ func _refresh() -> void:
 		for l in _note.text.split("\n"):
 			lines.append_array(PrintWrap.lines(l, 38))
 	Automap.mini_blocked = true     # no mini-map over the shop: Curse's place line is whole (main chat 185)
+	if _runs_text != "" and _note.text == _runs_text and _mode != "ask_leave":
+		_scr.message_runs = _line_runs(lines, _note.text)
 	var flash := _flash != "" and _mode == "menu"     # row 24's message in place of the menu (APPRAISE's refusal)
 	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, [] if flash else menu,
 		false, false, EclVM.menu_lit(menu.size()))
@@ -996,3 +1003,23 @@ func _unhandled_input(event: InputEvent) -> void:
 					_exit()
 		"value":
 			settle(choice == "SELL")      # with KEEP not offered, K sells too (main chat 74)
+
+
+## Per wrapped line, [column, colour] where each colour of note_runs begins (as main.gd _message_runs: the lines'
+## characters found in turn in the text).
+func _line_runs(lines: PackedStringArray, shown: String) -> Array:
+	var out: Array = []
+	var t := 0
+	for line in lines:
+		var row: Array = []
+		var last := -2
+		for col in line.length():
+			while t < shown.length() and shown[t] != line[col]:
+				t += 1
+			var c := EclVM.colour_at(note_runs, t)
+			if c != last:
+				row.append([col, c])
+				last = c
+			t += 1
+		out.append(row)
+	return out
