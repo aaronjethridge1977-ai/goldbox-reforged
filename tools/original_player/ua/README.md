@@ -30,6 +30,17 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
 
 ## What was seen (coach_ua lab, GOG build, 2026-12-25)
 
+- **Player 633's requests (Coach 54): `uawalk.py route` / `go`.** (1) With no way round every event, the way now
+  crosses the fewest and lightest: texts 20 a square, stairs 5, transfers, fights and quest squares 1000 (Player 633:
+  GEO006 14,4 -> the inn 11,9 took the keep gate 14,3, which asks and puts the party back; now it crosses only the
+  inn's three texts; from 15,4 to 8,5 only 14,4's text). `--through` takes that same way (go's consent to the events
+  printed), no longer the plain shortest. (2) Stairs and teleports within the area that ask only YES (no condition, no
+  entry point) are edges: `route` prints `..., then YES at the stairs -> X,Y, then ...` (GEO015 8,9 -> 16,14: `W S W3
+  S2 W2 N E N, then YES at the stairs -> 14,11, then E S3 E`, the Player's way by hand; 14,11 -> 8,9 by 14,12's stairs
+  -> 3,11). A stairs square on the way is always taken, never crossed with a NO. `go` walks the first leg and stops at
+  the stairs' question (exit 3: answer YES, go again; it says so only when the party stands on the stairs). Lab (GEO008):
+  `route 6 16` = `N2 W2 N4, then YES at the stairs -> 6,16`; `go` stopped at 8,12's locked door (BLOCKED BASH PICK),
+  as before, with no stairs line. The stairs leg itself not yet walked live.
 - **Player 632's requests (Coach 54):** (1) the party gate (`uaf turn` / `aim` / `cast` / `use` / `do`) leaves the
   SPELLS lines out while a foe stands (spells cast in the fight are not a gate line; DOWN, UNIDENTIFIED, UNREADIED still
   refuse): no more `UA_SAVE=... UA_GATE_QUIET=1` round it. (2) `uaf auto` hands back **CHASE** (exit 3, as STALLED)
