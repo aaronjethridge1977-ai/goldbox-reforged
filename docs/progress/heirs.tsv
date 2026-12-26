@@ -49,3 +49,12 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T21:07:59-05:00	player_636	heirs	done	GEO009	Morudel home: council reward (LONG SWORD VS GIANTS, GIRDLE, BOOTS OF SPEED, RING OF BLINKING), flag 10	23
 2026-12-25T21:12:20-05:00	player_636	heirs	edit	GEO008	trained NIVLOC thief 9, CLARANA magic-user 7 (Ice Storm)	23
 2026-12-25T21:18:34-05:00	player_636	heirs	edit	GEO006	Dazmilar's quest accepted, KRONDASZ joined (e70)	23
+2026-12-25T21:31:42-05:00	player_637	heirs	start	GEO011	sword chain: 2,0 minotaurs (Player 636)	24
+2026-12-25T21:39:37-05:00	player_637	heirs	won	GEO011	2,0 10 minotaurs, first try, nobody down, 2564 XP each, RING OF INVISIBILITY (NIVLOC)	24
+2026-12-25T21:43:09-05:00	player_637	heirs	won	GEO011	22,1 drow priest, first try, 1114 XP each, BRACERS + DROW LONG SWORD (NIVLOC)	24
+2026-12-25T21:58:10-05:00	player_637	heirs	won	GEO011	17,1 2 drow priests + priestess, first try (BARBARUS held, nobody down), 3057 XP each	24
+2026-12-25T22:12:23-05:00	player_637	heirs	wander	GEO011	19,3 2 drow priests + priestess, won, 3057 XP each	24
+2026-12-25T22:23:15-05:00	player_637	heirs	won	GEO011	22,4 3 drow priests + 2 priestesses, first try; MALTIER held then slain to DYING, bandaged (0 HP, alive); 5833 XP each; drow MR stopped both Fireballs	24
+2026-12-25T22:34:26-05:00	player_637	heirs	won	GEO011	17,5 6 driders, first try, nobody down, 1626 XP each (Fireballs land on driders)	24
+2026-12-25T22:35:26-05:00	player_637	heirs	reload	GEO011	uaw go 9 4 --through from 17,5 walked into 15,3's set fight unbuffed; back to slot J	24
+2026-12-25T22:48:58-05:00	player_637	heirs	won	GEO011	15,3 3 drow priests + 3 priestesses (walked in unbuffed by --through; fought on under the wrap line), first try, MALTIER held, slain to DYING, bandaged; 6883 XP each; PERIAPT OF HEALTH (NIVLOC)	25

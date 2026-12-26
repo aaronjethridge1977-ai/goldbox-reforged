@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 636 (2026-12-25, run player_637): Heirs, the sword chain: six set fights won, 13,2 left
+
+- Coach 55's tools installed at 21:27 (:95 closed by pid, `install.sh`, `start.sh D`).
+- **Won, first try each** (GEO011's drow half): 2,0 10 minotaurs (2,564 XP; RING OF INVISIBILITY, NIVLOC), 22,1 a
+  drow priest (1,114), 17,1 2 priests + priestess (3,057; BARBARUS held), a wandering patrol of the same at 19,3,
+  22,4 3 priests + 2 priestesses (5,833; MALTIER held, slain to DYING, bandaged), 17,5 6 driders (1,626; Fireball on
+  the knot at 22,12 from 8 squares, fighters on DELAY), 15,3 3 priests + 3 priestesses (6,883; PERIAPT OF HEALTH,
+  NIVLOC; MALTIER held and slain to DYING again, bandaged). Nobody dead, no fight lost.
+- **Drow resist spells:** at 22,4 CLARANA's Fireball (29,15) and STRANILLA's (30,15) did nothing to any drow
+  (MALTIER, on the edge, took 8); Magic Missiles on drow priests did nothing either. Driders took Fireball in full.
+- `uaf auto --dispel` spends DISPEL MAGIC on the first held member; when it fails the hand-back reads "no member who
+  can act has DISPEL MAGIC" (it is spent). `uaf area` doesn't check walls: 27,16 was a wall (read `uaf map`: its
+  first column is the header's first label minus one when the header starts with 6 spaces).
+- **My mistake:** `uaw go 9 4 --through` from 17,5 took the shortest way through 15,3's unfought set fight (the
+  party walked in unbuffed with spells low; the CONTEXT line came, so it was fought on and won). From 15,3 the short way
+  to 9,4 crosses 13,2: walk `go 22 4 --through`, then `go 9 4 --through`.
+- Gate waivers: KRONDASZ's and the loot's unidentified items (no Skull Crag shop identifies), BARBARUS's giant sword.
+- **Slot D `p637_sword_chain_rested_9_4` (GEO011 9,4, full HP and spells): the next start.** Left: 13,2 (door 14,2):
+  6 drow at distance 1, the sword, then XELEZ-DAR + 3 (distance 0, surprise). Levels waiting: BARBARUS 8, MALTIER 8,
+  STRANILLA 9 (and more after 13,2). DOSBox :95 pid 753879.
+- No difference from the original; no code change.
+
 ## Player 635 (2026-12-25, run player_636): Heirs, Morudel home, NIVLOC and CLARANA trained, Dazmilar's quest taken
 
 - Coach 54's tools installed at 20:57 (:95 closed by pid, `install.sh`, `start.sh D`).
