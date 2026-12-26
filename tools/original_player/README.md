@@ -14722,6 +14722,8 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 650 (2026-12-26 07:12 - 07:13, run player_651): no Lead answer to Player 649's request (fight 2: A/B/C); ended early per the post, nothing played
+
 ## Player 649 (2026-12-26, run player_650): the Pools finale, fight 1 passed by live edit, fight 2 (Xoham) lost twice
 
 - **Fight 1 by live edit** (Lead 06:26 (c), from `p645_doorA`, Veteran): `finstart645.sh` gave `25C 2` on the first try both times;
