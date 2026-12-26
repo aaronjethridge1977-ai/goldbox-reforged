@@ -1302,3 +1302,20 @@ aren't 0, as ours' step).
 - **Open:** the figure's approach by frame (SPRITE_ADVANCE: block 64's park and guards stand behind events whose
   scripts must run first); a PIC's frame animation by frame (no animated PIC on a reachable square of blocks 16 and 64;
   ECL1.4, 1.37, 1.53, 1.75, 1.81 and 1.82 use them).
+
+**7.10 The cycling with music, and the view after the crossing (main chat 308; lab only, `GBR_GAME=pools`).**
+- **The palette cycling's x5** (the Lead's 12-26 08:46: what GOG's setup shows): pdlab copied to `data/pdsnd` with
+  GOG's `dosbox_pod.conf` sound (SB16 at 220/7/1/5, OPL, the PC speaker; SND.COM resident: DOSBox logs the DSP reset)
+  turned BIGPIC 240's range one slot every 0.2 s after a load (`cyc_p168u_overland_71`, 32 shots, 22 turns in 4.2 s),
+  as chat 307 saw without sound. The x5 belongs to the music driver's state, not the card (*code*: Talonius' Pools
+  menucore.pas waits delay x 5 while `driverState` is MUSIC_INSTALLED; music.pas: a script's PLAY_SOUND over 0x7F
+  starts a piece unless the sound is off, every SendSoundCommand (a step, a fight's sounds, PLAY_SOUND 2-14) stops
+  it; read only). Built: `palette_cycling.music_mult` 5 while `Speaker.music` (set by ecl_vm's PLAY_SOUND, cleared by
+  any `Speaker.play` and at COMBAT); `delay_mult` stays 1. The pictures under a music piece (BIGPIC 243 at Sasha's
+  departure, ECL1.16 0x95F4; PIC 136 at Thorne's death, ECL1.34 0x925D) sit behind fights: not seen.
+- **Fixed, the view after the crossing** (known-differences, frame w17 k82): 0,5 W's step west runs ECL1.16 0x880C
+  (PLAY_SOUND 10, LOAD_FILES 17, CALL 2, movement 255, EXIT); the walking loop then runs ResolveMovement (refused) and
+  DisplayMapView, which draws the 3D view at the party's square and not the place line (Talonius' Pools and Pool v1.3
+  eclvm.pas GameLoop, mapview.pas, read only). Ours kept block 16's gate (the script's move had no redraw op:
+  `_stale_view`); now the refused step's path marks the stale view drawn (`_stale_view_done`) and keeps the old line.
+  Ours again by w17's keys to k84 (`o_w17b`): 83 of 84 frames equal, k29 the logged PIC phase; k82 equal.
