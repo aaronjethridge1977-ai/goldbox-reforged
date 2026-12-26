@@ -322,6 +322,7 @@ func _ready() -> void:
 	GameCopy.start(_game_path)
 	_types = ItemTypes.load_file(_game_path)
 	GameScreen.load_art(_game_path)
+	DungeonView.vga_palette = PackedByteArray()   # Pools' view palette (main chat 306) is set again by its wall set
 	# Silver Blades keeps its text font in 8X8D5.DAX, block 201 as before (Talonius' Silver Blades textrend.pas
 	# LoadGameFont, read only; its 8X8D1 has no 201): content/<game>/game.json "font_file" (main chat 253).
 	var font_file := String(GameData.game().get("font_file", ""))
@@ -6097,6 +6098,13 @@ func _show() -> void:
 		_walls = WallSet.build_set(_game_path, _vm.wall_set)
 		_walls_for = _map_index
 		_walls_set = _vm.wall_set
+		if _walls != null and _walls.palette.size() == 768:
+			# Pools (main chat 306): the view's 256 colours, EGA's 16 under the wall set's own slots.
+			var pal := PackedByteArray(EgaPicture.PALETTE_RGB)
+			pal.resize(768)
+			for i in range(48, 768):
+				pal[i] = _walls.palette[i]
+			DungeonView.vga_palette = pal
 	if _walls_for != _map_index:
 		var file_no := int(String(e.file).trim_prefix("GEO").trim_suffix(".DAX"))
 		_deco = _area_deco(file_no, e.id)

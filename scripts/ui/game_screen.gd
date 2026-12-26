@@ -82,10 +82,29 @@ static func load_art(game_path: String) -> void:
 				_tiles.append(t)
 				_raw_tiles.append(t.duplicate())
 	var fc: Dictionary = GameData.game().get("frame", {})
+	if fc.has("file"):
+		# Pools (main chat 306, a small change in Combat's file; Talonius' Pools sym8x8.pas Load8x8Set and border.pas, read
+		# only): the frame's symbols are a set of their own (BORDERS.DAX, a VGA block of 8 x 8 frames, symbol `base` its
+		# first), not 8X8D1's block 202.
+		# Every block is kept: the set follows the area's tile set (`block_cell`, read through read_cell; a value with no
+		# block is block 0, as Load8x8Set(0, 2) for tile set 4), picked at each clear().
+		var bd := DaxFile.open(game_path.path_join(String(fc.file)))
+		if bd != null:
+			for b in bd.ids():
+				var bp := EgaPicture.decode_any(bd.blocks[b])
+				if bp == null:
+					continue
+				var set: Array[Image] = []
+				for f in bp.frames:
+					var t: Image = f.duplicate()
+					t.convert(Image.FORMAT_RGBA8)
+					set.append(t)
+				_tile_sets[int(b)] = set
+			_use_tile_set(int(fc.get("block", 0)))
 	if fc.has("fixed"):
 		for k in fc.fixed:
 			if not String(k).begins_with("_"):
-				_fixed[k] = int(fc.fixed[k]) - 256
+				_fixed[k] = int(fc.fixed[k]) - int(fc.get("base", 256))
 		_clear_colour_13()
 	if fc.has("ds"):
 		var rules := CreationRules.new()
@@ -96,6 +115,24 @@ static func load_art(game_path: String) -> void:
 			_frame_outer = int(fc.get("outer", 0))
 			_frame_inner = int(fc.get("inner", 0))
 			_clear_colour_13()
+
+
+## The frame's symbol sets by block (game.json frame "file"; Pools' BORDERS.DAX), and the block in _tiles now.
+static var _tile_sets := {}
+static var _tile_set_now := -1
+
+
+static func _use_tile_set(b: int) -> void:
+	if not _tile_sets.has(b):
+		b = 0
+	if b == _tile_set_now or not _tile_sets.has(b):
+		return
+	_tile_set_now = b
+	_tiles.clear()
+	_raw_tiles.clear()
+	for t in _tile_sets[b]:
+		_tiles.append(t)
+		_raw_tiles.append(t)
 
 
 ## Colour 13 is the symbols' clear colour (Load8x8Set): what was under the cell shows through.
@@ -166,6 +203,10 @@ static func glyph(c: int) -> int:
 
 
 func clear() -> void:
+	if not _tile_sets.is_empty() and read_cell.is_valid():
+		var cell := String(GameData.game().get("frame", {}).get("block_cell", ""))
+		if cell != "":
+			_use_tile_set(int(read_cell.call(cell.hex_to_int())))
 	img.fill(EGA[0])
 	_fixed_cells.clear()
 	_menu_hits.clear()
@@ -650,6 +691,10 @@ func party_list(party: Array, selected: int) -> void:
 		text(17, 4 + i, m.name.left(15), WHITE if i == selected else name_color(m))
 		# AC light green; HP light green at full strength, yellow below (as the original).
 		var ac := str(m.ac)
+		if bool(GameData.game().get("list_ac_from_cache", false)):
+			# Pools (main chat 306, a small change in Combat's file; DOSBox pdlab p231_inn3: all six as 60 - record 0x1F2):
+			# the record's cached AC while ours can't work it out from ITEM0 (docs/known-differences.md, Pools).
+			ac = str(60 - m.cached_ac_60())
 		text(35 - ac.length(), 4 + i, ac, GREEN)
 		var hp := str(m.hp)
 		text(39 - hp.length(), 4 + i, hp, GREEN if m.hp >= m.hp_max else YELLOW)

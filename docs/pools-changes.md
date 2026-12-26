@@ -1206,7 +1206,24 @@ until Pools' fights run.
   (portrait.pas LoadAnimation: a header with byte frame count, the palette, a key frame and first frame byte, each
   frame's size word and delay byte, RLE frames XORed on the key frame), the font (8X8D0 201, 1,416 bytes = 177 glyphs
   of 8 bytes?), the palette cycling.
-- **Open:** the area map's screen and the walking screen: ours' windowed shots under GBR_GAME=pools come out blank
-  after a load (the frame, the font and the text are drawn by scripts/ui/game_screen.gd from EGA art, Combat's files:
-  the font and the frame's symbols in Pools' format are the next display step).
+- **The walking screen draws (main chat 306)** (*seen*: pdlab from the Player's `p231_inn3`, the inn at 12,11 E,
+  `data/c306/pd306/shot_p231_inn3/boot.png` and `keys1_.../end.png`; ours windowed `data/r306/b0.png`-`b3.png`,
+  compared at 320 x 200 by `pd306/cmp/cmp306.py`): **why it was blank:** main.gd's `_show()` returned at "no wall
+  graphics found" before drawing anything (the screen's image stays transparent: Godot's clear colour), because Pools
+  loads one wall set, not three LOAD_AREA_DECO slots. Now: LOAD FILES (0x21) <map> <wall set> sets it (ecl.json rule
+  `load_files_walls`; the save's 0x407 as before), game.json `wall_sets` builds WALLDEF1's block of 15 walls with its
+  symbols from 8X8D1's VGA block of the same id (wall_set.gd `_vga_tiles`: 256 frames of 8 x 8 bytes, palette slots
+  32-143), the view drawn in 256 colours (dungeon_view.gd `vga_palette`: EGA's 16, the wall set's slots, the
+  backdrop's 144-175); the backdrop as Death Knights' (game.json `backdrop`: BACK1 by wall set indoors, SKYGRND 1 /
+  2 from hour 14 outdoors); the font 8X8D0 201 (game.json `font_file`); the frame from BORDERS.DAX by the tile set
+  (bank 0's 0x3A, engine 0xD039: block 3's skulls in the inn, block 0's gold on the area map; game.json `frame` with
+  `file`, `block_cell`, `base` 296, the joints as Death Knights': game_screen.gd, a small change in Combat's file);
+  the walking menu's lit word inverse, Enter takes it, Right moves it (game.json `menus`); the party list's AC the
+  record's cache (`list_ac_from_cache`: ours' own figures can't read ITEM0). **Equal:** the 3D view (walls, ceiling,
+  floor), the frame, the party list, the menu, pixel for pixel at boot and after Enter, Esc, Right. **Still
+  different:** ours' mini-map beside the view (QoL) and the place line (known-differences.md, Pools).
+- **Open:** the area map's screen after a load (`p168u_overland_71`: the 3D flag 0, ours still blank: Pools draws
+  BIGPIC1's picture by tile set, 240 241 242 242 245, whenever bank 0's 0x22 is 0: Talonius' Pools mapview.pas
+  DisplayMapView and saveload.pas, read only), the party's mark on it, the animated PIC / SPRIT blocks and the palette
+  cycling.
 
