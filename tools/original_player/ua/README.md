@@ -97,6 +97,13 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   line. A printed line (with its heading) now matches **exactly only**; on no match waive lists the save's lines and
   names the save it read; `uas waive SLOT "LINE" "REASON"` reads that slot (else $UA_SAVE, else the newest written, as
   the gate). A part of a line with no heading matches as before.
+- **Player 639's request (Coach 57): auto keeps out of our own clouds.** In coach_ua's nest CLARANA's STINKING CLOUD
+  aimed at a snake on 28,14 changed the combat map's cells 28,14 29,14 28,15 29,15 (the aim square, E, S, SE) from
+  floor 23 to **terrain 29**, move cost 1 (so the wall reader never saw it), and the snake STARTS TO COUGH. uafight
+  reads the cloud squares at every list and puts them in step_to's BLOCKED (taken out when the cloud goes): auto and
+  `--walk-mages` never walk a member into a cloud; one already in it may step out; a foe in a cloud is attacked from a
+  clear square next to it, or the member GUARDs. `map` marks them '~' with a 'cloud x,y' line each; `turn`'s line ends
+  `|| CLOUD x,y ...`. CLOUDKILL's 65 is assumed from Pool's numbering (Pool 30 / 66; UA's 29 is one less): not seen.
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,
