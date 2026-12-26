@@ -1082,6 +1082,45 @@ ITEMS!, the find page with 1466 XP each, PLATE MAIL, RED MU SCROLL, WAND, POTION
 difference:** all 211 of ours' frames equal (the fight's menu and Alt-X frames s146-s147 have no counterpart). Not
 walked: ATTACK at the prisoners, the lever room 2,2, the stairs down 8,1, the rest of the cells.
 
+**The gaunt man's chain in ECL1.33 (Combat 238, lab combat238 f/h, i, j, k; ours oursH, oursI, oursJ, oursK by the
+same keys from slot C):** slot C stands at 12,10 S with the candle's walk done ([4C0F] 1, the whisper count [4C06] 9,
+[4C15] 8). The hiding man is event 35 (0x9155): the count must equal the table at 0x9D60 by [4C57] (9, 9, 10, 10);
+then A DOOR IS REVEALED!, PICTURE 86, the party a square on. Walked: **0 to 1** (h0-h20: CRINGING ..., TALK WAIT GO,
+TALK, GOOD, YES, YES, WHO picks the lit member (LUNA TICK, Up at the walking menu having stepped the member), journal
+66, GIVE_EXP 25,000 with no page, the walk back a square); the branches (i0-i24: WAIT, EVIL back to the corpse menu,
+NEUTRAL, NO back to it, NO at WOULD YOU DIE: 'WISE.'; k0-k27: GO leaves with [4C07] 1, and the next visit starts at
+HE HESITATES); then by pokes at 12,10 ([4C0F] 1, [4C06] 9 or 10, ours mem= the same): [4C57] 1 with [4C68] 1 'WHY ARE
+YOU BACK? GO TO THE TOWER!'; **1 to 2** with [4C68] 255 (i40-i48: SOTH HAS STURM!, the Dragon Pit's map, journal 37,
+[4C7C] 1); 2 again: GO TO THE PIT!; **2 to 3** with [4C7C] 255 (i64: silent, the door stays shut, [4C0F] stays 1);
+**3 to 4** at Sebas' hideout 12,14 (event 22, 0x875D: KILL THE FRIENDS OF SEBAS! has no wait: the fight at once; 4133
+XP each, the pile LONG SWORD, RED MU SCROLL; the party back on 13,14); **4 to 5** (YOU ENTER SEBAS' HIDEOUT., IT IS
+EMPTY ..., the earring, ARIELA'S!, PICTURE 6); 5 again: the two pages only. The whisper pages (WHISPERS GET LOUDER.,
+WHISPERS FADE AWAY.) eat the arrows sent while they wait, in both. **No difference:** all 133 of ours' frames equal
+(the fight's menu and Alt-X frames j30-j33 have no counterpart). Kalaman's Daine without the poke: not played (the
+chain reached [4C57] 4 only by pokes).
+
+**The Dragon Pit, ECL2.50 (Combat 238, lab combat238 f/p0-p281 and q0-q168; ours oursP, oursP2, oursQ by the same
+keys from slot H):** slot H (the map) with [4C57] 2 and [4C7C] 1 poked and the party put on 6,2: Left onto the cave
+(5,2), YES. The wanderers' RANDOM 0x822D pinned 99 (ours rnd=). Walked: MUSTY CAVE and Maya's two pages at 15,8; the
+door Sebas described at 13,2 (Maya leaves, [4C80] 4); the temple's door 10,2; **the wights** at 11,0 (the leadership
+page, 737 XP each; SIR BREGEN's page, as Durfey is in the party); the vestments 10,4; the skeletons' room 8,3; **the
+dread wolf** at 9,5 (two pages, the fight, 2470 each); the altar 9,7 (a find: 2092 each; CLER SCROLL, WHITE MU SCROLL,
+SHIELD, PLATE MAIL; left); **the temple's shapes** 2,6 (1314 each); the corridor 1,4; **Spark** at 2,9
+(INTERROGATE: his tip; FREE DRAGON); the cave's mouth 15,14 (the smoking pile, NO: YOU WISELY STEP BACK ...); **the
+skeletons grooming nightmares** 14,11 (2701); **the barracks** 15,12 (2746); Sir Karl at 4,12 and at the corner 3,10;
+**the dread wolf again** (3665; his last page, [4C81] 1); the courtyard 6,8 (four pages, **the death dragon**: 1285
+each; the Dragonlance's page, the find (285 each, TAKE's items only), [4C7C] 255, CONGRATULATIONS THE PARTY GAINS
+EXPERIEN cut short in both); the lair 11,8 (38314 each, JEWELRY 100, GEMS 100, STEEL 10000); the rope bridge 12,6
+(YES: across to 12,4), the precipice's two pages and LUCKILY, THE ROPE BRIDGE IS STILL HERE (NO); out at 15,8 (YES)
+to the map's obelisk (two pages) and the cave's question (NO). Second walk to Spark (q): LEAVE gives his last words and
+the dread wolf's page, and no fight while the wolf lives; the slope's YES with Spark not freed: ENERGY ERUPTS ..., one
+roll for all seven (DAMAGE 224: the whole party, no save; 18 each in the original). **Two differences, fixed (Death
+Knights only):** (1) the coin list ran STEEL, GEMS, JEWELRY; the original's runs from JEWELRY down (f/p245; Talonius'
+Pools money.pas TakeMoneyMenu puts each kind before the last, read only): game.json coin_list_high_first, as Silver
+Blades'; (2) Esc from the coin list lit ITEMS on TAKE: MONEY ITEMS EXIT; the original lights MONEY, where the list's
+SELECT left the one shared light (f/p246), as Esc from the item list already did (treasure_screen.gd, loot
+list_exit_keeps_light). Else all of ours' frames equal but p2 (the map mark a position poke leaves, as Kalaman's k0).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
