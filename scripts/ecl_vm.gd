@@ -316,6 +316,8 @@ func copy_from(src: EclVM) -> void:
 	figure_kept = src.figure_kept
 	white_from = src.white_from
 	text_colour = src.text_colour
+	colour_runs = src.colour_runs.duplicate(true)
+	_runs_text = src._runs_text
 	row24_left = src.row24_left
 	row24_words = src.row24_words.duplicate()
 	row24_lit = src.row24_lit
@@ -403,6 +405,7 @@ func clear_output() -> void:
 	text = ""
 	white_from = -1
 	text_colour = -1
+	colour_runs = []
 	damage_page = false
 	picture = -1
 	menu = []
@@ -1457,8 +1460,29 @@ var white_from := -1
 ## Pools of Darkness (main chat 304; ecl.json rules print_colour; Talonius' Pools eclvm.pas EclPrint, read only): PRINT
 ## and PRINT_CLEAR draw in the colour bank 0's 0x39 holds as they run (10 when 0 or over 15; the scripts write 14 for
 ## a speaker's words 778 times, 0 698 times). The colour of the PRINT that began the shown text; -1 the game's green.
-## Not yet: a PRINT appended in another colour keeps the box's.
+## A PRINT appended in another colour draws its own words in it (colour_runs; main chat 307).
 var text_colour := -1
+## Pools (main chat 307, *seen*: pdlab from p231_inn3 at 7,14 S, ECL1.64 0x8E49's drow, data/c306/pd306/out7_p231_inn3:
+## "ON IT. " green, then the appended "'THE LOVELY SASHA ..." yellow on the same row; Talonius' Pools eclvm.pas
+## EclPrint, read only): [offset in `text`, colour] where each PRINT in a new colour began, the first [0, text_colour];
+## kept with the text they were made for (_runs_text), so a page or any other text has none.
+var colour_runs: Array = []
+var _runs_text := ""
+
+
+## The colour runs for a shown text (`s` the text or the part of it from its start); [] when one colour.
+func colour_runs_of(s: String) -> Array:
+	return colour_runs if s != "" and colour_runs.size() > 1 and _runs_text.begins_with(s) else []
+
+
+## The colour at an offset of the text the runs were made for.
+static func colour_at(runs: Array, at: int) -> int:
+	var c := int(runs[0][1])
+	for r in runs:
+		if int(r[0]) > at:
+			break
+		c = int(r[1])
+	return c
 const PARTY_KILLED := "THE ENTIRE PARTY IS KILLED!"
 ## Chat 122: the page on show is the original's whole-party-killed screen (see _damage); its key ends the game.
 var killed_page := false
@@ -2775,13 +2799,21 @@ func _exec(ins: Dictionary) -> void:
 			if text == "":
 				_seams = PackedInt32Array()
 				text_colour = _print_colour()
+				colour_runs = [[0, text_colour]] if text_colour >= 0 else []
 			else:
 				if _seams_text != text:
 					_seams = PackedInt32Array()
 				_seams.append(text.length())
+				var c := _print_colour()
+				if c >= 0:
+					if _runs_text != text or colour_runs.is_empty():
+						colour_runs = [[0, text_colour]]
+					if int(colour_runs[-1][1]) != c:
+						colour_runs.append([text.length(), c])
 			var before := text
 			text += _print_string(a[0])
 			_seams_text = text
+			_runs_text = text
 			print_chars += typed_chars(_print_string(a[0]))
 			typewriter = false
 			text_changed = true
@@ -2805,6 +2837,7 @@ func _exec(ins: Dictionary) -> void:
 			text = _print_string(a[0])
 			white_from = -1
 			text_colour = _print_colour()
+			colour_runs = []
 			print_chars += typed_chars(_print_string(a[0]))
 			typewriter = false
 			text_changed = true
@@ -2817,9 +2850,12 @@ func _exec(ins: Dictionary) -> void:
 				if msg_log != null:
 					msg_log.script_break()
 				var seamed := _seams_text == text
+				var runs_kept := _runs_text == text
 				text += "\n"
 				if seamed:
 					_seams_text = text
+				if runs_kept:
+					_runs_text = text
 				text_changed = true
 		"CLEAR_BOX":
 			var box_redraws := bool(GameData.game().get("clear_box_redraws", false))

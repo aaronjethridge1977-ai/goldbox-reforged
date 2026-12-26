@@ -37,6 +37,8 @@ var y: int = 0
 var frames: Array[Image] = []
 ## Per-frame delay for animated blocks (units not yet known); empty for plain pictures.
 var delays: Array[int] = []
+## A VGA animated block's first frame of the loop (decode_vga_anim: after the last frame the menu goes back to it).
+var loop_first: int = 0
 
 
 ## True if the block's size matches the picture layout exactly.
@@ -178,48 +180,26 @@ static func decode_vga(block: PackedByteArray) -> EgaPicture:
 ## the key frame decodes whole, every other frame is XORed on it. Frames come out whole; `delays` as stored. Null when the
 ## block doesn't fit the layout exactly.
 static func decode_vga_anim(block: PackedByteArray) -> EgaPicture:
-	if block.size() < 13:
-		return null
-	var h := block.decode_u16(0)
-	var w := block.decode_u16(2) * 8
-	var last := mini(block[8], 8)
-	var first := block[9]
-	var count := block[10]
-	var o := 11 + count * 3 + count / 2 + 4
-	if h == 0 or w == 0 or o + 2 + (last + 1) * 3 > block.size():
+	var parts := _vga_anim_parts(block)
+	if parts.is_empty():
 		return null
 	var rgb := PackedByteArray(PALETTE_RGB)
 	rgb.resize(768)
-	for i in count:
-		for c in 3:
-			rgb[((first + i) & 255) * 3 + c] = ((block[11 + i * 3 + c] & 63) * 255 + 31) / 63
-	var key := block[o]
-	o += 2
-	var sizes: Array[int] = []
+	var first: int = parts.first
+	var pal: PackedByteArray = parts.rgb
+	for i in pal.size():
+		rgb[(first * 3 + i) % 768] = pal[i]
 	var pic := EgaPicture.new()
-	for f in last + 1:
-		sizes.append(block.decode_u16(o))
-		pic.delays.append(block[o + 2])
-		o += 3
-	var codes: Array[PackedByteArray] = []
-	for sz in sizes:
-		if o + sz > block.size():
-			return null
-		codes.append(block.slice(o, o + sz))
-		o += sz
-	if o != block.size() or key >= codes.size():
-		return null
-	var n := w * h
-	var key_px := _vga_rle(codes[key], n)
+	var w: int = parts.w
+	var h: int = parts.h
 	pic.height = h
 	pic.width = w
-	pic.x = block.decode_u16(4)
-	pic.y = block.decode_u16(6)
-	for f in codes.size():
-		var px := key_px if f == key else _vga_rle(codes[f], n)
-		if f != key:
-			for i in n:
-				px[i] = px[i] ^ key_px[i]
+	pic.x = parts.x
+	pic.y = parts.y
+	pic.delays = parts.delays
+	pic.loop_first = parts.loop_first
+	var n := w * h
+	for px: PackedByteArray in parts.frames:
 		var data := PackedByteArray()
 		data.resize(n * 3)
 		for i in n:
@@ -229,6 +209,67 @@ static func decode_vga_anim(block: PackedByteArray) -> EgaPicture:
 			data[i * 3 + 2] = rgb[c + 2]
 		pic.frames.append(Image.create_from_data(w, h, false, Image.FORMAT_RGB8, data))
 	return pic
+
+
+## A VGA SPRIT block's frames for the 3D view (main chat 307; Talonius' Pools portrait.pas LoadAnimation and Show3DSprite,
+## read only): each frame as DungeonView.draw_sprite takes it, palette indices with 0 clear and 13 black (the original
+## swaps the two keys of a sprite's frames), at the block's x and y in cells; "pal_first" and "pal" the slots the block
+## sets (its own first slot and RGB, 8-bit), of which the original shows 176-255 only. [] when the block isn't one.
+static func vga_anim_frames(block: PackedByteArray) -> Array:
+	var parts := _vga_anim_parts(block)
+	if parts.is_empty():
+		return []
+	var out := []
+	for px: PackedByteArray in parts.frames:
+		out.append({"w": parts.w, "h": parts.h, "x": parts.x, "y": parts.y, "px": px, "vga": true,
+				"pal_first": parts.first, "pal": parts.rgb})
+	return out
+
+
+## The animated block's fields and its frames as palette indices (the layout above); {} when it doesn't fit.
+static func _vga_anim_parts(block: PackedByteArray) -> Dictionary:
+	if block.size() < 13:
+		return {}
+	var h := block.decode_u16(0)
+	var w := block.decode_u16(2) * 8
+	var last := mini(block[8], 8)
+	var first := block[9]
+	var count := block[10]
+	var o := 11 + count * 3 + count / 2 + 4
+	if h == 0 or w == 0 or o + 2 + (last + 1) * 3 > block.size():
+		return {}
+	var rgb := PackedByteArray()
+	rgb.resize(count * 3)
+	for i in count * 3:
+		rgb[i] = ((block[11 + i] & 63) * 255 + 31) / 63
+	var key := block[o]
+	var loop_first := block[o + 1]
+	o += 2
+	var sizes: Array[int] = []
+	var delays: Array[int] = []
+	for f in last + 1:
+		sizes.append(block.decode_u16(o))
+		delays.append(block[o + 2])
+		o += 3
+	var codes: Array[PackedByteArray] = []
+	for sz in sizes:
+		if o + sz > block.size():
+			return {}
+		codes.append(block.slice(o, o + sz))
+		o += sz
+	if o != block.size() or key >= codes.size():
+		return {}
+	var n := w * h
+	var key_px := _vga_rle(codes[key], n)
+	var frames: Array[PackedByteArray] = []
+	for f in codes.size():
+		var px := key_px if f == key else _vga_rle(codes[f], n)
+		if f != key:
+			for i in n:
+				px[i] = px[i] ^ key_px[i]
+		frames.append(px)
+	return {"h": h, "w": w, "x": block.decode_u16(4), "y": block.decode_u16(6), "first": first, "rgb": rgb,
+			"delays": delays, "loop_first": loop_first, "frames": frames}
 
 
 static func _vga_rle(src: PackedByteArray, n: int) -> PackedByteArray:

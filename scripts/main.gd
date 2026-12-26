@@ -2782,6 +2782,11 @@ func load_original_save(letter: String) -> bool:
 	_rider_at = []
 	_rider_away = false
 	_status.text = "Loaded saved game %s." % letter.to_upper()
+	if bool(GameData.game().get("save", {}).get("load_blanks_place", false)) and _vm.state == EclVM.State.DONE:
+		# Pools (main chat 306, *seen*: pdlab from p231_inn3, data/c306/pd306/shot_p231_inn3/boot.png and keys1: no
+		# place line after the load, nor after Enter, Esc and Right on the walking menu, until a step): blank until the
+		# party moves or turns, as a script's blank line (EclVM.place_blank).
+		_vm.place_blank = [_pos.x, _pos.y, int(_facing)]
 	_show()
 	return true
 
@@ -3419,7 +3424,8 @@ func _overland_view() -> Image:
 	# instead (the same scaly warrior for every wilderness encounter).
 	if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.monsters_shown():
 		var frames := _sprite_frames(_vm.sprite_id)
-		if not frames.is_empty():
+		if not frames.is_empty() and not (frames[0] as Dictionary).has("vga"):
+			# Pools (main chat 307; Talonius' Pools eclmenu.pas, read only): a SPRIT loads only in a dungeon.
 			_draw_frame(img, frames[mini(1, frames.size() - 1)], Vector2i(16, 16))
 	return img
 
@@ -5806,7 +5812,8 @@ func _sprite_frames(id: int) -> Array:
 			_dax_cache[name] = DaxFile.open(_game_path.path_join(name))
 		var dax: DaxFile = _dax_cache[name]
 		if dax != null and dax.blocks.has(id):
-			frames = EgaPicture.frame_indices(dax.blocks[id])
+			frames = EgaPicture.vga_anim_frames(dax.blocks[id]) if EgaPicture.vga_game() \
+					else EgaPicture.frame_indices(dax.blocks[id])
 			break
 	_sprite_cache[key] = frames
 	return frames
@@ -5848,6 +5855,8 @@ var _anim_elapsed := 0.0
 var _anim_frames: Array[Image] = []
 var _anim_delays: Array[int] = []
 var _anim_i := 0
+## The frame the animation goes back to after the last (Pools' loop frame; 0 in the other games).
+var _anim_loop := 0
 var _anim_timer: Timer
 ## Main chat 163 (Talonius' Pool v1.3: eclmenu.pas DisplayPortrait / DisplayMonster, eclvm.pas EclPicture and the walking
 ## loop; DOSBox at 5:7's audience hall from check 5's start): a menu turns an event's picture only while this is set
@@ -5914,6 +5923,7 @@ func _start_picture_animation(id: int) -> void:
 	_anim_frames = []
 	_anim_delays = []
 	_anim_i = 0
+	_anim_loop = 0
 	if Engine.time_scale > 1.0:
 		return        # the lab's fast runs: no animation
 	var order := [_vm_file]
@@ -5925,6 +5935,17 @@ func _start_picture_animation(id: int) -> void:
 		if not _dax_cache.has(name):
 			_dax_cache[name] = DaxFile.open(_game_path.path_join(name))
 		var dax: DaxFile = _dax_cache[name]
+		if dax != null and dax.blocks.has(id) and EgaPicture.vga_game():
+			# Pools (main chat 307; Talonius' Pools portrait.pas LoadAnimation and menucore.pas MenuHorizontal, read
+			# only): the VGA block's frames whole; after the last the menu goes back to the block's loop frame, and a
+			# frame whose delay is 99 stands (_next_picture_frame). The delays' unit is Pool's (tenths of a second).
+			var v := EgaPicture.decode_vga_anim(dax.blocks[id])
+			if v == null or v.frames.size() < 2 or not CampScreen.pictures_animate():
+				return
+			_anim_frames = v.frames
+			_anim_delays = v.delays
+			_anim_loop = clampi(v.loop_first, 0, v.frames.size() - 1)
+			break
 		if dax != null and dax.blocks.has(id):
 			var pic := EgaPicture.decode_animated(dax.blocks[id])
 			if pic == null or pic.frames.size() < 2:
@@ -5963,8 +5984,12 @@ func _next_picture_frame() -> void:
 	_anim_elapsed += ANIM_POLL
 	if _anim_elapsed + 0.001 < _frame_seconds(_anim_i):
 		return
+	if EgaPicture.vga_game() and _anim_i < _anim_delays.size() and _anim_delays[_anim_i] == 99:
+		return        # Pools: a frame with delay 99 stands (menucore.pas MenuHorizontal, read only)
 	_anim_elapsed = 0.0
-	_anim_i = (_anim_i + 1) % _anim_frames.size()
+	_anim_i += 1
+	if _anim_i >= _anim_frames.size():
+		_anim_i = _anim_loop
 	_event_image = _anim_frames[_anim_i]
 	_show()
 
@@ -6232,6 +6257,7 @@ func _show() -> void:
 		_picture.texture = ImageTexture.create_from_image(_view_img)
 	else:
 		var view := _dungeon.render(e.map, _walls, vpos.x, vpos.y, vface)
+		var view_pal := PackedByteArray()
 		if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.monsters_shown():
 			var frames := _sprite_frames(_vm.sprite_id)
 			if not frames.is_empty():
@@ -6245,7 +6271,8 @@ func _show() -> void:
 						and ahead.y < GeoMap.SIZE and map0.wall(ahead.x, ahead.y, _facing) > 0:
 					distance = 1
 				DungeonView.draw_sprite(view, frames[mini(distance, frames.size() - 1)])
-		_view_img = DungeonView.to_image(view)
+				view_pal = DungeonView.sprite_palette(frames[mini(distance, frames.size() - 1)])
+		_view_img = DungeonView.to_image(view, view_pal)
 		_picture.texture = ImageTexture.create_from_image(_view_img)
 	_map_view.set_marker(_pos, _facing)
 	# P118 (Combat Chat 67): the view's pictures when it was drawn from here, for the automap's door marks.
@@ -6394,6 +6421,28 @@ func _move_key_keeps_list(event: InputEventKey, key: int) -> bool:
 ## first member; M enters move mode. ',' and '.' are no keys (Pool's and Curse's move the lit word).
 ## Move mode (EXIT only): Up a step, Down turn round, Left / Right turn; E (or Enter, its lit word) leaves; other letters
 ## and extended keys do nothing. M there is ours' mini-map (QoL: no key in the original's move mode).
+## Pools (main chat 307; EclVM.colour_runs): each PRINT's own colour by row and column of the wrapped box. The rows'
+## letters are the text's in order (the wrap only drops spaces and line breaks), so each is matched to its offset.
+func _message_runs(lines: PackedStringArray, shown: String, lead: int, runs: Array) -> Array:
+	var out: Array = []
+	if runs.is_empty():
+		return out
+	var t := 0
+	for line in lines:
+		var row: Array = []
+		var last := -2
+		for col in line.length():
+			while t < shown.length() and shown[t] != line[col]:
+				t += 1
+			var c := EclVM.colour_at(runs, t + lead)
+			if c != last:
+				row.append([col, c])
+				last = c
+			t += 1
+		out.append(row)
+	return out
+
+
 func _move_menu_key(event: InputEventKey, key: int) -> bool:
 	if _move_mode:
 		if key == KEY_E or (key == KEY_ESCAPE and bool(GameData.game().get("move_escape_leaves", false))):
@@ -6598,6 +6647,8 @@ func _draw_screen() -> void:
 	var hidden := _typing_hidden()
 	if hidden > 0:
 		lines = _hide_typed(lines, hidden)      # P176: still typing
+	_screen.message_runs = _message_runs(lines, shown, body.strip_edges(false, true).length() - shown.length(),
+			_vm.colour_runs_of(body))
 	var white := -1
 	var vertical_word := ""
 	if not vertical.is_empty():

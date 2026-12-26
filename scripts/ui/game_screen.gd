@@ -563,6 +563,9 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 var menu_col := 0
 ## The message box's colour (main sets it: Pools' PRINT colour, bank 0's 0x39; main chat 304).
 var message_colour := GREEN
+## Pools (main chat 307): per row of the box, [column, colour] where each PRINT's own colour begins (main sets it before
+## draw_walk, which clears it); a row with none is drawn in message_colour.
+var message_runs: Array = []
 
 
 func draw_walk(view: Image, party: Array, selected: int, place: String, lines: PackedStringArray,
@@ -596,6 +599,7 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 		text(29 - time.length(), 14, time, GREEN)
 	text(17, 15, place, GREEN)
 	text_box(lines, message_colour, white_line)
+	message_runs = []
 	if not menu.is_empty():
 		menu_line(24, menu, menu_col, menu_selected)
 	if "ENCAMP" in menu:
@@ -707,6 +711,13 @@ func text_box(lines: PackedStringArray, color: int = GREEN, white_line: int = -1
 		if i == white_line and inverse_highlight():
 			# Main chat 191 (DOSBox, Curse's JOURNEY ON list: SHADOWDALE black on white, the fill the text's width).
 			text_inverse(1, 17 + i - start, lines[i], WHITE)
+			continue
+		if i != white_line and i < message_runs.size() and not (message_runs[i] as Array).is_empty():
+			var runs: Array = message_runs[i]
+			for k in runs.size():
+				var col := int(runs[k][0])
+				var end := int(runs[k + 1][0]) if k + 1 < runs.size() else lines[i].length()
+				text(1 + col, 17 + i - start, lines[i].substr(col, end - col), int(runs[k][1]))
 			continue
 		text(1, 17 + i - start, lines[i], WHITE if i == white_line else color)
 
