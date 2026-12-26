@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 637 (2026-12-25, run player_638): Heirs, 13,2 won: the sword of the Roadwarden and Xelez-dar
+
+- No install needed (Coach tools unchanged); `start.sh D`; walked 9,4 -> 22,4 -> 15,3 -> 15,2 -> door 14,2 (each leg
+  checked with `uaw route`). Door save slot E, gate clear, buffs (STRANILLA Minor Globe + Mirror Image; CLARANA Mirror
+  Image, Prayer, Bless).
+- **Won, first try, nobody dead:** six drow (3 priests + 3 priestesses, `uaf auto`, 1.5 min to the end; 7,707 XP;
+  WAND OF LIGHTNING, unidentified, NIVLOC), the sword (+5,000 XP), then XELEZ-DAR + priestess + priest + champion
+  (5,292 XP; KEY OF RAGE).
+- **Confusion turns members into foes:** round 1 of Xelez-dar put effect id 35 (dur 12) on BARBARUS, CLARANA and
+  STRANILLA; `uaf list` shows a confused member as `foe` and `uaf auto` attacks him (KRONDASZ hit STRANILLA; the game
+  asks "ATTACK ALLY?"). Fought by hand from there: arrow keys and Home / Prior / End / Next move and attack, `uaf aim
+  '#id'` for an adjacent foe; NIVLOC broke the champion's spell with a hit. With only the confused BARBARUS left the
+  game asks "CONTINUE BATTLE?": NO = won. Afterwards BARBARUS had his bow readied: VIEW ITEMS, unready the bow, then
+  RDY the sword and shield (a request for `uaf auto`: skip confused members, to the Coach).
+- **UA Hold Person asks 3 targets;** with fewer foes in sight the aim keeps asking (TARGET on the same foe again
+  does not end it) and EXIT lost the spell twice.
+- **Slot D `p638_sword_won_rested_9_4` (GEO011 9,4, full HP and spells): the next start**: Dazmilar's reward, then
+  training. Levels waiting: BARBARUS 8, LADY ILLIS 8, MALTIER 8, STRANILLA 9, KRONDASZ 9. DOSBox :95 pid 970408.
+- No difference from the original; no code change.
+
 ## Player 636 (2026-12-25, run player_637): Heirs, the sword chain: six set fights won, 13,2 left
 
 - Coach 55's tools installed at 21:27 (:95 closed by pid, `install.sh`, `start.sh D`).
