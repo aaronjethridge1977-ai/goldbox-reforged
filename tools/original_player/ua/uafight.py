@@ -9,6 +9,11 @@ UA's addresses and record layout. Every command of fight.py works as there (its 
              goes to $UA_LAB/runs/<run>/watch.log
   cast (and turn cast) needs a TARGET (Player 634): UA's aimed spells ask it now or, delayed, at a later segment; only
   BLESS, PRAYER and MIRROR IMAGE need none; --no-target casts without one
+  several TARGETs (Player 637, Coach 56): `cast 'HOLD PERSON' '#9' '#8'` / `aim '#9' '#8'`: UA's HOLD PERSON asks 3
+  targets, a foe chosen twice asks again; when the TARGETs run out one EXIT casts it on those chosen (seen: 'THUG / IS
+  UNAFFECTED' for each, then the next turn: the spell was not lost, the foes resisted); --more leaves the aim open
+  confused members (Player 637, Coach 56): effect 35 CONFUSED; the game turns one to the foes' side (side byte 1) for
+  rounds: list shows it 'party ... TURNED', auto never attacks it and fights on (the HP stop line still hands back)
 
 What memory holds (CKIT.EXE, found in coach_ua 2026-12-25 in GEO005 3,17's Dutiocs fight: 6 members, 4 minotaurs,
 5 ogres, 4 hill giants, an ogre mage, and Sir Dutiocs with two road guards on the party's side; offsets from CKIT's
@@ -68,7 +73,10 @@ def gate_check():
 fight.gate_check = gate_check
 
 
-class Who(fight.Who):
+_BaseWho = fight.Who
+
+
+class Who(_BaseWho):
 	def __init__(self, m, k, rec):
 		self.id = k; self.rec = rec
 		b = m.rd(rec, 398); n = b[PRE:]
@@ -79,6 +87,10 @@ class Who(fight.Who):
 		x, y, i, z = struct.unpack_from('<hhBB', m.rd(m.psp + fight.SLOTS + 6 * k, 6))
 		self.x, self.y, self.size = x, y, z
 		self.eff_ptr = struct.unpack_from('<HH', b, 4)
+		self.raw_side = self.side; self.turned = False	# turned: a confused member on the foes' side (combatants)
+
+	def st(self):
+		return 'TURNED' if self.turned and self.status == 0 else _BaseWho.st(self)
 
 	def effects(self, m):
 		out = []; o, s = self.eff_ptr; n = 0
@@ -105,7 +117,13 @@ fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: '
 	# (one a hug, str the member's own id; some stay after the fight and in the save; the member still acts); a downed
 	# troll 225 (3 rounds) then 226 (3 HP back a round), 218 its count to rising (216 / 217).
 	52: 'HELD (Hold Person; a ghoul\'s touch)', 221: 'HUGGED (an owlbear)', 218: 'RISES AGAIN IN (rounds)',
-	225: 'REGENERATES IN (rounds)', 226: 'REGENERATES 3 HP A ROUND'})
+	225: 'REGENERATES IN (rounds)', 226: 'REGENERATES 3 HP A ROUND',
+	# Coach 56 (the nest, champions casting only CONFUSION: SPELL:CONFUSION on screen, 35 on the members it caught;
+	# 77 came at a confused member's turn as its side turned, 111 later on the confused member and foe alike)
+	35: 'CONFUSED', 77: 'CONFUSED (acting: its side turned)', 111: 'CONFUSED (seen with 35)'})
+# auto fights on through confusion (Player 637: skip the confused members): combatants keeps them on the party's side,
+# so auto never attacks them; the stop line (HP) still hands back, and the end lists them (cure after the fight)
+fight.CARRY_ON.update({35, 77, 111})
 # auto (Player 628, GEO011): clerics kept back; a magic-user's Fireball went off at once in the lab (STRANILLA, Coach 49:
 # the efreeti fight), a cleric / magic-user's came at her next turn (CLARANA, the troll test): only the latter needs room
 fight.CASTERS_BACK[0] = True
@@ -135,13 +153,38 @@ fight.FB_KEEP = lambda me: 10 if me.cls == 5 else 40
 _combatants = fight.combatants
 
 
+HEAD, TAIL = 0x3C3A4, 0x3C3BC	# far pointers to the party's first and last records (Coach 56, coach_ua: in a fight,
+# walking and in camp; 7 members: TORNILEE's, 6 (slot C): STRANILLA's); the records' own chain (+0) runs from the last
+# member on into the monsters in a fight, so the walk stops at TAIL
+
+
+def party_recs(m):
+	"""The party's record addresses (head to tail by the chain), or an empty set when the walk does not reach TAIL."""
+	h, t = m.far(m.psp + HEAD), m.far(m.psp + TAIL); out = []; r = h
+	while r and len(out) < 8:
+		out.append(r)
+		if r == t: return set(out)
+		r = m.far(r)
+	return set()
+
+
 def combatants(m):
 	"""fight.py's list; at CONTINUE BATTLE? every record's side byte reads 1 (seen, Coach 45: the party, Sir Dutiocs and
 	the dead foes alike), so when no one reads 0 the side comes from name-1 (1 on the monsters' records, 0 on the
-	party's and the allies' in the Dutiocs fight)."""
+	party's and the allies' in the Dutiocs fight).
+	Confusion (Player 637, GEO011 13,2; Coach 56, the nest with drow champions casting only CONFUSION): effect 35 on a
+	member; at its turn 77 is added, its side byte (+287) and name-1 both go to 1, 77 leaves and name-1 goes back to 0,
+	the side byte stays 1 for rounds (TORNILEE: 5 minutes, 35 coming and going): fight.py read that member as a foe and
+	auto attacked it (UA: ATTACK ALLY?). A confused foe's name-1 went 1 -> 0 and stayed. So a party record (party_recs)
+	is always the party's here; `turned` marks one whose side byte reads 1 while another member's reads 0."""
 	cs = _combatants(m)
 	if cs and not any(w.side == fight.PARTY_SIDE and w.size and w.status == 0 for w in cs):	# (a downed member kept its 0)
 		for w in cs: w.side = m.rd(w.rec + PRE - 1, 1)[0]
+	pr = party_recs(m) if cs else set()
+	any0 = any(w.rec in pr and w.raw_side == fight.PARTY_SIDE for w in cs)
+	for w in cs:
+		if w.rec in pr:
+			w.turned = any0 and w.raw_side != fight.PARTY_SIDE; w.side = fight.PARTY_SIDE
 	return cs
 
 
@@ -280,7 +323,7 @@ fight.step_to = step_to
 # --- Player wish 2: one call a turn ---------------------------------------------------------------------------
 def table(m):
 	cs = fight.combatants(m)
-	def side(p): return ' '.join('%s %d@%d,%d' % (w.name[:10].strip().replace(' ', '_'), w.hp, w.x, w.y) for w in cs if (w.side == fight.PARTY_SIDE) == p and w.size and w.hp > 0)
+	def side(p): return ' '.join('%s%s %d@%d,%d' % (w.name[:10].strip().replace(' ', '_'), '(TURNED)' if w.turned else '', w.hp, w.x, w.y) for w in cs if (w.side == fight.PARTY_SIDE) == p and w.size and w.hp > 0)
 	down = ['%s %s' % (w.name, w.st()) for w in cs if w.side == fight.PARTY_SIDE and (w.hp <= 0 or w.status)]	# off the field too
 	gone = sum(1 for w in cs if w.side != fight.PARTY_SIDE and (w.hp <= 0 or w.status))
 	return 'PARTY %s || FOES %s || foes down %d%s' % (side(True), side(False), gone, (' || DOWN ' + ', '.join(down)) if down else '')
@@ -325,6 +368,65 @@ def cast_needs_target(a):
 	return ('uafight.py cast %s: give its TARGET (cast %s 3, or a name): UA asks an aimed spell\'s target now or, '
 		'delayed by its casting time, at a later segment, and with no TARGET that aim is lost; --no-target casts '
 		'anyway (a spell that needs no aim: %s need none)' % (a[0], a[0], ', '.join(NO_AIM)))
+
+
+# spells whose aim asks several targets (Player 637; Coach 56, coach_ua, the nest with two bugbears left): HOLD PERSON
+# asks 3; after each TARGET the same aim comes back (SPELL:HOLD PERSON NEXT PREV MANUAL TARGET CENTER EXIT); TARGET on a
+# foe already chosen asks again (the third never comes with two foes); an empty square gives no TARGET; one EXIT from
+# that bar (not from MANUAL: that EXIT only leaves MANUAL) casts the spell on the targets chosen: 'BUGBEAR / IS
+# UNAFFECTED' twice, then the next member's turn, the spell spent. A spell asking more targets not in this list: add it
+MULTI = {'HOLD PERSON': 3}
+_cmd_aim = fight.cmd_aim
+OPT_VALUE = ('--key', '--max', '--log')
+
+
+def asks_more(m, me):
+	"""The bar asks a MULTI spell's next target, held for two grabs 0.5 s apart, still the caster's turn: its name."""
+	for i in range(2):
+		if i: time.sleep(0.5)
+		bar = fight.screen()[1]; s = re.match(r'SPELL:(.*?) NEXT PREV', bar)
+		if not (s and s.group(1).strip() in MULTI and 'TARGET' in bar): return None
+	a = fight.actor(m)
+	if me and a and a.id != me.id: return None
+	return s.group(1).strip()
+
+
+def cmd_aim(m, a):
+	"""fight.py's aim with several TARGETs (Player 637): `aim '#9' '#8'`, `cast 'HOLD PERSON' '#9' '#8' '#10'`. Each
+	TARGET in turn while the spell's aim asks more (MULTI); when the TARGETs run out and it still asks, one EXIT casts it
+	on those chosen (--more: leave the aim open for another `aim`). One TARGET as before; --dry passes straight on."""
+	pos = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] not in OPT_VALUE)]
+	opts = [x for x in a if x not in pos]
+	bar = fight.screen()[1]
+	if '--dry' in a or not pos or (len(pos) == 1 and not re.match(r'SPELL:(.*?) NEXT PREV', bar)):
+		return _cmd_aim(m, a)
+	me = fight.actor(m) if 'AIM USE' not in bar else None
+	snap = {w.id: (w.hp, w.status, w.size) for w in fight.combatants(m)}
+	quietopts = [x for x in opts if x not in ('--no-watch', '--more')] + ['--no-watch']
+	chosen = []
+	for t in pos:
+		r = _cmd_aim(m, [t] + quietopts)
+		if r: print('fight.py aim: %s refused (rc %d) after %d chosen%s' % (t, r, len(chosen),
+			'; the aim is open: `aim` another, or `do e` to cast on those chosen' if chosen else '')); return r
+		chosen.append(t); me = me or fight.ME
+		sp = asks_more(m, me)
+		if not sp: break
+	else:
+		sp = asks_more(m, me)
+		if sp and '--more' in a:
+			print('fight.py aim: %s asks another target (%d chosen of %d): `aim TARGET`, or `do e` to cast it on those' % (sp, len(chosen), MULTI[sp])); return 0
+		if sp:
+			fight.keys('e', 'wait=0.3')
+			for i in range(12):	# the aim's bar stays a moment after EXIT: the watch would stop on it (seen)
+				if not re.match(r'SPELL:(.*?) NEXT PREV', fight.screen()[1]): break
+				time.sleep(0.25)
+			print('fight.py aim: %s: %d chosen of %d, no more TARGETs given: EXIT, it goes off on those (UA: a foe already chosen '
+				'asks again)' % (sp, len(chosen), MULTI[sp]))
+	if '--no-watch' in a: return 0
+	return fight.cmd_watch(m, [x for x in opts if x != '--more'], snap)
+
+
+fight.cmd_aim = cmd_aim
 
 
 def main(argv):

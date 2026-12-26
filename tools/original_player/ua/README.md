@@ -74,6 +74,23 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   (and `turn cast`) **needs a TARGET** (exit 2 without one): FIREBALL with none was cast, its aim came at a later
   segment (the casting time) and was lost. Only BLESS, PRAYER and MIRROR IMAGE go without one; `--no-target` casts
   anyway. With a TARGET a delayed aim is answered at its segment as before (fight.py's cast).
+- **Player 637's requests (Coach 56, seen in coach_ua's nest with lab monsters):** (1) **Confusion:** a drow champion
+  that knows only CONFUSION: 'BARBARUS / IS CONFUSED', effect 35 on those caught. At a confused member's turn 77 comes,
+  the side byte (+287) and name-1 (the "monster flag") both go to 1; 77 leaves, name-1 goes back to 0, **the side byte
+  stays 1 for rounds** (TORNILEE: 5 minutes, 35 coming and going): that is the 'foe' Player 637's `uaf list` showed and
+  auto attacked (UA: ATTACK ALLY?). A confused champion's name-1 went 1 -> 0 and stayed. So uafight now takes the party
+  from CKIT's own pointers: **PSP+0x3C3A4 the first member's record, PSP+0x3C3BC the last's** (in a fight, walking and
+  in camp; 7 members and 6 seen), the chain between them; a party record is the party's whatever its side byte says.
+  `uaf list` shows a turned member `party ... TURNED`, `turn`'s table `(TURNED)`; **auto never attacks it and fights
+  on** (35, 77, 111 are carried on; the HP stop line still hands back: seen, MALTIER 15/77 TURNED; the end lists them).
+  uakill also marks a confused foe (its name-1 reads 0). (2) **HOLD PERSON asks 3 targets:** after each TARGET the same
+  aim comes back; a foe already chosen asks again (with two foes the third never comes); an empty square gives no
+  TARGET; **one EXIT from that bar casts it on the targets chosen** (seen twice frame by frame: 'BUGBEAR / IS
+  UNAFFECTED', 'THUG / IS UNAFFECTED' for each chosen, then the next member's turn, the spell spent; an EXIT in MANUAL
+  only leaves MANUAL). The Player's two 'lost' spells most likely went off and the drow resisted. `uaf cast 'HOLD
+  PERSON' '#9' '#8'` / `aim '#9' '#8'` / `turn ...` take several TARGETs and EXIT when they run out (`--more` leaves
+  the aim open); one TARGET with the aim asking more EXITs too (auto's aims). **Open:** every bugbear and thug (8 of
+  8) was UNAFFECTED, so UA may have a per-monster rule for Hold Person (no field found yet); a member was held (Coach 54).
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,

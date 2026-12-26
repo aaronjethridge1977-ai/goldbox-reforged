@@ -23,6 +23,7 @@ import uafight	# fight.py with UA's tables and records
 import fight
 
 PRE = uafight.PRE
+CONFUSED = {35, 77, 111}	# uafight's confusion ids (party records are kept on the party's side by uafight.combatants)
 EDITS = ((PRE - 2, 6, 'status'), (PRE + 299, 0, 'HP'), (PRE + 286, 0, 'can act'))
 
 
@@ -40,7 +41,8 @@ def main(a):
 	while time.time() - t0 < wait:
 		try:
 			m = fight.Mem(); cs = [c for c in fight.combatants(m) if c.side == 1 and c.status == 0 and c.hp > 0 and c.size
-				and m.rd(c.rec + PRE - 1, 1)[0] == 1]	# the monster flag too: the side byte reads 1 on the party as a fight loads
+				and (m.rd(c.rec + PRE - 1, 1)[0] == 1 or CONFUSED & {e[0] for e in c.effects(m)})]	# the monster flag too: the side
+			# byte reads 1 on the party as a fight loads; a confused foe's flag reads 0 (Coach 56: uakill left one standing)
 		except (Exception, SystemExit):
 			cs = []
 		new = [c for c in cs if c.rec not in done]
