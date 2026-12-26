@@ -2209,8 +2209,10 @@ func _exe_string(at_hex: String) -> String:
 	if at_hex == "" or GameItem.names_path == "":
 		return ""
 	if not _exe_strings.has(at_hex):
-		var exe := GameData.read_bytes(GameItem.names_path.path_join("START.EXE"))
-		var at := at_hex.hex_to_int()
+		# "FILE:0x..." reads another file of the game's (Pools: GAME.OVR, which has no START.EXE; main chat 307).
+		var file := at_hex.get_slice(":", 0) if at_hex.contains(":") else "START.EXE"
+		var exe := GameData.read_bytes(GameItem.names_path.path_join(file))
+		var at := at_hex.get_slice(":", 1).hex_to_int() if at_hex.contains(":") else at_hex.hex_to_int()
 		var out := ""
 		if at > 0 and at < exe.size():
 			out = exe.slice(at + 1, mini(at + 1 + exe[at], exe.size())).get_string_from_ascii()
@@ -2307,6 +2309,9 @@ func _exec(ins: Dictionary) -> void:
 				msg_log.script_text(jt, true)
 			text = jt
 			white_from = -1
+			# Pools (main chat 307; EclJournalEntry draws in colour 10, read only): green whatever 0x39 holds.
+			text_colour = 10 if _print_colour() >= 0 else -1
+			colour_runs = []
 			print_chars += typed_chars(jt)
 			typewriter = false
 			text_changed = true
