@@ -1273,7 +1273,7 @@ aren't 0, as ours' step).
   Down Down End End Home Up and VIEW's return, nine frames); the palette cycling of the overland picture and of a PIC
   (`palette_cycling`: the presets in GAME.EXE's unpacked image at 0xAB20, the picture-to-row choice in GAME.OVR's code
   at 0x3B936; the original turned BIGPIC 240's range every 0.22 s and PIC 149's two every 0.11 and 0.22 s: delay x 1
-  hundredths, no music driver in pdlab; with one, x 5); a PIC's frames loop back to the block's loop frame, a delay of
+  hundredths, in real time with music or without: 7.10); a PIC's frames loop back to the block's loop frame, a delay of
   99 stands, and the PRESS prompt turns them (`press_animates`, *code*).
 - **Fixed, the council chambers** (ECL1.23, from `p163b_phlan_camp` through 12,7 W's door: tag `council`): at the
   guard's DO YOU WISH AN AUDIENCE WITH THE COUNCIL? YES NO (9,7 W) the original's Right lit NO, Left lit YES and Enter
@@ -1304,15 +1304,19 @@ aren't 0, as ours' step).
   ECL1.4, 1.37, 1.53, 1.75, 1.81 and 1.82 use them).
 
 **7.10 The cycling with music, and the view after the crossing (main chat 308; lab only, `GBR_GAME=pools`).**
-- **The palette cycling's x5** (the Lead's 12-26 08:46: what GOG's setup shows): pdlab copied to `data/pdsnd` with
-  GOG's `dosbox_pod.conf` sound (SB16 at 220/7/1/5, OPL, the PC speaker; SND.COM resident: DOSBox logs the DSP reset)
-  turned BIGPIC 240's range one slot every 0.2 s after a load (`cyc_p168u_overland_71`, 32 shots, 22 turns in 4.2 s),
-  as chat 307 saw without sound. The x5 belongs to the music driver's state, not the card (*code*: Talonius' Pools
-  menucore.pas waits delay x 5 while `driverState` is MUSIC_INSTALLED; music.pas: a script's PLAY_SOUND over 0x7F
-  starts a piece unless the sound is off, every SendSoundCommand (a step, a fight's sounds, PLAY_SOUND 2-14) stops
-  it; read only). Built: `palette_cycling.music_mult` 5 while `Speaker.music` (set by ecl_vm's PLAY_SOUND, cleared by
-  any `Speaker.play` and at COMBAT); `delay_mult` stays 1. The pictures under a music piece (BIGPIC 243 at Sasha's
-  departure, ECL1.16 0x95F4; PIC 136 at Thorne's death, ECL1.34 0x925D) sit behind fights: not seen.
+- **The palette cycling with music: no multiplier** (the Lead's 12-26 08:46: what GOG's setup shows): pdlab copied
+  to `data/pdsnd` with GOG's `dosbox_pod.conf` sound (SB16 at 220/7/1/5, OPL, the PC speaker; SND.COM resident: DOSBox
+  logs the DSP reset) turned BIGPIC 240's range one slot every 0.2 s after a load (`cyc_p168u_overland_71`, 32 shots,
+  22 turns in 4.2 s), as chat 307 saw without sound; and under a script's music piece too (Sasha's departure, ECL1.16
+  0x95F4: PICTURE 243 after PLAY_SOUND 130; range 244-247, delay 9: a slot every 0.13 s in both `data/pdsnd` and
+  pdlab, `bane_p163b_phlan_camp` b113: *seen* twice). Talonius' Pools menucore.pas waits delay x 5 DOS hundredths while
+  the music driver is installed (read only), but the driver runs the DOS clock five times as fast, so the real pace
+  is the same. Built for a while (`music_mult`, `Speaker.music`, pushed in c25bd28d) and reverted in this chat:
+  `delay_mult` 1 in every case.
+- **Fixed, a big picture outside the overland** (`bane_p163b_phlan_camp` k112): at A SPECTRAL HAND (ECL1.16 0x95F4,
+  PICTURE 243) the original draws BIGPIC 243 across the top with no party list (Talonius' Pools eclvm.pas ShowPicture:
+  240 and up is a BIGPIC, read only); ours drew the empty view frame and the list. Now `overland.big_from` 240, and a big picture's palette turns as the
+  overland's (BIGPIC 243's range 244-247: ours' shots 0.5 s apart now differ in the water only).
 - **Fixed, the view after the crossing** (known-differences, frame w17 k82): 0,5 W's step west runs ECL1.16 0x880C
   (PLAY_SOUND 10, LOAD_FILES 17, CALL 2, movement 255, EXIT); the walking loop then runs ResolveMovement (refused) and
   DisplayMapView, which draws the 3D view at the party's square and not the place line (Talonius' Pools and Pool v1.3

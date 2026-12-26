@@ -53,9 +53,6 @@ static var _segment := PackedByteArray()
 static var _looked := false
 ## DS:0x5374: a sound is stopped after this many hundredths of a second (0: it plays out).
 static var sync_cs := 10
-## Main chat 308 (Pools): a script's music piece is playing (EclVM's PLAY_SOUND over 0x7F); any sound stops it, as the
-## original's SendSoundCommand stops the music driver (Talonius' Pools music.pas, read only). Ours plays no music.
-static var music := false
 
 var _m := PackedByteArray()
 var _size := 0x30
@@ -79,7 +76,6 @@ var _playback: AudioStreamGeneratorPlayback
 static func play(id: int, full := false, cut := 0.0) -> void:
 	if OS.has_environment("SNDDBG"):           # lab: the sounds asked for, in order
 		print("   SOUND %d%s" % [id, " full" if full else ""])
-	music = false
 	if not on():
 		return
 	var s := _instance()

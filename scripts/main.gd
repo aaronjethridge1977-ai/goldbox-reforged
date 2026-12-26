@@ -6067,7 +6067,7 @@ func _pic_cycle_tick() -> bool:
 		return false
 	if not waiting:
 		return false
-	var mult := _cycle_mult()
+	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
 	var turned := false
 	for k in _pic_preset.size():
 		var period := roundi((int(_pic_preset[k][2]) * mult * 100 / 549 + 1) * 54.925)
@@ -6903,12 +6903,19 @@ func _big_pic() -> int:
 func _overland_draw() -> void:
 	var big := _big_pic()
 	if big >= 0:
-		if _ov_timer != null:
-			_ov_timer.stop()
-		_ov_menu_key = ""
-		_screen.overland_top(CurseOverland.picture(_game_path, _vm_file, big), Vector2i(-1, -1), false)
+		# Pools (main chat 308; pdlab, bane_p163b_phlan_camp k112-b113: Sasha's departure, BIGPIC 243's range 244-247
+		# a slot every 0.13 s at its PRESS page): a big picture's palette turns as the overland's.
+		var bkey := "big|%d" % big
+		if bkey != _ov_menu_key:
+			_ov_menu_key = bkey
+			_cycle_tick(true)
+		_screen.overland_top(CurseOverland.picture(_game_path, _vm_file, big, _cycle_steps), Vector2i(-1, -1), false)
 		_big_marker(big)
 		_screen.update()
+		if GameData.game().has("palette_cycling") and not EgaPicture.cycle_preset(_game_path, big).is_empty():
+			_ov_timer_start()
+		elif _ov_timer != null:
+			_ov_timer.stop()
 		return
 	if not _overland_up():
 		if _ov_timer != null:
@@ -6928,15 +6935,19 @@ func _overland_draw() -> void:
 	_big_marker(CurseOverland.picture_id())   # Pools' party mark on its area map (big_pictures.marker "pictures")
 	_screen.update()     # (overland_cursor updates only with a cursor cell: Pools has none)
 	if waiting or key.begins_with("walk|"):
-		if _ov_timer == null:
-			_ov_timer = Timer.new()
-			_ov_timer.wait_time = 0.02
-			_ov_timer.timeout.connect(_overland_blink)
-			add_child(_ov_timer)
-		if _ov_timer.is_stopped():
-			_ov_timer.start()
+		_ov_timer_start()
 	elif _ov_timer != null:
 		_ov_timer.stop()
+
+
+func _ov_timer_start() -> void:
+	if _ov_timer == null:
+		_ov_timer = Timer.new()
+		_ov_timer.wait_time = 0.02
+		_ov_timer.timeout.connect(_overland_blink)
+		add_child(_ov_timer)
+	if _ov_timer.is_stopped():
+		_ov_timer.start()
 
 
 ## Champions' overland marker (main chat 269; game.json big_pictures.marker): while the picture `picture` is up and the
@@ -6984,6 +6995,12 @@ func _overland_cursor() -> Vector2i:
 
 
 func _overland_blink() -> void:
+	if _ov_menu_key.begins_with("big|"):
+		if _ov_menu_key != "big|%d" % _big_pic():
+			_ov_timer.stop()
+		elif _cycle_tick(false):
+			_overland_draw()
+		return
 	var walking := _ov_menu_key.begins_with("walk|") and _cycle_walking()
 	if not _overland_up() or (_vm.state != EclVM.State.MENU and not walking) or _ov_menu_key == "":
 		_ov_timer.stop()
@@ -7008,14 +7025,6 @@ var _cycle_steps: Array = []
 var _cycle_last: Array = []
 
 
-## The delay's multiplier: delay_mult, times music_mult while a script's music piece plays (Speaker.music; main chat
-## 308: Talonius' Pools menucore.pas waits delay x 5 while the music driver is installed, read only; pdlab with GOG's
-## Sound Blaster settings turned the overland's range every 0.22 s after a load, as without sound: no music then).
-func _cycle_mult() -> int:
-	var pc: Dictionary = GameData.game().get("palette_cycling", {})
-	return int(pc.get("delay_mult", 1)) * (int(pc.get("music_mult", 1)) if Speaker.music else 1)
-
-
 ## The walking menu waits with a cycling picture up (Pools: MapMainMenu's MenuHorizontal turns it as any menu does).
 func _cycle_walking() -> bool:
 	return GameData.game().has("palette_cycling") and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE] and not _busy \
@@ -7026,7 +7035,9 @@ func _cycle_walking() -> bool:
 func _cycle_tick(restart: bool) -> bool:
 	if not GameData.game().has("palette_cycling"):
 		return false
-	var id := CurseOverland.picture_id()
+	var id := _big_pic()
+	if id < 0:
+		id = CurseOverland.picture_id()
 	var preset := EgaPicture.cycle_preset(_game_path, id)
 	var now := Time.get_ticks_msec()
 	if id != _cycle_pic:
@@ -7042,7 +7053,7 @@ func _cycle_tick(restart: bool) -> bool:
 		for k in _cycle_last.size():
 			_cycle_last[k] = now
 		return false
-	var mult := _cycle_mult()
+	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
 	var turned := false
 	for k in preset.size():
 		var ticks := int(preset[k][2]) * mult * 100 / 549 + 1    # BIOS ticks of 5.49 hundredths
