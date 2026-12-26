@@ -2101,7 +2101,9 @@ func _award_experience(a: Array) -> void:
 	if _wait_typing():
 		return
 	var whole := _value(a[0]) != 0
-	var total := _value(a[1]) & 0xFFFF
+	# Pools of Darkness (rule award_experience_times 100; main chat 311, DOSBox: Myth Drannor's skeleton, GIVE_EXP 1, 500
+	# gave HALDOR 50000; Talonius' Pools eclvm.pas EclAwardExperience, read only): the amount is in hundreds.
+	var total := (_value(a[1]) & 0xFFFF) * int(EclScript.rule_value("award_experience_times", 1))
 	var who: Array = party if whole else ([selected_member()] if selected_member() != null else [])
 	for m in who:
 		var pm := m as PartyMember
@@ -2115,6 +2117,11 @@ func _award_experience(a: Array) -> void:
 		if classes > 0 and pm.raw.size() > 0x10D and pm.raw[0x10D] != 0:
 			pm.experience += total / classes
 			LevelFlag.refresh(pm)     # Death Knights: the can-level-up byte set again (Pools eclvm.pas)
+	# Pools (rule award_redraws_list; main chat 311, DOSBox: the skeleton's NO after the rocks' page lit NACACIA): a party
+	# award draws the party list again, lit on the walking member (EclAwardExperience's DisplayParty(currentChar)).
+	if whole and EclScript.rule("award_redraws_list"):
+		list_lit = selected
+		after_lit = -1
 	var msg := "Congratulations the party gains experience!" if whole or who.is_empty() \
 			else "Congratulations %s gains experience!" % (who[0] as PartyMember).name
 	if EclScript.rule("give_exp_text_40"):
