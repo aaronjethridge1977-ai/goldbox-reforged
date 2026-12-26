@@ -6166,7 +6166,7 @@ func _show() -> void:
 			_dungeon.wrap = false
 	_dungeon.set_backdrop(_vm.backdrop_ground, _vm.backdrop_line)
 	_dungeon.sky_pics = DungeonView.load_sky(_game_path)    # Curse's backdrop pictures (main chat 192)
-	_dungeon.back_pics = DungeonView.load_back(_game_path, _vm.wall_set)    # Death Knights' (Combat Chat 210)
+	_dungeon.back_pics = DungeonView.load_back(_game_path, _vm.wall_set, GameScreen.read_cell)    # Death Knights' (Combat Chat 210)
 	_dungeon.hour = GameClock.hour(_vm)
 	if _vm.view_blank:
 		# After a rune page, an empty view until the party turns or steps (EclVM.view_blank; DOSBox, main chat 109).
