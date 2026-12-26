@@ -14,6 +14,9 @@ UA's addresses and record layout. Every command of fight.py works as there (its 
   UNAFFECTED' for each, then the next turn: the spell was not lost, the foes resisted); --more leaves the aim open
   confused members (Player 637, Coach 56): effect 35 CONFUSED; the game turns one to the foes' side (side byte 1) for
   rounds: list shows it 'party ... TURNED', auto never attacks it and fights on (the HP stop line still hands back)
+  clouds (Player 639, Coach 57): UA's STINKING CLOUD turns its 2x2 squares to terrain 29 (move cost 1, not a wall):
+  map shows them '~', turn's line ends '|| CLOUD x,y ...'; auto and step_to never walk a member into one (a foe in a
+  cloud is attacked from a clear square next to it, or not at all); CLOUDKILL's 65 assumed (Pool's numbering), not seen
 
 What memory holds (CKIT.EXE, found in coach_ua 2026-12-25 in GEO005 3,17's Dutiocs fight: 6 members, 4 minotaurs,
 5 ogres, 4 hill giants, an ogre mage, and Sir Dutiocs with two road guards on the party's side; offsets from CKIT's
@@ -225,10 +228,31 @@ def walls(m):
 _combatants2 = fight.combatants
 
 
+# Clouds on the combat map (Player 639 / Lead 01:16, GEO013's efreeti: auto walked three fighters into STRANILLA's
+# Stinking Cloud and the elemental slew them helpless). Coach 57, coach_ua's nest: CLARANA's STINKING CLOUD aimed at a
+# snake on 28,14 set the 2x2 cells 28,14 29,14 28,15 29,15 from floor 23 to terrain 29 (move cost 1, so not a wall)
+# and the snake STARTS TO COUGH. 65 is Cloudkill's by Pool's numbering (one below Pool's 30 / 66 as 29 is): not seen.
+CLOUD_TERRAIN = {29: 'STINKING CLOUD', 65: 'CLOUDKILL (assumed, not seen)'}
+_CLOUD = set()	# the cloud squares now in fight.BLOCKED (taken out again when the cloud goes)
+
+
+def clouds(m):
+	"""{(x, y): terrain} of the cloud squares on the combat map now."""
+	t = terrain(m)
+	if not t: return {}
+	cells, _c, _o = t; W = fight.W
+	return {(i % W, i // W): c for i, c in enumerate(cells) if c in CLOUD_TERRAIN}
+
+
 def combatants_walls(m):
-	"""The list, and the arena's walls into fight.BLOCKED, so step_to / auto plan round them from the first step."""
+	"""The list, and the arena's walls and the clouds now on it into fight.BLOCKED, so step_to / auto plan round them
+	from the first step: no member is walked into a cloud (one already in it may step out; a foe in it is attacked
+	from a clear square next to it, or not at all: 'stuck', GUARD)."""
 	cs = _combatants2(m)
-	if cs: fight.BLOCKED.update(walls(m)[0])
+	if cs:
+		wl = walls(m)[0]; cl = set(clouds(m))
+		fight.BLOCKED.difference_update(_CLOUD - wl - cl); fight.BLOCKED.update(wl, cl)
+		_CLOUD.clear(); _CLOUD.update(cl)
 	return cs
 
 
@@ -238,7 +262,7 @@ fight.combatants = combatants_walls
 def cmd_map(m, a):
 	"""fight.py's map with the terrain: '#' a wall (no entry), ':' double cost (outdoor trees), '.' open."""
 	cs = fight.combatants(m); grid = m.rd(m.psp + fight.ARENA, fight.W * fight.H); W, H = fight.W, fight.H
-	me = fight.actor(m); wl, sl = walls(m)
+	me = fight.actor(m); wl, sl = walls(m); cl = clouds(m)
 	letters = {}; pl = iter('123456789'); fl = iter('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
 	for w in cs: letters[w.id] = next(pl, '+') if w.side == fight.PARTY_SIDE else next(fl, '?')
 	used = [(i % W, i // W) for i in range(W * H) if grid[i]]
@@ -252,10 +276,11 @@ def cmd_map(m, a):
 		row = ''
 		for x in range(x0, x1 + 1):
 			k = grid[y * W + x]
-			row += (letters.get(k, '?') if k else '#' if (x, y) in wl else ':' if (x, y) in sl else '.') + ' '
+			row += (letters.get(k, '?') if k else '#' if (x, y) in wl else '~' if (x, y) in cl else ':' if (x, y) in sl else '.') + ' '
 		print('%2d  %s' % (y, row))
 	if not wl and not sl: print('(no terrain read: walls unknown)' if not terrain(m) else '(no walls on this arena)')
-	else: print("'#' wall (no entry)  ':' double move cost  '.' open")
+	else: print("'#' wall (no entry)  ':' double move cost  '.' open" + ("  '~' a cloud (auto never walks in)" if cl else ''))
+	for (x, y), c in sorted(cl.items()): print('cloud %d,%d: %s' % (x, y, CLOUD_TERRAIN[c]))
 	for w in cs:
 		if not w.size: continue
 		rg = (' range %d' % min(fight.dist((me.x, me.y), s) for s in w.squares())) if me else ''
@@ -326,7 +351,9 @@ def table(m):
 	def side(p): return ' '.join('%s%s %d@%d,%d' % (w.name[:10].strip().replace(' ', '_'), '(TURNED)' if w.turned else '', w.hp, w.x, w.y) for w in cs if (w.side == fight.PARTY_SIDE) == p and w.size and w.hp > 0)
 	down = ['%s %s' % (w.name, w.st()) for w in cs if w.side == fight.PARTY_SIDE and (w.hp <= 0 or w.status)]	# off the field too
 	gone = sum(1 for w in cs if w.side != fight.PARTY_SIDE and (w.hp <= 0 or w.status))
-	return 'PARTY %s || FOES %s || foes down %d%s' % (side(True), side(False), gone, (' || DOWN ' + ', '.join(down)) if down else '')
+	cl = clouds(m)	# Coach 57: our own clouds too (auto keeps out of them)
+	return 'PARTY %s || FOES %s || foes down %d%s%s' % (side(True), side(False), gone, (' || DOWN ' + ', '.join(down)) if down else '',
+		(' || CLOUD ' + ' '.join('%d,%d' % q for q in sorted(cl))) if cl else '')
 
 
 KEEP = re.compile(r'HIT|DAMAGE|KILL|DIES|DYING|DOWN|DEAD|UNCONSCIOUS|MISS|FLEE|SLEEP|HELD|PARALY|STUN|POISON|DRAIN|'
