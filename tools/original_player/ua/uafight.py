@@ -50,9 +50,15 @@ fight.Mem = u.mem_class()
 def gate_check():
 	"""The party gate (dqsheet's shape, Coach 46): uasheet.gate() on $UA_SAVE or the newest slot written; refuses (exit
 	7, the lines) while DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged (uasheet.py waive). Before
-	aim, cast, use, do and turn; not auto (a wanderer comes unprepared: the gate is the set fight's door, as DQK)."""
+	aim, cast, use, do and turn; not auto (a wanderer comes unprepared: the gate is the set fight's door, as DQK). With a
+	foe standing (a fight on) the SPELLS lines are left out (Player 632, Coach 54): the spells cast in the fight are not
+	the party's preparation; DOWN, UNIDENTIFIED and UNREADIED still refuse."""
 	import uasheet
-	ok, t = uasheet.gate()
+	try:	# a fight on (a foe standing): SPELLS left out (Player 632: the gate refused turn / aim / cast once spells were
+		infight = bool(fight.alive_foes(fight.combatants(fight.Mem())))	# cast; the slot's empty slots are the fight's casts)
+	except (Exception, SystemExit):
+		infight = False
+	ok, t = uasheet.gate(skip=('SPELLS',) if infight else ())
 	if not ok: print(t); sys.exit(7)
 	if len(t.splitlines()) > 1 and not os.environ.get('UA_GATE_QUIET'): print(t, file=sys.stderr)
 

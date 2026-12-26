@@ -460,12 +460,14 @@ def source_save():
 	return newest(), 'the newest slot written'
 
 
-def gate(path=None):
-	"""(ok, text): refused while DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged (uasheet.py waive)."""
+def gate(path=None, skip=()):
+	"""(ok, text): refused while DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged (uasheet.py waive).
+	skip: heads left out (uafight in a fight: SPELLS, Player 632: spells cast in the fight are not a gate line)."""
 	how = 'given'
 	if not path: path, how = source_save()
 	if not path or not os.path.exists(path): return False, 'PARTY GATE: no save (%s)' % how
 	v = verdict(open(path, 'rb').read()); w = waivers()
+	for h in skip: v[h] = []
 	open_ = [(h, x) for h in GATE for x in v[h] if x not in w]
 	head = 'PARTY GATE (uasheet, %s: %s)' % (how, os.path.basename(path))
 	if open_:
