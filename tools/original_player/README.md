@@ -20157,3 +20157,17 @@ open
 - Slots: **G = 6,13, the main tower's door (camped, healed, unbuffed)**; H = 6,14 landing; I = O18 won, the
   dragons' backs (rested, before the story's Citadel); J 2,7 O18 doorstep; E 0,15 rested before O18; C 0,15 O17 won.
   Copies in `p409/saves/`. Lab archive `player_lab/player409_lab.tar.gz`. DOSBox :97 **pid 1718450** at G (camp menu).
+
+## Player 653 (2026-12-26 08:29 - 08:52, run player_654): the Death Knights route index
+
+- **The Lead's 08:31 item** (P248 closed (c)): `docs/progress/deathknights-route-index.md`. All 187 kept DKK saves
+  (`player_lab/p419..p468/saves`, the first copy of each name) read by file: **SAVGAM<x>.PTY byte 0xF3 (cell 0x49F2) is
+  the loaded block**, byte 0xC6 (0x49C5) the area left from (17 the map of the lands), byte 0 the ECL file, 0xA01 x, y,
+  facing x 2 (matched on known saves: tower 48, Kalaman 32, Vingaard 33, Dargaard 97/98). Blocks: 50 Dragon Pit, 64
+  Graveyard, 80 Cerberus, 81 Dulcimer, 82 Voice Wood, 96-98 Dargaard Keep 1-3.
+- The chosen saves copied to `~/gbr/goldbox-reforged/.lab/stuck/deathknights-route/`; 7 loaded on :97
+  (`player_lab/p653/look.sh <name>`, which copies the save into dkroot/SAVE and runs p468/reload.sh): each at its file's
+  square. dkroot/SAVE restored from a copy afterwards; DOSBox stopped.
+- Player 652's `.lab/stuck/silver-player-p161f-vaultwon/` was not found anywhere persistent (a worktree's `.lab`, since
+  removed): re-copied from `p2start/p161f_99_vaultwon` to the main checkout's `.lab/stuck/`. **Lesson:** hand-off saves
+  go to `~/gbr/goldbox-reforged/.lab/stuck/`, never the run's worktree.
