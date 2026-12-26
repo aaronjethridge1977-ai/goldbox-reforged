@@ -19,19 +19,40 @@ const COMBAT_SWAP := {0: 8, 8: 0}
 ## "combat_palette_swap" false. Read once per fight (load_set).
 static var _swap := true
 const BASE_COLOURS := [1, 2, 3, 4, 6, 7]
+## Pools of Darkness' fight art (game.json "pictures": "vga"; main chat 309's request, Combat Chat 240): DUNGCOM, WILDCOM,
+## COMSPR, CPIC1, CBODY and CHEAD are VGA blocks (EgaPicture.vga_layout: one byte a pixel, each a palette slot), each
+## setting its own slots (the field 32-63, COMSPR 64-95, CPIC 144-255, one palette for every CPIC block); the character
+## parts' pixels are the 16 standard colours. Icons and sprites key on colour 8 (Talonius' Pools maptiles.pas
+## LoadIconAnim: LoadPic's key colour 8; blit.pas ExpandPicFrames' MCGA copy keeps no mask, read only); the field has no
+## combat palette (cbtmap.pas SetNoncombatPalette empty: no 0 / 8 swap). The field's block: in a dungeon the wall set's
+## id, outdoors the area's tile set when 1 or 2, else 0 (combatst.pas LoadCombatTileSet: 25 and 39 pictures).
+const VGA_KEY := 8
+static var _vga := false
+static var _pal := PackedByteArray()
 
 var tiles: Array[Image] = []
 var _game_path := ""
 var _cache := {}
 
 
-static func load_set(game_path: String, outdoors: bool = false) -> CombatArt:
+## `block`: a VGA game's field block (the wall set's or the tile set's; see VGA_KEY's note); Pool's, Curse's and the
+## Krynn games' sets are block 1.
+static func load_set(game_path: String, outdoors: bool = false, block: int = 1) -> CombatArt:
 	var art := CombatArt.new()
 	art._game_path = game_path
 	_swap = swaps()
+	_vga = EgaPicture.vga_game()
+	if _vga:
+		_pal = PackedByteArray(EgaPicture.PALETTE_RGB)
+		_pal.resize(768)
+	else:
+		block = 1
 	var dax := DaxFile.open(game_path.path_join("WILDCOM.DAX" if outdoors else "DUNGCOM.DAX"))
-	if dax and dax.blocks.has(1):
-		for px in _frames(dax.blocks[1]):
+	if dax and dax.blocks.has(block):
+		var frames := _frames(dax.blocks[block])
+		if _vga:
+			frames.resize(mini(frames.size(), 39 if outdoors else 25))
+		for px in frames:
 			art.tiles.append(_to_image(px, 24, 24, false))
 	# RANDCOM.DAX's six pictures (clutter, see Battlefield.CLUTTER) follow at 34.
 	art.tiles.resize(maxi(art.tiles.size(), 34))
@@ -44,9 +65,9 @@ static func load_set(game_path: String, outdoors: bool = false) -> CombatArt:
 	return art
 
 
-## Whether this game's fights swap colours 0 and 8 (Pool and Curse do, Silver Blades doesn't).
+## Whether this game's fights swap colours 0 and 8 (Pool and Curse do, Silver Blades and Pools of Darkness don't).
 static func swaps() -> bool:
-	return bool(GameData.game().get("combat_palette_swap", true))
+	return bool(GameData.game().get("combat_palette_swap", true)) and not EgaPicture.vga_game()
 
 
 func tile(t: int) -> Image:
@@ -68,7 +89,8 @@ func sprite(block: int) -> Image:
 		var b: PackedByteArray = dax.blocks[block]
 		var frames := _frames(b)
 		if not frames.is_empty():
-			img = _to_image(frames[0], b.decode_u16(2) * 8, b.decode_u16(0), true)
+			var sz := _size(b)
+			img = _to_image(frames[0], sz.x, sz.y, true)
 	_cache[key] = img
 	return img
 
@@ -80,6 +102,8 @@ func sprite(block: int) -> Image:
 ## Temple Level's displacer beasts and minotaurs drawn in the original).
 func monster_icon(file_no: int, id: int, attack: bool = false) -> Image:
 	var fixed := int(GameData.game().get("cpic_file", 0))
+	if fixed == 0 and _vga:
+		fixed = 1     # Pools: CPIC's file is always CPIC1 (Talonius' Pools maptiles.pas LoadIconAnim, read only)
 	if fixed > 0:
 		file_no = fixed
 	var key := "m%d:%d:%d" % [file_no, id, int(attack)]
@@ -92,7 +116,8 @@ func monster_icon(file_no: int, id: int, attack: bool = false) -> Image:
 		var b: PackedByteArray = dax.blocks[block]
 		var frames := _frames(b)
 		if not frames.is_empty():
-			img = _to_image(frames[0], b.decode_u16(2) * 8, b.decode_u16(0), true, true)
+			var sz := _size(b)
+			img = _to_image(frames[0], sz.x, sz.y, true, true)
 	_cache[key] = img
 	return img
 
@@ -115,20 +140,29 @@ func record_icon(d: PackedByteArray, attack: bool = false) -> Image:
 	var img: Image = null
 	if body_dax and body_dax.blocks.has(d[0xBE] + offset):
 		var bb: PackedByteArray = body_dax.blocks[d[0xBE] + offset]
-		var w := bb.decode_u16(2) * 8
-		var h := bb.decode_u16(0)
-		var px: PackedByteArray = _frames(bb)[0]
+		var bsz := _size(bb)
+		var w := bsz.x
+		var h := bsz.y
+		var bf := _frames(bb)
+		if bf.is_empty():
+			return null
+		var px: PackedByteArray = bf[0]
+		var key := VGA_KEY if _vga else 0
 		if head_dax and head_dax.blocks.has(d[0xBD] + offset):
 			var hb: PackedByteArray = head_dax.blocks[d[0xBD] + offset]
-			var hw := hb.decode_u16(2) * 8
-			var hh := hb.decode_u16(0)
-			var hp: PackedByteArray = _frames(hb)[0]
-			for y in mini(hh, h):
+			var hsz := _size(hb)
+			var hw := hsz.x
+			var hh := hsz.y
+			var hf := _frames(hb)
+			var hp: PackedByteArray = hf[0] if not hf.is_empty() else PackedByteArray()
+			for y in (mini(hh, h) if not hp.is_empty() else 0):
 				for x in mini(hw, w):
 					var c := hp[y * hw + x]
-					if c != 0:
+					if c != key:
 						var under := px[y * w + x]
-						px[y * w + x] = c if under == 0 else (under | c)
+						# VGA: the head's pixel replaces the body's (Talonius' Pools saveload.pas MergeIcon's MCGA
+						# branch, read only); EGA: laid over by OR where the body has colour.
+						px[y * w + x] = c if _vga or under == 0 else (under | c)
 		# Recolour
 		var remap := PackedByteArray()
 		for i in 16:
@@ -138,7 +172,7 @@ func record_icon(d: PackedByteArray, attack: bool = false) -> Image:
 			remap[BASE_COLOURS[i]] = cb & 15
 			remap[BASE_COLOURS[i] + 8] = cb >> 4
 		for i in px.size():
-			if px[i] != 0:
+			if px[i] != key and px[i] < 16:
 				px[i] = remap[px[i]]
 		img = _to_image(px, w, h, true, true)
 	return img
@@ -165,8 +199,22 @@ func _dax(file_name: String) -> DaxFile:
 
 
 ## Colour indices for every frame of a plain picture block.
+## A VGA block's frames are its bytes as they are, and its palette goes into the fight's (_pal) as the original's load
+## writes the DAC's slots.
 static func _frames(block: PackedByteArray) -> Array[PackedByteArray]:
 	var out: Array[PackedByteArray] = []
+	if _vga:
+		var l := EgaPicture.vga_layout(block)
+		if l.is_empty():
+			return out
+		for i in int(l.count):
+			for c in 3:
+				_pal[((int(l.first) + i) & 255) * 3 + c] = ((block[10 + i * 3 + c] & 63) * 255 + 31) / 63
+		var size: int = l.w * l.h
+		for f in int(l.n):
+			var s: int = l.pixels + f * size
+			out.append(block.slice(s, s + size))
+		return out
 	if block.size() < EgaPicture.HEADER_SIZE:
 		return out
 	var h := block.decode_u16(0)
@@ -187,15 +235,30 @@ static func _frames(block: PackedByteArray) -> Array[PackedByteArray]:
 	return out
 
 
+## A picture block's width and height: the EGA header's words (height, width in 8-pixel cells), a VGA block's bytes.
+static func _size(block: PackedByteArray) -> Vector2i:
+	if _vga:
+		return Vector2i(block[1] * 8, block[0]) if block.size() >= 2 else Vector2i.ZERO
+	return Vector2i(block.decode_u16(2) * 8, block.decode_u16(0)) if block.size() >= 4 else Vector2i.ZERO
+
+
 ## Colour indices to an image in the combat palette (0 and 8 swapped).
 ## With `transparent`, colour 0 is see-through instead.
 ## `icon`: a monster's or character's icon, whose colour 8 Silver Blades draws black (Talonius' Silver Blades
 ## maptiles.pas LoadIconAnim and saveload.pas LoadCharIconAnim: RemapPic 8 to 0 after the mask is made, read only;
 ## DOSBox Combat 173 op/a10: the necromancers' and the party's outlines black). With the swap, 8 is black already.
 static func _to_image(px: PackedByteArray, w: int, h: int, transparent: bool, icon: bool = false) -> Image:
-	var rgb := EgaPicture.PALETTE_RGB
 	var data := PackedByteArray()
 	data.resize(w * h * 4)
+	if _vga:
+		for i in w * h:
+			var v := px[i]
+			data[i * 4] = _pal[v * 3]
+			data[i * 4 + 1] = _pal[v * 3 + 1]
+			data[i * 4 + 2] = _pal[v * 3 + 2]
+			data[i * 4 + 3] = 0 if transparent and v == VGA_KEY else 255
+		return Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, data)
+	var rgb := EgaPicture.PALETTE_RGB
 	for i in w * h:
 		var c := px[i]
 		var a := 255
