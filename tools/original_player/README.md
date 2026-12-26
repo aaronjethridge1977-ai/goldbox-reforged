@@ -14722,7 +14722,7 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
-## Player 648 (2026-12-26, run player_649): the Pools finale, rung D try 2 lost (Novice); the ladder is done and lost
+## Player 648 (2026-12-26, run player_649): the Pools finale, rung D try 2 lost (Novice), the ladder lost; fight 1's live edit fixed, not yet passed
 
 - Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `f648.sh TAG PLAN` (a fight plan from
   the open turn; prints our side, the live foes and the fight text). Logs `fight_p648_d3*.log`; screenshot
@@ -14732,6 +14732,15 @@ open
   had moved up: ALWYN and GARRET dead. **Lost.** The ladder: A x2, B skipped, C x2, D x2, all lost.
 - Request to the Lead (board, 06:21): rung B, or a pass by edit; recommended: card 17's live edit of fight 1 (foes dead in
   RAM in round 1) from `p645_doorA`, then fights 2 and 3 by play. No live edit made.
+- **Lead 06:26: (c)** from `p645_doorA`. The three door saves copied to `.lab/for-jeremy/pools-finale-fight1/` (README.txt).
+- **The live edit, attempt 1 (dropped, no save kept):** lab `foesdown.py` (from p520's Player 468 tool) set 28 foes to
+  HP 0 / status 5, keeping Bit 15 at (38,13) to heal against. **In Pools status 5 is DYING (6 = dead)** and the foes
+  still acted that round: *code* (the Pools rebuild, read only): `Combat.CreatureAction` lets a figure act while its combat
+  record's initiative > 0; `CharHlp.CountTeams` ends the fight on the in-play byte (record +0x1EE, after status);
+  `FxEngine.KillCreature` sets status, in-play 0, HP 0. A pet charmed KELVAN and ALWYN was killed. **Fixed, not yet run:**
+  `foesdown.py go keep=N` writes HP 0, status 6, in-play 0, and in the combat record (far pointer at +0x1E7) the spell
+  being cast (+0) and the initiative (+3) 0. Records before: `notes/p648/fight1_records_before.bin`. TOMAS starts fight 1
+  at 12/89 (the grab).
 - **A difference that needed a code change: no** (no comparison with ours).
 
 ## Player 647 (2026-12-26, run player_648): the Pools finale, rung C lost twice (Squire), rung D one loss (Novice)
