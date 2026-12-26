@@ -14703,6 +14703,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 639 (2026-12-26, run player_640): Heirs, the Fire Pass: salamanders won, efreeti try 1 lost
+
+- No install at the start; `start.sh E`. Coach 56's tools installed at 00:49 (slot H after a wanderer).
+- **Fireball can't be swapped out in UA:** camp CAST says "FIREBALL / CAN'T BE CAST HERE" and MEMORIZE does nothing
+  with every slot full. Efreeti only resist fire (special 219: 1 less a die), so Fireball still hurts them (6-13 each).
+- 9,8 YES -> GEO013 9,8; `uaw go 13 23 --through`: trap 13,15 (CLARANA -23; her two CLW -> 25/44).
+- **14,23 8 salamanders won first try** (door save F; Mirror Images, Prayer, Bless; CLARANA Ice Storm into 7 of them;
+  `uaf auto --kind set --fb 99`): 1,793 XP each, HELM +2 to MALTIER (readied, HELM +1 dropped). Wanderer at 14,22: 5
+  salamanders (auto, 1,037 XP); slot H.
+- **23,16 8 efreeti + fire elemental, try 1 LOST** (door save G): Cone of Cold through the wall gap (#12 -15, #13 -31);
+  CLARANA's Stinking Cloud on the east pair (one helpless, one blow); **STRANILLA's Stinking Cloud on the gap 24,9 in
+  front of our line was the mistake**: `uaf auto` walked BARBARUS, MALTIER and NIVLOC into it (effect 31 helpless, 30
+  coughing) and the fire elemental slew them ("SLAYS HELPLESS ... WITH ONE CRUEL BLOW"); MALTIER and NIVLOC dead.
+  BANDAGE: in move mode UNDO first, then b. Reloaded G.
+- **Slot G `p640_door_efreeti_22_16` (GEO013 22,16, before the buffs): the next start**, try 2 (the last before card
+  17's edit): plan in the lab's `notes/p639_fire_pass_plan.md`. DOSBox :95 pid 1267547.
+- No difference from the original; no code change.
+
 ## Player 638 (2026-12-26, run player_639): Heirs, Dazmilar paid, five members trained, at the Fire Pass door
 
 - No install needed (no Coach tools since 21:27); `start.sh D`. GEO011 9,4 -> 9,0 (YES: the drow gear dissolves in the

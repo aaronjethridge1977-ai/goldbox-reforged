@@ -63,3 +63,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T23:36:11-05:00	player_638	heirs	won	GEO011 13,2 Xelez-dar	sword of the Roadwarden (+5,000 XP), then XELEZ-DAR + priestess + priest + champion, 5,292 XP each; KEY OF RAGE; by hand after BARBARUS confused	25
 2026-12-25T23:51:26-05:00	player_639	heirs	reward	GEO006	9,6 Dazmilar e29: 5,000 XP each, LONG SWORD +3 (BARBARUS), ELFIN CHAIN +3 + CLOAK OF DISPLACEMENT (NIVLOC, AC -4), crossbow cursed left; KRONDASZ left (NPC: no TRADE, his +2 gear lost)	25
 2026-12-26T00:04:37-05:00	player_639	heirs	trained	GEO008	6,24: BARBARUS fighter 8, LADY ILLIS paladin 8, MALTIER ranger 8 (ENTANGLE), NIVLOC thief 10, STRANILLA magic-user 9 (CONE OF COLD); inn rest GEO006 11,9; slot D p639_trained_rested_inn_11_9	25
+2026-12-26T00:16:43-05:00	player_640	heirs	start	GEO013	Fire Pass entered from GEO011 9,8	25
+2026-12-26T00:40:40-05:00	player_640	heirs	won	GEO013 14,23 salamanders	first try, auto, 1793 XP each, HELM +2 MALTIER	25
+2026-12-26T00:49:28-05:00	player_640	heirs	wander	GEO013	5 salamanders at 14,22, won by auto	25
+2026-12-26T00:52:56-05:00	player_640	heirs	start	GEO013 23,16 efreeti	door save G	25
+2026-12-26T01:13:15-05:00	player_640	heirs	lost	GEO013 23,16 efreeti	try 1: own Stinking Cloud at 24,9 in front of the line; auto walked 3 fighters in; elemental slew the helpless; MALTIER NIVLOC dead; reload G	25
+2026-12-26T01:13:15-05:00	player_640	heirs	reload	GEO013 23,16 efreeti	door save G	25
