@@ -765,6 +765,9 @@ func _view() -> void:
 	_sheet.own_view = picture
 	if _vault:
 		_sheet.vault_pile = _spoils     # Silver Blades: DEPOSIT for DROP, onto this pile (CharacterSheet.vault_pile)
+		# open() drew the page with no pile yet: drawn again, so its first frame says DEPOSIT (main 312's request: Pools'
+		# vault VIEW, pdlab data/g312/pd/lv2 k05 ITEMS TRADE DEPOSIT EXIT; ours' first frame DROP, lab combat242 v1/k05).
+		_sheet._refresh()
 
 
 func _exit() -> void:
