@@ -103,9 +103,12 @@ def UA_IMMUNE(ids):
 # 2 dwarf, 3 gnome, 4 halfling, 5 human; 6 a monster) decides it, as the Rule Book says ('Hold Person may paralyze
 # targets of character types (human, dwarf, etc.)'; Charm Person the same, not seen): thugs (5) with saves 25 IS HELD
 # 5 of 5 (two of them 2x1), one set to 6 IS UNAFFECTED with saves 25. Every bugbear (6) is out; the drow (0), the
-# human NPCs (5) can be held. A monster from a design file (MONSTnnn.DAT: Heirs' 101, 102, 108, 109) loads into a
-# fight with saves 0 (seen: a library thug and Heirs' own xelez-dar copied to MONST066.DAT; the library's snakes kept
-# 13-16), and saves 0 IS UNAFFECTED every time (9 of 9 with Coach 56's): every save made, Hold Person wasted.
+# human NPCs (5) can be held. A design file's monster (MONSTnnn.DAT) of a character race (name-8 under 6) loads into a
+# fight with saves 0 (seen: a library thug and Heirs' own xelez-dar, race 0, copied to MONST066.DAT), and saves 0 IS
+# UNAFFECTED every time by Hold Person (9 of 9 with Coach 56's). Coach 58: a race-6 one loads its class table's saves,
+# not 0 and not the file's (seen: Khulzond, fighter 14, 5 6 7 5 8; the snake's record with the file's saves set to 25,
+# fighter 4, 13 14 15 16 16): Heirs' 101 Khulzond, 102 mordroka, 108 keremish are race 6, only 109 xelez-dar is a
+# person. Saves 0 is no sure save against a Fireball (seen: full damage twice, half once).
 PERSON_RACES = 6
 DAT_SAVES = [0, 0, 0, 0, 0]
 
