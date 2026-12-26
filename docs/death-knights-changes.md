@@ -895,6 +895,23 @@ with 0x10, Curse's 0x10 hurts in full: ecl.json damage_half_on_save (ecl_vm.gd _
 fix ours' 23 frames equal the original's but the HP digits (the dice: 12 full, 6 halved) and the mini-map. **Next:**
 inside Dargaard Keep from 8,15 N.
 
+**Dargaard Keep's first rooms (Combat 234, lab combat234 f/ga0-gj5; ours oursR, oursS, oursT by the same keys):** 8,14
+THE DRAWBRIDGE CONTROLS ARE HERE ... ENTER AND LEAVE THE KEEP FREELY (arrows on its PRESS BUTTON do nothing); 8,13
+'INTRUDERS!' GUARDS RUSH AT YOU FROM BOTH SIDES., the fight (won by Alt-X in the original, autowin in ours: EACH
+CHARACTER RECEIVES 1750, NO TREASURE), A WOMAN APPROACHES FROM THE SHADOWS (the picture), JOURNAL ENTRY 57, WILL YOU
+ALLOW LENORE TO REMAIN WITH THE PARTY? YES (she stays off the list); 8,10 THIS DOOR IS WELDED SHUT. (stepping in from
+the south only; 7,10 from the east fires nothing); 4,11 LENORE STOPS YOU ABRUPTLY ... THE KEEP IS FULL OF TRAPS.;
+4,13 the maid, TALK TO MAID: a key, 'OUR QUARTERS ARE ON THE WESTERN SIDE.'; 2,14 THIS GUARD ROOM OVERLOOKS THE
+DRAWBRIDGE. **No difference** but one: every frame equal outside ours' mini-map (the clock a minute behind after the
+Alt-X fight, as before) **except the lit member**. **Open:** after the guards' fight MOONSHINE is lit and current (VIEW,
+f/go4), and no key moves the light: Up twice on the maid's menu (gi3, gi4; ECL3.96 0x8D0C MENU_HORIZONTAL), Up, Down,
+End, Home on the welded door's PRESS BUTTON (gn0-gn6), End / Home on the walking menu (go2, go3, go6, go7). Ours
+steps it at the prompt and the menu (game.json menus press_steps_member, from Combat 213's Vingaard: Up BAND AIDA,
+Up AXEL GREASE). Pools' MenuHorizontalCharacterSelect steps only while its inDungeon byte is 1 (Talonius' eclmenu.pas,
+read only); DS:0xC061, that byte by Pools' layout, read 2, and poked to 1 it changed nothing (gn1, gn2; put back).
+Whether the fight's last member as the current one, LENORE, or the area blocks the step is still to find (a menu
+before and after a fight in the same area).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
