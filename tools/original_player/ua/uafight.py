@@ -14,6 +14,9 @@ UA's addresses and record layout. Every command of fight.py works as there (its 
   UNAFFECTED' for each, then the next turn: the spell was not lost, the foes resisted); --more leaves the aim open
   confused members (Player 637, Coach 56): effect 35 CONFUSED; the game turns one to the foes' side (side byte 1) for
   rounds: list shows it 'party ... TURNED', auto never attacks it and fights on (the HP stop line still hands back)
+  HOLD PERSON (Coach 57, seen): only character races (the record's race under 6: humans, elves, dwarves...): every
+  monster race does nothing; a design file's monster (MONSTnnn.DAT) fights with saves 0 and saves every time: cast and
+  aim warn on such a TARGET (the cast goes on); uapr counts neither
   clouds (Player 639, Coach 57): UA's STINKING CLOUD turns its 2x2 squares to terrain 29 (move cost 1, not a wall):
   map shows them '~', turn's line ends '|| CLOUD x,y ...'; auto and step_to never walk a member into one (a foe in a
   cloud is attacked from a clear square next to it, or not at all); CLOUDKILL's 65 assumed (Pool's numbering), not seen
@@ -456,6 +459,19 @@ def cmd_aim(m, a):
 fight.cmd_aim = cmd_aim
 
 
+def hold_warn(m, spell, targets):
+	"""Coach 57: HOLD / CHARM PERSON on a target it can't take: a monster's race (6: only character types, the Rule
+	Book; seen) or saves 0 (a design file's monster: every save made, seen). A warning: the cast goes on."""
+	if not re.search(r'(HOLD|CHARM) PERSON', spell.upper()): return
+	cs = {'#%d' % w.id: w for w in fight.combatants(m)}
+	for t in targets:
+		w = cs.get(t)
+		if not w: continue
+		race = m.rd(w.rec + 88, 1)[0]; sv = list(m.rd(w.rec + 96 + 35, 5))
+		if race >= 6: print('WARNING %s %s: race a monster: %s does nothing to it (character types only)' % (t, w.name, spell.upper()))
+		elif not any(sv): print('WARNING %s %s: saves 0 (a design file\'s monster): it makes the save every time (seen)' % (t, w.name))
+
+
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	if argv[0] == 'help': print(fight.__doc__); return 0
@@ -464,6 +480,14 @@ def main(argv):
 		why = cast_needs_target(a)
 		if why: print(why); return 2
 		argv = argv[:1 if argv[0] == 'cast' else 2] + a
+	try:	# Coach 57: who HOLD / CHARM PERSON can't take
+		if argv[0] == 'cast' or argv[:2] == ['turn', 'cast']:
+			a = argv[1:] if argv[0] == 'cast' else argv[2:]
+			if a: hold_warn(fight.Mem(), a[0], [x for x in a[1:] if x.startswith('#')])
+		elif argv[0] == 'aim' or argv[:2] == ['turn', 'aim']:
+			bar = fight.screen()[1]; s = re.search(r'SPELL:(.*?) (NEXT|TARGET|CENTER|$)', bar)
+			if s: hold_warn(fight.Mem(), s.group(1), [x for x in argv if x.startswith('#')])
+	except (Exception, SystemExit): pass
 	if argv[0] == 'turn': gate_check(); return cmd_turn(fight.Mem(), argv[1:])
 	if argv[0] == 'auto':	# an aim left open (a killed run, a dry aim: 'AIM: RANGE = 30 CENTER EXIT') blocks auto's first watch
 		bar = fight.screen()[1]
