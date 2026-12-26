@@ -18,7 +18,7 @@ as its own line is its own row). Each area is:
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
 | Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
 | Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
-| Pools of Darkness | 26 | 0 | 0 | 26 | **0%** (not started) |
+| Pools of Darkness | 26 | 0 | 1 | 25 | **1.9%** (lab only) |
 
 ---
 
@@ -120,12 +120,12 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 
 ## Pools of Darkness
 
-**Not started**: no engine work, no `content/pools/`; nothing compared in DOSBox in ours. The route is
+**Lab only** (`GBR_GAME=pools`, main chats 305-307: docs/pools-changes.md section 7); compared against pdlab from the Player's saves. The route is
 `docs/strategy/pools-of-darkness.md` section 2 (the Cluebook's stretches; blocks not tied to areas in the docs).
 
 | # | Area | Blocks | Status | Evidence |
 |---|---|---|---|---|
-| 1 | Phlan | - | not checked | no engine work |
+| 1 | Phlan | ECL1.64, 1.16, 1.23 (GEO1 64, 16) | partly | pools-changes §7.8-7.9: the inn and the town's walks out of it (12-28 frames each, equal), Phlan's streets to the temple of Sune (35 of 36, the 36th the PIC's cycling, built after) and the council chambers (31 frames, Sasha's audience) equal; not yet: the rest of Phlan's events, the shops, the training hall, the gate's dragons |
 | 2 | Limbo | - | not checked | no engine work |
 | 3 | The Realms' overland minis | - | not checked | no engine work |
 | 4 | Taydome's Keep (Thar) | - | not checked | no engine work |
@@ -152,7 +152,7 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 | 25 | Dark Phlan | - | not checked | no engine work |
 | 26 | The Palace of Gothmenes | - | not checked | no engine work |
 
-Dave's Challenge (optional, after the ending) left out. **Pools: 0 of 26 = 0%.**
+Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 1 partly of 26: 0.5 / 26 = 1.9%.**
 
 ---
 
