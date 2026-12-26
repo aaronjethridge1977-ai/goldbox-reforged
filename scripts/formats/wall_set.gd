@@ -29,6 +29,8 @@ const BYTES_PER_WALL := 156
 ## walls[w] -> {"tiles": Array[PackedByteArray] (64 colour indices each, the tile list
 ## of the block the wall came from), "parts": [{"size": Vector2i, "cells": PackedByteArray}] x 10}
 var walls: Array = []
+## A 256-colour game's palette for the walls (Pools: the tile block's own slots, 768 bytes of 8-bit RGB; empty for EGA).
+var palette := PackedByteArray()
 
 
 ## Builds an area's walls from its LOAD_AREA_DECO operands [id1, id2, id3] (see EclScript).
@@ -101,7 +103,15 @@ static func build(game_path: String, file_no: int, segments: Array, own_tiles: b
 		if not tile_cache.has(id) and own_tiles:
 			# Death Knights (Combat Chat 210): a wall's byte is a tile of the set's own 256 (8X8D<n> block <id>).
 			var own: Array[PackedByteArray] = []
-			own.append_array(_tiles_from(tilesets.blocks.get(id, PackedByteArray())))
+			var own_block: PackedByteArray = tilesets.blocks.get(id, PackedByteArray())
+			if EgaPicture.vga_game():
+				# Pools (main chat 306; Talonius' Pools view3d.pas LoadWallSet and sym8x8.pas Load8x8Set, read only): the
+				# set's symbols are 8X8D1's VGA picture of the same id, 256 frames of 8 x 8 bytes, each byte a palette slot
+				# (the block's own palette: slots 32-143), light magenta (13) clear as in the EGA games.
+				own.append_array(_vga_tiles(own_block))
+				ws.palette = vga_palette(own_block, ws.palette)
+			else:
+				own.append_array(_tiles_from(own_block))
 			tile_cache[id] = own
 		if not tile_cache.has(id):
 			var tiles: Array[PackedByteArray] = [_transparent_tile()]
@@ -146,4 +156,31 @@ static func _tiles_from(block: PackedByteArray) -> Array[PackedByteArray]:
 			t[i * 2] = b >> 4
 			t[i * 2 + 1] = b & 15
 		out.append(t)
+	return out
+
+
+## A VGA 8 x 8 symbol set's tiles (Pools): each frame's 64 bytes as they are.
+static func _vga_tiles(block: PackedByteArray) -> Array[PackedByteArray]:
+	var out: Array[PackedByteArray] = []
+	var l := EgaPicture.vga_layout(block)
+	if l.is_empty() or int(l.w) != 8 or int(l.h) != 8:
+		return out
+	for f in int(l.n):
+		var s: int = int(l.pixels) + f * 64
+		out.append(block.slice(s, s + 64))
+	return out
+
+
+## `pal` (768 bytes of 8-bit RGB; empty: all black) with a VGA picture block's own palette slots laid over it, each
+## 6-bit value as DOSBox shows it (EgaPicture.decode_vga).
+static func vga_palette(block: PackedByteArray, pal: PackedByteArray = PackedByteArray()) -> PackedByteArray:
+	var out := pal.duplicate()
+	if out.size() != 768:
+		out.resize(768)
+	var l := EgaPicture.vga_layout(block)
+	if l.is_empty():
+		return out
+	for i in int(l.count):
+		for c in 3:
+			out[((int(l.first) + i) & 255) * 3 + c] = ((block[10 + i * 3 + c] & 63) * 255 + 31) / 63
 	return out
