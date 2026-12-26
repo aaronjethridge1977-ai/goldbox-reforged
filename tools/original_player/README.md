@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 634 (2026-12-25, run player_635): Heirs, GEO015 done: the three set fights won first try, Morudel freed
+
+- **GEO015 walk (checked):** 8,9 `steps SSSSWWWWWWNNEN` -> 3,10 tunnel (YES) -> 14,11; `steps ESSS` -> 15,14. Back up:
+  14,12 tunnel (YES) -> 3,11, itself a safe-rest square ("above inside"); down again 3,11 N (YES) -> 14,11. `uaw go X Y
+  --through` works between the fight squares once each fight is done. After `uac save` the camp menu stays open:
+  Escape before walking.
+- **16,14 ettins** (e3, uapr 1.6): door 15,14 (Minor Globe, Mirror Image, Prayer, Bless), fighters DELAY in round 1,
+  STRANILLA Fireball 34,12 and CLARANA Fireball 30,10 (30,9 had no sight: wall) on the casters' knots; auto: won, nobody
+  down, 3,828 XP each. Loot plain (left).
+- **17,13 Keremish** (e44, uapr 1.3; vampire, drain 2): door 17,14, same buffs; the 22 stand in one knot at rows 6-8:
+  CLARANA Fireball 16,7 (rolled 16), STRANILLA Fireball 15,7 (36): all 3 magicians, both priests, 5 thugs dead in
+  round 1, Keremish 24/50; LADY ILLIS felled him in melee before he struck (no drain). Auto: won, 5,774 XP each.
+  ELIXIR OF YOUTH and a **NECKLACE OF MISSILES** (BARBARUS; unidentified, waived until town). The treasure list
+  pages with `Next` (PgDn); Down alone doesn't scroll it; TAKE refused until POOL.
+- **18,12 the kidnappers** (e48, uapr 4.9, distance 0, surprise): secret door from 17,12 (PICK; from inside PICK
+  failed once, BASH opened it). Start in contact; the gate refused the first cast (the necklace: waived); a magician's
+  Fireball and two theurgists' MMs went first; auto then lost LADY ILLIS to DYING (bandaged by MALTIER) and BARBARUS
+  was held. STRANILLA's delayed Fireball at 30,14 killed 3 rogues and a priest; auto finished: won first try, 1,805
+  XP each (+5,000 Morudel). **RING OF PROT +2** (BARBARUS). Morudel freed (e49-e55: quest 4 stage 3).
+- `uaf cast SPELL` with no target left CLARANA's Fireball aim to come back later: always give the target.
+- Rest and FIX at 3,11: full HP and spells. **Slot D `p635_morudel_freed_safe_3_11` (GEO015 3,11): the next
+  start.** Other slots: E ettins won, F door Keremish, G Keremish won, H door kidnappers. DOSBox :95 (pid in
+  `run/ua.pid`).
+- Levels waiting: NIVLOC thief 9, CLARANA magic-user 7.
+- No difference from the original; no code change.
+
 ## Player 633 (2026-12-25, run player_634): Heirs, all six trained; Dazmilar closed: the kidnapping (Morudel)
 
 - Coach 53's second commit installed at 19:34 (:95 closed by pid, `install.sh`, `start.sh D`).

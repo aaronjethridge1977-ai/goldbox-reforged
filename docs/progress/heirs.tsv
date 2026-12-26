@@ -41,3 +41,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T19:48:37-05:00	player_634	heirs	start	GEO009 KEEP-KIDNAPPING	Dazmilar refused (flag 10 not back: Yemandra's return set quest 4 = 1, the kidnapping)	22
 2026-12-25T19:56:43-05:00	player_634	heirs	done	GEO009 KEEP-KIDNAPPING	the council: quest 4 stage 2 accepted (find Morudel)	22
 2026-12-25T19:56:44-05:00	player_634	heirs	start	GEO015 HALFING VILLAGE	entry 8,9 (overland 5,13); three set fights ahead	22
+2026-12-25T20:00:23-05:00	player_635	heirs	start	GEO015	Player 634: village, three set fights	22
+2026-12-25T20:13:23-05:00	player_635	heirs	won	GEO015	16,14 ettins e3, try 1, 3828 XP	22
+2026-12-25T20:31:34-05:00	player_635	heirs	won	GEO015	17,13 Keremish e44, try 1, 5774 XP	22
+2026-12-25T20:48:30-05:00	player_635	heirs	won	GEO015	18,12 kidnappers e48, try 1, 1805 XP; LADY ILLIS unconscious (bandaged), Morudel freed	23
