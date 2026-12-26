@@ -1485,3 +1485,28 @@ differs (dice, not compared).
 - **A dusty room** (event 16, 6,13; ECL1.66 0x9CD9 while [0032] is 0) from `sv/md13z` by `dust_keys.txt`: A THICK LAYER OF
   DUST COATS THE FLOOR. ... and back to the walking menu: **equal** (16 frames, `pd/dust_md13z`, `o_dust`).
 
+
+**7.16 Phlan's town hall after Kuto's gate; Elminster's camp in Limbo: the temple and the vault (main chat 312; lab only,
+`GBR_GAME=pools`).** Lab `data/g311` (Phlan, from `sv/p225_realm_d3`) and `data/g312` (`prun312.sh`, `orun312.sh`,
+`cmp312.sh`: cmp306 with the mini-map masked; `bootm.py`: pdlab's boot.py stopping at a script menu with MOVE ON, as
+boot.py's Returns walked into Elminster's HEAL, REPAIR and VIEW). Frames `pd/<tag>_<save>`, ours `o_<tag>`.
+- **Phlan after the warrior** (`th`-`th6`, keys `th6_keys.txt`): after the gate the party is on map 17 (LOAD_FILES 17,
+  ECL1.16 0x85DD); the town hall is on map 16 (event 6 at 12,7, entered facing W: the on-move 0x8787 NEW_ECL 23), reached
+  through Traitor's Gate at 17's 15,4. The soldier's 'THE BLACKARDS HAVE THEIR TAILS ...' at the first step (arrows
+  only light the next member in both, k12-k38), SMITHY'S CHOICE's sign, the guard at Traitor's Gate and THIS IS RECORDED
+  AS JOURNAL ENTRY 57., map 16, the TOWN HALL sign, GUARDS SALUTE AS YOU ENTER., the guard's DO YOU WISH AN AUDIENCE
+  WITH THE COUNCIL?, YES, 'FOLLOW ME.', the walk to 7,7, SHAL's picture and pages ('UNFORTUNATELY, SASHA HAS GONE AND
+  GOTTEN HERSELF KIDNAPPED. ...'), THE GUARDS ESCORT YOU OUT to 9,7 E: **equal** (68 frames, 0 cells outside the
+  mini-map). A PLEASANT HOUSE. (ECL1.16 0x9267, RANDOM 2) differed by its roll only: with `GBR_ROLLS=1` equal (`o_th3r`).
+- **Elminster's camp** (block 18, `H_p169zd_limbo_trained`, 7,0 W at 'ANYTHING ELSE?'; ours' game folder `g312/g_limbo`).
+  **Fixed:** HEAL (0x8536: WRITE_MEM 1, [0014], COMBAT) and STORAGE (0x8554: [0031]) said NOT BUILT YET: COMBAT in ours.
+  [0014] is bank 0's healerRequest, [0031] its vaultRequest (Talonius' Pools types.pas, eclvm.pas EclCombat: the vault
+  first, then the healer; read only). ecl.json routes [0014] to the temple flag; game.json `temple` takes Death Knights'
+  heal page (Combat 228 built it from the same temple.pas) with Pools' title ', HOW CAN WE HELP YOU?', free, the eleven
+  cures; game.json `vault` is Death Knights' PoolVault (cell 0xD030, VAULT<letter>.DAT, TMPVAULT.DAT, coins 4-6, 63-byte
+  items, no caption). After: HEAL's cure page **0 px** (`lb2` k02); STORAGE's VIEW POOL MONEY ITEMS EXIT, ITEMS'
+  READY TRADE DEPOSIT JOIN EXIT, the way back **0 px** (`lv`, `lv2`). MOVE ON's AERIE THORNE REALM STAY and STAY: equal.
+  **Open (Combat, board):** the temple's menu is HEAL VIEW REPAIR EXIT (ours HEAL VIEW POOL APPRAISE EXIT), REPAIR cures
+  every member and brings each to full HP (temple.pas RepairParty; the original 578 -> 626 HP, `lb` k06), the kept
+  'ANYTHING ELSE?' stays yellow (ours green), RESTORATION's record offsets for Pools; VIEW from the vault says DEPOSIT
+  where ours says DROP (`lv2` k05).
