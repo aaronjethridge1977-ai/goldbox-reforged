@@ -2039,6 +2039,11 @@ var _blank_at := []    # where the party stood when the view went blank after a 
 var _stale_view := []
 var _stale_at := []
 var _stale_line_done := false   # the place line already shows the real square (SEARCH, Home/End: main chat 111)
+## Main chat 308 (pdlab, Pools' Phlan 0,5 W into block 17, frame w17 k82, two looks; Talonius' Pools and Pool v1.3
+## eclvm.pas GameLoop and mapview.pas, read only): after the on-move script the walking loop runs ResolveMovement and
+## DisplayMapView, which draws the 3D view at the party's square and not the place line: a move by the on-move script
+## shows its square's view under the old line.
+var _stale_view_done := false
 ## Silver Blades: the status cells as the place line showed them when the script's move began (main chat 278, DOSBox,
 ## ECL1.32's old red dragon at zone 9's 7,15: the step script's CALL printed 43,34 N, the step then counted 4AFE down
 ## to 33 and the event's script moved the party to 13,12 with no redraw: the page keeps "43,34 N"; ours showed the
@@ -3184,6 +3189,8 @@ func _finish_move(direction: int) -> void:
 			_vm.walk_menu_next = true
 			_pic_drawn = true     # chat 163: the walking loop sets it after the step, before the square's event
 			_view_redrawn_after_move()
+			if not _stale_view.is_empty():
+				_stale_view_done = true    # DisplayMapView: the moved square's view, the old line (see _stale_view_done)
 			_vm.start(1)
 			if _vm.text == "" and not _vm.text_changed:
 				_vm.text = keep
@@ -3571,6 +3578,7 @@ func _adopt_position_from_vm() -> void:
 		_jump_next = false
 		if _stale_view.is_empty():
 			_stale_view = [_pos, _facing]
+			_stale_view_done = false
 			_stale_status = _status_shown_now()
 			if _vm.start_status.size() == 3 and not _vm.place_drawn.has("status"):
 				# Main chat 281 (DOSBox, Silver's save G, the minotaurs at 5,12, LEAVE: the script moves the party
@@ -6273,7 +6281,7 @@ func _show() -> void:
 	# Main chat 237 (DOSBox, check 1102's frame 2): a square still on screen after a script's move (_stale_view) keeps
 	# its own sky (the street's, not the guild square's indoors).
 	var sky_at := _pos
-	if not _stale_view.is_empty() and _stale_at == [_pos, _facing, _map_index]:
+	if not _stale_view.is_empty() and not _stale_view_done and _stale_at == [_pos, _facing, _map_index]:
 		sky_at = _stale_view[0]
 	var sky_cell := EclVM.SKY_INDOORS if e.map.flag(sky_at.x, sky_at.y) & 0x80 else EclVM.SKY_OUTDOORS
 	var sky_code := _vm.read_byte(sky_cell)
@@ -6311,7 +6319,7 @@ func _show() -> void:
 	if not _stale_view.is_empty():
 		if _stale_at != [_pos, _facing, _map_index]:
 			_stale_view = []
-		else:
+		elif not _stale_view_done:
 			vpos = _stale_view[0]
 			vface = _stale_view[1]
 	if _arrival_held != null and (_vm.redraw_calls != _arrival_calls
@@ -6349,7 +6357,7 @@ func _show() -> void:
 		_picture.texture = ImageTexture.create_from_image(_view_img)
 	_map_view.set_marker(_pos, _facing)
 	# P118 (Combat Chat 67): the view's pictures when it was drawn from here, for the automap's door marks.
-	var drawn_walls: WallSet = _walls if _event_image == null and not _vm.view_blank and _stale_view.is_empty() else null
+	var drawn_walls: WallSet = _walls if _event_image == null and not _vm.view_blank and (_stale_view.is_empty() or _stale_view_done) else null
 	if not _off_3d():      # Curse's overland and villages: no area map is up (main chat 191)
 		_automap_place(e, drawn_walls)
 	var facing_name: String = ["North", "East", "South", "West"][_facing]
