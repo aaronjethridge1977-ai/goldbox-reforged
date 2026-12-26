@@ -5249,7 +5249,18 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 	for m in _party:
 		if m.can_fight() if paid == null else (paid as Array).has(m):
 			standing.append(m)
-	var share := spoils.award(standing, _duelist)
+	# Death Knights (game.json no_xp_cell; Combat 234): with the script's no-XP cell set nobody gains and the summary has
+	# no experience lines; the cell is cleared at the fight's end (Talonius' Silver Blades postcbt.pas AwardExperience,
+	# PostCombatSummary, PostCombat, read only). DOSBox: Cerberus' rug (ECL3.80 0x91B8 writes it before TREASURE 1000
+	# steel: no lines, Combat 233 f/v0) and its armory (no write: 800 each, 1000 steel x 2 and the items' 9 pluses x 400
+	# over seven, lab combat234 f/cz2).
+	var xp_lines := true
+	var no_xp := String(GameData.game().get("no_xp_cell", ""))
+	if no_xp != "":
+		var cell := EclScript.to_engine(no_xp.hex_to_int())
+		xp_lines = _vm.read_var(cell) == 0
+		_vm.write_var(cell, 0)
+	var share := spoils.award(standing, _duelist) if xp_lines else 0
 	_duelist = null
 	for m in _party:
 		m.recalculate(_types)
@@ -5258,8 +5269,9 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 	_treasure.picture = _event_picture(255, int(GameData.game().get("loot", {}).get("picture", 1)))
 	_sync_shell()
 	_msg_log.fight_line(won_text)       # P58: the results page's lines
-	_msg_log.fight_line("EACH CHARACTER RECEIVES %d EXPERIENCE POINTS." % share)
-	_treasure.open(spoils, _party, won_text, share, hidden)
+	if xp_lines:
+		_msg_log.fight_line("EACH CHARACTER RECEIVES %d EXPERIENCE POINTS." % share)
+	_treasure.open(spoils, _party, won_text, share, hidden, xp_lines)
 
 
 ## Silver Blades' vault (main chat 255; Talonius' Silver Blades vault.pas PoolVault, read only): the save folder's vault
