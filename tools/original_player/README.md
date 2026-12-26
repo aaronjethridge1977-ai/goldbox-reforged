@@ -14703,6 +14703,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 643 (2026-12-26, run player_644): Heirs, the final fight's first half lost twice by level drain
+
+- No install (no Coach commits after 03:10); `start.sh J`. Plan section 3's swap skipped: a full memory can't take new
+  spells (uac: 'no free slot') and Hold Person / Cause Light Wounds can't be cast in camp. Party reordered in camp
+  (ALT ORDER: SELECT, Up, PLACE): ILLIS first; slot J saved again.
+- **UA hands every NPC ally a menu** (KALLITHREA, YEMANDRA, DAZMILAR, SIR DUTIOCS, 3 ROAD GUARDs): QUICK (q) each on its
+  first turn; after QUICK `uaf list` shows them as **foe** (never `uaf auto` with allies on QUICK). The run folder's
+  `walkto.py FOEID` (uafight's step_to then the watch) walks a member to a foe; through allies it stops at ATTACK ALLY?
+  (answer N, then the arrow).
+- Ice Storm (CLARANA) went off at once, 18 to each in a blast smaller than Fireball's; Cone of Cold (STRANILLA) is
+  delayed (the aim comes at a later segment: `uaf aim X,Y` then).
+- **VIDRUAND fights at AC -7** (record 1). Try 1: drained NIVLOC (AC -4) in round 2. Try 2: Magic Missiles 44 -> 18 in
+  round 1, four sword attacks missed, drained MALTIER (AC -4) in round 2. Two losses: defeat report lab
+  `notes/defeat_p643_final_fight1.md`; door save `.lab/for-jeremy/heirs-final-fight1/`. Stopped at the CONTEXT line
+  before the live edit (it runs straight into fight 2). DOSBox :95 pid 1534162.
+- No difference from the original; no code change.
+
 ## Player 642 (2026-12-26, run player_643): Heirs, out of the labyrinth; trained, rested; at the final fight's door
 
 - No install (no Coach commits after 02:10); `start.sh E`.
