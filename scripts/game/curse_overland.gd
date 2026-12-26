@@ -30,8 +30,18 @@ static func location_cell() -> int:
 	return String(_cfg().get("location", "0")).hex_to_int()
 
 
+## Reads a cell of the script machine's memory (engine address; main sets it): Pools' picture by tile set.
+static var read_cell := Callable()
+
+
 ## The overland picture's id (Curse 121) and the village picture's (80: the walking layout with it in the view).
+## Pools (main chat 306; Talonius' Pools mapview.pas DisplayMapView and gdconsts.pas areaPictureIds, read only): the
+## picture by the tile set, `pictures` indexed by the cell `picture_cell` (engine address), the first past its end.
 static func picture_id() -> int:
+	var by: Array = _cfg().get("pictures", [])
+	if not by.is_empty() and read_cell.is_valid():
+		var i := int(read_cell.call(String(_cfg().get("picture_cell", "0")).hex_to_int()))
+		return int(by[i]) if i >= 0 and i < by.size() else int(by[0])
 	return int(_cfg().get("picture", -1))
 
 

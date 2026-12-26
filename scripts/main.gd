@@ -6078,6 +6078,7 @@ func _open_settings() -> void:
 func _show() -> void:
 	if not GameScreen.read_cell.is_valid():
 		GameScreen.read_cell = func(a: int) -> int: return _vm.read_byte(a)   # Champions' moons (main chat 269)
+		CurseOverland.read_cell = GameScreen.read_cell   # Pools' area picture by tile set (main chat 306)
 		_moons_from(PackedByteArray())
 	_layout()
 	if _mode == Mode.WALK and Conveniences.anywhere():
@@ -6159,6 +6160,12 @@ func _show() -> void:
 					_deco = ids
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
+	if (_walls == null or _walls.walls.is_empty()) and _off_3d() and _screen.visible:
+		# Pools' area map (main chat 306): no wall set loaded there (the save's 0), the screen is the area picture.
+		if _view_img == null:
+			_view_img = Image.create(DungeonView.SIZE, DungeonView.SIZE, false, Image.FORMAT_RGB8)
+		_draw_screen()
+		return
 	if _walls == null or _walls.walls.is_empty():
 		_status.text = "WALK  %s — no wall graphics found" % area
 		return
@@ -6736,7 +6743,7 @@ func _off_3d() -> bool:
 
 
 func _overland_up() -> bool:
-	return _off_3d() and _loaded_pic != CurseOverland.village_id() \
+	return _off_3d() and (CurseOverland.village_id() < 0 or _loaded_pic != CurseOverland.village_id()) \
 			and not _camp.visible and not _combat.visible
 
 
@@ -6772,6 +6779,8 @@ func _overland_draw() -> void:
 		_ov_menu_since = Time.get_ticks_msec()
 	_ov_shown = waiting and CurseOverland.cursor_shown(Time.get_ticks_msec() - _ov_menu_since)
 	_screen.overland_top(CurseOverland.picture(_game_path, _vm_file), _overland_cursor(), _ov_shown)
+	_big_marker(CurseOverland.picture_id())   # Pools' party mark on its area map (big_pictures.marker "pictures")
+	_screen.update()     # (overland_cursor updates only with a cursor cell: Pools has none)
 	if waiting:
 		if _ov_timer == null:
 			_ov_timer = Timer.new()
@@ -6789,10 +6798,13 @@ func _overland_draw() -> void:
 ## steady, no blink (DOSBox, lab data/c269/krynn/eng: LEAVE from Throtl's outpost, ECL1.16, 3.5 s of frames).
 func _big_marker(big: int) -> void:
 	var m: Dictionary = GameData.game().get("big_pictures", {}).get("marker", {})
-	if m.is_empty() or int(m.get("picture", -1)) != big:
+	var listed := false
+	for pid in m.get("pictures", []):
+		listed = listed or int(pid) == big
+	if m.is_empty() or (int(m.get("picture", -1)) != big and not listed):
 		return
 	var cell := func(k: String) -> int: return _vm.read_byte(EclScript.to_engine(String(m.get(k, "0")).hex_to_int()))
-	if cell.call("flag") == 0:
+	if m.has("flag") and cell.call("flag") == 0:    # Pools' (main chat 306) has no flag: the mark is always on its map
 		return
 	var name := String(m.get("file", ""))
 	if not _dax_cache.has(name):
@@ -6810,6 +6822,14 @@ func _big_marker(big: int) -> void:
 		return
 	var f: Image = pic.frames[0].duplicate()
 	f.convert(_screen.img.get_format())
+	if bool(m.get("clear_13", false)):
+		# Pools (main chat 306): the mark's light magenta is clear (Load8x8Set / LoadPic's colour 13), the map shows through.
+		for yy in f.get_height():
+			for xx in f.get_width():
+				if f.get_pixel(xx, yy).is_equal_approx(GameScreen.EGA[13]):
+					f.set_pixel(xx, yy, Color(0, 0, 0, 0))
+		_screen.img.blend_rect(f, Rect2i(Vector2i.ZERO, f.get_size()), at * 8)
+		return
 	_screen.img.blit_rect(f, Rect2i(Vector2i.ZERO, f.get_size()), at * 8)
 
 
