@@ -831,6 +831,11 @@ func _draw_list() -> void:
 		ropes.erase(2)     # Curse's memorize frame: no rope under the title (main chat 185, DOSBox; Talonius' DrawMemorizeFrame)
 	elif not (_list_kind == "memorize" and _mode == "list") and not bool(GameData.game().get("menus", {}).get("list_title_rope", true)):
 		ropes.erase(2)     # Silver Blades' list frame: none either (Combat 158, DOSBox o_scr2; Talonius' DrawListFrame)
+	if _list_kind == "memorize" and _mode == "list" and _lines.is_empty() \
+			and not bool(GameData.game().get("menus", {}).get("memorize_count_rope", true)):
+		# Pools (Combat 242, DOSBox lab combat242 p4/k03: TOMAS's grimoire, the counts under no rope; Talonius' Pools
+		# border.pas DrawListFrame draws the outer frame only, read only).
+		ropes.erase(16)
 	_page_frame(ropes)
 	var book := GameData.word("spells_book", "SPELLS IN SPELL BOOK")     # Curse: IN GRIMOIRE (main chat 185, DOSBox)
 	var title: String = {"memorize": book, "cast": "SPELLS IN MEMORY",
@@ -1518,8 +1523,13 @@ func _heal_day() -> void:
 ## MEMORIZE's list: the known spells up to the caster's top level, then the special ones known and not held or picked.
 func _memorize_ids(m: PartyMember) -> Array:
 	var ids := []
+	# Pools (game.json menus memorize_by_slots; Combat 242, DOSBox lab combat242 p6/k02: TOMAS's grimoire ends at SLAY
+	# LIVING, though his record knows FIRE TOUCH, a magic-user's 5th, at 0xB3 + 117; Talonius' Pools magic.pas
+	# GenerateSpellList, read only): a known spell is listed only where the member has slots at its class and level.
+	var by_slots := bool(GameData.game().get("menus", {}).get("memorize_by_slots", false))
 	for id in range(1, SpellTable.named_count() + 1):
-		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level():
+		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level() \
+				and (not by_slots or m.slots(spells.spell_class(id), spells.level(id)) > 0):
 			ids.append(id)
 	for id in _specials_known(m):
 		if not _special_held(m, id, true):
