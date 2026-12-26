@@ -247,6 +247,12 @@ def cmd_memorize(m, a):
 	to_camp(); return 0
 
 
+def copies(row):
+	"""A CAST list row's count: 'CURE LIGHT WOUNDS (2)' 2, 'BLESS' 1."""
+	k = row.rstrip().rsplit('(', 1)
+	return int(k[1].rstrip(')')) if len(k) == 2 and k[1].rstrip(')').isdigit() else 1
+
+
 def cmd_buffs(m, a):
 	if not a: sys.exit('usage: uacamp.py buffs "WHO:SPELL[:TARGET], ..."')
 	items = [x.strip() for x in ' '.join(a).split(',') if x.strip()]; r = 0
@@ -272,10 +278,17 @@ def cmd_buffs(m, a):
 		texts = [s for y, s, l in rows(t, 24, 168) if s not in before and not s.startswith('NAME')]
 		while 'PRESS RETURN' in bar:
 			t, bar, box = press('Return', hold=0.5); texts += [s for y, s, l in rows(t, 24, 168) if s not in before]
-		now = next((s for y, s, l in rows(t) if s.startswith(sp)), '(gone)') if 'CHOOSE SPELL' in bar else '?'
+		# the list read afresh (Player 631: the screen just after the cast still showed BLESS, spent; Coach 53 saw it)
+		if 'CHOOSE SPELL' not in bar:	# PRAYER went back to the camp menu (seen): open the caster's CAST list again
+			to_camp(); magic_for(who); t, bar, box = press('c')
+		if 'CHOOSE SPELL' in bar:
+			time.sleep(0.5); now = next((x for x in read_list().split('; ') if x == sp or x.startswith(sp + ' (')), None)
+			n0, n1 = copies(was), copies(now) if now else 0
+			now = '%s x%d -> x%d (%s)' % (sp, n0, n1, 'spent' if n1 < n0 else 'NOT spent')
+		else: now = '%s x%d -> x0 (spent: no spells left to cast)' % (sp, copies(was))
 		note = '  (harmless: the images from before are still up; Player 630)' if sp == 'MIRROR IMAGE' and 'UNAFFECTED' in ' '.join(texts) else ''
-		print('%s casts %s%s: %s | %s -> %s%s' % (name, sp, (' on ' + (tgt or name)) if 'ON WHOM' in ' '.join(texts) or tgt else '',
-			' / '.join(texts) or 'no message', was, now, note))
+		print('%s casts %s%s: %s | %s%s' % (name, sp, (' on ' + (tgt or name)) if 'ON WHOM' in ' '.join(texts) or tgt else '',
+			' / '.join(texts) or 'no message', now, note))
 		to_camp()
 	return r
 

@@ -47,7 +47,7 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
   fight.py auto [--quick] [--fb N] [--heal F] [--stop F] [--max S] [--log FILE] [--area TEXT] [--no-record] [--keep]
-                [--walk-mages] [--kind set]
+                [--walk-mages] [--kind set] [--bandage]
                                 a wandering fight to its end with no model turns (Coach 41; card 19): fighters on the
                                 nearest foe (walking in round walls met), mages FIREBALL on N (3) foes clear of the
                                 party else MAGIC MISSILE (in memory, on one of the 4 nearest foes it can aim at, else
@@ -62,6 +62,9 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 fight, Coach 50: CLARANA walked in twice); with MAGIC MISSILE in memory it first aims
                                 the weapon --dry at the 4 nearest and walks when none is in sight (an aborted spell
                                 ends a UA turn). --kind set: fights.tsv's kind for a set fight (default wander).
+                                --bandage (not with --quick; Player 631, UA): a member DYING or UNCONSCIOUS is no
+                                hand back; the next member whose bar offers BANDAGE presses it (b: the first DYING in
+                                party order, ends the turn); DEAD still hands back. Not yet seen live (Coach 53).
   THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
   leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
   Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
@@ -779,6 +782,8 @@ MAGES = (5, 11)	# the mage's turn (Fireball, Magic Missile, the weapon in reach;
 CASTERS_BACK = [False]	# a cleric with no foe in reach GUARDs instead of walking in (uafight sets it: Player 628)
 FB_KEEP = lambda me: 40	# blast()'s keep (squared squares) when casting Fireball: room for a delayed spell (uafight: 10 for a magic-user)
 SPELL_IMMUNE = lambda w: False	# a foe our spells don't touch (uafight: the rakshasa's 40, Player 629): auto casts none on it
+BANDAGE_DYING = [False]	# auto --bandage (not --quick): a DYING member is BANDAGEd at the next member's turn, no hand
+# back (Player 631, UA, done by hand with b; Coach 53: not yet seen live); DEAD still hands back
 WALK_MAGES = [False]	# auto --walk-mages (Player 627; first tried in a fight Coach 50: UA's Dutiocs fight)
 
 
@@ -788,6 +793,9 @@ def auto_turn(m, me, pend, fb, heal):
 	ME = me
 	cs = combatants(m); fs = alive_foes(cs); ps = [w for w in cs if w.side == PARTY_SIDE]
 	if not fs: return 'no foes', 0
+	dying = [p for p in ps if p.size and p.status == 5]
+	if BANDAGE_DYING[0] and dying and 'BANDAGE' in screen()[1]:	# one BANDAGE: the first DYING in party order, ends the turn
+		keys('b', 'wait=0.8'); return 'BANDAGE (DYING: %s)' % ', '.join(p.name for p in dying), 0
 	foe = min(fs, key=lambda w: (reach(me, w), w.hp, w.id))
 	mem = me.memorized(m) if (me.lv_cleric or me.lv_mage) else []
 	if me.lv_cleric and me.cls in CURERS:	# a cleric (a cleric / magic-user too, Player 628): a cure on a member under 1/3 within reach (herself included)
@@ -925,7 +933,7 @@ def cmd_auto(m, a):
 	opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
 	maxs = opt('--max', 1200.0); fb = opt('--fb', 3); heal = opt('--heal', 1 / 3); stop = opt('--stop', 1 / 4)
 	logf = opt('--log', ''); quick = '--quick' in a; area = opt('--area', os.environ.get('DQ_AREA', ''))
-	WALK_MAGES[0] = '--walk-mages' in a; kind = opt('--kind', 'wander')	# fights.tsv's kind: 'set' for a set fight (Player 627)
+	BANDAGE_DYING[0] = '--bandage' in a; WALK_MAGES[0] = '--walk-mages' in a; kind = opt('--kind', 'wander')	# fights.tsv's kind: 'set' for a set fight (Player 627)
 	t0 = time.time(); pend = {}; turns = 0; result = None
 	cs = combatants(m)
 	down0 = {w.id for w in cs if w.side == PARTY_SIDE and (w.status != 0 or w.hp < w.hpmax * stop)}
@@ -966,6 +974,7 @@ def cmd_auto(m, a):
 			if w.side != PARTY_SIDE or w.id in down0: continue
 			if w.id in lv0 and w.levels != lv0[w.id] and sum(w.levels) < sum(lv0[w.id]):	# a level drained (spectres)
 				return '%s DRAINED (a level lost: reload, as floop8 and Player 528)' % w.name
+			if BANDAGE_DYING[0] and not quick and w.status in (4, 5): continue	# bandaged at the next turn (auto_turn)
 			if w.status in (4, 5, 6, 7) or w.status == 0 and w.hp < w.hpmax * stop:
 				return '%s HP %d/%d %s' % (w.name, w.hp, w.hpmax, w.st())
 		return None

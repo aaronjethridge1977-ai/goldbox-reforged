@@ -205,6 +205,18 @@ def settle(m, event=False):
 		return ls
 
 
+def why_blocked(n, x, y, sd):
+	"""': the map's wall code ...' for a refused step (Player 631: 10,12 E was a wall code 14 and steps didn't say)."""
+	if not n: return ''
+	try:
+		a = book.area(n); W = a['header']['width']; c = a['cells'][y * W + x][sd][1]
+	except (IndexError, KeyError, TypeError): return ''
+	if c == walk.BLOCKED: return ': the map has a wall there (code 14: no way through)'
+	if c == walk.FALSE_DOOR: return ': the map has a false door there (code 15: looks like a door, is a wall)'
+	return (': the map shows that side open (code %d): a locked door without its key (UA says nothing), or an event '
+		'turned the party back (uabook square %d %d %d)' % (c, n, x, y))
+
+
 def walk_sides(m, sides, goal=None):
 	x, y, f = m.square(); n = loaded_area(m); evs = event_squares(n) if n else {}
 	for i, sd in enumerate(sides):
@@ -219,7 +231,7 @@ def walk_sides(m, sides, goal=None):
 			if m.square()[:2] != (x, y) or stop: break
 		nx, ny, nf = m.square()
 		if (nx, ny) == (x, y) and not stop:
-			print('blocked at %d,%d going %s (step %d of %d)' % (x, y, sd, i + 1, len(sides))); return 4
+			print('blocked at %d,%d going %s (step %d of %d)%s' % (x, y, sd, i + 1, len(sides), why_blocked(n, x, y, sd))); return 4
 		if (nx, ny) != want and (nx, ny) != (x, y):
 			print('moved off the route: at %d,%d (wanted %d,%d)' % (nx, ny, *want))
 			if stop: print('the screen:'); [print('  ' + s) for s in stop]

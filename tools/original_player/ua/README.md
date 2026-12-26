@@ -30,6 +30,15 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
 
 ## What was seen (coach_ua lab, GOG build, 2026-12-25)
 
+- **Player 631's requests (Coach 53):** (1) `uafight.py auto --bandage`: a member DYING or UNCONSCIOUS no longer
+  hands back; the next member whose bar offers BANDAGE (on every bar while a comrade is DYING: "A COMRADE IS DYING",
+  seen) presses b; DEAD still hands back. **Not yet seen live:** three lab tries made no DYING member (efreeti hits
+  left them DEAD or at 0 = UNCONSCIOUS; bugbears never hit); a status set in RAM doesn't put BANDAGE on the bar.
+  Dispel Magic on a held member: still by hand (auto hands back on the new effect). (2) `uacamp.py buffs` reads the
+  CAST list afresh after the cast and prints `BLESS x1 -> x0 (spent)` (the screen just after the cast still showed a
+  spent BLESS; PRAYER goes back to the camp menu, so the list is opened again). (3) `uawalk.py steps` / `go`: a refused
+  step says the map's wall code on that side (14 a wall, 15 a false door, else open in the map: a locked door or an
+  event).
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,
