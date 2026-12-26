@@ -20158,7 +20158,7 @@ open
   dragons' backs (rested, before the story's Citadel); J 2,7 O18 doorstep; E 0,15 rested before O18; C 0,15 O17 won.
   Copies in `p409/saves/`. Lab archive `player_lab/player409_lab.tar.gz`. DOSBox :97 **pid 1718450** at G (camp menu).
 
-## Player 653 (2026-12-26 08:29 - 08:52, run player_654): the Death Knights route index
+## Player 653 (2026-12-26 08:29 - 08:47, run player_654): the Death Knights route index
 
 - **The Lead's 08:31 item** (P248 closed (c)): `docs/progress/deathknights-route-index.md`. All 187 kept DKK saves
   (`player_lab/p419..p468/saves`, the first copy of each name) read by file: **SAVGAM<x>.PTY byte 0xF3 (cell 0x49F2) is
