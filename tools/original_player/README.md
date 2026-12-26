@@ -14722,7 +14722,14 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
-## Player 650 (2026-12-26 07:12 - 07:13, run player_651): no Lead answer to Player 649's request (fight 2: A/B/C); ended early per the post, nothing played
+## Player 650 (2026-12-26 07:12 - 07:41, run player_651): the Pools finale, fights 1 and 2 by edit, NO to the offer, fight 3 lost twice
+
+- The Lead's answer (07:15, B) came in during the early wrap-up; the run went on.
+- `p237/chain650b.sh TAG`: the door save `p645_doorA` to the offer by edit (fight 1: foes but Bit 15 down, heal rounds until
+  TOMAS >= 80, a buff round (Prayer, Mirror Images), Bit 15; fight 2: 7 foes down at its first menu); stops at 'AGREE?'.
+- **The offer is a YES/NO menu first** ('IF YOU WILL LET ME GO.' AGREE?); ENTER takes YES (then the typed word). 'n' = NO.
+- Fight 3 (after NO): Gothmenes (flies ~14, beheads), 2 green dragons (poison breath 36 a line), 8 minions (lightning 22
+  a line), 2 Bits. Lost twice; `p237/seen650.py` maps how many foes see each square. Next: fight 3 by live edit (card 17).
 
 ## Player 649 (2026-12-26, run player_650): the Pools finale, fight 1 passed by live edit, fight 2 (Xoham) lost twice
 
