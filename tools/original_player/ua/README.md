@@ -141,6 +141,14 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   the whole list); a part of the old queue that found no slot is printed as NOT KEPT. Seen: Mirror Image cast in camp
   (queued), `memorize STRAN MAGIC_MISSILE*5` with 4 level-1 slots free: MAGIC MISSILE x4 of 5 (NO FREE SLOT for the
   5th), MIRROR IMAGE x1 of 1 (the old queue); MEMORIZE again showed MAGIC MISSILE (4) and MIRROR IMAGE queued.
+- **Player 642's request (Coach 58): `uaw route` named one event a square.** GEO010 8,12 printed 'text' (e85, if
+  facing S) though its chain goes on to e67, the IRON GOLEM fight. The kinds come from the files: every event the
+  square's chain can reach (its next events and branches), each once: 8,12 is now 'text+combat', 12,4 (the web)
+  'choice_buttons+combat+text', 19,6 'encounter+combat+teleport'. `route`, `go`, `where` print them; the route's
+  weighting takes a square as a cheap text one only when every kind on it is a text (8,12 was weighted 20, as a text;
+  now 1000, as a fight), and `map` shows the gravest letter ('c' at 8,12). GEO010's routes from 18,10, 13,18, 6,27 and
+  0,8 are unchanged (no other way round); the ones into the cellar past 8,12 (from 6,16 to 8,5 and its neighbours)
+  now say they cross a fight, so `go` refuses them without --through.
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,

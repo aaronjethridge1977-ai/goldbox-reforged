@@ -82,9 +82,33 @@ def ev_kind(n, e):
 	return ua.EVENTS[ev['type']][0] if ev else '?'
 
 
+def chain_kinds(n, first):
+	"""'text+combat': the kinds of every event the square's chain can reach (its next events and branches), in order,
+	each once (Player 642: GEO010 8,12 printed 'text', e85, though its chain goes on to e67, an IRON GOLEM fight)."""
+	a = book.area(n); out = []; todo = [first]; seen = set()
+	while todo:
+		i = todo.pop(0)
+		if not i or i in seen or i not in a['events']: continue
+		seen.add(i); e = a['events'][i]; k, s_, subs = book.body(n, a, e)
+		if k not in out: out.append(k)
+		todo += [e.get('chain', 0)] + [x for l, x in subs]
+	return '+'.join(out) or '?'
+
+
 def event_squares(n):
-	"""{(x, y): first event's kind} for every square with an event."""
-	return {(x, y): ev_kind(n, c['event']) for x, y, c in book.squares(n) if c['event']}
+	"""{(x, y): 'kind+kind'} for every square with an event: the kinds along its whole chain (chain_kinds)."""
+	return {(x, y): chain_kinds(n, c['event']) for x, y, c in book.squares(n) if c['event']}
+
+
+def soft(kinds):
+	"""Only texts on the square (SOFT): a 'text+combat' chain is not."""
+	return all(k in SOFT for k in kinds.split('+'))
+
+
+def letter(kinds):
+	"""The map's letter for a square's kinds: the gravest one (a fight before a question, a treasure, a shop, stairs, a text)."""
+	ls = [LET.get(k, '!') for k in kinds.split('+')]
+	return next((c for c in 'c!?$s>t' if c in ls), '!')
 
 
 def passable(a, y, x, side):
@@ -156,7 +180,7 @@ def search(n, start, goal, mode, use_stairs=True):
 		if mode == 'through': return 1
 		if xy in st: return 5
 		if mode == 'clean': return None
-		return 20 if ev[xy] in SOFT else 1000
+		return 20 if soft(ev[xy]) else 1000
 	# a node is (square, arrived by stairs): a stairs square walked onto is taken (YES), its only way on; one the
 	# party arrived on by stairs (or starts on) is walked off (Coach 57, Player 640: GEO010's 12,6 lands on 10,14, the
 	# way back up; taking it again shut the route into the north labyrinth: 'no way' to 16,11 from 18,10)
@@ -220,7 +244,7 @@ def cmd_where(m, argv):
 	if n:
 		z = book.rest_rule(n, x, y); a = book.area(n); W = a['header']['width']; e = a['cells'][y * W + x]['event']
 		s += ' | GEO%03d %s | zone %s: rest %s' % (n, book.aname(n), z['name'], z['rule'].split(':')[0])
-		if e: s += ' | event %d %s here' % (e, ev_kind(n, e))
+		if e: s += ' | event %d %s here' % (e, chain_kinds(n, e))
 	else: s += ' | the area not found in RAM'
 	print(s + ' | ' + (bar or '(no bar)'))
 	return 0
@@ -392,7 +416,7 @@ def cmd_map(m, argv):
 	for y in ys:
 		row = ''; under = ''
 		for x in xs:
-			ch = '@' if (x, y) == (x0, y0) else LET.get(ev.get((x, y)), '!') if (x, y) in ev else '.'
+			ch = '@' if (x, y) == (x0, y0) else letter(ev[(x, y)]) if (x, y) in ev else '.'
 			row += ch + ('|' if blk(x, y, 'east') else ' ')
 			under += ('_' if blk(x, y, 'south') else ' ') + ' '
 		print('%2d  %s' % (y, row)); print('    ' + under)
