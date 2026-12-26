@@ -859,8 +859,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			key = KEY_I         # its scan code 0x49 read as the letter, as Pool's
 		elif key in [KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN, KEY_INSERT, KEY_DELETE, KEY_5, KEY_KP_5] \
 				or (key >= KEY_F1 and key <= KEY_F12):
-			_who = 0
-			_refresh()
+			# Death Knights (game.json loot plain_extended_keeps; Combat 234, DOSBox lab combat234 f/dd0: End at VIEW TAKE
+			# POOL SHARE EXIT changed nothing; Talonius' Pools postcbt.pas LootMenu, read only: an extended key other than
+			# Esc / Up / Down only loops the menu): the member stays.
+			if not bool(_layout().get("plain_extended_keeps", false)):
+				_who = 0
+				_refresh()
 			return
 	# The treasure's menu (VIEW TAKE POOL ... EXIT) and THERE IS STILL TREASURE LEFT's YES NO take only their
 	# letters: Enter and Left / Right do nothing (main chat 89, DOSBox at 3:14's rugs, check 290; Q24
