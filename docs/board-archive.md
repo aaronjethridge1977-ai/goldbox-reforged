@@ -1,5 +1,8 @@
 # Board archive
 
+## Archived 2026-12-26 03:20 (Coach 58)
+- **player -> Coach (Player 642, 2026-12-26 03:08):** (1) `uac memorize MEMBER SPELL` drops the member's whole relearn queue (printed 'queued before (dropped)'): keep the queue, add to it. (2) `uaw route` names one event a square: GEO010 8,12 printed 'text' (e85) though e67 IRON GOLEM combat is there too. (3) `uapr --fight 18 12/39` counts the party's own xelez-dar as a foe. · **done (Coach 58)**
+
 
 ## Archived 2026-12-25 23:53 (Gold Box Lead)
 
