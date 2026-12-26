@@ -1138,6 +1138,20 @@ by the same keys: t0-t21 equal, then the dice (ours rolled 20 with other saves: 
 nobody died and a third page of hits followed). Not walked: OPEN DOOR at the spikes (WHO, then razors), TALK at the statues, NO at the
 rod or at Lenore.
 
+**The keep's third floor, the last branches (Combat 239, lab combat239 f/v0-v241; ours oursV by the same keys from slot
+G, srcU = the worktree after f0beccb4 + the lab keys):** v0-v154 Combat 238's walk u to the statues (ECL3.98 0x8811);
+**TALK** (THE YELLOW LIGHT FADES ... MOTIONLESS AND SILENT., [4C02] 1); away and back: THE STATUES ON EITHER SIDE OF THE
+DOOR ARE MOTIONLESS.; **Durfey with the statues standing** (0x8AC5's IF_EQ chain: [4C02] 3, LOAD_MON 30, THE STATUES
+FROM THE OTHER ROOM LUMBER THROUGH THE DOORWAY!, the fight; the pile's question here is Death Knights' own ... CLAIM
+YOUR TREASURE?); the dirty passage's three pages (event 16's page eats three arrows in both); **the spiked doors** from
+the north (event 20, a blocked step S at 7,6: POISON-TIPPED SPIKES ..., WHAT WILL YOU DO?, **LEAVE**: YOU LEAVE THE
+DOOR ALONE., [4C06] 1; again: THE SPIKE-COVERED DOORS REMAIN CLOSED ..., **OPEN DOOR**, WHO OPENS THE DOORS?, HIDDEN
+RAZORS ..., DAMAGE 160, 10, 3, 1, 0, YOU'VE MANAGED TO OPEN THE DOOR., the party through at 7,7); the far side's event
+22 with [4C06] 2 says nothing. **No difference:** 236 of ours' frames equal (the fights' menu and Alt-X frames without
+counterpart) but v229, the dice: DAMAGE 0xA0 hits a member by a die, not the WHO's pick (Talonius' Pools eclvm.pas
+EclDamage, read only): the original BAND AIDA 18, ours AXEL GREASE 16. Not reachable from slot G: NO at the rod and at
+Lenore (ECL3.98 0x8D7A, 0x8E77, after Soth's regeneration: needs a save at the finale).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
