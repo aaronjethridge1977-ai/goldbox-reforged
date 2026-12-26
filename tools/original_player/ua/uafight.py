@@ -2,11 +2,13 @@
 """uafight.py: the fight tool for Unlimited Adventures (Heirs to Skull Crag) (Coach 45): Dark Queen's fight.py with
 UA's addresses and record layout. Every command of fight.py works as there (its help: `uafight.py help`):
 
-  uafight.py list | map [--all] | status | aim TARGET | cast SPELL [TARGET] | use ITEM [TARGET] | adj | area
+  uafight.py list | map [--all] | status | aim TARGET | cast SPELL TARGET | use ITEM [TARGET] | adj | area
              | watch | do KEY... | auto [--quick] [--bandage] [--dispel] ... | mem
   uafight.py turn KEY... | turn aim TARGET | turn cast SPELL [TARGET]   (Player wish 2) one call a turn: the action,
              then only the damage and status lines and one line of both sides' HP and squares; the full watch
              goes to $UA_LAB/runs/<run>/watch.log
+  cast (and turn cast) needs a TARGET (Player 634): UA's aimed spells ask it now or, delayed, at a later segment; only
+  BLESS, PRAYER and MIRROR IMAGE need none; --no-target casts without one
 
 What memory holds (CKIT.EXE, found in coach_ua 2026-12-25 in GEO005 3,17's Dutiocs fight: 6 members, 4 minotaurs,
 5 ogres, 4 hill giants, an ogre mage, and Sir Dutiocs with two road guards on the party's side; offsets from CKIT's
@@ -308,9 +310,31 @@ def cmd_turn(m, a):
 	return r
 
 
+# spells seen to run with no aim in UA (BLESS and PRAYER take the party, MIRROR IMAGE the caster: Coach 44, 53, 55)
+NO_AIM = ('BLESS', 'PRAYER', 'MIRROR IMAGE')
+
+
+def cast_needs_target(a):
+	"""Player 634: `cast FIREBALL` with no TARGET cast it, and UA's delayed aim (its casting time) came back at a later
+	segment with no one to answer: the turn was lost. TARGET is required now, except for NO_AIM spells; --no-target
+	casts anyway (a spell with no aim not in the list). Returns the refusal, or None."""
+	if not a: return None
+	rest = [x for x in a[1:] if x != '--no-target']
+	if '--no-target' in a: a[:] = [a[0]] + rest; return None
+	if a[0].upper().replace('_', ' ') in NO_AIM or (rest and not rest[0].startswith('--')): return None
+	return ('uafight.py cast %s: give its TARGET (cast %s 3, or a name): UA asks an aimed spell\'s target now or, '
+		'delayed by its casting time, at a later segment, and with no TARGET that aim is lost; --no-target casts '
+		'anyway (a spell that needs no aim: %s need none)' % (a[0], a[0], ', '.join(NO_AIM)))
+
+
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	if argv[0] == 'help': print(fight.__doc__); return 0
+	if argv[0] in ('cast', 'turn') and argv[1:2] and (argv[0] == 'cast' or argv[1] == 'cast'):
+		a = argv[1:] if argv[0] == 'cast' else argv[2:]
+		why = cast_needs_target(a)
+		if why: print(why); return 2
+		argv = argv[:1 if argv[0] == 'cast' else 2] + a
 	if argv[0] == 'turn': gate_check(); return cmd_turn(fight.Mem(), argv[1:])
 	if argv[0] == 'auto':	# an aim left open (a killed run, a dry aim: 'AIM: RANGE = 30 CENTER EXIT') blocks auto's first watch
 		bar = fight.screen()[1]

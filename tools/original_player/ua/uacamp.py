@@ -278,9 +278,10 @@ def cmd_buffs(m, a):
 		texts = [s for y, s, l in rows(t, 24, 168) if s not in before and not s.startswith('NAME')]
 		while 'PRESS RETURN' in bar:
 			t, bar, box = press('Return', hold=0.5); texts += [s for y, s, l in rows(t, 24, 168) if s not in before]
-		# the list read afresh (Player 631: the screen just after the cast still showed BLESS, spent; Coach 53 saw it)
-		if 'CHOOSE SPELL' not in bar:	# PRAYER went back to the camp menu (seen): open the caster's CAST list again
-			to_camp(); magic_for(who); t, bar, box = press('c')
+		# the list read afresh, always from a CAST list opened again (Player 631: the screen just after the cast still
+		# showed BLESS, spent; Player 634 / Coach 55: so did UA's CHOOSE SPELL list it came back to, BLESS x1 -> x1
+		# while `spells` showed it gone; PRAYER goes back to the camp menu instead)
+		to_camp(); magic_for(who); t, bar, box = press('c')
 		if 'CHOOSE SPELL' in bar:
 			time.sleep(0.5); now = next((x for x in read_list().split('; ') if x == sp or x.startswith(sp + ' (')), None)
 			n0, n1 = copies(was), copies(now) if now else 0

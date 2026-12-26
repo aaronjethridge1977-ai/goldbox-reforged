@@ -67,6 +67,13 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   spent BLESS; PRAYER goes back to the camp menu, so the list is opened again). (3) `uawalk.py steps` / `go`: a refused
   step says the map's wall code on that side (14 a wall, 15 a false door, else open in the map: a locked door or an
   event).
+- **Player 634's requests (Coach 55):** (1) `uacamp.py buffs` reported CLARANA's BLESS `x1 -> x1 (NOT spent)`:
+  UA's CHOOSE SPELL list it comes back to after BLESS still shows it (seen again in coach_ua). The list is now read
+  from a CAST list opened afresh every time: BLESS, PRAYER, MIRROR IMAGE and CURE LIGHT WOUNDS read spent. A CURE on a
+  member at 0 HP (NIVLOC in D) is not spent in UA (`x2 -> x2 (NOT spent)`, `spells` agrees). (2) `uafight.py cast`
+  (and `turn cast`) **needs a TARGET** (exit 2 without one): FIREBALL with none was cast, its aim came at a later
+  segment (the casting time) and was lost. Only BLESS, PRAYER and MIRROR IMAGE go without one; `--no-target` casts
+  anyway. With a TARGET a delayed aim is answered at its segment as before (fight.py's cast).
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,
