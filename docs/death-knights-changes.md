@@ -1015,7 +1015,7 @@ third item (MON1ITM 66 #2) is 8 DARTS of price 0, and ours ran Pool's rule (Pool
 the pile only on a d10 of 1-3, at most 8; both kept is 9 in 100). The rebuilds of Death Knights' neighbours put every
 item on the pile (Talonius' Silver and Pools postcbt.pas DetermineLootExp, read only; Pools leaves out item type 73),
 as ours' Curse and Silver Blades already do: game.json `monster_items_all` true (spoils.gd). Dulcimer's and Voice
-Wood's piles (monster 68: every item priced) were equal before. After the fix (oursE2): RESULT_E2.
+Wood's piles (monster 68: every item priced) were equal before. After the fix (oursE2, the same keys) all 230 frames d1-d240 equal (d0 as above).
 
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
