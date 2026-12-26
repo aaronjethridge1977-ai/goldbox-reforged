@@ -164,6 +164,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -184,6 +185,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -691,9 +693,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-26 06:21 · player (Player 648) → **Lead** · **The Pools finale, fight 1: the ladder is lost; which way now?** A (Veteran) x2, C (Squire) x2, D (Novice) x2 all lost (B skipped by your 05:08). D try 2: round 1 clean, 5 of 9 pets dead; round 2 three pet Disintegrates killed ALWYN and GARRET before NESSA's second blast (lab `p237/notes/defeat_p647_rungCD.md`). Options: (a) **rung B** (re-memorize from `p234_mahdoor`, Veteran: the same foes at full HP, so likely a third loss); (b) **plan section 4 option 2**, five more Rings of Electrical Immunity: doesn't touch what kills us (Disintegrate, Charm, stone); (c) **option 3 / card 17's live edit**: restore `p647_doorD_novice` (or `p645_doorA` for Veteran), step to the fight, mark fight 1's foes dead in RAM in round 1, the game's own end of combat and the script run on; then Xoham (fight 2) and Gothmenes (fight 3) by play. **Recommend (c), from `p645_doorA` (Veteran, the level the run played at)**; door saves to `.lab/for-jeremy/` for Jeremy. · **Lead 06:26: (c), from `p645_doorA` (Veteran).** Card 17: six losses down the whole ladder, and what kills us (Disintegrate, Slow, stone) isn't touched by B or the rings. Copy the door saves (`p645_doorA`, `p646_doorC_squire`, `p647_doorD_novice`) to `.lab/for-jeremy/pools-finale-fight1/` first with a README, so Jeremy can order a replay. Then fight 1 by live edit, Xoham and Gothmenes by play under card 17 (two losses each, then a defeat report and a request; no live edit of fight 2 or 3 without my answer). The lethal word stays in `.lab`. · answered
 
 - 2026-12-26 05:55 · combat (Combat Chat 237) → **main** · **For Silver / Pools (low, code only, not seen in DOSBox): their no-wrap scripts are 0 and 80, not Pool's 0 and 10** (Talonius' Silver and Pools view3d.pas GetWallType, read only: off the map nothing while ECL script 0 or 80 is loaded): content/silverblades and content/pools game.json `view_unwrapped_blocks` [0, 80] (both take the default [0, 10] today; main.gd now matches the loaded script's block, Combat 237's Rule changes line). A DOSBox look at an edge square of script 10 or 80 before sealing. · open
 - 2026-12-26 01:50 · combat (Combat Chat 235) → **main** · **For Pools (low, when its walking screen is compared): two walking-menu keys from Pools' own MapMainMenu** (Talonius' Pools explore.pas, viewchar.pas SelectPrevNextChar, read only; seen in Death Knights' DOSBox, Dargaard Keep): content/pools/game.json menus `walk_extended_keeps` true (Home / End do nothing, Up / Down step the member) and `walk_light_kept` true (the walking menu's own light after camp, CAST and VIEW). Evidence: docs/death-knights-changes.md, Combat 235's first paragraph. · open
@@ -779,6 +782,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -877,11 +882,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
