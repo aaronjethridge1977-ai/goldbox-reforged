@@ -151,14 +151,13 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   17 beside a saves-25 target: snake, Khulzond) and half once (7 beside a saves-2 target's 7); saves 2 took 9 beside a
   saves-25 target's 19. uapr's Fireball keeps its flat 50% save (dqrace), so the ratings don't change. Sleep and
   Stinking Cloud on saves 0: not seen.
-- **uakill and the vampire trait (Coach 58, coach_ua): a fight of Khulzond's record did not end.** Six marked at the
-  load (all of them), and four marked mid-fight in another load: they lay DEAD at 0 HP on the field, 12 to 22 ENDs
-  brought no CONTINUE BATTLE; taking them off the field too (the arena slot's size to 0) changed nothing. Snakes
-  marked the same way, mid-fight, ended at once (THE PARTY HAS WON). Each time a member was TURNED (fleeing in fear,
-  effect 11, from the Khulzonds), so the cause isn't pinned: effect 124 (the vampire trait, on all of Heirs' 101,
-  102, 106 VIDRUAND, 108) or the fleeing member. The lab fights ended only when the marked foes were set back to 1 HP
-  and the party fought on (it ended THE PARTY HAS FLED, the members in fear). uakill now prints a WARNING when a
-  marked foe carries 124. **For the final fight (GEO018 e12, e39): card 17's live edit may not end it.**
+- **uakill and a member on the foes' side (Coach 58, coach_ua): a fight of Khulzond's record did not end.** Six
+  marked at the load, and four mid-fight in another load: they lay DEAD at 0 HP, 12 to 22 ENDs brought no CONTINUE
+  BATTLE; taking them off the field too (the arena slot's size to 0) changed nothing. Each time a member read TURNED
+  (uafight: its side byte 1, on the foes' side; BARBARUS had effect 11 from the Khulzonds, likely a charm), and the
+  game counts it as a foe. Not effect 124: Player 644's live edits of GEO018 e12 and e39 (the same vampire-trait
+  undead) ended at once. Snakes marked mid-fight ended at once too. uakill now prints a WARNING when a member is
+  TURNED after the marks: END turns until it wears off.
 - **Player 642's request (Coach 58): `uaw route` named one event a square.** GEO010 8,12 printed 'text' (e85, if
   facing S) though its chain goes on to e67, the IRON GOLEM fight. The kinds come from the files: every event the
   square's chain can reach (its next events and branches), each once: 8,12 is now 'text+combat', 12,4 (the web)
