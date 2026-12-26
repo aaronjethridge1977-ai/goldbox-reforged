@@ -14703,6 +14703,20 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 640 (2026-12-26, run player_641): Heirs, the Fire Pass: 23,16 won on try 2; into GEO010
+
+- No install (no Coach commits after 00:49); `start.sh G`.
+- **23,16 8 efreeti + fire elemental WON on try 2, by hand** (no cloud, no auto): MALTIER readied the TWO-HANDED
+  SWORD +3 (shield off, AC -4); CLARANA Invisibility, STRANILLA Mirror Image at 22,16. STRANILLA's Cone (#12, #13
+  -33; a delayed spell: its aim came up on CLARANA's turn), CLARANA's Fireball 24,8 through the gap (MALTIER -20: the
+  r2=10 edge is inside), then Fireball and Ice Storm 30,15 and Fireball 31,16 on the east four; fighters killed the
+  rest; BARBARUS and MALTIER killed the elemental in the gap (round 6). 5,991 XP each; nobody down. Slot H.
+- Slot J `p641_door_endgame_22_23` before 23,23; 23,23 YES -> GEO010 19,15 (one way). 19,11's secret door: PICK
+  failed, BASH opened it. **The walk tool counts that door (wall code 14) as solid**: `uaw route 16 11` says no way.
+- Stopped at the CONTEXT line: slot E `p641_endgame_in_18_10` (GEO010 18,10, zone 8: don't camp). DOSBox :95 pid
+  1277365. Plan and the way on: lab `notes/p639_fire_pass_plan.md`, "Player 640".
+- No difference from the original; no code change.
+
 ## Player 639 (2026-12-26, run player_640): Heirs, the Fire Pass: salamanders won, efreeti try 1 lost
 
 - No install at the start; `start.sh E`. Coach 56's tools installed at 00:49 (slot H after a wanderer).
