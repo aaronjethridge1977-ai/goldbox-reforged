@@ -14703,6 +14703,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 645 (2026-12-26, run player_645): the Pools finale replay begun: rung A's door save built, the fight loaded at 'many'; no try yet (context)
+
+- **The Lead's 03:55: the next game is the Pools of Darkness finale replay** (`docs/strategy/pools-finale-plan.md`, the
+  ladder A, B Veteran; C Squire; D Novice; two tries each). UA's DOSBox :95 (pid 1568670) closed; :96 untouched. Pools
+  lab `~/gbr/player_lab/p237`, display :97 (orig.py's default), closed again at the end.
+- **The rings by name** (*code*: the game's item-name table in `$OP_LAB/re/pools_game.img` at 53700, 21-byte
+  Pascal strings, **index = the id byte - 1**; an item's ids `aabbcc` are three name parts): GARRET's 0x77
+  **Electrical Immunity**, TOMAS's 0x7C **Blinking** and 0x68 **Invisibility**, HALDOR's 0x56 cold resistance, NESSA's
+  0x41 Wizardry (readied) and 0x43 Fire Resistance.
+- **Before the door, steps 1-3 and 5 (from `p237_buffed`):** loadout.py: GARRET's ring traded to TOMAS, TOMAS readies
+  it (RING#3), Blinking (RING#1) and HALDOR's **Hammer +4**; KELVAN's Fine Long Bow to HALDOR; KELVAN puts the drow
+  sword away (the bow was refused while it was in hand) and readies the **Composite Short Bow +4** and 10 Arrows +4.
+  Effects 6 and 37 now stand on TOMAS. Healed by Cure Serious x4 (ALWYN 104, GARRET 150, TOMAS 89: all full). The old
+  buffs all still stand (Resist Cold, Prot Evil x4, Prayer, Barkskin, NESSA's Mirror/Globe/Fire Shield). **Haste in
+  camp: campcast reports MISSED (no WHOM list) but effect 39 lands on all five others** (not NESSA, the caster); ages
+  +1, abilities unchanged. Saved **`p645_doorA`** (slot H). **kit.py's one fault, 'NESSA NO AMMO for the 10 DARTS',
+  is false:** the darts are readied (rdy 1) and are their own missile; the check wants an ammo item beside them.
+- **finstart645.sh** (finstart.sh on `p645_doorA`): try 1 'somewhat' (25C 1: 7 dracoliches): restored as the plan
+  says; try 2 **'many'** (25C 2; TOMAS 4/89 after COUNTERMAND). The field (terrain.py, ours at 25-28,11-12): dracoliches
+  A 34,13 C 32,11 E 36,13 (east), B 32,18 D 34,18 (south-east); **blue minions** M 31,10 O 36,11 Q 37,11 (north knot),
+  J 29,18 T 31,20 R 32,20 N 33,20 (south knot), K 36,15 S 41,15 L 36,18 P 36,20; bits F G H I; 9 pets. **The party list
+  also shows 10 'MINION C8/F8/M8'** after the pets, not in the plan's table: look at them before round 1.
+- **Not fought:** the context ceiling came with the fight at its first menu (no round played, no try counted).
+  Round-1 plan worked out for the next run: NESSA **DBF@AT:32,19** (T R N J, dx²+dy²≤10, none of ours near) then
+  AT:34,11 (M O Q); TOMAS HEAL@self; the others MV into a NE-SW knight's-move row (GARRET 29,7, HALDOR 28,9, NESSA
+  stays 27,11, ALWYN 26,13, KELVAN 25,15) then HOLD (fighters) / SHOOT (KELVAN; fight.py's SHOOT item). fight.py's
+  HOLD strikes any adjacent foe, minions too: watch it.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 644 (2026-12-26, run player_645): Heirs to Skull Crag finished (both final fights by live edit)
 
 - Coach 58's tools installed (03:32, :95 closed first); `start.sh J`.
