@@ -2242,6 +2242,15 @@ func _exec(ins: Dictionary) -> void:
 		return
 	var prev_op := _prev_op
 	_prev_op = op
+	if op == "PLAY_SOUND":
+		# Main chat 308 (Talonius' Pools eclvm.pas EclPlaySound and music.pas, read only): a value over 0x7F starts that
+		# music piece when the sound isn't off, 2-14 a sound effect, which stops the music (SendSoundCommand). Ours
+		# plays no music; the state only slows Pools' palette cycling (game.json palette_cycling.music_mult).
+		var v := _value(a[0]) if not a.is_empty() else 0
+		if v > 0x7F:
+			Speaker.music = Speaker.on()
+		elif v > 1 and v < 15:
+			Speaker.music = false
 	if op in QUIET:
 		return
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
@@ -2269,6 +2278,7 @@ func _exec(ins: Dictionary) -> void:
 			_box_blank = false
 			view_blank = false
 	if op == "COMBAT":
+		Speaker.music = false    # a fight's sounds stop a script's music (Pools' Music.SendSoundCommand)
 		view_held = -1
 		picture_up = false      # GAME.OVR 0x24E1 clears DS:0x84C8-9 after the fight (0x261F)
 	match op:

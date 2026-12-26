@@ -6048,7 +6048,7 @@ func _pic_cycle_tick() -> bool:
 		return false
 	if not waiting:
 		return false
-	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
+	var mult := _cycle_mult()
 	var turned := false
 	for k in _pic_preset.size():
 		var period := roundi((int(_pic_preset[k][2]) * mult * 100 / 549 + 1) * 54.925)
@@ -6989,6 +6989,14 @@ var _cycle_steps: Array = []
 var _cycle_last: Array = []
 
 
+## The delay's multiplier: delay_mult, times music_mult while a script's music piece plays (Speaker.music; main chat
+## 308: Talonius' Pools menucore.pas waits delay x 5 while the music driver is installed, read only; pdlab with GOG's
+## Sound Blaster settings turned the overland's range every 0.22 s after a load, as without sound: no music then).
+func _cycle_mult() -> int:
+	var pc: Dictionary = GameData.game().get("palette_cycling", {})
+	return int(pc.get("delay_mult", 1)) * (int(pc.get("music_mult", 1)) if Speaker.music else 1)
+
+
 ## The walking menu waits with a cycling picture up (Pools: MapMainMenu's MenuHorizontal turns it as any menu does).
 func _cycle_walking() -> bool:
 	return GameData.game().has("palette_cycling") and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE] and not _busy \
@@ -7015,7 +7023,7 @@ func _cycle_tick(restart: bool) -> bool:
 		for k in _cycle_last.size():
 			_cycle_last[k] = now
 		return false
-	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
+	var mult := _cycle_mult()
 	var turned := false
 	for k in preset.size():
 		var ticks := int(preset[k][2]) * mult * 100 / 549 + 1    # BIOS ticks of 5.49 hundredths
