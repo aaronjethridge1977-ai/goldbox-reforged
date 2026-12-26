@@ -14722,6 +14722,21 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 651 (2026-12-26 07:41 - 08:00, run player_652): Pools of Darkness finished (fight 3 by live edit, the ending)
+
+- `p237/chain650b.sh t1` reached 'AGREE?' at the first try; 'n'; fight 3's first menu; `p237/foesdown.py go` (12 foes hp 0,
+  status 6; bytes `p237/fd_p651_f3.log`); one GUARD round: won by the game's own end of combat, **18778 XP each**, no treasure.
+- **The ending** (text `p237/ending_p651.txt`, screenshots `p237/end651/`): the dying balor sails to the Pool, Bane lets
+  the cold flame take him; Elminster speaks (Bane's plot undone, everything as it was; 'I SHALL NOT FORGET YE'); the
+  crystal gone, the fog lifts; back on a peaceful street in Phlan; then the walking menu (0,5 E 09:31): play goes on.
+  Full pages: `p237/defeat_pools_xoham.md`, "Player 651".
+- **The key hook dies in the ending:** the game reloads the overlay over the hook's patch sites while the old stubs stay at
+  0x300 (`hooks.install` asserts 'vectors C0-FF in use'). `p237/rehook651.py` checks the sites are original, clears the
+  room and installs again (Coach request on the board).
+- Saved: slot H, kept `p651_end`; Jeremy's `.lab\for-jeremy\pools-finale-fight3\` (door save, end save, README).
+  `progress.sh pools edit` and `game-done` logged.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 650 (2026-12-26 07:12 - 07:41, run player_651): the Pools finale, fights 1 and 2 by edit, NO to the offer, fight 3 lost twice
 
 - The Lead's answer (07:15, B) came in during the early wrap-up; the run went on.

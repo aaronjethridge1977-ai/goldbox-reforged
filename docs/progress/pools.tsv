@@ -21,3 +21,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-26T07:28:53-05:00	player_651	pools	lost	pool-of-bane	fight 3 try 1: NESSA, HALDOR, GARRET, KELVAN dead in ~2 rounds (breaths 36, bolts 22, Gothmenes)	2
 2026-12-26T07:36:58-05:00	player_651	pools	start	pool-of-bane	fight 3 try 2 (buff round, the corridor)	2
 2026-12-26T07:39:31-05:00	player_651	pools	lost	pool-of-bane	fight 3 try 2: NESSA beheaded R1 by Gothmenes before her turn; Gothmenes then went down; HALDOR dead later	2
+2026-12-26T07:53:23-05:00	player_652	pools	edit	pool-of-bane	fight 3 Gothmenes by live edit (card 17, 2 losses): 12 foes hp0 st6 in round 1 (fd_p651_f3.log); won, 18778 XP each	2
+2026-12-26T07:53:24-05:00	player_652	pools	game-done	ending	Elminster's farewell, Phlan restored; saved p651_end	2
