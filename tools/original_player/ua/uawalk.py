@@ -4,8 +4,12 @@
   uawalk.py where               the square and facing (RAM), the area loaded (its header found in RAM), the zone and
                                 its rest rule, the event on the square
   uawalk.py route X Y [--through]   the way from here to X,Y on this area's walls (GEO file), round every event
-                                square but the goal (each kind printed); --through: the shortest way, events or not
-  uawalk.py go X Y [--through]  walk that way: turns and steps by keys, the square checked in RAM after each step;
+                                square but the goal (each kind printed); --through: go walks it across the events printed.
+                                With no way round, the way crossing the fewest: texts first, transfers, fights and
+                                quest squares last (Player 633: not the keep gate). Stairs and teleports within the
+                                area that only ask YES are taken ('then YES at the stairs -> X,Y'; GEO015's maze)
+  uawalk.py go X Y [--through]  walk that way (to the first stairs: answer YES, go again): turns and steps by keys,
+                                the square checked in RAM after each step;
                                 texts (PRESS RETURN) are printed and passed; stops on anything else. With no way
                                 round the events it refuses (exit 4) unless --through
   uawalk.py safe                the nearest squares where the zone lets the party rest safely, reachable round events
@@ -117,18 +121,80 @@ def bfs(n, start, goal, avoid):
 	return sides[::-1]
 
 
+SOFT = ('text', 'npc_says')	# events that only show a text: crossed first when no clean way (Player 633: the inn's)
+
+
+def stairs(n):
+	"""{(x, y): (x2, y2)}: the area's stairs and teleports within it that ask nothing of the party but YES (no
+	condition, no entry point): uabook's 'to this area at X,Y' (the event's column, row; Player 633, GEO015's maze)."""
+	a = book.area(n); out = {}; hd = a['header']
+	for x, y, c in book.squares(n):
+		e = a['events'].get(c['event']) if c['event'] else None
+		if not e or ua.EVENTS[e['type']][0] not in ('stairs', 'teleport'): continue
+		if e.get('condition') or e.get('to_entry_point') or e.get('chain_when'): continue
+		x2, y2 = e.get('column', 0), e.get('row', 0)
+		if 0 <= x2 < hd['width'] and 0 <= y2 < hd['height'] and (x2, y2) != (x, y): out[(x, y)] = (x2, y2)
+	return out
+
+
+def search(n, start, goal, mode, use_stairs=True):
+	"""The cheapest way (Dijkstra): [(kind, value)] moves, ('side', 'north') or ('stairs', (x2, y2)) (YES at the
+	stairs square). mode 'clean': no event square but the goal and stairs; 'weighted': texts cost 20 a square, stairs 5,
+	every other event 1000 (Player 633: the shortest way took the keep gate, 14,3, that puts the party back);
+	'through': the shortest, events or not."""
+	import heapq
+	a = book.area(n); ev = event_squares(n); ev.pop(tuple(start), None); st = stairs(n) if use_stairs else {}
+	s0 = (start[1], start[0]); g = (goal[1], goal[0])
+
+	def enter(yx):
+		xy = (yx[1], yx[0])
+		if yx == g or xy not in ev: return 1
+		if mode == 'through': return 1
+		if xy in st: return 5
+		if mode == 'clean': return None
+		return 20 if ev[xy] in SOFT else 1000
+	best = {s0: 0}; way = {s0: None}; q = [(0, s0)]
+	while q:
+		d, at = heapq.heappop(q)
+		if at == g: break
+		if d > best[at]: continue
+		nxt = []
+		if (at[1], at[0]) in st and at != s0:	# a stairs square entered is taken (YES): its only way on (the start
+			x2, y2 = st[(at[1], at[0])]; nxt.append(((y2, x2), ('stairs', (x2, y2)), 1))	# square's: the party is on it)
+		else:
+			for side in SIDES:
+				to = passable(a, at[0], at[1], side)
+				if to: nxt.append((to, ('side', side), enter(to)))
+		for to, mv, c in nxt:
+			if c is None or d + c >= best.get(to, 1e9): continue
+			best[to] = d + c; way[to] = (at, mv); heapq.heappush(q, (d + c, to))
+	if g not in way: return None
+	moves = []; p = g
+	while way[p]: moves.append(way[p][1]); p = way[p][0]
+	return moves[::-1]
+
+
+def legs(n, start, goal, through=False, use_stairs=True):
+	"""(legs, crossed): legs [(sides, stairs_to or None)], walked one after another (YES at each stairs square);
+	crossed: the event squares entered on the way (not the goal), each with its kind."""
+	moves = search(n, start, goal, 'clean', use_stairs) or search(n, start, goal, 'weighted', use_stairs)
+	# --through (go's consent to the events crossed) takes the same way: the weighted one, not the plain shortest
+	# (Player 633: the shortest took the keep gate)
+	if moves is None: return None, []
+	ev = event_squares(n); a = book.area(n); W_, H_ = a['header']['width'], a['header']['height']
+	out = [[[], None]]; crossed = []; x, y = start
+	for k, v in moves:
+		if k == 'stairs':
+			out[-1][1] = v; out.append([[], None]); x, y = v; continue
+		x, y = (x + STEP[v][1]) % W_, (y + STEP[v][0]) % H_; out[-1][0].append(v)
+		if (x, y) in ev and (x, y) != tuple(goal): crossed.append('%d,%d %s' % (x, y, ev[(x, y)]))
+	return [tuple(l) for l in out if l[0] or l[1]], crossed
+
+
 def plan(n, start, goal, through=False):
-	ev = event_squares(n); ev.pop(tuple(start), None)
-	sides = None if through else bfs(n, start, goal, set(ev))
-	crossed = []
-	if sides is None:
-		sides = bfs(n, start, goal, set())
-		if sides is None: return None, []
-		x, y = start
-		for sd in sides:
-			a = book.area(n); x, y = (x + STEP[sd][1]) % a['header']['width'], (y + STEP[sd][0]) % a['header']['height']
-			if (x, y) in ev and (x, y) != tuple(goal): crossed.append('%d,%d %s' % (x, y, ev[(x, y)]))
-	return sides, crossed
+	"""(sides, crossed): one leg, no stairs taken (cmd_safe; legs() for route and go)."""
+	ls, crossed = legs(n, start, goal, through, use_stairs=False)
+	return (ls[0][0] if ls else [], crossed) if ls is not None else (None, [])
 
 
 def short(sides):
@@ -159,11 +225,27 @@ def cmd_area(m, argv):
 
 def cmd_route(m, argv):
 	gx, gy = int(argv[0]), int(argv[1]); x, y, f = m.square(); n = loaded_area(m)
-	sides, crossed = plan(n, (x, y), (gx, gy), '--through' in argv)
-	if sides is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
-	print('%d,%d -> %d,%d: %d steps: %s' % (x, y, gx, gy, len(sides), short(sides)))
-	if crossed: print('  no way round the events: crosses ' + '; '.join(crossed))
+	ls, crossed = legs(n, (x, y), (gx, gy), '--through' in argv)
+	if ls is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
+	print('%d,%d -> %d,%d: %d steps: %s' % (x, y, gx, gy, sum(len(l[0]) for l in ls), say_legs(ls)))
+	cr = [c for c in crossed if not c.endswith(' stairs') and not c.endswith(' teleport')]
+	if cr: print('  no way round the events: crosses ' + '; '.join(cr))
 	return 0
+
+
+def leg_end(n, start, sides):
+	hd = book.area(n)['header']; x, y = start
+	for sd in sides: x, y = (x + STEP[sd][1]) % hd['width'], (y + STEP[sd][0]) % hd['height']
+	return (x, y)
+
+
+def say_legs(ls):
+	"""'W S2, then YES at the stairs -> 14,11, then E S3'."""
+	out = []
+	for sides, to in ls:
+		out.append(short(sides) or '(here)')
+		if to: out.append('YES at the stairs -> %d,%d' % to)
+	return ', then '.join(out)
 
 
 def turn_to(m, side):
@@ -248,13 +330,18 @@ def cmd_go(m, argv):
 	gx, gy = int(argv[0]), int(argv[1]); x, y, f = m.square(); n = loaded_area(m)
 	t, bar, ls = u.screen()
 	if not u.walking(bar): print('not walking: %s' % bar); return 3
-	sides, crossed = plan(n, (x, y), (gx, gy), '--through' in argv)
-	if sides is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
-	print('%d,%d -> %d,%d: %s%s' % (x, y, gx, gy, short(sides), ('  (crosses ' + '; '.join(crossed) + ')') if crossed else ''))
-	if crossed and '--through' not in argv:
+	ls, crossed = legs(n, (x, y), (gx, gy), '--through' in argv)
+	if ls is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
+	cr = [c for c in crossed if not c.endswith(' stairs') and not c.endswith(' teleport')]
+	print('%d,%d -> %d,%d: %s%s' % (x, y, gx, gy, say_legs(ls), ('  (crosses ' + '; '.join(cr) + ')') if cr else ''))
+	if cr and '--through' not in argv:
 		print('REFUSED (exit 4): no way round the events (Coach 44: a fallback walked a tunnel-collapse trap and the keep '
 			'gate); check them (uabook square), then --through, or go to a nearer square'); return 4
-	return walk_sides(m, sides, (gx, gy))
+	sides, to = ls[0]
+	r = walk_sides(m, sides, (gx, gy))
+	if to and r == 3 and m.square()[:2] == leg_end(n, (x, y), sides):	# the stairs ask (Player 633: GEO015's maze)
+		print('at the stairs (they go to %d,%d): answer YES, then uawalk.py go %d %d again' % (to + (gx, gy)))
+	return r
 
 
 def cmd_steps(m, argv):
