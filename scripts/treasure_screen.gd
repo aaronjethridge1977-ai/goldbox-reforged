@@ -1009,7 +1009,13 @@ func _unhandled_input(event: InputEvent) -> void:
 					_typed = ""
 					_mode = "amount"
 			else:
-				_after_take_part(maxi(coin_menu().find(choice), 0))
+				var part := maxi(coin_menu().find(choice), 0)
+				if key == KEY_ESCAPE and bool(_layout().get("list_exit_keeps_light", false)):
+					# Death Knights (Combat 238, DOSBox lab combat238 f/p244-p246: the Dragon Pit's lair, M from TAKE: MONEY
+					# ITEMS EXIT, Esc from the coin list lit MONEY; Talonius' Pools money.pas TakeMoneyMenu, read only: its
+					# vertical menu leaves the one shared light where it was): Esc keeps the list's light, as from the items.
+					part = was_lit
+				_after_take_part(part)
 			_refresh()
 		"items":
 			match choice:
