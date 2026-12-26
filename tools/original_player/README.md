@@ -20158,6 +20158,19 @@ open
   dragons' backs (rested, before the story's Citadel); J 2,7 O18 doorstep; E 0,15 rested before O18; C 0,15 O17 won.
   Copies in `p409/saves/`. Lab archive `player_lab/player409_lab.tar.gz`. DOSBox :97 **pid 1718450** at G (camp menu).
 
+## Player 655 (2026-12-26 09:09 - 09:33, run player_656): the Pools route index
+
+- **The Lead's 08:31 item, third port:** `docs/progress/pools-route-index.md`. `player_lab/p655/pidx.py` read all 646 kept
+  Pools saves (`player_lab/.lab/player/saves/pools/`; output `p655/pools_index.tsv`): **.PTY file byte 0x15 (bank 0's
+  0x16) is the loaded script block, 0x12 the map id** (they differ where a script runs on another's map: 54/50, 71/68,
+  38/36, 73/65, 26/19, 51/52, 80/83); 0x23 the map pane (1 = area map, the cell at 0x24/0x25); 0x40B the member count;
+  members' HP 0x1FC, max 0xB2, level 0x138, status 0x1ED. Some save folders hold a stale CHRDATH<n> past the count.
+- 62 saves copied to `~/gbr/goldbox-reforged/.lab/stuck/pools-route/H_<name>/`; 34 loaded on :97 (`p655/look.sh
+  <folder>`: clears slot H in pdroot/SAVE, copies the folder, `p237/boot.py H`, reads DS:0xC580 and the square): each at
+  its file's block, map and square (~25 s a load). pdroot/SAVE restored from `p655/SAVE_backup`; DOSBox stopped by pid
+  (orig.stop() only kills `run/dosbox.pid`; :96's Dark Queen DOSBox 3796341 left alone).
+- Not done: Silver's 6 partly areas (Silver saves: `player_lab/.lab/player/saves/p2start/`, 1,535 folders).
+
 ## Player 654 (2026-12-26 08:48 - 09:08, run player_655): the Champions route index
 
 - **The Lead's 08:31 item, second port:** `docs/progress/champions-route-index.md`. `player_lab/p654/idx.py` read all 338
