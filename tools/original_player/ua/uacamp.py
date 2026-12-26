@@ -12,9 +12,11 @@ command starts from the walking menu or anywhere in camp and ends on the camp me
                                 (refused, exit 7, unless --unsafe "REASON": card 18), or safe. Then REST: the time the
                                 game offers (what relearning takes); --hours N adds N hours (HOURS, ADD x N).
                                 rest and fix save first (--slot S, default $UA_REST_SLOT or I; --no-save skips it)
-  uacamp.py memorize MEMBER SPELL[*N] ...   MAGIC, MEMORIZE for MEMBER: the spells queued to relearn (what casting
-                                queued: SPELLS OK? KEEP EXIT) are dropped (EXIT) and these chosen instead, N of each,
-                                then KEEP (with every slot full UA does nothing and says nothing: 'no free slot', exit 6)
+  uacamp.py memorize MEMBER SPELL[*N] ... [--drop]   MAGIC, MEMORIZE for MEMBER: these chosen, N of each, then the
+                                spells already queued to relearn (what casting queued: SPELLS OK? KEEP EXIT; UA's EXIT
+                                clears them, so they are chosen again: Player 642), then KEEP; --drop leaves the old
+                                queue out; a spell whose level is full is skipped ('NO FREE SLOT'; a part of the old
+                                queue that found no slot is printed as NOT KEPT)
   uacamp.py spells [MEMBER...]  each member's SPELLS IN MEMORY (CAST's list)
   uacamp.py buffs "WHO:SPELL[:TARGET], ..."   cast a list of spells in camp, one call (Player wish 4); TARGET a part of
                                 a member's name (when the spell asks CAST SPELL ON WHOM; default the caster)
@@ -219,31 +221,58 @@ def cmd_spells(m, a):
 	return 0
 
 
+def queued(t):
+	"""[(SPELL, n)]: the queue on MEMORIZE's SPELLS OK? screen ('*MAGIC MISSILE (4)')."""
+	out = []
+	for y, s, l in rows(t, 40, 185):
+		if s.startswith('*'):
+			k = s[1:].rstrip().rsplit('(', 1)
+			out.append((k[0].strip() if len(k) == 2 and k[1].rstrip(')').isdigit() else s[1:].strip(), copies(s[1:])))
+	return out
+
+
 def cmd_memorize(m, a):
-	if len(a) < 2: sys.exit('usage: uacamp.py memorize MEMBER SPELL[*N] ...')
+	if len(a) < 2: sys.exit('usage: uacamp.py memorize MEMBER SPELL[*N] ... [--drop]')
+	drop = '--drop' in a; a = [x for x in a if x != '--drop']
 	name = magic_for(a[0]); t, bar, box = press('m')
-	if 'SPELLS OK' in bar:	# cast spells come back queued (seen): EXIT drops them, then the grimoire (as DQK)
-		print('%s: queued before (dropped): %s' % (name, ', '.join(s for y, s, l in rows(t, 40, 185) if s.startswith('*'))))
+	old = []
+	if 'SPELLS OK' in bar:
+		# the queue (what casting spent: SPELLS OK? KEEP EXIT); UA's EXIT clears it (seen, Coach 58: STRANILLA's
+		# '*MAGIC MISSILE (4)', EXIT, the grimoire showed 4 slots free, and MEMORIZE again showed no queue), so it is
+		# chosen again below after the new spells (Player 642: keep the queue, add to it); --drop leaves it out
+		old = queued(t)
+		print('%s: queued before (%s): %s' % (name, 'dropped: --drop' if drop else 'chosen again after the new ones',
+			', '.join('%s x%d' % q for q in old) or 'none'))
 		t, bar, box = press('e')
 	if 'CHOOSE SPELL MEMORIZE' not in bar: print('STOP: the bar: %s' % bar); return 3
 	slots = lambda t: ' / '.join(s.strip() for y, s, _ in t if y in (144, 152) and ':' in s)
 	print('%s: free slots %s' % (name, slots(t)))
-	full = False
-	for spec in a[1:]:
-		if full: print('  %s: no slot left (skipped)' % spec); continue
-		sp, _, k = spec.partition('*'); sp = sp.upper().replace('_', ' ')
-		for i in range(int(k or 1)):
-			if light(sp) is None: print('NOT IN THE LIST: %s' % sp); to_camp(); return 6
+	specs = [(x.partition('*')[0].upper().replace('_', ' '), int(x.partition('*')[2] or 1), False) for x in a[1:]]
+	if not drop: specs += [(sp, k, True) for sp, k in old]
+	full = False; lost = []
+	for sp, k, was in specs:
+		if full:
+			print('  %s x%d: no slot left (skipped)' % (sp, k))
+			if was: lost.append('%s x%d' % (sp, k))
+			continue
+		got = 0
+		for i in range(k):
+			if light(sp) is None:
+				if was: print('  %s: not found in the grimoire' % sp); break
+				print('NOT IN THE LIST: %s' % sp); to_camp(); return 6
 			t0 = [s for y, s, l in rows(u.text())]; t, bar, box = press('m', hold=0.8)
 			if 'CANNOT MEMORIZE' in ' '.join(u.lines(t)) or [s for y, s, l in rows(t)] == t0:
-				print('NO FREE SLOT for %s (CANNOT MEMORIZE ANY MORE SPELLS)' % sp); full = True; break
+				print('  NO FREE SLOT for %s at its level (CANNOT MEMORIZE ANY MORE SPELLS)' % sp); break
+			got += 1
 			if 'SPELLS OK' in bar: full = True; break	# the last slot filled: UA asks SPELLS OK? KEEP EXIT by itself (seen)
-		print('  %s x%s: free slots %s' % (sp, k or 1, slots(t)))
+		if was and got < k: lost.append('%s x%d' % (sp, k - got))
+		print('  %s x%d of %d%s: free slots %s' % (sp, got, k, ' (the old queue)' if was else '', slots(t)))
 	t, bar, box = look()
 	if 'SPELLS OK' not in bar: t, bar, box = press('e')	# the last free slot filled brings SPELLS OK by itself
 	kept = [s for y, s, l in rows(t, 40, 185) if s.startswith('*')]
 	if 'SPELLS OK' in bar: press('k')
 	print('%s kept: %s (learn them: uacamp.py rest)' % (name, ', '.join(kept)))
+	if lost: print('%s: NOT KEPT from the old queue (no slot): %s' % (name, ', '.join(lost)))
 	to_camp(); return 0
 
 
