@@ -72,6 +72,11 @@ func render(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> PackedB
 			# the sky picture with flag 0, read only; DOSBox lab combat218 f/a3 and combat219 f/v3: screen 70,59, the
 			# night block's 46,35, light magenta; ours had let the day picture's light cyan through).
 			var opaque := i == 1
+			if pic.has("pal") and vga_palette.size() == 768:
+				# Pools: the backdrop's palette slots (144-175) as the picture drawn sets them (view3d.pas DrawBackdrop).
+				for k in int(pic.count) * 3:
+					var at: int = (int(pic.first) * 3 + k) % 768
+					vga_palette[at] = pic.pal[at]
 			for yy in mini(int(pic.h), SIZE):
 				for xx in mini(int(pic.w), SIZE):
 					var c: int = pic.px[yy * int(pic.w) + xx]
@@ -149,9 +154,16 @@ func set_backdrop(ground_code: int, line_code: int) -> void:
 		_: ground_color = 6
 
 
+## A 256-colour game's palette for the view (Pools, main chat 306: EGA's 16 first, then the wall set's own slots;
+## 768 bytes of 8-bit RGB). Empty: the EGA games' 16 colours.
+static var vga_palette := PackedByteArray()
+
+
 ## Converts colour indices to an RGB image.
 static func to_image(px: PackedByteArray) -> Image:
 	var rgb := PackedByteArray(EgaPicture.PALETTE_RGB)
+	if vga_palette.size() == 768:
+		rgb = vga_palette
 	var data := PackedByteArray()
 	data.resize(SIZE * SIZE * 3)
 	for i in px.size():
@@ -333,6 +345,14 @@ static var _back_cache := {}
 
 ## A picture block's first frame as colour indices {"w", "h", "px"}; {} when it doesn't decode.
 static func _indices(block: PackedByteArray) -> Dictionary:
+	if EgaPicture.vga_game():
+		# Pools (main chat 306): the VGA picture's own bytes, its palette slots kept for the view ("pal", "first", "count").
+		var l := EgaPicture.vga_layout(block)
+		if l.is_empty():
+			return {}
+		var n: int = int(l.w) * int(l.h)
+		return {"w": int(l.w), "h": int(l.h), "px": block.slice(int(l.pixels), int(l.pixels) + n),
+			"pal": WallSet.vga_palette(block), "first": int(l.first), "count": int(l.count)}
 	var pic: EgaPicture = EgaPicture.decode_any(block)
 	if pic == null or pic.frames.is_empty():
 		return {}
