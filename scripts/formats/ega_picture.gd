@@ -172,6 +172,62 @@ static func decode_vga(block: PackedByteArray) -> EgaPicture:
 	return pic
 
 
+## Pools' palette cycling (game.json palette_cycling; main chat 307): picture `id`'s preset, up to four [first slot,
+## count, delay] ranges, from the table in GAME.EXE's unpacked image ("table": its offset, 12 bytes a row; the row for
+## each picture as GAME.OVR's code picks it, "pictures"); [] when the picture has none.
+static var _cycle_rows := PackedByteArray()
+static var _cycle_for := ""
+
+
+static func cycle_preset(game_path: String, id: int) -> Array:
+	var cfg: Dictionary = GameData.game().get("palette_cycling", {})
+	var row := int(cfg.get("pictures", {}).get(str(id), -1))
+	if row < 0:
+		return []
+	if _cycle_for != game_path:
+		_cycle_for = game_path
+		var image := Exepack.unpack(GameData.read_bytes(game_path.path_join(String(cfg.get("file", "GAME.EXE")))))
+		var at := String(cfg.get("table", "0")).hex_to_int()
+		var rows := int(cfg.get("rows", 15))
+		_cycle_rows = image.slice(at, at + rows * 12) if at > 0 and at + rows * 12 <= image.size() else PackedByteArray()
+	var out := []
+	for k in 4:
+		var o := row * 12 + k * 3
+		if o + 2 < _cycle_rows.size() and _cycle_rows[o + 1] > 0:
+			out.append([_cycle_rows[o], _cycle_rows[o + 1], _cycle_rows[o + 2]])
+	return out
+
+
+## A VGA picture's first frame with each preset range turned `steps[k]` times (Talonius' Pools portrait.pas
+## CyclePaletteRange, read only: each turn moves every colour of the range one slot up, the last to the first).
+static func vga_cycled(block: PackedByteArray, preset: Array, steps: Array) -> Image:
+	var l := vga_layout(block)
+	if l.is_empty():
+		return null
+	var rgb := PackedByteArray(PALETTE_RGB)
+	rgb.resize(768)
+	for i in int(l.count):
+		for c in 3:
+			rgb[((int(l.first) + i) & 255) * 3 + c] = ((block[10 + i * 3 + c] & 63) * 255 + 31) / 63
+	var turned := rgb.duplicate()
+	for k in mini(preset.size(), steps.size()):
+		var first: int = preset[k][0]
+		var count: int = preset[k][1]
+		var s := posmod(int(steps[k]), count)
+		for j in count:
+			for c in 3:
+				turned[((first + (j + s) % count) & 255) * 3 + c] = rgb[((first + j) & 255) * 3 + c]
+	var size: int = l.w * l.h
+	var px := PackedByteArray()
+	px.resize(size * 3)
+	for i in size:
+		var c := block[int(l.pixels) + i] * 3
+		px[i * 3] = turned[c]
+		px[i * 3 + 1] = turned[c + 1]
+		px[i * 3 + 2] = turned[c + 2]
+	return Image.create_from_data(l.w, l.h, false, Image.FORMAT_RGB8, px)
+
+
 ## Pools' animated blocks (PIC, SPRIT: main chat 306; the layout from Talonius' Pools portrait.pas LoadAnimation and
 ## vgaframe.asm ExpandRleFrame / XorFrame, read only): height word, width word in 8-pixel units, x and y words, the last
 ## frame's number (at most 8), the palette's first slot and count, its RGB triples, a nibble per slot, 4 bytes, the key

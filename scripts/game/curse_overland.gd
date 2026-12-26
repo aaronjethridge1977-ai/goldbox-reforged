@@ -66,10 +66,24 @@ static func is_big(id: int) -> bool:
 
 ## The picture `id` (the overland's when -1; 304 x 120 for Curse), from BIGPIC<set> or, when that file lacks it, the
 ## first BIGPIC file that has it.
-static func picture(game_path: String, set_no: int, id := -1) -> Image:
+static func picture(game_path: String, set_no: int, id := -1, steps: Array = []) -> Image:
 	if id < 0:
 		id = picture_id()
 	var key := "%s|%d|%d" % [game_path, set_no, id]
+	if not steps.is_empty() and steps.any(func(s): return int(s) != 0):
+		# Pools (main chat 307): the picture with its palette ranges turned (EgaPicture.vga_cycled); the last kept.
+		var ck := key + "|" + str(steps)
+		if _cycled_key != ck:
+			_cycled_key = ck
+			_cycled = null
+			var b := _block(game_path, set_no, id)
+			var preset := EgaPicture.cycle_preset(game_path, id)
+			if not b.is_empty() and not preset.is_empty():
+				_cycled = EgaPicture.vga_cycled(b, preset, steps)
+				if _cycled != null:
+					_cycled.convert(Image.FORMAT_RGBA8)
+		if _cycled != null:
+			return _cycled
 	if _pics.has(key):
 		return _pics[key]
 	var found: Image = null
@@ -91,6 +105,37 @@ static func picture(game_path: String, set_no: int, id := -1) -> Image:
 				break
 	_pics[key] = found
 	return found
+
+
+static var _cycled: Image = null
+static var _cycled_key := ""
+
+
+## The block `id` from BIGPIC<set> or the first BIGPIC file that has it (as picture's); empty when none.
+static var _blocks := {}
+
+
+static func _block(game_path: String, set_no: int, id: int) -> PackedByteArray:
+	var key := "%s|%d|%d" % [game_path, set_no, id]
+	if not _blocks.has(key):
+		_blocks[key] = _block_read(game_path, set_no, id)
+	return _blocks[key]
+
+
+static func _block_read(game_path: String, set_no: int, id: int) -> PackedByteArray:
+	var stem := String(_cfg().get("file", "BIGPIC"))
+	var order := [set_no]
+	for n in range(1, 10):
+		if n != set_no:
+			order.append(n)
+	for n in order:
+		var path := GameData.real_path(game_path.path_join("%s%d.DAX" % [stem, n]))
+		if not FileAccess.file_exists(path):
+			continue
+		var dax := DaxFile.open(path)
+		if dax != null and dax.blocks.has(id):
+			return dax.blocks[id]
+	return PackedByteArray()
 
 
 ## The cursor's cell (8x8 units) for a place number; (-1, -1) when the tables can't be read.
