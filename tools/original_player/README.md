@@ -14722,6 +14722,18 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 648 (2026-12-26, run player_649): the Pools finale, rung D try 2 lost (Novice); the ladder is done and lost
+
+- Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `f648.sh TAG PLAN` (a fight plan from
+  the open turn; prints our side, the live foes and the fight text). Logs `fight_p648_d3*.log`; screenshot
+  `notes/shots/p648_d3_loss.png`; the defeat report's "Rung D try 2" in `notes/defeat_p647_rungCD.md`.
+- **Rung D try 2:** round 1 clean (the blast at 40,12 killed three pets and a minion, KELVAN's arrows a fourth pet; nobody
+  hurt). Round 2, before NESSA's second blast: two Bits and a minion at the block, **three Disintegrates** from the pets that
+  had moved up: ALWYN and GARRET dead. **Lost.** The ladder: A x2, B skipped, C x2, D x2, all lost.
+- Request to the Lead (board, 06:21): rung B, or a pass by edit; recommended: card 17's live edit of fight 1 (foes dead in
+  RAM in round 1) from `p645_doorA`, then fights 2 and 3 by play. No live edit made.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 647 (2026-12-26, run player_648): the Pools finale, rung C lost twice (Squire), rung D one loss (Novice)
 
 - Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `finstart647.sh` (C) and
