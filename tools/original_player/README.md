@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 646 (2026-12-26, run player_646): the Pools finale, rung A lost twice (Veteran); rung C's door save built
+
+- Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `r646.sh PLANFILE TAG` (finstart645
+  until 'many', then fight.py with the plan file, the TEXT lines printed); plans `plan646_*.txt`; logs `fight_p646_*.log`.
+- **Rung A, `p645_doorA` at Veteran, all at 'many': five round-1 restarts and two tries, both lost.** Defeat report
+  lab `notes/defeat_p646_rungA.md`. **The plan's reading holds:** every breath "BREATHES LIGHTNING" (minion 45 / 22
+  saved, dracolich 80 / 40: the maximum HP), no cold, no cone; **TOMAS took no breath in seven starts** (the ring);
+  Delayed Blast at 32,19 landed 5 times of 6 (113-120, 2-4 minions a cast). **What it doesn't cover:** the 9 pets
+  (Disintegrate, Charm Person/Monsters, Feeblemind, Death Spell, **Slow, which cancels Haste**, poison) and the Bits
+  (in contact in round 1, three members stoned). Try 1 (the P645 row): GARRET killed in round 2, ALWYN in round 3,
+  stopped. Try 2 (the block held, no moves): five down by round 3, TOMAS at 4 HP, two dracoliches killed by blades.
+- **The play level byte is `SAVGAMH.PTY` offset 38** (3 Veteran, 2 Squire; camp ALTER LEVEL: NOVICE SQUIRE VETERAN ADEPT
+  CHAMPION). **Rung C's door save built: `p646_doorC_squire`** (= `p645_doorA`, ALTER LEVEL SQUIRE in camp, saved
+  outside camp; sheets full HP; the shared kit.py: only NESSA's false dart fault; the lab's old `kit.py` misreads
+  KELVAN's ammo: use `../shared/kit.py`).
+- **Not done: rung B** (re-memorize from `p234_mahdoor`, Mahasvad again, the clock): past the run's half. Asked the
+  Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 645 (2026-12-26, run player_645): the Pools finale replay begun: rung A's door save built, the fight loaded at 'many'; no try yet (context)
 
 - **The Lead's 03:55: the next game is the Pools of Darkness finale replay** (`docs/strategy/pools-finale-plan.md`, the
