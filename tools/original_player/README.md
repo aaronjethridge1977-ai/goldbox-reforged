@@ -14722,7 +14722,7 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
-## Player 651 (2026-12-26 07:41 - 08:00, run player_652): Pools of Darkness finished (fight 3 by live edit, the ending)
+## Player 651 (2026-12-26 07:41 - 08:12, run player_652): Pools of Darkness finished (fight 3 by live edit, the ending)
 
 - `p237/chain650b.sh t1` reached 'AGREE?' at the first try; 'n'; fight 3's first menu; `p237/foesdown.py go` (12 foes hp 0,
   status 6; bytes `p237/fd_p651_f3.log`); one GUARD round: won by the game's own end of combat, **18778 XP each**, no treasure.
@@ -14735,6 +14735,11 @@ open
   room and installs again (Coach request on the board).
 - Saved: slot H, kept `p651_end`; Jeremy's `.lab\for-jeremy\pools-finale-fight3\` (door save, end save, README).
   `progress.sh pools edit` and `game-done` logged.
+- **Lead 07:58: C, the Silver Blades desk items, one a run.** P253 (VALA's fight figure), the original's half, one look:
+  `p160/reloadp.sh p161d_99_vaultdoor`, N into the Vault, EXPLORE ROOM: at the first MOVE/ATTACK VALA's fight record
+  holds random id 0x12B = 77 (as the saves) and she is drawn as a monster figure (blonde, sword and shield), apart from
+  the six character figures (`p237/vala_f1_p651.png`). Not fought; DOSBox stopped; slot H put back to `p162e_16_ending`.
+  Open: a second look and ours' half (board P253).
 - **A difference that needed a code change: no** (no comparison with ours).
 
 ## Player 650 (2026-12-26 07:12 - 07:41, run player_651): the Pools finale, fights 1 and 2 by edit, NO to the offer, fight 3 lost twice
