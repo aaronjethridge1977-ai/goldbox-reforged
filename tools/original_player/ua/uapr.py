@@ -245,7 +245,7 @@ def main(a):
 			'the held member (seen: 4 of 5 held and slain; elves no roll): kill them at range, Hold / Sleep do nothing (undead)' % m['name'])
 		if 223 in ids: print('THREATS %s: breathes fire every round at one member, %d damage (its level), half on a save (seen): counted' % (m['name'], m['hd']))
 		if 219 in ids: print('THREATS %s: resists fire: 1 less a die of a fire spell, never under the dice (seen, effect 219): '
-			'a Fireball does about 70%; counted' % m['name'])
+			'a Fireball does about 70%%; counted' % m['name'])
 		if 220 in ids: print('THREATS %s: hugs after its claws hit (2D6, its second attack form, counted)' % m['name'])
 	return rc
 

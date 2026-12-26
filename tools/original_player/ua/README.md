@@ -91,6 +91,12 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   PERSON' '#9' '#8'` / `aim '#9' '#8'` / `turn ...` take several TARGETs and EXIT when they run out (`--more` leaves
   the aim open); one TARGET with the aim asking more EXITs too (auto's aims). **Open:** every bugbear and thug (8 of
   8) was UNAFFECTED, so UA may have a per-monster rule for Hold Person (no field found yet); a member was held (Coach 54).
+- **Player 638's requests (Coach 56):** (1) `uapr D --fight 13 20` crashed on the efreeti's 'resists fire' THREATS
+  line (a bare '%' in its format string): fixed, the line prints (run in coach_ua). (2) `uas waive "UNIDENTIFIED: X: Y"`
+  (the gate's printed line) found no exact line in the save it read and fell to the part match: it waived another
+  line. A printed line (with its heading) now matches **exactly only**; on no match waive lists the save's lines and
+  names the save it read; `uas waive SLOT "LINE" "REASON"` reads that slot (else $UA_SAVE, else the newest written, as
+  the gate). A part of a line with no heading matches as before.
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,

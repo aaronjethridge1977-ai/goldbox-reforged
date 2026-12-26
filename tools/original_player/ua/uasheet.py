@@ -15,7 +15,9 @@ CKIT.EXE at run time.
                                     and LEVELS WAITING (with the design's training events; up to the race's
                                     level limit, the Rule Book's, Coach 48) warn only
                                     (SLOT: default $UA_SAVE, else the newest slot written)
-  uasheet.py waive "LINE" "REASON"  log a reason for a gate line ($UA_LAB/waivers.tsv; a changed line is a new line)
+  uasheet.py waive [SLOT] "LINE" "REASON"  log a reason for a gate line ($UA_LAB/waivers.tsv; a changed line is a new
+                                    line); the save read: SLOT, else $UA_SAVE, else the newest written (printed); the
+                                    gate's printed line ('UNIDENTIFIED: X: Y') must match exactly; a part of a line (no heading) matches as a part
 MEMBER: a name or its start, any case.
 
 The record (seen in coach_ua, Coach 45: the save's bytes against VIEW, CAST and the camp list for seven members; HP
@@ -483,17 +485,27 @@ def cmd_gate(argv):
 
 
 def cmd_waive(argv):
-	if len(argv) != 2 or not argv[1].strip(): print('usage: uasheet.py waive "LINE (or a part of one)" "REASON"'); return 2
-	path, how = source_save(); v = verdict(open(path, 'rb').read())
+	if len(argv) == 3: path, how = u.save_path(argv[0]), 'given'; argv = argv[1:]	# waive SLOT "LINE" "REASON" (Player 638)
+	elif len(argv) == 2: path, how = source_save()
+	else: argv = []
+	if len(argv) != 2 or not argv[1].strip(): print('usage: uasheet.py waive [SLOT] "LINE (or a part of one)" "REASON"'); return 2
+	v = verdict(open(path, 'rb').read()); src = '(read %s: %s)' % (how, os.path.basename(path))
+	printed = False
+	line = argv[0].strip()
 	for h in GATE:	# the gate's printed line ("UNIDENTIFIED: BARBARUS: RING") as well as the text after its heading (Player 627)
-		if argv[0].startswith(h + ': '): argv = [argv[0][len(h) + 2:]] + argv[1:]; break
-	hit = [x for h in GATE for x in v[h] if argv[0] == x] or [x for h in GATE for x in v[h] if argv[0].lower() in x.lower()]
+		if line.startswith(h + ': '): line = line[len(h) + 2:]; printed = True; break
+	# a printed line matches exactly only (Player 638: 'UNIDENTIFIED: X: Y' found no exact line in the save read, fell to
+	# the part match and waived another line); a part of a line (no heading) matches as before
+	hit = [x for h in GATE for x in v[h] if line == x] or ([] if printed else [x for h in GATE for x in v[h] if line.lower() in x.lower()])
 	if len(set(hit)) == 1: hit = hit[:1]	# the same line twice (two like items): one waiver covers both (Coach 49)
-	if len(hit) != 1: print('%d lines of the gate match %r%s' % (len(hit), argv[0], ':\n  ' + '\n  '.join(hit) if hit else '')); return 4
+	if len(hit) != 1:
+		print('%d lines of the gate match %r%s %s%s' % (len(hit), argv[0], ' exactly (a printed line: exact only)' if printed else '', src,
+			':\n  ' + '\n  '.join(hit) if hit else '; its lines:\n  ' + '\n  '.join('%s: %s' % (h, x) for h in GATE for x in v[h])))
+		return 4
 	import time
 	with open(waivers_path(), 'a', encoding='utf-8') as o:
 		o.write('%s\t%s\t%s\t%s\n' % (time.strftime('%Y-%m-%d %H:%M'), os.environ.get('LEAD_RUN', ''), hit[0], argv[1].replace('\t', ' ').replace('\n', ' ')))
-	print('waived (%s): %s' % (waivers_path(), hit[0])); return 0
+	print('waived (%s) %s: %s' % (waivers_path(), src, hit[0])); return 0
 
 
 def main(argv):
