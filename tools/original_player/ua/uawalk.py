@@ -7,7 +7,9 @@
                                 square but the goal (each kind printed); --through: go walks it across the events printed.
                                 With no way round, the way crossing the fewest: texts first, transfers, fights and
                                 quest squares last (Player 633: not the keep gate). Stairs and teleports within the
-                                area that only ask YES are taken ('then YES at the stairs -> X,Y'; GEO015's maze)
+                                area that only ask YES are taken ('then YES at the stairs -> X,Y'; GEO015's maze);
+                                the square they land on is walked off, even when it holds the way back (seen, Coach
+                                57: GEO008 8,8 YES -> 6,16 'ARRIVED AT THE PANTRY', walking, nothing asked)
   uawalk.py go X Y [--through]  walk that way (to the first stairs: answer YES, go again): turns and steps by keys,
                                 the square checked in RAM after each step;
                                 texts (PRESS RETURN) are printed and passed; stops on anything else. With no way
@@ -21,7 +23,9 @@
 
 The map's walls are the files' (strongbox walk.passable: a side blocks when its obstruction is 14 or 15); an open side
 on the map's edge leads across to the far side (the map wraps: Coach 50, GEO011's way out east at 23,12); locked doors
-count as open (UA says nothing at a locked door without its key: the walk stops there as 'blocked').
+count as open (UA says nothing at a locked door without its key: the walk stops there as 'blocked'). A side's code is
+its own: a door can be one way (seen, Coach 57: GEO010 19,11's secret door north is code 5, bashed open; 19,10's
+south side is 14 and the game refuses that step: no way back through it).
 Exit: 0 arrived / done; 3 stopped on a menu, a fight or a question (the screen printed: decide, then go on);
 4 blocked (the square did not change); 5 moved off the route (a teleport, a transfer, a turn-back text).
 Settings: uacore.py. The area: GEO file headers matched in RAM (cached in /tmp/uawalk_<pid>.json); UA_AREA=N forces it.
@@ -153,23 +157,26 @@ def search(n, start, goal, mode, use_stairs=True):
 		if xy in st: return 5
 		if mode == 'clean': return None
 		return 20 if ev[xy] in SOFT else 1000
-	best = {s0: 0}; way = {s0: None}; q = [(0, s0)]
+	# a node is (square, arrived by stairs): a stairs square walked onto is taken (YES), its only way on; one the
+	# party arrived on by stairs (or starts on) is walked off (Coach 57, Player 640: GEO010's 12,6 lands on 10,14, the
+	# way back up; taking it again shut the route into the north labyrinth: 'no way' to 16,11 from 18,10)
+	n0 = (s0, True); best = {n0: 0}; way = {n0: None}; q = [(0, n0)]; end = None
 	while q:
-		d, at = heapq.heappop(q)
-		if at == g: break
-		if d > best[at]: continue
+		d, node = heapq.heappop(q); at, arrived = node
+		if at == g: end = node; break
+		if d > best[node]: continue
 		nxt = []
-		if (at[1], at[0]) in st and at != s0:	# a stairs square entered is taken (YES): its only way on (the start
-			x2, y2 = st[(at[1], at[0])]; nxt.append(((y2, x2), ('stairs', (x2, y2)), 1))	# square's: the party is on it)
+		if (at[1], at[0]) in st and not arrived:
+			x2, y2 = st[(at[1], at[0])]; nxt.append((((y2, x2), True), ('stairs', (x2, y2)), 1))
 		else:
 			for side in SIDES:
 				to = passable(a, at[0], at[1], side)
-				if to: nxt.append((to, ('side', side), enter(to)))
+				if to: nxt.append(((to, False), ('side', side), enter(to)))
 		for to, mv, c in nxt:
 			if c is None or d + c >= best.get(to, 1e9): continue
-			best[to] = d + c; way[to] = (at, mv); heapq.heappush(q, (d + c, to))
-	if g not in way: return None
-	moves = []; p = g
+			best[to] = d + c; way[to] = (node, mv); heapq.heappush(q, (d + c, to))
+	if end is None: return None
+	moves = []; p = end
 	while way[p]: moves.append(way[p][1]); p = way[p][0]
 	return moves[::-1]
 
