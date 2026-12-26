@@ -6833,14 +6833,17 @@ func _overland_draw() -> void:
 		return
 	var waiting := _vm.state == EclVM.State.MENU
 	var key := "%d|%s" % [_vm.pc, str(_vm.menu)] if waiting else ""
+	if not waiting and _cycle_walking():
+		key = "walk|%s" % str(_pos)    # Pools: the walking menu is a menu loop too (its palette turns)
 	if key != _ov_menu_key:
 		_ov_menu_key = key
 		_ov_menu_since = Time.get_ticks_msec()
+		_cycle_tick(true)
 	_ov_shown = waiting and CurseOverland.cursor_shown(Time.get_ticks_msec() - _ov_menu_since)
-	_screen.overland_top(CurseOverland.picture(_game_path, _vm_file), _overland_cursor(), _ov_shown)
+	_screen.overland_top(CurseOverland.picture(_game_path, _vm_file, -1, _cycle_steps), _overland_cursor(), _ov_shown)
 	_big_marker(CurseOverland.picture_id())   # Pools' party mark on its area map (big_pictures.marker "pictures")
 	_screen.update()     # (overland_cursor updates only with a cursor cell: Pools has none)
-	if waiting:
+	if waiting or key.begins_with("walk|"):
 		if _ov_timer == null:
 			_ov_timer = Timer.new()
 			_ov_timer.wait_time = 0.02
@@ -6897,13 +6900,67 @@ func _overland_cursor() -> Vector2i:
 
 
 func _overland_blink() -> void:
-	if not _overland_up() or _vm.state != EclVM.State.MENU or _ov_menu_key == "":
+	var walking := _ov_menu_key.begins_with("walk|") and _cycle_walking()
+	if not _overland_up() or (_vm.state != EclVM.State.MENU and not walking) or _ov_menu_key == "":
 		_ov_timer.stop()
+		return
+	if _cycle_tick(false):
+		_overland_draw()
+		return
+	if walking:
 		return
 	var shown := CurseOverland.cursor_shown(Time.get_ticks_msec() - _ov_menu_since)
 	if shown != _ov_shown:
 		_ov_shown = shown
-		_screen.overland_cursor(CurseOverland.picture(_game_path, _vm_file), _overland_cursor(), shown)
+		_screen.overland_cursor(CurseOverland.picture(_game_path, _vm_file, -1, _cycle_steps), _overland_cursor(), shown)
+
+
+## Pools' palette cycling of the overland's picture (game.json palette_cycling; main chat 307; EgaPicture.cycle_preset;
+## Talonius' Pools menucore.pas MenuHorizontal, read only): in a menu's loop a range turns once more than its delay x
+## delay_mult hundredths have passed on the DOS clock (18.2 ticks a second) since it last turned, the count restarting
+## at each menu; the turns stay with the picture (LoadBigPic keeps the palette while the same picture is loaded).
+var _cycle_pic := -1
+var _cycle_steps: Array = []
+var _cycle_last: Array = []
+
+
+## The walking menu waits with a cycling picture up (Pools: MapMainMenu's MenuHorizontal turns it as any menu does).
+func _cycle_walking() -> bool:
+	return GameData.game().has("palette_cycling") and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE] and not _busy \
+			and not EgaPicture.cycle_preset(_game_path, CurseOverland.picture_id()).is_empty()
+
+
+## Moves the turns on (restart: a new menu, the counts begin again); true when a range turned.
+func _cycle_tick(restart: bool) -> bool:
+	if not GameData.game().has("palette_cycling"):
+		return false
+	var id := CurseOverland.picture_id()
+	var preset := EgaPicture.cycle_preset(_game_path, id)
+	var now := Time.get_ticks_msec()
+	if id != _cycle_pic:
+		_cycle_pic = id
+		_cycle_steps = []
+		_cycle_last = []
+		for r in preset:
+			_cycle_steps.append(0)
+			_cycle_last.append(now)
+	if preset.is_empty():
+		return false
+	if restart or Engine.time_scale > 1.0:
+		for k in _cycle_last.size():
+			_cycle_last[k] = now
+		return false
+	var mult := int(GameData.game().get("palette_cycling", {}).get("delay_mult", 1))
+	var turned := false
+	for k in preset.size():
+		var ticks := int(preset[k][2]) * mult * 100 / 549 + 1    # BIOS ticks of 5.49 hundredths
+		var period := roundi(ticks * 54.925)
+		if now - int(_cycle_last[k]) >= period:
+			_cycle_steps[k] = int(_cycle_steps[k]) + 1
+			# The original polls without pause, so it turns on the tick itself: ours' timer (20 ms) catches up.
+			_cycle_last[k] = int(_cycle_last[k]) + period if now - int(_cycle_last[k]) < 2 * period else now
+			turned = true
+	return turned
 
 
 ## PRINT_RUNES (EclVM.RUNE_BASE): the text box's runes over the blanks GameScreen.text_box left for them, and a
