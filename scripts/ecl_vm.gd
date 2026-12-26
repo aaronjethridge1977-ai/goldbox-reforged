@@ -2176,6 +2176,11 @@ func _shop_by_table(n: int) -> void:
 	var cfg: Dictionary = GameData.game().get("shop_tables", {})
 	treasure = [0, 0, 0, 0, 0, 0, 0, 254]
 	treasure_items = []
+	if cfg.has("last_at"):
+		_shop_by_slots(n, cfg)
+		_shop_from_table = true
+		state = State.SHOP
+		return
 	var exe := GameData.read_bytes(GameItem.names_path.path_join("START.EXE")) if GameItem.names_path != "" else PackedByteArray()
 	var base := String(cfg.get("ds_file", "")).hex_to_int()
 	if cfg.is_empty() or exe.is_empty() or base <= 0:
@@ -2199,6 +2204,72 @@ func _shop_by_table(n: int) -> void:
 			treasure_items.push_front(GameItem.from_definition(def))
 	_shop_from_table = true      # no shop flag: DKK's SHOP sets none (close_shop leaves the cell alone)
 	state = State.SHOP
+
+
+## Pools' SHOP (Combat 239; game.json shop_tables with last_at; Talonius' Pools eclvm.pas EclShop, read only): shop n
+## (1 to `shops`, anything else 1) runs over the slots first_at[n - 1] to last_at[n - 1] (both counted, from 1) of the
+## unpacked GAME.EXE's slot list (slots_at), each slot an ITEM0 block 1 id as Death Knights', made the list's head;
+## a slot of random_id is a scroll made at once (random_scroll: the definition's fields and three spells, each a
+## d<spell_die> rolled again until its entry in the spell table at spells_at has the class byte spell_class).
+## Main 308's request: ECL1.16 0x908F SHOP 8, Ohlo's Mystic Devices (DOSBox data/c307/pd307 buy_p163b_phlan_camp).
+static var _pools_image := PackedByteArray()
+
+
+func _shop_by_slots(n: int, cfg: Dictionary) -> void:
+	if _pools_image.is_empty() and GameItem.names_path != "":
+		_pools_image = Exepack.unpack(GameData.read_bytes(GameItem.names_path.path_join(String(cfg.get("exe", "GAME.EXE")))))
+	var img := _pools_image
+	var first_at := String(cfg.get("first_at", "")).hex_to_int()
+	var last_at := String(cfg.last_at).hex_to_int()
+	var slots_at := String(cfg.get("slots_at", "")).hex_to_int()
+	if img.is_empty() or first_at <= 0 or slots_at <= 0 or last_at + 11 > img.size():
+		_note("no shop table")
+		return
+	if n < 1 or n > int(cfg.get("shops", 11)):
+		n = 1
+	if _item_defs.is_empty():
+		var dax := DaxFile.open(GameItem.names_path.path_join("ITEM0.DAX"))
+		if dax != null and dax.blocks.has(1):
+			_item_defs = dax.blocks[1]
+	for slot in range(img[first_at + n - 1], img[last_at + n - 1] + 1):
+		var id: int = img[slots_at + slot - 1]
+		var def := PackedByteArray()
+		if id == int(cfg.get("random_id", -1)):
+			def = _random_scroll(cfg.get("random_scroll", {}), img)
+		else:
+			var at := (id - 1) * 17
+			if id >= 1 and at + 17 <= _item_defs.size():
+				def = _item_defs.slice(at, at + 17)
+		if def.size() < 17 or def[0] == 255:
+			continue
+		def[7] = def[7] & 0xF8
+		treasure_items.push_front(GameItem.from_definition(def))
+
+
+func _random_scroll(r: Dictionary, img: PackedByteArray) -> PackedByteArray:
+	var def := PackedByteArray()
+	def.resize(17)
+	def[0] = int(r.get("type", 0))
+	var names: Array = r.get("names", [])
+	for i in mini(names.size(), 3):
+		def[1 + i] = int(names[i])
+	def[4] = int(r.get("plus", 0))
+	def.encode_u16(9, int(r.get("weight", 0)))
+	def.encode_u16(12, int(r.get("value", 0)))
+	var die := int(r.get("spell_die", 0))
+	var at := String(r.get("spells_at", "")).hex_to_int()
+	var stride := int(r.get("spell_stride", 16))
+	var want := int(r.get("spell_class", 2))
+	if die < 1 or at <= 0 or at + die * stride > img.size():
+		return def
+	for k in 3:
+		var spell := 0
+		for _tries in 10000:
+			spell = _ri(1, die)
+			if img[at + (spell - 1) * stride] == want:
+				break
+		def[14 + k] = spell
+	return def
 
 
 ## A length-prefixed string of START.EXE at a file offset (hex; "" for none), cached by offset.
