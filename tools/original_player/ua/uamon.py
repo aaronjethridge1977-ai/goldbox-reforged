@@ -99,6 +99,17 @@ def UA_IMMUNE(ids):
 	return ['spells under 8th level'] if 40 in ids else []
 
 
+# Hold Person (Coach 57, coach_ua's nest with lab monsters): the record's race (name-8, CKIT's list: 0 elf, 1 half-elf,
+# 2 dwarf, 3 gnome, 4 halfling, 5 human; 6 a monster) decides it, as the Rule Book says ('Hold Person may paralyze
+# targets of character types (human, dwarf, etc.)'; Charm Person the same, not seen): thugs (5) with saves 25 IS HELD
+# 5 of 5 (two of them 2x1), one set to 6 IS UNAFFECTED with saves 25. Every bugbear (6) is out; the drow (0), the
+# human NPCs (5) can be held. A monster from a design file (MONSTnnn.DAT: Heirs' 101, 102, 108, 109) loads into a
+# fight with saves 0 (seen: a library thug and Heirs' own xelez-dar copied to MONST066.DAT; the library's snakes kept
+# 13-16), and saves 0 IS UNAFFECTED every time (9 of 9 with Coach 56's): every save made, Hold Person wasted.
+PERSON_RACES = 6
+DAT_SAVES = [0, 0, 0, 0, 0]
+
+
 def fields(r):
 	r = bytes(r) + b'\0' * max(0, 450 - len(r)); n = N
 	sp = uasheet.spells(); mem = []
@@ -110,7 +121,7 @@ def fields(r):
 	return dict(name=r[n:n + 16].split(b'\0')[0].decode('latin1'), hp=r[n + 33], thac0=60 - r[n + 31], ac=60 - r[n + 83],
 		att=r[n + 75] / 2, dice=r[n + 77], sides=r[n + 79], bonus=r[n + 81], move=r[n + 40], level=r[n + 41], lv=lv,
 		att2=r[n + 76] / 2, dice2=r[n + 78], sides2=r[n + 80], bonus2=r[n + 82] - 256 if r[n + 82] > 127 else r[n + 82],
-		xp=r[n - 12] + 256 * r[n - 11], undead=r[n - 6], saves=list(r[n + 35:n + 40]), spells=mem, effects=fx,
+		xp=r[n - 12] + 256 * r[n - 11], undead=r[n - 6], race=r[n - 8], person=r[n - 8] < PERSON_RACES, saves=list(r[n + 35:n + 40]), spells=mem, effects=fx,
 		immune=[dqmon.IMMUNE[i] for i in sorted(ids) if i in dqmon.IMMUNE] + UA_IMMUNE(ids), half=[dqmon.HALF[i] for i in sorted(ids) if i in dqmon.HALF])
 
 

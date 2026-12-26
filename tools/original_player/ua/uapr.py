@@ -124,14 +124,15 @@ def party_rows(d):
 	return out, left
 
 
-def monster_row(r):
+def monster_row(r, dat=False):
 	f = uamon.fields(r); r = bytes(r) + b'\0' * 450; n = uamon.N
 	def s8(x): return x - 256 if x > 127 else x
 	at = [(r[n + 75] / 2, r[n + 77], r[n + 79], s8(r[n + 81])), (r[n + 76] / 2, r[n + 78], r[n + 80], s8(r[n + 82]))]
 	built = f['ac'] == 10 and (f['dice'], f['sides']) == (1, 2)
 	return dict(name=f['name'], hp=f['hp'], ac=f['ac'], thac0=f['thac0'], hd=f['level'], levels=list(f['lv'].values()),
 		cls=(next(iter(f['lv'])) if f['lv'] else None), spells=f['spells'], undead=f['undead'], immune=f['immune'],
-		half=f['half'], effects=f['effects'], xp=f['xp'],
+		half=f['half'], effects=f['effects'], xp=f['xp'], person=f['person'], dat=dat,
+		saves=uamon.DAT_SAVES if dat else f['saves'],	# Coach 57: a design file's monster fights with saves 0
 		attacks=[dict(n=a[0], dice='%dd%d%s' % (a[1], a[2], ('%+d' % a[3]) if a[3] else ''), avg=a[1] * (a[2] + 1) / 2 + a[3])
 			for a in at if a[0] and a[1] and a[2]], class_built=built)
 
@@ -172,6 +173,14 @@ def surprise_lines(ev, party, groups):
 	return out
 
 
+def ua_hold(dqrace):
+	"""UA's Hold Person (Coach 57, seen: uamon's PERSON_RACES): a person by the record's race (no name guess), and a
+	design file's monster (saves 0 in a fight) fails no save: no control spell counted on it."""
+	isp, fl = dqrace.is_person, dqrace.fails
+	dqrace.is_person = lambda m: m['person'] if 'person' in m else isp(m)
+	dqrace.fails = lambda m: 0.0 if m.get('dat') else fl(m)
+
+
 def main(a):
 	if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
 	import dqrace
@@ -179,7 +188,7 @@ def main(a):
 	for k, w in UA_SEVERE.items(): dqrace.SEVERE.setdefault(k, w)
 	dqrace._TT[:] = [turn_table()]	# UA's own table (CKIT.EXE), not DQK.EXE's
 	dqrace.LETHAL |= UA_LETHAL
-	ua_offense(dqrace); ua_fire_resist(dqrace)
+	ua_offense(dqrace); ua_fire_resist(dqrace); ua_hold(dqrace)
 	opts, pos, i = [], [], 0
 	while i < len(a):
 		x = a[i]
@@ -198,7 +207,7 @@ def main(a):
 	rows = []; groups = []; evs = []
 
 	def add(k, cnt):
-		row = monster_row(lib[k]); rows.append(row); groups.append((row, cnt)); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
+		row = monster_row(lib[k], k in over); rows.append(row); groups.append((row, cnt)); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
 		margs.append('%sx%d' % (f, cnt))
 		if row['class_built']: built.append(row['name'])
 	for x in pos[1:]:
@@ -231,6 +240,7 @@ def main(a):
 			'the fight\'s start); after one try it leaves the member\'s menu (one undead kind: one try, as the count above); a turned foe runs off the field and gives no XP')
 	for ev in evs:
 		for line in surprise_lines(ev, party, groups): print(line)
+	holders = any(x in ('Hold Person', 'Charm Person') for c in party for x in c['spells'])
 	for m in rows:
 		le, di = dqrace.threats(m, 'lethal'), dqrace.threats(m, 'disable')
 		im = ', '.join(m['immune'] + ['half from ' + h for h in m['half']])
@@ -246,6 +256,10 @@ def main(a):
 		if 223 in ids: print('THREATS %s: breathes fire every round at one member, %d damage (its level), half on a save (seen): counted' % (m['name'], m['hd']))
 		if 219 in ids: print('THREATS %s: resists fire: 1 less a die of a fire spell, never under the dice (seen, effect 219): '
 			'a Fireball does about 70%%; counted' % m['name'])
+		if m.get('dat') or (not m.get('person', True) and holders):
+			print('THREATS %s: %s' % (m['name'], 'a design file\'s monster (MONSTnnn.DAT): it fights with saves 0: Hold Person UNAFFECTED '
+				'9 of 9 (seen; saves 25 IS HELD); its other saves likely made too (not seen): no Hold, Sleep or Stinking Cloud counted' if m.get('dat') else
+				'race: a monster, not a character type: Hold Person and Charm Person do nothing (Rule Book; seen: race 6 UNAFFECTED with saves 25)'))
 		if 220 in ids: print('THREATS %s: hugs after its claws hit (2D6, its second attack form, counted)' % m['name'])
 	return rc
 

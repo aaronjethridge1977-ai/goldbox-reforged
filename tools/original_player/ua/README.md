@@ -104,6 +104,20 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   `--walk-mages` never walk a member into a cloud; one already in it may step out; a foe in a cloud is attacked from a
   clear square next to it, or the member GUARDs. `map` marks them '~' with a 'cloud x,y' line each; `turn`'s line ends
   `|| CLOUD x,y ...`. CLOUDKILL's 65 is assumed from Pool's numbering (Pool 30 / 66; UA's 29 is one less): not seen.
+- **Whom HOLD PERSON can hold (Coach 57, coach_ua's nest with lab monsters, CLARANA's casts):** the record's **race**
+  (name-8; CKIT's list: 0 elf, 1 half-elf, 2 dwarf, 3 gnome, 4 halfling, 5 human; 6 a monster), as the Rule Book says
+  ("Hold Person may paralyze targets of character types (human, dwarf, etc.)"; Charm Person's line is the same, not
+  seen). Seen: thugs (race 5) with their RAM saves set to 25 **IS HELD 5 of 5** (effect 52; two of them 2x1, three
+  edited to one tile: size doesn't matter); one thug set to race 6 with saves 25 **IS UNAFFECTED**. So bugbears and
+  every other race-6 monster can't be held; the drow (0) and the human NPCs (5) can. **Coach 56's 8 of 8 was the
+  saves:** a monster from a design file (MONSTnnn.DAT) loads into a fight with **saves 0** (seen: a library thug and
+  Heirs' own MONST109 xelez-dar copied to MONST066.DAT; the library's snakes loaded 13 14 15 16 16), and saves 0 is
+  UNAFFECTED every time (9 of 9). Heirs' own design files: 101 Khulzond, 102 mordroka, 108 keremish, 109 xelez-dar.
+  **Lab caveat:** a MONST066.DAT override fights with saves 0 (every save test with one is void unless the RAM saves
+  are set). uamon gives `race` / `person`; uapr counts Hold Person only on persons and no control spell on a design
+  file's monster (its saves 0; its other saves likely made too, not seen), with a THREATS line; uapr now also takes
+  each monster's own spell save for Sleep / Hold / Stinking Cloud (dqrace's fails) instead of the flat guess;
+  `uaf cast` / `aim` with HOLD or CHARM PERSON print a WARNING for such a TARGET (the cast goes on).
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,
