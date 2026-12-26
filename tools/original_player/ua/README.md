@@ -118,6 +118,15 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   file's monster (its saves 0; its other saves likely made too, not seen), with a THREATS line; uapr now also takes
   each monster's own spell save for Sleep / Hold / Stinking Cloud (dqrace's fails) instead of the flat guess;
   `uaf cast` / `aim` with HOLD or CHARM PERSON print a WARNING for such a TARGET (the cast goes on).
+- **Player 640's request (Coach 57): `uaw route 16 11` from GEO010 18,10 said 'no way'.** Not the secret door: 19,11's
+  north side is code 5 (the door the party bashed; uawalk counts it open), but **19,10's south side is 14 and the game
+  refuses that step** (seen in coach_ua on a copy of the Player's slot E: 'blocked', still 19,10): the door works one
+  way, so the party is in the north labyrinth. The search's fault was the stairs: a stairs square entered was always
+  taken, so the square a stairs lands on (12,6 -> 10,14, itself the way back up) only led back up. Now the landing
+  square is walked off (seen in GEO008: 8,8 YES -> 6,16 'THE PARTY HAS ARRIVED AT THE PANTRY', the walking menu, no
+  question). `uaw route 16 11` from 18,10 now: through the labyrinth to 0,0 (YES -> 0,8), E8 to 8,8 (YES -> 6,16), then
+  to 16,11; it crosses the labyrinth's set fights (19,6 encounter, 15,0 combat, 8,2 combat): no way round them in the
+  files.
 - **The word is asked at boot** (before the design menu), about 50 s after start: "RULE BOOK, PAGE (n) / WHAT IS
   WORD # k / AFTER THE HEADING / H". **A wrong word passes** (XYZZY: straight to the design menu; later effects not
   looked for); `uastart` types the right one anyway. The Manual's flat text puts boxes between a heading and its prose,
