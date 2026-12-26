@@ -1047,6 +1047,29 @@ view3d.pas MapSquare, Curse, Silver and Pools GetWallType, read only), so Cerber
 Dulcimer wraps. Fixed in main.gd (the script's block; the map's id only before any script). Ours' view at 2,13 N with
 the wrap differs only in view row 40, x 0-7: 6 4 8 0 6 4 8 0, the original's pixels (combat237/probe).
 
+**Kalaman: Daine, Ariela and the captive (Combat 237, lab combat237 f/k0-k169; ours oursK by the same keys):** no
+save holds the state before them (every slot has [4C57] 1: the gaunt man's chain in ECL1.33, 1 to 4 by way of the
+Dragon Pit, is not played), so both started from slot H (the map at 6,15) with pokes: the map's square 26,1 (Left onto
+Kalaman's 25,1: YOU ARE OUTSIDE THE CITY OF KALAMAN. DO YOU ENTER? YES: CITY KNIGHTS GREET YOU.), then in ECL1.32
+[4C57] 4 and the street RANDOMs 0x8402, 0x843E, 0x84A9 turned to WRITE_MEM 99 (ours by code=, the same bytes; ours'
+rnd= takes only values up to the top). Walked: the bazaar gate, three CUT THROUGH? YES (VANDALS! THIEVES!), at
+12,5 THEY ARREST YOU FOR DISTURBING THE PEACE. and YOU ARE RELEASED. at 10,13 (the clock past 1:00); the signs, the
+storeroom, the inn's line; **Daine** at 15,3 (event 29, 0x90AB: DAINE'S COMPANY MEETS YOU., 'WHAT NEWS?' DO YOU SHOW
+HIM THE EARRING? YES, journal 46, the shout, the party moved to 15,0 W, ARIELA STANDS OVER DAINE'S BODY., PICTURE 6
+and 'CURSE YOU ...' with its pauses, journal 25); **the aides' fight** (a page USING LEADERSHIP ABILITY / SIR LOIN
+LEADS DURFEY. before it, as before every fight here; loot EXIT, NO); MAJOR TEMS, BEFORE YOUR EYES...,
+**ARIELA TRANSMOGRIFIES!** and her fight (the pile 1000 steel and an ELIXIR OF YOUTH: TAKE's list, EXIT, NO; GIVE_EXP
+50,000 shows no page; YOU SPOT SOMETHING., journal 32, A CRY TO THE SOUTHWEST!); back past Daine's door (silent) to
+**the captive** at 0,11 (event 23, 0x8E53: ARIELA'S TROOPS HOLD A MAN. goes straight to the leadership page and the
+fight; the pile BANDED MAIL, DART; THE CAPTIVE IS NOT SEBAS, BUT A YOUNG MAN.; HE ASKS, ARE YOU NAMED <a member>
+(RANDOM 0x8EFE over the party: the original took MOONSHINE, ours pinned to member 4); YES: 'MESSAGE FOR YOU.', journal
+36, HE TEACHES A CHANT THAT WILL HELP YOU IN DULCIMER. ([4C4A] 2), CONGRATULATIONS ... EXPERIEN). **No difference:**
+all 166 of ours' frames equal the original's (fights by autowin, so the fight menus and Alt-X frames k91-k92,
+k101-k102, k156-k157 have no counterpart) but k0 (the map marks the position poke leaves: the original keeps the old
+square's mark) and five frames of event 16 (0x8B88: a RANDOM 4, 0 gives CITIZENS STROLL IN THE LANE.; not pinned: the
+original rolled it at k64-k66 and k73, ours at k128-k130). Not walked: NO at the earring or the captive's name, the
+gang (0x8BCE), the thugs (0x843E pinned), the street scenes (0x8402 pinned).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
