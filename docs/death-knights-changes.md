@@ -923,6 +923,21 @@ keeps the member that loop left; Pools resets the current member to the first on
 only). Why MOONSHINE (index 4, not DURFEY's 6) and why the exit doesn't put the walking member back here (Combat 223's
 EXIT did) are to find.
 
+**The current member in the keep, settled (Combat 235, lab combat235; the original's frames combat234 f/gh2-go7, ours
+oursV3 by keysV plus rnd=854A:99):** (13) was misread: the join leaves the member alone (in Pools' rebuild LOAD_CHAR's
+member goes back at EXIT, as Combat 223's). **MOONSHINE came from three Ups on the walking menu at 4,11** after LENORE's
+trap page: the lit member stepped 0 -> 6 -> 5 -> 4 (f/gh2, gh3, gh4; litrow), and ours did the same (oursS gh2-gh4).
+**Difference (13), fixed:** End and Home on the walking menu do nothing in the original (End twice f/go2, go3; End f/go6;
+Home f/go7: MOONSHINE kept, her VIEW f/go4); ours lit the first member (Pool's rule), so its VIEW was SIR LOIN's. Pools'
+MapMainMenu passes an extended key to SelectPrevNextChar, which answers only Up and Down (Talonius' explore.pas,
+viewchar.pas, read only): game.json menus `walk_extended_keeps` (main.gd _move_menu_key: Home, End and the other
+first-member keys do nothing). **Difference (14), fixed, found with it:** back from MOONSHINE's VIEW by E the original
+lights VIEW (f/go5); ours lit ENCAMP, the place of her page's EXIT (a mage's page has SPELLS, so EXIT is the fifth word;
+SIR LOIN's EXIT is the fourth, VIEW's place, which hid it in Combat 234's run). Pools' walking loop keeps its own choice
+(MapMainMenu's savedSel): Combat 212's `walk_light_kept` now covers VIEW (main.gd, KEY_V and _on_walk_view_closed). After
+both: all 51 frames gi0-go7 equal the original's outside ours' mini-map but go4's HP digits (the dice). A first run went
+off at gl7 on the patrol's RANDOM (ECL3.96 0x854A, 99: under 8 brings YOU HEAR A PATROL APPROACHING!, the dice); pinned.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
