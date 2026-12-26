@@ -20213,3 +20213,13 @@ open
 - Player 652's `.lab/stuck/silver-player-p161f-vaultwon/` was not found anywhere persistent (a worktree's `.lab`, since
   removed): re-copied from `p2start/p161f_99_vaultwon` to the main checkout's `.lab/stuck/`. **Lesson:** hand-off saves
   go to `~/gbr/goldbox-reforged/.lab/stuck/`, never the run's worktree.
+
+## Player 657 (2026-12-26 09:58 - 09:59, run player_657): the one-page rules draft
+
+- **The Lead's 09:59 item (Buck Rogers plan, Stage 0.1; methods-review sections 4-5):** `docs/strategy/rules.md`, a
+  draft (70 lines) folding fight-card.md (cards 1-20), the playbook's Gold Box method and the board's Reload and Take
+  rules into one engine-neutral page: a priority order (the run's limits first, then Jeremy's own ruling for a game,
+  don't stay stuck, no losses kept, plan before play, tactics then economy, judgement), sections R/D/P/T/W/E, each
+  rule tagged (J/L date, cN, pb N), and a 'Left out, and why' list. rules-audit.md (Coach 41) was the map of the
+  Decisions; its MISSING rows are in, its SUPERSEDED rows out. Four conflicts resolved and two lapsed-looking rules are
+  on the board for the Lead. Docs only; no DOSBox.
