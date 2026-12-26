@@ -111,6 +111,7 @@ fight.CASTERS_BACK[0] = True
 # dur 8 str 5, the id a ghoul's touch gives; her DISPEL MAGIC (delayed: it asked at her next turn) asked a TARGET, took
 # TORNILEE as one, 'TORNILEE / IS AFFECTED', and 52 left the list; 105 stayed)
 fight.HELD_IDS.update({52})
+fight.CHASE_ROUNDS[0] = 3	# Player 632: a fleeing shaman chased 10 min; CHASE hands back after 3 idle rounds
 _SPIMM = {}
 
 

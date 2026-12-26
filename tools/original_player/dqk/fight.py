@@ -54,7 +54,7 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 ABORT SPELL YES and the weapon), clerics cure a member under F (1/3) in reach. Exit 0 won
                                 (CONTINUE BATTLE? NO unless a member is DYING, or --keep), 8 HAND BACK (a member under
                                 --stop (1/4), down, dead, drained, a new effect, a text: HELD, PARALYZED...), 3 a prompt
-                                or STALLED (or CHASE: 3 rounds with no attack or cast, Player 632), 4 timeout (--max, 1200 s), 2 not in a fight. --quick: the game's QUICK for
+                                or STALLED (or CHASE: UA, 3 rounds with no attack or cast, Player 632), 4 timeout (--max, 1200 s), 2 not in a fight. --quick: the game's QUICK for
                                 every member, SPACE back at the stop line. Writes a line to fights.tsv (dqfights.py).
                                 No party gate (a wanderer comes unprepared). README "Fewer random fights".
                                 --walk-mages: a mage with FIREBALL or MAGIC MISSILE and no foe in range or sight walks
@@ -966,6 +966,7 @@ def text_victim(t, names):
 
 IDLE_TURN = (re.compile(r'moved toward|GUARD|no foes|aborted'), re.compile(r'attack|aimed|BANDAGE| on #'))	# no blow, no cast
 idle_turn = lambda did: bool(IDLE_TURN[0].search(did)) and not IDLE_TURN[1].search(did)
+CHASE_ROUNDS = [0]	# auto's CHASE line in rounds (0 off: DQK unchanged; uafight sets 3)
 CARRY_ON = {172, 215}	# effects auto fights on with (DISEASED: a mummy's; cure it after), reported at the end
 
 
@@ -1092,7 +1093,7 @@ def cmd_auto(m, a):
 		# a chase (Player 632, UA: a fleeing shaman chased 10 min; its spells kept HP changing, so STALLED never came):
 		# three rounds with no member attacking or casting on a foe hand back
 		idle = idle + 1 if idle_turn(did) else 0
-		if idle >= 3 * max(1, len([w for w in combatants(m) if w.side == PARTY_SIDE and w.status == 0])):
+		if CHASE_ROUNDS[0] and idle >= CHASE_ROUNDS[0] * max(1, len([w for w in combatants(m) if w.side == PARTY_SIDE and w.status == 0])):
 			say('CHASE: three rounds with no member attacking or casting (a fleeing foe? finish it by hand or let it go)')
 			result = 'stalled'; code = 3; break
 	else:
