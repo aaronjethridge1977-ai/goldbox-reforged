@@ -2494,10 +2494,13 @@ func _exec(ins: Dictionary) -> void:
 			if npc_adder.is_valid():
 				npc_adder.call()
 			party_changed = true
-		"NPC_REMOVE":
+		"NPC_REMOVE", "REMOVE_MEMBER":
 			# Curse's 0x3E DUMP (no Pool script has it): the current member leaves whatever the NPC flag; the one
 			# before becomes current (the next when it was the first) and is the one put back after the script
-			# (Talonius' Curse EclDump, CharGen.RemoveCreature, read only).
+			# (Talonius' Curse EclDump, CharGen.RemoveCreature, read only). Death Knights' and Pools' 0x3E
+			# (REMOVE_MEMBER in their ecl.json) is the same (Talonius' Pools EclDump, read only; Combat 235, DOSBox
+			# Dargaard Keep's tunnel ECL3.96 0x8910: DURFEY leaves, LUNA TICK above him lit and current, combat235
+			# f/jl0, jo1; ours said NOT BUILT YET and kept him).
 			var m := selected_member()
 			if m != null:
 				party.remove_at(selected)
