@@ -317,11 +317,26 @@ static func draw_sprite(px: PackedByteArray, frame: Dictionary) -> void:
 
 ## Death Knights' backdrop pictures for wall set `wall_set` (game.json "backdrop": krynn_back): [BACK<n>'s block
 ## <wall_set> in whichever BACK file holds it, SKYGRND's outdoor block]; [] in the other games.
-static func load_back(game_path: String, wall_set: int) -> Array:
+## Pools (main chat 306; Talonius' Pools view3d.pas DrawBackdrop, read only; *seen*: pdlab, p231_inn3 walked out to
+## 10,11 W, tile set 3, the red SKYGRND 4): with backdrop "tile_set_cell", a tile set not in "day_tile_sets" takes
+## "other_block" (no night sky); else "variant_cell" nonzero takes "variant_block". `read` reads an engine cell.
+static func load_back(game_path: String, wall_set: int, read := Callable()) -> Array:
 	var cfg: Dictionary = GameData.game().get("backdrop", {})
 	if not bool(cfg.get("krynn_back", false)):
 		return []
-	var key := "%s|%d" % [game_path, wall_set]
+	var outdoor_block := int(cfg.get("outdoor_block", 2))
+	var night := cfg.has("night_block")
+	if cfg.has("tile_set_cell") and read.is_valid():
+		var tile_set := int(read.call(String(cfg.tile_set_cell).hex_to_int()))
+		var day := false
+		for t in cfg.get("day_tile_sets", []):
+			day = day or int(t) == tile_set
+		if not day:
+			outdoor_block = int(cfg.other_block)
+			night = false
+		elif cfg.has("variant_cell") and int(read.call(String(cfg.variant_cell).hex_to_int())) != 0:
+			outdoor_block = int(cfg.variant_block)
+	var key := "%s|%d|%d|%s" % [game_path, wall_set, outdoor_block, night]
 	if _back_cache.has(key):
 		return _back_cache[key]
 	var indoor := {}
@@ -332,10 +347,10 @@ static func load_back(game_path: String, wall_set: int) -> Array:
 			break
 	var outdoor := {}
 	var sky := DaxFile.open(game_path.path_join(String(cfg.get("outdoors", "SKYGRND")) + ".DAX"))
-	if sky != null and sky.blocks.has(int(cfg.get("outdoor_block", 2))):
-		outdoor = _indices(sky.blocks[int(cfg.get("outdoor_block", 2))])
+	if sky != null and sky.blocks.has(outdoor_block):
+		outdoor = _indices(sky.blocks[outdoor_block])
 	_back_cache[key] = [indoor, outdoor]
-	if sky != null and cfg.has("night_block") and sky.blocks.has(int(cfg.night_block)):
+	if sky != null and night and sky.blocks.has(int(cfg.night_block)):
 		_back_cache[key].append(_indices(sky.blocks[int(cfg.night_block)]))
 	return _back_cache[key]
 
