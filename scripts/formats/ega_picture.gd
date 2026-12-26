@@ -170,10 +170,96 @@ static func decode_vga(block: PackedByteArray) -> EgaPicture:
 	return pic
 
 
+## Pools' animated blocks (PIC, SPRIT: main chat 306; the layout from Talonius' Pools portrait.pas LoadAnimation and
+## vgaframe.asm ExpandRleFrame / XorFrame, read only): height word, width word in 8-pixel units, x and y words, the last
+## frame's number (at most 8), the palette's first slot and count, its RGB triples, a nibble per slot, 4 bytes, the key
+## frame's and the first shown frame's numbers, then each frame's code size word and delay byte, then the frames' codes.
+## A code: a byte up to 0x7F is that many plus one bytes as they are, a higher byte repeats the next 257 minus it times;
+## the key frame decodes whole, every other frame is XORed on it. Frames come out whole; `delays` as stored. Null when the
+## block doesn't fit the layout exactly.
+static func decode_vga_anim(block: PackedByteArray) -> EgaPicture:
+	if block.size() < 13:
+		return null
+	var h := block.decode_u16(0)
+	var w := block.decode_u16(2) * 8
+	var last := mini(block[8], 8)
+	var first := block[9]
+	var count := block[10]
+	var o := 11 + count * 3 + count / 2 + 4
+	if h == 0 or w == 0 or o + 2 + (last + 1) * 3 > block.size():
+		return null
+	var rgb := PackedByteArray(PALETTE_RGB)
+	rgb.resize(768)
+	for i in count:
+		for c in 3:
+			rgb[((first + i) & 255) * 3 + c] = ((block[11 + i * 3 + c] & 63) * 255 + 31) / 63
+	var key := block[o]
+	o += 2
+	var sizes: Array[int] = []
+	var pic := EgaPicture.new()
+	for f in last + 1:
+		sizes.append(block.decode_u16(o))
+		pic.delays.append(block[o + 2])
+		o += 3
+	var codes: Array[PackedByteArray] = []
+	for sz in sizes:
+		if o + sz > block.size():
+			return null
+		codes.append(block.slice(o, o + sz))
+		o += sz
+	if o != block.size() or key >= codes.size():
+		return null
+	var n := w * h
+	var key_px := _vga_rle(codes[key], n)
+	pic.height = h
+	pic.width = w
+	pic.x = block.decode_u16(4)
+	pic.y = block.decode_u16(6)
+	for f in codes.size():
+		var px := key_px if f == key else _vga_rle(codes[f], n)
+		if f != key:
+			for i in n:
+				px[i] = px[i] ^ key_px[i]
+		var data := PackedByteArray()
+		data.resize(n * 3)
+		for i in n:
+			var c := px[i] * 3
+			data[i * 3] = rgb[c]
+			data[i * 3 + 1] = rgb[c + 1]
+			data[i * 3 + 2] = rgb[c + 2]
+		pic.frames.append(Image.create_from_data(w, h, false, Image.FORMAT_RGB8, data))
+	return pic
+
+
+static func _vga_rle(src: PackedByteArray, n: int) -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(n)
+	var i := 0
+	var o := 0
+	while i < src.size() and o < n:
+		var t := src[i]
+		i += 1
+		if t <= 0x7F:
+			for k in t + 1:
+				if o < n and i < src.size():
+					out[o] = src[i]
+				o += 1
+				i += 1
+		else:
+			var v := src[i] if i < src.size() else 0
+			i += 1
+			for k in 257 - t:
+				if o < n:
+					out[o] = v
+				o += 1
+	return out
+
+
 ## Decodes either layout.
 static func decode_any(block: PackedByteArray) -> EgaPicture:
 	if vga_game():
-		return decode_vga(block)
+		var v := decode_vga(block)
+		return v if v != null else decode_vga_anim(block)
 	var pic := decode(block)
 	if pic == null:
 		pic = decode_animated(block)
