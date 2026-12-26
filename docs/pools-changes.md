@@ -1558,3 +1558,12 @@ square and prints the event bytes reached). Frames `pd/<tag>_<save>`, ours `o_<t
   ours drew the kept quote green (the VM's clear_output at the new block dropped its colour; now `kept_colour_of` and the
   runs stay with their text) and kept the drider standing (the arrival's DisplayMapView, Talonius' Pools eclvm.pas
   NewEclDone, read only, takes the figure too: `_arrival_event` clears sprite_id). After: **0 cells** (`wb1b`).
+- **The Web's other squares** from the arrival (8,4 N; walls round 7-9, 1-7): 9,1 (event 10) and 8,7 (event 7) show nothing
+  in this state; the walks' views **equal** (`wb3`, `wb4`). West of the drider (6,4) is a wall.
+- **The Testing Ground** (block 81, `H_p176l_tg_arrival`, 5,15 N; ours `g313/g_tg`): south off the edge, DO YOU WISH TO
+  LEAVE THE TESTING GROUNDS?, YES, DENNIA SHAKES HER HEAD. 'MY SON IS STILL HERE SOMEWHERE. I MUST STAY.' (yellow after the
+  green question, the run's colours), WITHOUT ANOTHER WORD, SHE WALKS AWAY., the gates' page (GATES OF BLACK IRON ... DO YOU
+  ENTER?): **equal** (`tg2`; the gates' picture differs only on the lava's cycled colours). North of 5,15 is a wall.
+- **Kalistes' Parlor** (block 82, `H_p178_foyer`, 7,15 N; ours `g313/g_pf`): the chute at 5,14 (SPIDER SMELL IS STRONG.
+  ..., PETS SWARM UP THE CHUTE, BUT SENSE THE WARD AND DO NOT ATTACK. over PICTURE 7, THE CHUTE IS CLEAR. DO YOU WISH TO JUMP
+  DOWN?), YES: YOU LAND WITH A THUD AND LOOK ABOUT., the brazier room's page: **equal** (`pf1`, `pf2`).
