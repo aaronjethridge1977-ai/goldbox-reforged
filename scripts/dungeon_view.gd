@@ -160,9 +160,11 @@ static var vga_palette := PackedByteArray()
 
 
 ## Converts colour indices to an RGB image.
-static func to_image(px: PackedByteArray) -> Image:
+static func to_image(px: PackedByteArray, palette := PackedByteArray()) -> Image:
 	var rgb := PackedByteArray(EgaPicture.PALETTE_RGB)
-	if vga_palette.size() == 768:
+	if palette.size() == 768:
+		rgb = palette
+	elif vga_palette.size() == 768:
 		rgb = vga_palette
 	var data := PackedByteArray()
 	data.resize(SIZE * SIZE * 3)
@@ -289,6 +291,23 @@ func report(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> String:
 					SLOT_NAMES[slot], i, p.x, p.y, DIR_NAMES[info[1]], w, rect])
 				tx += SPACING[slot]
 	return "\n".join(lines)
+
+
+## The view's palette with a VGA sprite frame's slots (EgaPicture.vga_anim_frames; main chat 307, Talonius' Pools
+## portrait.pas LoadAnimation, read only: a SPRIT block sets the DAC's 176-255 only); [] for an EGA frame.
+static func sprite_palette(frame: Dictionary) -> PackedByteArray:
+	if not frame.has("pal") or vga_palette.size() != 768:
+		return PackedByteArray()
+	var rgb := vga_palette.duplicate()
+	var first: int = frame["pal_first"]
+	var pal: PackedByteArray = frame["pal"]
+	for slot in range(176, 256):
+		var i := (slot - first) * 3
+		if i >= 0 and i + 2 < pal.size():
+			rgb[slot * 3] = pal[i]
+			rgb[slot * 3 + 1] = pal[i + 1]
+			rgb[slot * 3 + 2] = pal[i + 2]
+	return rgb
 
 
 ## Draws a sprite frame (see EgaPicture.frame_indices) over a rendered view.
