@@ -20158,6 +20158,24 @@ open
   dragons' backs (rested, before the story's Citadel); J 2,7 O18 doorstep; E 0,15 rested before O18; C 0,15 O17 won.
   Copies in `p409/saves/`. Lab archive `player_lab/player409_lab.tar.gz`. DOSBox :97 **pid 1718450** at G (camp menu).
 
+## Player 654 (2026-12-26 08:48 - 09:08, run player_655): the Champions route index
+
+- **The Lead's 08:31 item, second port:** `docs/progress/champions-route-index.md`. `player_lab/p654/idx.py` read all 338
+  kept Champions saves (`player_lab/p350..p419/saves`, the first copy of each name; output `p654/index.tsv`):
+  **SAVGAM<x>.DAT cell 0x49F2 (save byte 0x1E5, words from byte 1) is the loaded block**, as Death Knights (111 of 121
+  saves of known areas matched; the rest in the outposts or on the overland). Square at 0x1401 (x, y, facing x 2);
+  0x1406 4 = 3D, 3 = the map of the lands, 2 after a load. Blocks: 16 the map of the lands, 17 the outposts, 32 Throtl,
+  33 the temple, 34 the catacombs, 48 Gargath, 49 its keep, 50 Jelek, 67 the tomb, 99 the Ogre Base, 64 Neraka, 66 the
+  prison, 68 the Southern Outpost, 80 Sanction, 81 Huerzyd (and the Shadowpeople's tunnel, y >= 10), 82 Duerghast, 96 both
+  Citadels, 97 Kernen Square, 98 Kernen Base. Cell 0x49E6 reads 0 in every Champions save (not Curse's 3D flag here).
+- 46 saves copied to `~/gbr/goldbox-reforged/.lab/stuck/champions-route/<slot>_<name>/`; 20 loaded on :97 (`p654/look.sh
+  <folder>`: copies into krroot/SAVE, p418/boot.py, the slot, BEGIN ADVENTURING, p418/where.py): each at its file's block
+  and square. krroot/SAVE restored from `p654/SAVE_backup` (one stray CHRDATI7.SFX removed); DOSBox stopped.
+- **Pools begun, not done:** 646 kept saves in `player_lab/.lab/player/saves/pools/` (`p654/pidx.py` ->
+  `p654/pools_index.tsv`). Pools' .PTY is 1,364 bytes (`game.json` save: byte_bank, square at 0x400): byte 0 is not the
+  disk and 0xF3 reads 0 in all but one: the loaded-block cell is still to find (match saves of known places by bytes).
+- The guard: `.lab/stuck` takes no `rm` (a dropped folder was moved to `p654/dropped/`).
+
 ## Player 653 (2026-12-26 08:29 - 08:47, run player_654): the Death Knights route index
 
 - **The Lead's 08:31 item** (P248 closed (c)): `docs/progress/deathknights-route-index.md`. All 187 kept DKK saves
