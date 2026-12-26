@@ -14703,6 +14703,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 633 (2026-12-25, run player_634): Heirs, all six trained; Dazmilar closed: the kidnapping (Morudel)
+
+- Coach 53's second commit installed at 19:34 (:95 closed by pid, `install.sh`, `start.sh D`).
+- **Trained at GEO008 6,24** (hall: T, YES each; Down to the next): BARBARUS fighter 7, LADY ILLIS paladin 7, MALTIER
+  ranger 7, NIVLOC thief 8, CLARANA magic-user 6 (no spell to pick), STRANILLA magic-user 8 (learnt **ICE STORM**:
+  Down x6, C, L). `uac memorize` queued a 2nd Fireball each and Ice Storm; inn rest learnt them. MALTIER's two-hander
+  +3 waived (long sword +1 and shield +1 kept: AC). Barracks 6,24 refuses rest (80%).
+- **Dazmilar refused** (GEO006 9,6: the dwarf, e76): flag 10 not back. Yemandra's return chain (GEO008 e68) gave
+  **quest 4 = 1 (the kidnapping)**, not flag 10 (e70). The sword waits until Morudel is home (GEO009 14,19 e43 gives
+  flag 10 back).
+- **GEO006 town walking:** `uaw route` from the keep gate (14,4 / 15,4) finds no way but the gate itself (14,3 asks
+  and puts the party back). By hand: **14,4 -> 8,5 = `uaw steps WNNENNWWWSWWSESSWWS`** (from 13,4: N N E N N W W W S W W
+  S E S S W W S); reverse from 8,5: `NEENNWNEENEEESSWSSE`. Same in GEO007 to the exit 9,0: from 15,4 `WWNNENNWWWSWWN`.
+- **GEO009 (the keep, kidnapping):** keep gate 14,3 N, YES -> 9,27; council 14,19 (`uaw go 14 19 --through`): YES
+  (quest 4 stage 2, quest 7 = 1). Out 9,27 YES -> GEO007 15,4.
+- **Overland** from town 9,0 (overland 13,7): Down x5 (13,12 cave: NO), Left x8, Down = **5,13 the halfling village**
+  (YES). Read the marker: 16-px cells from 96,115.
+- **GEO015 plan (not started):** a stair maze; `uaw route` doesn't follow stairs. From 8,9: `uaw steps SSSSWWWWWWNNEN`
+  to 3,10 (stairs, YES) -> 14,11; then E S S S (15,14), E **16,14 ettins** (e3: 6 ettins, 4 magicians, 2 priests,
+  distance 2), E N **17,13 Keremish** (e44: 6 ettins, 4 evil champions, 6 thugs, Keremish, 3 magicians, 2 priests,
+  distance 1, morale 90; ELIXIR OF YOUTH), N E **18,12 the kidnappers** (e48: 6 rogues, 3 magicians, 4 theurgists, 2
+  priests, surprise) = Morudel, 5,000 XP, RING OF PROT +2. Zone 3 forbids rest: back up by 14,12's stairs (-> 3,11)
+  to the safe zone (2,11 "above inside") between fights. Hand-traced from `uaw map`, not yet walked.
+- Slots: D `p634_trained_6_24`, `p634_town_inn_rested`, `p634_geo009_entry_9_27`, **D `p634_village_entry_8_9`
+  (GEO015 8,9, full HP and spells): the next start.** DOSBox :95 pid 419004.
+- No difference from the original; no code change.
+
 ## Player 632 (2026-12-25, run player_633): Heirs, GEO012 done (the ring of fire resistance); the lance back to Yemandra
 
 - Coach 50-52's tools installed at 18:33 (:95 closed by pid, `install.sh`, `start.sh D`).

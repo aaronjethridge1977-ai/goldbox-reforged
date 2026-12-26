@@ -37,3 +37,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T19:19:04-05:00	player_633	heirs	reload	GEO012 DRAGON CAVE	basilisk wanderers (2) on the way 1,10 -> 3,23 stoned CLARANA and STRANILLA: start.sh C	22
 2026-12-25T19:29:51-05:00	player_633	heirs	done	GEO012 DRAGON CAVE	left by 23,9; the ring of fire resistance taken	22
 2026-12-25T19:29:52-05:00	player_633	heirs	start	GEO008 SKULL CRAG KEEP	Yemandra (3,27): the lance given; PLATE MAIL +3, HELM +3 (LADY ILLIS), TWO-HANDED SWORD +3 (MALTIER); TORNILEE left	22
+2026-12-25T19:38:03-05:00	player_634	heirs	trained	GEO008	all six a level (fighter 7, paladin 7, ranger 7, thief 8, MU 6, MU 8: Ice Storm)	22
+2026-12-25T19:48:37-05:00	player_634	heirs	start	GEO009 KEEP-KIDNAPPING	Dazmilar refused (flag 10 not back: Yemandra's return set quest 4 = 1, the kidnapping)	22
+2026-12-25T19:56:43-05:00	player_634	heirs	done	GEO009 KEEP-KIDNAPPING	the council: quest 4 stage 2 accepted (find Morudel)	22
+2026-12-25T19:56:44-05:00	player_634	heirs	start	GEO015 HALFING VILLAGE	entry 8,9 (overland 5,13); three set fights ahead	22
