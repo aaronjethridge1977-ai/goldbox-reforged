@@ -14722,6 +14722,24 @@ open
   Lead (board) whether B is still worth it: it changes our spells, not the pets' save-or-die spells or the Bits.
 - **A difference that needed a code change: no** (no comparison with ours).
 
+## Player 649 (2026-12-26, run player_650): the Pools finale, fight 1 passed by live edit, fight 2 (Xoham) lost twice
+
+- **Fight 1 by live edit** (Lead 06:26 (c), from `p645_doorA`, Veteran): `finstart645.sh` gave `25C 2` on the first try both times;
+  `foesdown.py go keep=15` (28 foes: hp 0, status 6, in-play byte 0, the combat record's spell and initiative 0; Bit 15 at
+  38,13 kept). A full round with Bit 15 alone: **no foe acted** (party unharmed; Bit 15 didn't move). Heal (ALWYN at TOMAS),
+  then `foesdown.py go`: the game itself ends the fight as won and the script goes on. Lab `p237/f1edit649.sh` scripts it,
+  but **its heal round isn't enough when TOMAS starts at 1 HP** (the grab's damage varies by seed; ALWYN's Heal didn't land
+  before the end): run finstart + `foesdown.py go keep=15` by hand, heal until full, then `go`.
+- **Fight 2 opens at once** ('XOHAM ASSAILS YOU!'): no save or camp between; Haste still runs (KELVAN MOVEMENT 24).
+- **Lost twice** (fight-card 17: a death each): try 1 the orb first (orb dead R2, but NESSA killed R1, HALDOR disintegrated
+  R5, ALWYN status 8 after a DEATH RAY R6; the game gave the win to TOMAS and KELVAN); try 2 the east first with ALWYN's TURN
+  (tyrant A fled for good, B and beholder E dead in R1) but NESSA disintegrated R3, then GARRET dead, ALWYN and HALDOR stoned.
+  Report: `~/gbr/player_lab/p237/defeat_pools_xoham.md`; request to the Lead (A two more tries / B edit / C accept deaths).
+- KELVAN's bow (fight 1's kit) can't hit an adjacent eye: unready the bow, ready the DROW LONG SWORD (VIEW, ITEMS; no turn).
+- Past the loss (try 1, for information): Gothmenes' offer is a **typed word prompt** ('NOW, REPEAT IT'), not YES/NO; ENTER
+  (blank) = 'WRONG! ... YOUR WEAKNESS FOR POWER' and the trap fight (Gothmenes, 3 green dragons 72, 8 minions 45, 3 Bits 81).
+  Seen once: a second look before the plan changes.
+
 ## Player 648 (2026-12-26, run player_649): the Pools finale, rung D try 2 lost (Novice), the ladder lost; fight 1's live edit fixed, not yet passed
 
 - Lab `~/gbr/player_lab/p237`, display :97 (closed at the end; :96 untouched). New: `f648.sh TAG PLAN` (a fight plan from

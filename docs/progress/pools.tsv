@@ -7,3 +7,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-26T06:07:04-05:00	player_648	pools	lost	finale fight 1 rung C	try 2 Squire many, all down by round 4; 4 round-1 restarts	1
 2026-12-26T06:07:05-05:00	player_648	pools	lost	finale fight 1 rung D	try 1 Novice many, all pets dead by round 2, 3 stoned, all down by round 5	1
 2026-12-26T06:20:48-05:00	player_649	pools	lost	finale fight 1 rung D	try 2 Novice many, round 1 clean (5 pets dead), round 2: 3 pet Disintegrates, ALWYN and GARRET dead; ladder done	1
+2026-12-26T06:46:23-05:00	player_650	pools	start	finale fight 1	live edit, Player 649	1
+2026-12-26T06:49:53-05:00	player_650	pools	edit	finale fight 1	p645_doorA live edit: 28 foes hp0 st6 inPlay0 init0 (Bit 15 kept a round, no foe acted), then Bit 15; game ended the fight as won	1
+2026-12-26T06:49:53-05:00	player_650	pools	won	finale fight 1	by live edit	1
+2026-12-26T06:51:56-05:00	player_650	pools	note	finale fight 2	try 1 round 1: NESSA killed (fight on per plan)	1
+2026-12-26T06:54:07-05:00	player_650	pools	lost	finale fight 2	try 1: won by the game but NESSA, HALDOR dead, GARRET stoned, ALWYN death ray	1
+2026-12-26T07:07:14-05:00	player_650	pools	lost	finale fight 2	try 2: NESSA disintegrated round 3 (orb untouched, 4 eyes left); played on for the report	1
+2026-12-26T07:10:39-05:00	player_650	pools	note	finale fight 2	stopped: two losses; defeat report p237/defeat_pools_xoham.md; request to the Lead	1
