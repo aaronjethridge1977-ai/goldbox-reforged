@@ -1070,6 +1070,18 @@ square's mark) and five frames of event 16 (0x8B88: a RANDOM 4, 0 gives CITIZENS
 original rolled it at k64-k66 and k73, ours at k128-k130). Not walked: NO at the earring or the captive's name, the
 gang (0x8BCE), the thugs (0x843E pinned), the street scenes (0x8402 pinned).
 
+**The rest of the keep's second floor (Combat 237, lab combat237 f/s0-s212; ours oursS by the same keys from slot
+G):** the vinegar room at 4,12 (a page), round by the altar (14,13, silent) to the torture chamber at 2,13 (a page),
+the cells (3,8: THE REMAINS OF A FORMER PRISONER ... SAFE PLACE TO REST., a page; 8,9: ANOTHER DECEASED PRISONER, the
+line only), the tome at 13,9 (READ INCANTATION? YES: MAGIC ... DISSIPATES WEAKLY. while [4CCD] is 0), **Sebas** at
+8,7 (two pages and journal 54, [4CCC] 7), **the prisoners** at 14,2 (ATTACK / WATCH: WATCH, THE EVOCATION IS
+COMPLETED ..., THE PRIESTS SPOT YOU ..., a second key after the sprite, the fight; the pile of six MACE, SHIELD and
+PLATE MAIL sets; the prisoners' two pages: Cerberus under attack, [4CCD] 1), the tome again (the rats turn back into
+people, GIVE_EXP 50,000 with no page), the linen cache at 7,3 (WILL YOU LOOK CLOSER? YES: YOU FIND A CACHE OF MAGICAL
+ITEMS!, the find page with 1466 XP each, PLATE MAIL, RED MU SCROLL, WAND, POTION, NECKLACE; EXIT, NO). **No
+difference:** all 211 of ours' frames equal (the fight's menu and Alt-X frames s146-s147 have no counterpart). Not
+walked: ATTACK at the prisoners, the lever room 2,2, the stairs down 8,1, the rest of the cells.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
