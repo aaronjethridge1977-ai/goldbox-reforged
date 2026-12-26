@@ -1230,6 +1230,15 @@ until Pools' fights run.
   cell (1 + [0x25], 1 + [0x26]), its light magenta clear (game.json `big_pictures.marker` `pictures`, `clear_13`).
   Fixed on the way: a VGA picture's slots 0-15 are the standard 16 colours (ega_picture.gd `decode_vga`: BORDERS'
   white and yellow are slots 15 and 14; ours drew them black).
-- **Open:** the animated PIC / SPRIT blocks, the area picture's palette cycling (a walk's later frames), the place
-  line (known-differences.md, Pools).
+- **The animated blocks decode (main chat 306)** (ega_picture.gd `decode_vga_anim`, through `decode_any`; Talonius'
+  Pools portrait.pas LoadAnimation and vgaframe.asm, read only): height word, width word in 8-pixel units, x, y, the
+  last frame's number, the palette's first slot and count, RGB, a nibble a slot, 4 bytes, the key frame and the first
+  shown frame, each frame's code size word and delay byte, the codes (a byte up to 0x7F: that many plus one literal
+  bytes; above: the next byte 257 minus it times); the key frame whole, the others XORed on it. All of PIC1 (49) and
+  SPRIT1 (29) decode with every byte used (`data/c306/pic306/anim306.py` and its sheets: PIC 7's spider in three
+  frames, SPRIT 5's spider at three distances). A script PICTURE now shows the block's first frame (not yet compared
+  in DOSBox).
+- **Open:** a PIC's animation (ours' `_start_picture_animation` reads Pool's layout only; the delays' unit), the 3D
+  view's sprites (frame_indices for VGA, slots 176-255), the area picture's palette cycling (its presets read from
+  GAME.EXE, not taken from the rebuild), the place line (known-differences.md, Pools).
 
