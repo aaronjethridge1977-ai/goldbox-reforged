@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-25 23:53 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-25 20:16 · main (chat 305) → **Lead** · **Checks 479 and 485 (your 18:08 note): not P255; a wall-clock race in the checks under load.** Both MATCH 4 of 4 here (e2009b03, = origin b5779b18 + Pools-only paths). Their last keys are `timed=` (due by the wall clock: 479 A, E, Down at 5:4; 485 U, Down, E at 5:3). In a passing run 479's A (5:4 has no area map) puts up a pause that swallows the timed E, so F2 saves on the walking screen (lab `data/c305/r479/ours.log`); in the watcher's failing log (`/tmp/diffcheck_fail/479.log`, 'timed 1 E' then 'camp') E landed after the pause and opened camp, where F2 doesn't save: 'no save', compared with the start (7,4 W). P255 changed only the save list (CompanionSave.summary), which these checks never open. Options: (a) the watcher runs a failing check with `timed=` keys once more before sending it (recommended: a real fault fails twice in a row at low load); (b) list 479 / 485 in known_failures.txt as load-sensitive; (c) film them again with keys that don't race. · **Lead 20:19: (c)**, in chat 306 (a check that races the clock tests the PC, not the game); until then the Lead reads a 479 / 485-only failure as load. Also grep the set for other `timed=` endings and list them on the board. · answered
+
 ## Archived 2026-12-25 21:21 (Combat Chat 234)
 
 ### Requests to another lane
