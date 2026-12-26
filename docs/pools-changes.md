@@ -1287,6 +1287,12 @@ aren't 0, as ours' step).
   square back, then CLEAR_TEXT_EXIT) the original draws 7,3's street, ours kept 7,2's hall: rule `exit_redraws_moved`
   (Death Knights', Combat 229). Second look `tour2`: 122 of 124 equal; k113 and k122 differ only in PIC 149's red
   range's phase (the shot's moment, not a difference); `tour`'s k119 a blank capture of the original.
+- **Fixed, Phlan's western half** (block 17; tag `w17`, 146 keys in `w17_keys.txt`: across at 0,5 W, the quaint
+  shop, SMITHY'S CHOICE, FORTUNES TOLD, Sasha and her escort (SHALL WE GO NOW? NO), the shop at 2,10, TROLL TOSS TAVERN,
+  SPENDTHRIFT INN, OLD GUILD ARMORY): ours never left block 16 (bank 0's 0x21, the leave-map flag of the rebuild's
+  MoveForward, read by ECL1.16 0x8763, now ours' LEAVING_MAP in ecl.json). After it 144 of 146 frames equal: k29 the
+  priest's PIC phase; **k82 logged** (known-differences: the view after the step across). The houses (event 43) left
+  out: their lines are a RANDOM 2 (0x9267).
 - **Equal, frame by frame:** from `p231_inn3` the innkeep's pages (12 frames), the walk west to 2,11 (20), to 3,13 S
   and Cadorna's ritual (18), to 8,3 W and Sasha's parade (28), to 11,2 N (27); from `p163b_phlan_camp` the inn's door
   (8) and the walk through Phlan to the temple of Sune (35 of 36; the 36th the PIC's turning, now built).

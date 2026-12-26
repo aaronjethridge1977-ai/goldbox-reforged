@@ -125,7 +125,7 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 
 | # | Area | Blocks | Status | Evidence |
 |---|---|---|---|---|
-| 1 | Phlan | ECL1.64, 1.16, 1.23 (GEO1 64, 16) | partly | pools-changes §7.8-7.9: the inn and the town's walks out of it (12-28 frames each, equal), Phlan's streets to the temple of Sune (35 of 36, the 36th the PIC's cycling, built after) the council chambers (31 frames, Sasha's audience) and a tour of block 16's signs, priest, training hall, park, Traitor's Gate and two temples (122 of 124, the other two a PIC's cycle phase) equal; not yet: block 17's events, the shops, the gate's dragons, Kuto's gate |
+| 1 | Phlan | ECL1.64, 1.16, 1.23 (GEO1 64, 16) | partly | pools-changes §7.8-7.9: the inn and the town's walks out of it (12-28 frames each, equal), Phlan's streets to the temple of Sune (35 of 36, the 36th the PIC's cycling, built after) the council chambers (31 frames, Sasha's audience) and a tour of block 16's signs, priest, training hall, park, Traitor's Gate and two temples (122 of 124, the other two a PIC's cycle phase) equal; block 17's streets (144 of 146, one logged) equal; not yet: the shops, the inns' and tavern's insides, the gate's dragons, Kuto's gate, Sasha's YES |
 | 2 | Limbo | - | not checked | no engine work |
 | 3 | The Realms' overland minis | - | not checked | no engine work |
 | 4 | Taydome's Keep (Thar) | - | not checked | no engine work |
