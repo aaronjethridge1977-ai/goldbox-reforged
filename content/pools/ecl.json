@@ -37,6 +37,7 @@
 			"size": "0x1",
 			"what": "the party size (the engine's PARTY_SIZE: = the member count in all 642 of the Player's saves)"
 		},
+		{"game": "0x0021", "engine": "0x6DD5", "size": "0x1", "what": "the leave-map flag (edgeClamp: 1 while a step would leave the 16 x 16 map, 0 on any other step; Talonius' Pools explore.pas MoveForward, read only; ours' LEAVING_MAP, Pool's 0x6DD5). Main chat 307 (*seen*: ECL1.16's on-move 0x8763 reads it to switch Phlan's halves, LOAD_FILES 16 / 17 by [00CF]; ours stayed on block 16's walls after 0,5 W's step west)"},
 		{"game": "0x0023", "engine": "0x49EA", "size": "0x1", "what": "the party's raw facing, 0-7 (the read answers mapState.facing: Talonius' Pools eclmenu.pas ReadGbvm, read only; ECL1.17's on-move reads it on the area map for the step's cell; the bank's own byte is a tail the save image keeps: game.json save raw_facing; Champions' heading cell, main chat 305)"},
 		{"game": "0x0003", "engine": "0x6DC9", "size": "0x1", "what": "the movement state (movementState: 255 refuses the step the menu asked for, ECL1.17's on-move writes it on the area map; MapMainMenu zeroes it before each menu; Talonius' Pools types.pas TGbvmBank0, explore.pas ResolveMovement, read only); the engine's MOVEMENT_BLOCK (main chat 305)"},
 		{
