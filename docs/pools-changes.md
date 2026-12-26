@@ -1275,13 +1275,17 @@ aren't 0, as ours' step).
   at 0x3B936; the original turned BIGPIC 240's range every 0.22 s and PIC 149's two every 0.11 and 0.22 s: delay x 1
   hundredths, no music driver in pdlab; with one, x 5); a PIC's frames loop back to the block's loop frame, a delay of
   99 stands, and the PRESS prompt turns them (`press_animates`, *code*).
+- **Fixed, the council chambers** (ECL1.23, from `p163b_phlan_camp` through 12,7 W's door: tag `council`): at the
+  guard's DO YOU WISH AN AUDIENCE WITH THE COUNCIL? YES NO (9,7 W) the original's Right lit NO, Left lit YES and Enter
+  took YES; ours ignored the arrows and Enter (only Y answered). Now `menus.enter_takes_lit` and `arrows_move_word`
+  (as Death Knights'; the rebuild's MenuHorizontal); after it all 31 frames equal, Sasha's audience (PIC 130,
+  JOURNAL_ENTRY 25) included; the second look (`cq3`: Right, Enter took NO) equal in both.
 - **Equal, frame by frame:** from `p231_inn3` the innkeep's pages (12 frames), the walk west to 2,11 (20), to 3,13 S
   and Cadorna's ritual (18), to 8,3 W and Sasha's parade (28), to 11,2 N (27); from `p163b_phlan_camp` the inn's door
   (8) and the walk through Phlan to the temple of Sune (35 of 36; the 36th the PIC's turning, now built).
-- **Not a difference:** Enter in move mode (chat 306 sent `Return`, which ours' key driver doesn't know; `Enter` leaves
+- **Not a difference:** the surf line at the seawall (ECL1.16 0x8EC8, RANDOM 99 under 16: the draws differ); Enter in move mode (chat 306 sent `Return`, which ours' key driver doesn't know; `Enter` leaves
   move mode as the original).
 - **Logged (known-differences.md):** VIEW's sheet (Pools' own layout; Combat's file, board request).
 - **Open:** the figure's approach by frame (SPRITE_ADVANCE: block 64's park and guards stand behind events whose
   scripts must run first); a PIC's frame animation by frame (no animated PIC on a reachable square of blocks 16 and 64;
-  ECL1.4, 1.37, 1.53, 1.75, 1.81 and 1.82 use them); the council chambers (ECL1.16's town hall, events 6 and 7 at
-  11-12,7-8; LOAD_FILES 17 at 0x85DD).
+  ECL1.4, 1.37, 1.53, 1.75, 1.81 and 1.82 use them).
