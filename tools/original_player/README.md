@@ -20228,3 +20228,12 @@ open
 
 - The Lead had not yet answered on `docs/strategy/rules.md` (Player 657) and no other Player item was queued: a
   request to the Lead on the board (10:01) for the review and the next item. Board only; no DOSBox.
+
+## Player 659 (2026-12-26 10:05 - 10:07, run player_660): the Lead's review folded into the rules draft
+
+The Lead reviewed `docs/strategy/rules.md` (board, 10:05) with five points, all folded in: priority 2's example is now
+Heirs with its shipped party (Jeremy never barred an edit pass in the Pools finale; his ladder set the levels only); the
+four conflicts the draft resolved are confirmed; "look it up after the first loss" is kept in D (the cluebook and one
+online search for that fight before try 2); "the Player fixes its own tool faults" is replaced (a tool fault goes to the
+Coach on the board; the Player works around it and builds nothing); the title marks it reviewed by the Lead 2026-12-26.
+It now goes to Jeremy for approval. The queue is empty: the Lead holds the lane. Docs only; no DOSBox.
