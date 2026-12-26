@@ -1437,3 +1437,26 @@ aren't 0, as ours' step).
   on the current member; EclExit, read only: only EXIT and PROGRAM put the loaded member back). After (`o_mdl2`): k23-k25
   equal, k22 only the damage's number. The elf's LEAVE (k24: back to 10,8, EXIT; k25 Enter: the walking menu) equal.
   Also equal: the fine home at 12,1 (`mdh`, 10 frames: its page, then Enter in move mode back to the walking menu).
+
+**7.14 The fight and sheet keys, Strength, the gauntlets, the cloak, the items' names (main chat 311; lab only,
+`GBR_GAME=pools`).** Combat 240's 14:05 request (its lab `combat240`, tested there against main 309's pdlab frames):
+content/pools/game.json `fight_menu` (two rows, TURN by the record's undead loads 0x13A), `clutter` false,
+`monster_side` record, `monster_file` 1, `menus.list_title_rope` false, `items_header` 0 (Pools' ITEMS has no 2-byte
+header: scripts/formats/item_types.gd read every type 2 bytes off). The sheet's rest, from Talonius' Pools (read only)
+and seen against pdlab `c309/pd307/kuto5_p164b_kuto_gate` (KELVAN, k08 the sheet, k09 the items):
+- **Strength counts for everyone**: Pools' record has no "use strength" byte (charhlp.pas StrToHitAdjust); ours read
+  the engine's 0xAA as 0, so no Strength bonus (THAC0 4, 1D8+4; the original 1, 1D8+10). record.json `constants`.
+- **The readied-item codes** are Silver's (viewchar.pas ToggleItemEffect: 0, 1, 3, 5, 9; fxengine.pas RecalcAbility):
+  game.json `curse_item_codes`, `item_codes` with kinds 0, 3, 5, 9. Kind 1, the Ring of Wizardry, left out (Pools'
+  slots are three lists of nine at 0x17D; ours' slot reader would write the movement byte): known-differences.md.
+- **A cloak's plus** is kept apart (the last readied cloak's) and magic body armour cancels it, as a ring's
+  (AddItemArmorAdjust, slot 7; RecalcStats): `armor_cloak_slot` 7. KELVAN's AC -2 (ours -4 before).
+- **The '*'** where a score differs from its base (viewchar.pas PrintStat): sheet `changed_mark`.
+- **The items' names** from GAME.EXE's word table (unpacked, 21-byte entries as Pool's): `item_words_exe`; without it
+  ours added the plus to every name (SCIMITAR +4 where the unidentified word stays hidden). The stack's s
+  (PrintItemString): Pool's rule with type 55 and the missiles' types 30, 5, 7, 12 unless word 3 is 93
+  (`item_plural_pool`).
+After (`data/g311/kuto3`): k06-k09 0 px from the original. The dragons' fight (`g311/drag`, keys_drag): the menu's two
+rows as the original's but **no CAST** for TOMAS: ours has no spell table for Pools (scripts/formats/spell_table.gd reads
+START.EXE; Pools keeps its spells in GAME.EXE), so `_combat.magic` is null (Combat's, board); the field's placement
+differs (dice, not compared).
