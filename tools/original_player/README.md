@@ -20223,3 +20223,8 @@ open
   rule tagged (J/L date, cN, pb N), and a 'Left out, and why' list. rules-audit.md (Coach 41) was the map of the
   Decisions; its MISSING rows are in, its SUPERSEDED rows out. Four conflicts resolved and two lapsed-looking rules are
   on the board for the Lead. Docs only; no DOSBox.
+
+## Player 658 (2026-12-26 10:00 - 10:02, run player_659): waiting on the rules draft's review
+
+- The Lead had not yet answered on `docs/strategy/rules.md` (Player 657) and no other Player item was queued: a
+  request to the Lead on the board (10:01) for the review and the next item. Board only; no DOSBox.
