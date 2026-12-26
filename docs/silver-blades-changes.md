@@ -2057,3 +2057,15 @@ gametime, money, vault, postcbt (section 5). Not yet read line by line: the rest
 - **vault** (0 in Curse, 1 in Silver Blades): 0 alike in text, 0 changed, 1 new, 0 gone.
 - **heaperr** (1 in Curse, 1 in Silver Blades): 0 alike in text, 1 changed, 0 new, 0 gone.
 - **gameboot** (1 in Curse, 1 in Silver Blades): 0 alike in text, 1 changed, 0 new, 0 gone.
+
+## 56. Three rules from the rebuild, content keys (Combat 233 and 234's requests; main chat 307, 2026-12-26)
+
+*Code* only (Silver's rebuild read for the rule, nothing copied; not yet seen in DOSBox), each a key in
+content/silverblades/game.json with a comment key:
+- **`no_xp_cell` "0x4CF5"**: while the cell is set, nobody gains from a fight and the summary has no experience
+  lines; cleared at the fight's end. ECL1.16 0x8EBF sets it around New Verdigris' platinum trade (Jeremy's path): a
+  DOSBox look there is the check still due.
+- **`view_unwrapped_blocks` [0, 80]**: with script 0 or 80 (ECL3.80) an off-map square gives no wall; any other
+  wraps round the 16 x 16 map (Death Knights' the same code, seen by Combat 233).
+- **`share_clamps`**: a member already over the coin ceiling takes nothing from SHARE, never a wrapped amount (before:
+  Pool's wrap, bug #9; Death Knights' the same rule, seen by Combat 233).

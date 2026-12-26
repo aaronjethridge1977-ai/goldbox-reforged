@@ -1257,3 +1257,31 @@ until Pools' fights run.
   figure missing in ours (the 3D view's sprites, above), the text and YES NO equal. Enter in move mode leaves it in
   the original (`out9`, `out10`), not in ours (known-differences.md).
 
+
+**7.9 The town's pages and the display, against pdlab (main chat 307; lab only, `GBR_GAME=pools`).** The original by
+`data/c307/pd307/run.sh` (`SV=`, `TAG=`, `KEYS=`; `shots.py` takes a shot after each key, `burstN` N shots as fast as
+it can), ours by `ours.sh <tag> <keys>` (`data/r306/p`; `G=` a game folder made by `mkg.sh <save>`), compared by
+`cmpall.sh <tag> [save]` (each shot at 320 x 200 by 8 x 8 cells, the mini-map and its time left out); routes by
+`pathg.py` (GEO block, start, goal, the event numbers it may cross; a side passes when its wall is 0 or its door bits
+aren't 0, as ours' step).
+- **Fixed:** PRINT's own colour mid-box (ecl_vm.gd colour_runs; 7,14 S's drow pixel-equal; 3,13 S's Cadorna page, two
+  colours, equal); SPRIT's VGA frames in the 3D view (EgaPicture.vga_anim_frames: 0 clear, 13 black, slots 176-255
+  from the block) and `menus.monsters_always` (Pools' ALTER has no PICS): 11,8 W's guards equal; `picture_255_figure`
+  (12,11 E's innkeep at distance 0, picture 255: the figure stays); JOURNAL_ENTRY's string from GAME.OVR (0x261D,
+  `journal_text` "GAME.OVR:0x261D") in colour 10; the place line blank after a load until a move or turn
+  (`save.load_blanks_place`); the walking menu's `walk_extended_keeps` and `walk_light_kept` (Combat 235's request:
+  Down Down End End Home Up and VIEW's return, nine frames); the palette cycling of the overland picture and of a PIC
+  (`palette_cycling`: the presets in GAME.EXE's unpacked image at 0xAB20, the picture-to-row choice in GAME.OVR's code
+  at 0x3B936; the original turned BIGPIC 240's range every 0.22 s and PIC 149's two every 0.11 and 0.22 s: delay x 1
+  hundredths, no music driver in pdlab; with one, x 5); a PIC's frames loop back to the block's loop frame, a delay of
+  99 stands, and the PRESS prompt turns them (`press_animates`, *code*).
+- **Equal, frame by frame:** from `p231_inn3` the innkeep's pages (12 frames), the walk west to 2,11 (20), to 3,13 S
+  and Cadorna's ritual (18), to 8,3 W and Sasha's parade (28), to 11,2 N (27); from `p163b_phlan_camp` the inn's door
+  (8) and the walk through Phlan to the temple of Sune (35 of 36; the 36th the PIC's turning, now built).
+- **Not a difference:** Enter in move mode (chat 306 sent `Return`, which ours' key driver doesn't know; `Enter` leaves
+  move mode as the original).
+- **Logged (known-differences.md):** VIEW's sheet (Pools' own layout; Combat's file, board request).
+- **Open:** the figure's approach by frame (SPRITE_ADVANCE: block 64's park and guards stand behind events whose
+  scripts must run first); a PIC's frame animation by frame (no animated PIC on a reachable square of blocks 16 and 64;
+  ECL1.4, 1.37, 1.53, 1.75, 1.81 and 1.82 use them); the council chambers (ECL1.16's town hall, events 6 and 7 at
+  11-12,7-8; LOAD_FILES 17 at 0x85DD).
