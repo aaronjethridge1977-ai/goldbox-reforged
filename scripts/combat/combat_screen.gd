@@ -3732,6 +3732,13 @@ func _refresh() -> void:
 	# off the map, and puts the ground back when it gets up (0x3188C). Monsters leave nothing.
 	# 0x1F is walkable and see-through (the ground table, DS:0x2744), so only the picture changes.
 	var body := _art.tile(Battlefield.picture("body", 39))
+	# Pools of Darkness (game.json arena_pictures body_sprite; Combat 242, *seen*: pdlab RUOLN's giants from main 312's
+	# H_p164g_thar_hall_won, lab combat242 r2/k09: HALDOR, dead, lies on his square): the corpse cell (terrain 31, tile
+	# 21) draws the ground beneath with COMSPR's block 21 over it (Talonius' Pools cbtmap.pas DrawTerrainCell and
+	# combatst.pas's COMSPR n into icon slot n + 13, read only).
+	var body_over := int((GameData.game().get("arena_pictures", {}) as Dictionary).get("body_sprite", -1))
+	if body_over >= 0:
+		body = _art.sprite(body_over)
 	for i in _combatants.size():
 		var e: Dictionary = _combatants[i]
 		if body == null or not e.get("down", false) or e.get("fled", false) or not _party.has(e.who) \
@@ -3739,7 +3746,10 @@ func _refresh() -> void:
 			continue
 		var at: Vector2i = (e.cell - _view) * CELL
 		if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
-			img.blit_rect(body, Rect2i(0, 0, CELL, CELL), at)
+			if body_over >= 0:
+				img.blend_rect(body, Rect2i(0, 0, CELL, CELL), at)
+			else:
+				img.blit_rect(body, Rect2i(0, 0, CELL, CELL), at)
 	# A member down as the fight starts lies on its square in the formation too (main chat 122, DOSBox 7:23: THRENDER,
 	# killed by the barrels before the lizard men's fight, drawn at 27,13); not a figure, it takes no square.
 	for cell in _down_cells:
@@ -3747,7 +3757,10 @@ func _refresh() -> void:
 			continue
 		var at: Vector2i = (cell - _view) * CELL
 		if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
-			img.blit_rect(body, Rect2i(0, 0, CELL, CELL), at)
+			if body_over >= 0:
+				img.blend_rect(body, Rect2i(0, 0, CELL, CELL), at)
+			else:
+				img.blit_rect(body, Rect2i(0, 0, CELL, CELL), at)
 	# Casting: the aim cursor and (QoL) the cells the spell will cover.
 	if _casting == "aim":
 		var cells: Array[Vector2i] = []
