@@ -1881,6 +1881,13 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			if not near:
 				kept.append(j)
 		targets = kept
+	if id == int(GameData.game().get("energy_drain", -1)):
+		# Pools' Energy Drain (Combat 248; Talonius' Pools magic.pas SpellEnergyDrain, effhndlr.pas EffDrainOne, read
+		# only): the drain-one-level handler on the first target, straight, so no save, no resistance: GETS DRAINED
+		# and one level (Combat.drain, Pools' drain_pools).
+		if not targets.is_empty() and not c.combatants[targets[0]].down:
+			c.drain(targets[0], 1)
+		return
 	var bb: Dictionary = GameData.game().get("blade_barrier", {})
 	if not bb.is_empty() and id == int(bb.get("id", -1)):
 		_lay_barrier(i, _cast_cell, lvl, bb)
