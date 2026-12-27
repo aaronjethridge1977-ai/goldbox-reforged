@@ -1567,3 +1567,47 @@ square and prints the event bytes reached). Frames `pd/<tag>_<save>`, ours `o_<t
 - **Kalistes' Parlor** (block 82, `H_p178_foyer`, 7,15 N; ours `g313/g_pf`): the chute at 5,14 (SPIDER SMELL IS STRONG.
   ..., PETS SWARM UP THE CHUTE, BUT SENSE THE WARD AND DO NOT ATTACK. over PICTURE 7, THE CHUTE IS CLEAR. DO YOU WISH TO JUMP
   DOWN?), YES: YOU LAND WITH A THUD AND LOOK ABOUT., the brazier room's page: **equal** (`pf1`, `pf2`).
+
+**7.18 Myth Drannor, the Tower of Marcus, Limbo's MOVE ON, Tyr after the ritual, the Web's area map, the Parlor's rooms
+(main chat 314; lab only, `GBR_GAME=pools`).** Lab `data/g314` (`prun314.sh`, `ours314.sh`, `cmp314.sh`, `reach.py` as
+313's); saves copied into `g314/sv`; ours' game folders `g_md`, `g_tm`, `g_l9`, `g_lr`, `g_ty`, `g_w80`, `g_pf`. Frames
+`pd/<tag>_<save>`, ours `o_<tag>`; `ecl1_18/54/66/67/70/84.txt`.
+- **Myth Drannor** (block 66, `H_p194_md_door`, 15,4 W; [01D7] 1, the step counter 0): NACACIA's tracks at 13,6 (SOMETHING
+  HEAVY WAS DRAGGED TO THE SOUTH. ...), the narrow passage (on-move, [0032] 2: CONTINUE? YES, the rocks' roll, `GBR_ROLLS=95`:
+  WITHOUT MISHAP) and the debris room at 15,9 (`mda`); the fine home at 12,1 (`mdb`); the elf at 10,7 (AN ELF SITS AT A
+  TABLE. ... WHAT DO YOU DO? DETECT MAGIC APPROACH CHARGE LEAVE; LEAVE back to 10,8; `mdc`): **equal** (0 cells; only the
+  mini-map). DETECT MAGIC without the spell, APPROACH and CHARGE fight (Combat's); the rest of the squares are fights.
+- **The Tower of Marcus' garden** (block 70, `H_p196_tower_door`, 4,15 N): each garden step rolls RANDOM 5 (0 the walking
+  trees' fight once [00AC] counts down, 1 ANIMATED BUSHES ... then ALL AROUND, VICIOUS TREES ..., 2-3 THE EARTH HERE IS
+  PLOWED UP ..., 4-5 nothing); the original's dice vary by run: `tma` (2, 1) and `tmb` (1, 4) **equal** with the same
+  `GBR_ROLLS`. North of 4,13 is a wall; the inner court (the closet 4,12, rooms 6,10-6,11) is about ten garden steps round,
+  each a 1-in-6 fight: not reached.
+- **The Tower's upper level** (block 67, `H_p204_l9`, 1,0 W; the place line has no coordinates here, in both): the mosaic
+  (4,2: THE ROOM'S FLOOR IS A MOSAIC ..., LIFELIKE STATUES ..., journal 10, 'MY, AH, SISTER PETRA!' SHAL EXCLAIMS.), the closet
+  (2,0: A CLOSET.), the walk east with its blocked steps, the skull shrine (14,2) and the vines (15,2: CUT THEM DOWN? NO):
+  **equal** (`l9a`-`l9d`, `GBR_ROLLS=15,...` for the corridor rolls). YES and 10,1 fight; the bunks (9,2) not reached.
+- **Limbo's MOVE ON** (block 18, `H_p175g_limbo_ready`, 8,4 W at 'ANYTHING ELSE?'; ours `g_lr`): WHERE DO YOU WISH TO GO?
+  DROW TEMPLE KALISTES LAND REALM STAY; KALISTES LAND: 'OFF YE GO ...', 'REMEMBER, THY ITEMS MAY BE DESTROYED! ...', DO YOU
+  CONTINUE TO KALISTES LAND? YES, the gate's 'FAREWELL...', THE WINDS OF LIMBO TEAR AT YOU! (the item loop keeps the drow
+  gear for 83), then block 83's arrival: the Eyes of Kalistes, DID YOU HAVE HELP AT THE TEMPLE? YES, WHO HELPED YOU? SILK:
+  CYNTHIA's pages, journal 44, the three favours, YOU LEAVE., VIEW and ITEMS (`lmb`): **equal** but for the pool picture's
+  animation phase (timing), and two place-line differences (known-differences: none drawn after the load until the
+  walking frame; Limbo's W kept through the arrival's pages). **Fixed:** the typed answer's cursor (Talonius' Pools
+  textrend.pas ReadString, read only: a white block one cell past the text, steady; ours drew none; game.json menus
+  `input_cursor`, main.gd): after, rows 24 equal (`lmb2`); backspace clean (`lmbs`). Curse's and Silver's draw none. NO at
+  the question and any other name lead to the spiders' fight (Combat's).
+- **The Temple of Tyr after the ritual** (block 54 on map 50, `H_p167e_tyr_ritual_done`, 12,10 N; ours `g_ty`): the beds
+  at 14,12 (THE WALLS ARE LINED WITH THE ETERNAL BEDS ...; the roll over 75: no spirit, `GBR_ROLLS=90`) through the coffin
+  square (13,13: [00AB] 1, nothing): **equal** (`tyb`). 10,10 is the earth elemental (AS YOU ADVANCE, THE EARTH ITSELF RISES
+  ...): the walk and the page equal (`tya` k01-k08); picture 44 animates in both, ours' first shot at frame 0 where the
+  original's is a frame on (the shot's timing). The fight is Combat's.
+- **The Web's area map** (block 80, `H_p176h_rested80`, 18,4; the map's places are a 38x15 table at ECL 0x8B45: 11 the
+  structure at 34,1, 12 the gates at 13-14,7, 30-36 seven sites, each a line and DO YOU ENTER?): east and north to 19,3, A
+  STOCKADE LURKS BENEATH A CANOPY OF WEBS. DO YOU ENTER? NO (`wma`): **equal** but for the lava's colour cycling (as 7.17's
+  gates). Encounters roll from the fourth step (20%): not walked further.
+- **Kalistes' Parlor's rooms** (block 82, `H_p178_foyer`, 7,15 N; the pages are block 84's by [0212], back by NEW_ECL 82):
+  the audience hall (8,8: YOU LOOK ABOUT. ... BEFORE THE THRONE LIES A BODY., `pa1`), the books (10,9: 'MARILITH', journal
+  48, `pa3`), the food (1,7: A SUMPTUOUS REPAST ..., DO YOU EAT? NO, `pa5`): **equal**. The scrolls room (5,10: ... SPELLS HERE
+  YOU CAN USE., the loot screen, VIEW, ITEMS, `pa2`): **fixed**: the items page's heading HALDOR'S in light magenta
+  (a member who can level up; Talonius' Pools charhlp.pas DisplayCreatureName, read only), ours cyan; character_sheet.gd
+  `_heading` now as the sheet's first line (name_level_up): after, 0 cells (`pa2b`). The servant's room (13,6) not walked.
