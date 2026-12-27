@@ -56,6 +56,22 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 325, 2026-12-27): random treasure
+
+A TREASURE whose item list is 128 + n now makes n items by Champions' own rules (`scripts/game/treasure_maker.gd`,
+rules "champions"; `content/champions/game.json` random_items and start_exe creation). Read from Champions' GAME.OVR
+(*code*; no rebuild of a Krynn game exists): the kind at 0x2843 (a d100: 1-20 a weapon by further dice, 21-65 a
+magic-user's scroll, 66-70 a cleric's, 71-80 a shield, 81-85 a ring of protection, 86-95 armour by a d20, 96-100 a d6),
+the item at 0x2C92B (plus a d10: 1-9 +1, 10 +2; Silver's weights; its own prices; a magic-user's scroll red or white
+by a d2, each spell's level a d4 and its spell from START.EXE's row for that robe and level by the row's own die; the
+specials from DS 0xB88 with plus and saving plus 1). START.EXE is EXEPACKed: its data segment is paragraph 0xBC6 of
+the unpacked image, found by `anchor_bytes` (no creation tables yet, so CreationRules stays off).
+**Seen** (klab `tr325`, a lab copy of the Player's `H_p_courtyard_landed` at 13,10 E, the Citadel's cache ECL3.96
+0x9B4E, TREASURE list 130): the original 1358 XP each in two runs (RED MU SCROLL and PLATE MAIL; with SEARCH on, WHITE
+MU SCROLL and BANDED MAIL; the original's dice repeat from a boot); ours **1358** in two runs (WHITE MU SCROLL and LONG
+SWORD; WHITE MU SCROLL and SHIELD), before 1225 and no items. Items' identified names, prices and scroll spells not
+compared in DOSBox (read from the code only).
+
 ### Built (main chat 276, 2026-12-21)
 
 Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside ours (krwin.sh), lab `krynn/klab/tr276`

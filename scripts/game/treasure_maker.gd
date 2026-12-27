@@ -48,6 +48,16 @@ extends RefCounted
 ## specials: entry e is words e..e+7, entry 0's offset given), plus 1, saving plus 0. Before, Silver had no rules and
 ## a TREASURE of 128 + n gave nothing (P252: the weeping image's trap, ECL2.65 0x861D).
 ## The specials' table (Pool DS:0x0970): content/<game>/game.json, start_exe.creation.specials (main chat 181).
+##
+## Champions of Krynn's (game.json random_items rules "champions"; main chat 325, read from Champions' own GAME.OVR, no
+## rebuild exists): the kind (0x2843) a d100: 1-20 a weapon by a second d100 (1-10 a d10, 11-25 a d20, 26-100 a d4, then
+## a d20 or on 4 a d8; _pick_kind_champions), 21-65 a magic-user's scroll (39), 66-70 a cleric's (40), 71-80 a shield,
+## 81-85 a ring of protection, 86-95 armour by a d20, 96-100 a d6 (bracers, potions, the wand). Built (0x2C92B): Silver's
+## shape with its own numbers: the plus a d10 (1-9 +1, 10 +2, 0x2C8F7), no saving plus; Silver's weights; the price the
+## plus times 1000 (30: 75, 37: 1250, 32, 33, 50: 1500, 34: 1750, 35: 2000, 36: 2500); a magic-user's scroll is one of
+## two robes by a d2 (1: white, name word 0x78, hidden 0x14; 2: red, 0x77, hidden 0x24), each spell's level a d4 and the spell from
+## that robe's and level's row by its own die (start_exe creation scrolls), 150 a spell level; specials (DS 0xB88):
+## 7 on a d5 of 5 entry 49, 52 entry 33, 53 entry 9, 48 a d8 (1-5 entry 17, 6-8 entry 1), plus and saving plus 1.
 var DS_SPECIALS := -1
 
 var ok := false
@@ -55,6 +65,10 @@ var ok := false
 var curse := false
 ## Silver Blades' rules (game.json random_items.rules "silverblades").
 var silver := false
+## Champions of Krynn's rules (game.json random_items.rules "champions").
+var champions := false
+## Champions' scroll rows: {"cleric"|"red"|"white": {"at": offset of level 1's row, "dice": [die size by level]}}.
+var _scrolls := {}
 var _scroll_mage := -1
 var _scroll_cleric := -1
 var _rules: CreationRules
@@ -71,12 +85,21 @@ static func shared(game_path: String) -> TreasureMaker:
 		var rules := String(GameData.game().get("random_items", {}).get("rules", "pool"))
 		_shared.curse = rules == "curse"
 		_shared.silver = rules == "silverblades"
+		_shared.champions = rules == "champions"
 		_shared._scroll_mage = GameData.ds_offset("creation", "scroll_mage")
 		_shared._scroll_cleric = GameData.ds_offset("creation", "scroll_cleric")
 		# Curse's creation rules aren't all found yet (CreationRules.ok false): its data segment alone serves.
-		_shared.ok = _shared.DS_SPECIALS >= 0 and (_shared._rules.ok or ((_shared.curse or _shared.silver) and _shared._rules.load_ds(game_path)))
+		var own_ds: bool = _shared.curse or _shared.silver or _shared.champions
+		_shared.ok = _shared.DS_SPECIALS >= 0 and (_shared._rules.ok or (own_ds and _shared._rules.load_ds(game_path)))
 		if _shared.silver and (_shared._scroll_mage < 0 or _shared._scroll_cleric < 0):
 			_shared.ok = false
+		if _shared.champions:
+			var sc = GameData.game().get("start_exe", {}).get("creation", {}).get("scrolls", {})
+			for robe in ["cleric", "red", "white"]:
+				if not sc is Dictionary or not sc.get(robe) is Dictionary:
+					_shared.ok = false
+					break
+				_shared._scrolls[robe] = {"at": String(sc[robe].get("at", "")).hex_to_int(), "dice": sc[robe].get("dice", [])}
 		_shared_path = game_path
 	return _shared
 
@@ -87,6 +110,10 @@ func make(count: int, die: Callable) -> Array[GameItem]:
 	var out: Array[GameItem] = []
 	var kind := 0
 	for n in count:
+		if champions:
+			kind = _pick_kind_champions(die)
+			out.push_front(GameItem.from_record(build_champions(kind, die)))
+			continue
 		if silver:
 			kind = _pick_kind_silver(die, kind)
 			out.push_front(GameItem.from_record(build_silver(kind, die)))
@@ -131,6 +158,118 @@ static func _by_die(roll: int, steps: Array, last: int) -> int:
 		if roll <= int(s[0]):
 			return int(s[1])
 	return last
+
+
+## Champions' kind (GAME.OVR 0x2843..0x2B26; see the class notes). Every die's range is covered.
+static func _pick_kind_champions(die: Callable) -> int:
+	var r: int = die.call(1, 100)
+	if r <= 20:
+		var r2: int = die.call(1, 100)
+		if r2 <= 10:
+			return _by_die(die.call(1, 10), [[2, 6], [6, 8], [8, 70], [9, 15], [10, 29]], 0)
+		if r2 <= 25:
+			return _by_die(die.call(1, 20), [[3, 5], [5, 7], [8, 24], [10, 22], [12, 25], [14, 23], [16, 28], [18, 29], [20, 30]], 0)
+		if die.call(1, 4) < 4:
+			return _by_die(die.call(1, 20), [[8, 18], [13, 17], [14, 13], [15, 16], [18, 19], [20, 20]], 0)
+		return _by_die(die.call(1, 8), [[1, 1], [3, 4], [5, 8], [6, 10], [7, 14], [8, 71]], 0)
+	if r <= 65:
+		return 39
+	if r <= 70:
+		return 40
+	if r <= 80:
+		return 37
+	if r <= 85:
+		return 59
+	if r <= 95:
+		return _by_die(die.call(1, 20), [[3, 31], [11, 35], [16, 36], [17, 32], [18, 33], [20, 34]], 0)
+	return _by_die(die.call(1, 6), [[2, 50], [4, 48], [5, 52], [6, 53]], 0)
+
+
+## Champions' item record of `kind` (GAME.OVR 0x2C92B; see the class notes).
+func build_champions(kind: int, die: Callable) -> PackedByteArray:
+	var rec := PackedByteArray()
+	rec.resize(GameItem.SIZE)
+	rec[0x35] = 6
+	rec[0x2E] = kind
+	var special := 0
+	if (kind >= 1 and kind <= 37) or kind in [50, 59, 70, 71]:
+		var d10: int = die.call(1, 10)
+		var plus := 2 if d10 == 10 else 1
+		var words := [0, plus + 110, kind]
+		match kind:
+			7:
+				if die.call(1, 5) == 5:
+					special = 49
+			31:
+				words = [plus + 110, 48, 31]
+				rec[0x35] = 4
+			32, 33, 34, 35, 36:
+				words = [plus + 110, 47, kind]
+				rec[0x35] = 4
+			50:
+				plus = 4
+				words = [107, 90, 50]
+			59:
+				words = [plus + 110, 49, 46]
+		for k in 3:
+			rec[0x2F + k] = words[k]
+		rec[0x32] = plus
+		var w := _weight_silver(kind)
+		rec.encode_u16(0x37, w[0])
+		rec[0x39] = w[1]
+		var each := 1000
+		match kind:
+			30:
+				each = 75
+			37:
+				each = 1250
+			32, 33, 50:
+				each = 1500
+			34:
+				each = 1750
+			35:
+				each = 2000
+			36:
+				each = 2500
+		rec.encode_u16(0x3A, (plus * each) & 0xFFFF)
+	elif kind == 39 or kind == 40:
+		var spells: int = die.call(1, 3)
+		var robe := "cleric"
+		rec[0x35] = 0
+		if kind == 39:
+			robe = "white" if die.call(1, 2) == 1 else "red"
+			rec[0x35] = 0x14 if robe == "white" else 0x24
+		rec[0x2F] = spells + 99
+		rec[0x30] = 40 if kind == 39 else 39
+		rec[0x31] = {"white": 0x78, "red": 0x77, "cleric": 38}[robe]
+		rec[0x32] = 1
+		rec.encode_u16(0x37, 25)
+		var price := 0
+		var row: Dictionary = _scrolls.get(robe, {})
+		for k in range(1, spells + 1):
+			var level: int = die.call(1, 4)
+			var dice: Array = row.get("dice", [])
+			if ok and level <= dice.size():
+				rec[0x3B + k] = _rules.ds_byte(int(row.at) + (level - 1) * 10 + die.call(1, int(dice[level - 1])))
+			price += level * 150
+		rec.encode_u16(0x3A, price & 0xFFFF)
+	elif kind == 52:
+		special = 33
+	elif kind == 53:
+		special = 9
+	elif kind == 48:
+		special = 17 if die.call(1, 8) <= 5 else 1
+	if special != 0 and ok:
+		var wd := func(i: int) -> int: return _rules.ds_word(DS_SPECIALS + i * 2)
+		for k in 3:
+			rec[0x2F + k] = wd.call(special + k) & 0xFF
+		rec[0x32] = 1
+		rec[0x33] = 1
+		rec.encode_u16(0x37, wd.call(special + 3))
+		rec.encode_u16(0x3A, wd.call(special + 4))
+		for k in range(1, 4):
+			rec[0x3B + k] = wd.call(special + 4 + k) & 0xFF
+	return rec
 
 
 ## Silver Blades' item record of `kind` (see the class notes).
