@@ -1924,3 +1924,15 @@ narrow passage's CONTINUE? YES (RANDOM 99 at 0x8861 over 33: YOU MAKE IT THROUGH
 the elf at 10,7 (DETECT MAGIC / APPROACH / CHARGE / LEAVE), DETECT MAGIC: YOU PENETRATE THE RAKSHASA'S ILLUSION. (ATTACK /
 THREATEN HIM / LEAVE); THREATEN HIM, the Maharajah's plan, JOURNAL ENTRY 78 (`mA`); LEAVE, back on 10,8 (`mB`): **equal**.
 Not yet: DETECT MAGIC with no one holding the spell (NO ONE HAS THAT SPELL., then the fight).
+
+**7.33 The Tower of Marcus' bunks (main chat 322; lab only, `GBR_GAME=pools`).** A lab copy of the Player's `H_p204_l9` (block
+67) at 9,1 N: BUNKS. NO ONE IS IN THEM. at 9,0, the wall south of 9,1 (`bk`): **equal**. The inner court (block 70: the closet
+at 4,12, the diagram room) sends each event to the fight table (0x96CC): Combat's.
+
+**7.34 Mulmaster: the bar, the arena's warrior, the pens (main chat 322; lab only, `GBR_GAME=pools`).** Lab copies of the
+Player's `H_p225_inn` (block 26 on map 19). The bar (14,5, entered from 14,4 S or 15,5 W): THIS RUNDOWN BAR IS NEARLY EMPTY.
+..., the resistance's advice on the arena and the beholders, 'DO NOT LET YOURSELVES BE BROUGHT BEFORE ARCAM ...' (`mu1`,
+`mu2`); the one-armed warrior (7,4, only entered facing east): DO YOU ACCEPT? NO, 'RETURN WHEN YOU HAVE MORE COURAGE.', back
+on 6,4 (`ar3`); YES, HE RAISES HIS STUMP ..., the coliseum's page (`ar5`, the fight next); the pens' THE GRATING BEFORE YOU
+LEADS INTO AN ARENA. (5,6 E, `pn`): **equal** (k01 of `ar3`/`ar5`, before a step, shows the inn's backdrop the copy kept
+in the original: the lab copy's, not a rule). Not yet: the arena's fights and what follows (Combat's).
