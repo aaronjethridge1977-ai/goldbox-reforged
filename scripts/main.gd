@@ -548,6 +548,7 @@ const WALK_FIRST_MEMBER_KEYS := [KEY_PAGEUP, KEY_PAGEDOWN, KEY_INSERT, KEY_DELET
 const WALK_DIGITS := {KEY_8: KEY_UP, KEY_2: KEY_DOWN, KEY_4: KEY_LEFT, KEY_6: KEY_RIGHT, KEY_7: KEY_HOME, KEY_1: KEY_END,
 		KEY_KP_8: KEY_UP, KEY_KP_2: KEY_DOWN, KEY_KP_4: KEY_LEFT, KEY_KP_6: KEY_RIGHT, KEY_KP_7: KEY_HOME, KEY_KP_1: KEY_END}
 var _list_sel := 0   # a vertical menu's or WHO's highlight (the horizontal menus' is EclVM.menu_hl, chat 122)
+var _stale_lit := -1  # a script's lit member left white while Up / Down light others (_move_menu_key, main chat 318)
 
 
 ## A new game with the ready-made party: New Phlan at the start of the adventure.
@@ -1708,6 +1709,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# chat 238: nor for AREA or SEARCH (MapMainMenu; DOSBox, check 1165: FAELAR, lit by the sinkhole's damage,
 			# stays lit through AREA twice; ours lit DURGIN).
 			_vm.after_lit = -1
+			_stale_lit = -1
 		var walk_words := _walk_words()
 		if key in [KEY_COMMA, KEY_PERIOD] and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and not _move_game():
@@ -6622,6 +6624,7 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 		# SelectPrevNextChar, read only: only Up and Down step the member). Pool's: these keys light the first member.
 		return true
 	var at := clampi(_vm.selected, 0, _party.size() - 1)
+	var was := at
 	if event.is_action("ui_up"):
 		at = posmod(at - 1, _party.size())
 	elif event.is_action("ui_down"):
@@ -6630,6 +6633,16 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 		at = 0
 	else:
 		return false
+	# Main chat 318 (DOSBox pdlab, Pools' palace from a lab copy of H_p236_rc73, cr2 k25-k39: after the pool's WHO
+	# picked TOMAS and the script's EXIT, Up lit NESSA, KELVAN, TOMAS, GARRET, ALWYN in turn from the walking member
+	# HALDOR, TOMAS staying white until the lit member passed him; Talonius' Pools explore.pas MapMainMenu, read only:
+	# DisplayRoster(current, False), SelectPrevNextChar, DisplayRoster(current, True): only those two rows are drawn).
+	# Ours kept the script's TOMAS lit and lit no other.
+	if _vm.after_lit >= 0 and _vm.after_lit != was:
+		_stale_lit = _vm.after_lit
+	elif _stale_lit == was:
+		_stale_lit = -1
+	_vm.after_lit = -1
 	_vm.selected = at
 	_vm.walk_selected = at
 	return true
@@ -6799,12 +6812,16 @@ func _draw_screen() -> void:
 		lit = _vm.after_lit    # Curse: the list as the script left it, until a redraw (rule exit_keeps_list, main chat 222)
 	if who_label != "":
 		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
+	if not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE] or _stale_lit >= _party.size():
+		_stale_lit = -1      # a script's own drawing of the list (_move_menu_key, main chat 318)
 	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas
 	# EclParlay, read only; Pool's the same, seen in DOSBox main chat 198, 4:21's dead elf): game.json parlay_col, both 1.
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
 	var colour := _vm.text_colour if _vm.text_colour >= 0 else _vm.kept_colour_of(body)   # kept over a new block (main 313)
 	_screen.message_colour = colour if colour >= 0 else GameScreen.GREEN   # Pools' PRINT colour
+	_screen.stale_lit = _stale_lit
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
+	_screen.stale_lit = -1
 	if vertical_word != "" and not menu.is_empty():
 		_screen.forget_menu(24)     # the list's lines take the clicks; SELECT is the keys' (S, Enter)
 	_overland_draw()

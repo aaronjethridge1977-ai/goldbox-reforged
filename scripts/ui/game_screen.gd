@@ -563,6 +563,8 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 var menu_col := 0
 ## The message box's colour (main sets it: Pools' PRINT colour, bank 0's 0x39; main chat 304).
 var message_colour := GREEN
+## A member's name still white from a script's list while Up / Down light another (main sets it; main chat 318).
+var stale_lit := -1
 ## Pools (main chat 307): per row of the box, [column, colour] where each PRINT's own colour begins (main sets it before
 ## draw_walk, which clears it); a row with none is drawn in message_colour.
 var message_runs: Array = []
@@ -692,7 +694,7 @@ func party_list(party: Array, selected: int) -> void:
 	text(37, 2, "HP", WHITE)
 	for i in mini(party.size(), 8):
 		var m: PartyMember = party[i]
-		text(17, 4 + i, m.name.left(15), WHITE if i == selected else name_color(m))
+		text(17, 4 + i, m.name.left(15), WHITE if i == selected or i == stale_lit else name_color(m))
 		# AC light green; HP light green at full strength, yellow below (as the original).
 		var ac := str(m.ac)
 		if bool(GameData.game().get("list_ac_from_cache", false)):

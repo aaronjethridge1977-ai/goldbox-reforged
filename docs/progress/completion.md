@@ -152,7 +152,7 @@ past 1). (Counting each area once, revisits dropped: 14 of 14.)
 | 23 | Mulmaster | ECL1.26 (map 19) | partly | §7.12 the gate, the chant, signs, recruiter, the shop's question (equal after the can-level-up colours); §7.16 the inn (equal); the bar, the arena and pens (fights) not reached |
 | 24 | The Cave of the Beholder | ECL1.36 | partly | §7.19 Arcam's hall of victory (equal with ours' wander roll given); the rest behind fights |
 | 25 | Dark Phlan | ECL1.64 | partly | main 315 (lab `g315/pd/dp1_H_p230_arrwon`, `o_dp1`): the dimensional gate back to Limbo and Elminster's 'A GOOD ATTEMPT!' (equal); the streets and the Iron Wall not walked |
-| 26 | The Palace of Gothmenes | ECL1.65, 1.73 | partly | §7.20 Mahasvad's false Elminster (ALLOW, DECLINE NO / YES, equal to the fight), the inner palace's LOOK and the objects of power (fixed: [0019]); the clock, the pool, the finale not reached |
+| 26 | The Palace of Gothmenes | ECL1.65, 1.73 | partly | §7.20 Mahasvad's false Elminster (ALLOW, DECLINE NO / YES, equal to the fight), the inner palace's LOOK and the objects of power (fixed: [0019]); §7.22 block 73's rooms from lab copies: the clock, the pool and Bane's crystal (a fix: the lit member after the WHO), the clerics, the vampires, Gothmenes' chambers and Xoham, the exhibit halls, the tapestries, the ghostly servant (equal); the strikes' end, blocks 74 and 75 (the finale) not reached |
 
 Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 26 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 13 / 26 = 50.0%.**
 

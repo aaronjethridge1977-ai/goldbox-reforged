@@ -1735,3 +1735,34 @@ with a fight's or a step's flag set, the same copy in both games (saves in `g317
   0 and arrows from 16 (game.json `area_symbols`; Talonius' Pools gameinit.pas, sym8x8.pas, view3d.pas DrawAutoMap, read only).
   After (`dc6b` k31): the map equal; left: the place line (the original drew none after the crash script, k30 and k32, and ours
   draws it again with AREA: known-differences).
+
+**7.22 The Palace of Gothmenes: the clock, the pool and Bane's crystal, the clerics, the vampires, the chambers, the exhibits, the
+tapestries, the ghostly servant (main chat 318; lab only, `GBR_GAME=pools`).** Lab `data/g318` (317's tools; `bfs318.py` routes
+on (x, y, facing), `tour.py` chains them, `mk.sh` makes ours' game folder, `runpair.sh` runs both games and compares). Block 73 on
+map 65 from `H_p236_rc73` (5,0 N); every square below event 10 summons the bell's defenders when stepped on facing N or W (the
+facing is [0011]; ECL1.73 0x8A8D: no route to the middle avoids them, `rc1`, the fight at 6,3 equal but the first actor), so the
+rooms are reached from lab copies placed next to them (`g318/sv`, [009B] and [00A8] set to the square's event).
+- **The clock** (11,9, from 11,10 N; `ck1`, `ck2`): the story's four pages, the strikes left, STOP WIND DESTROY LEAVE, DESTROY's
+  line, LEAVE, and LOOK's OBJECTS CLOCK with CLOCK (the story again: 0x9023 clears its bit): **equal**. The strikes every second
+  step (BONGG! THE CLOCK STRIKES n!) equal on every walk.
+- **The pool** (from 9,8 S; `pl3`, `cr1`): the first step from a loaded copy runs no on-move script in either game (step off and
+  back); AHEAD, IN A WILD ROCK GARDEN ..., NO, YES with HALDOR (THE WATER IS DEATH ITSELF, DAMAGE: **equal** but the dice, 23
+  against 26), and with TOMAS, the ring's bearer: GO ON? NO, WILL TOMAS PUT ON THE CRYSTAL RING? YES, the crystal, ACROSS THE
+  REALMS ..., FROM LIMBO ..., THE OUTPOUR OF HATE ...: **equal**.
+- **Fixed: the lit member after a script's WHO** (this push). After the crystal (`cr2` k25-k39), Up at the walking menu lit NESSA,
+  KELVAN, TOMAS, GARRET, ALWYN in turn from HALDOR, the walking member, TOMAS (the WHO's pick) staying white until the lit member
+  passed him (Talonius' Pools explore.pas MapMainMenu, read only: only the old and the new member's rows are drawn). Ours kept TOMAS
+  lit (rule `exit_keeps_list`) and lit no other. Now Up / Down in a move-mode game light the new member and leave the script's one
+  white until the lit member leaves him (main.gd `_stale_lit`; game_screen.gd `stale_lit`, one line in Combat's file). After
+  (`cr2b`): 0 cells in every frame but the first (a lab copy's view: the original's first view after loading a moved copy is the
+  old square's); a plain Up / Down from the load (`up1b`) still equal.
+- **The clerics' box** (12,4 from 12,6 N; `cl2`, `cl3`): YOU'VE CORNERED ..., ATTACK WAIT LEAVE, WAIT's offer NO and LEAVE (back to
+  12,5), YES to the banshees' fight: **equal** but the fight's first actor. **The vampires** (13,7 with [0099] 64; `vp1`): WAIT,
+  THEY SWARM AWAY ...: **equal**. **Gothmenes' chambers** (12,12 from 12,13 N; `gc1`): the first visit's two pages, DESERTED, then
+  Xoham and his taunt: **equal**.
+- **The exhibit halls** (from 5,12 W; `ex1`, 30 keys): A HALL FILLED WITH EXHIBITS!, the wights, the garments, the sculptures, the
+  prison devices, the art and the tools, each SEARCH HERE FOR THE CRYSTAL? NO: **equal**. **The tapestries** (9,12 from 9,11 S;
+  `ta1`): the alcove's pages, TORCH SLASH MOVE, SLASH (the vorpal blade), the spiders mending them at 8,12: **equal**. **The
+  ghostly servant** (8,7 north from 8,8; `gs1`): GO ON? NO, then YES to the bell and NO, then YES twice (he steps aside): **equal**.
+- Not reached: the exhibits' SEARCH YES (RANDOM 5, a fight or crumbling), the clock's STOP and WIND (dice and fights), the strikes
+  running out (NEW_ECL 65) and Gothmenes' return, block 74 (event 15) and the finale (block 75).
