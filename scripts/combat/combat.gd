@@ -592,6 +592,13 @@ func next_turn() -> int:
 			c.guarding = false
 			c.pending = {}
 			continue
+		if magic and turn_lost(c.who):
+			# Pools' lose-turn effect (game.json turn_lost_effects: 27; Talonius' Pools fxengine.pas TURN_START, effhndlr.pas
+			# EffClearGuard, read only; Combat 248): the turn ends as it starts (EndActions: no guard, no casting); the
+			# figure is not helpless.
+			c.guarding = false
+			c.pending = {}
+			continue
 		if curse_view():
 			view_turn_start(c)
 		if magic:
@@ -1641,6 +1648,14 @@ func _hurt(j: int, dmg: int, kind: int = 0, routine := false) -> void:
 	else:
 		message.emit("%s GOES DOWN AND IS DYING" % tm.name)
 	_went_down(j)
+
+
+## Pools' lose-turn effects (game.json turn_lost_effects, Pools' ids: 27, Otto's Dance and Entangle's).
+static func turn_lost(m: PartyMember) -> bool:
+	for e in GameData.game().get("turn_lost_effects", []):
+		if m.has_affect(SpecialAffects.own_id(int(e))):
+			return true
+	return false
 
 
 ## Pools (game.json down_only_immune: [offset, mask], the record's 0x1A5 bit 3): a figure with the immunity bit only

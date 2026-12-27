@@ -260,6 +260,12 @@ func armour(tm: PartyMember, ac: int) -> int:
 			ac += 4
 		if tm.has_affect(EFFECT_SHIELD):
 			ac = mini(ac, 3)
+		# Pools' dance 4 worse, Iron Skin 4 better (game.json ac_effects: own ids -> AC change; Talonius' Pools effhndlr.pas
+		# EffDancing, EffIronSkin, in the defender's AC handlers after Blind, read only; Combat 248).
+		var acfx: Dictionary = GameData.game().get("ac_effects", {})
+		for k in acfx:
+			if tm.has_affect(SpecialAffects.own_id(int(k))):
+				ac += int(acfx[k])
 	# Curse's Faerie Fire, last of condition 11 (Talonius' Curse effhndlr.pas EffFaerieFire, fxengine.pas, read only): the
 	# stored AC (60 - AC) 2 higher, 60 at most, front and rear: the highlighted figure is harder to hit. Seen: Combat
 	# Chat 116's pr116a, the original's draw 627 (TRAVIS's d20 of 13 at a highlighted ROYAL GUARD drew no damage; ours
@@ -887,7 +893,7 @@ func save(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 
 func _save_roll(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 	var d := c.roll(1, 20, "%s saves" % m.name)
-	if d == 1:
+	if d == 1 or dancing(m):
 		return false
 	if d == 20:
 		return true
@@ -1751,6 +1757,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pwb.is_empty() and id == int(pwb.get("id", -1)):
 		power_word_blind(id, targets, dur, lvl, pwb)
 		return
+	var dance: Dictionary = GameData.game().get("otto_dance", {})
+	if not dance.is_empty() and id == int(dance.get("id", -1)):
+		otto_dance(i, targets, lvl, dance)
+		return
 	if not pk.is_empty() and id == int(pk.get("flesh_to_stone", -1)):
 		pools_flesh_to_stone(i, id, targets, pk)
 		return
@@ -2509,6 +2519,40 @@ static func _pools_immune(tm: PartyMember, cfg: Dictionary) -> bool:
 	var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 	var immune: Array = cfg.get("immune", [0x1A5, 8])
 	return rec.size() > int(immune[0]) and (rec[int(immune[0])] & int(immune[1])) != 0
+
+
+## Pools' Otto's Irresistible Dance (game.json otto_dance; Combat 248; Talonius' Pools magic.pas SpellIrresistibleDance,
+## effhndlr.pas EffDancing and EffClearGuard, fxengine.pas RollSavingThrow, read only): a to-hit roll at the first target;
+## a hit adds the lose-turn effect (27: its turn ends as it starts, Combat.turn_lost) with no line, then the dance (its own
+## 118: every save it rolls fails, its AC 4 worse) "BEGINS TO DANCE WILDLY", each for its own 1d4 + 1 rounds; a miss
+## does nothing. DOSBox (lab combat248 o_q3 b01_03, the Palace finale, the spell poked into NESSA's memory, cast on
+## herself): NESSA BEGINS TO DANCE WILDLY. Ours before: the table's effect, no line.
+func otto_dance(i: int, targets: Array, lvl: int, cfg: Dictionary) -> void:
+	if targets.is_empty() or c.combatants[targets[0]].down:
+		return
+	var j: int = targets[0]
+	var t: PartyMember = c.combatants[j].who
+	if not _touch_roll(i, j):
+		return
+	var id := int(cfg.get("id", 121))
+	var lose := SpecialAffects.own_id(int(cfg.get("lose_turn_effect", 27)))
+	SpecialAffects.note_effect(lose)
+	if not resists(t, lose):
+		_add_spell_effect(t, lose, id, c.roll(1, 4, "dance lost turns") + 1, lvl)
+	var eff := SpecialAffects.own_id(int(cfg.get("effect", 118)))
+	SpecialAffects.note_effect(eff)
+	var d := c.roll(1, 4, "dance rounds") + 1
+	if resists(t, eff):
+		c.message.emit("%s IS UNAFFECTED" % t.name)
+		return
+	_add_spell_effect(t, eff, id, d, lvl)
+	c.message.emit("%s %s" % [t.name, String(cfg.get("words", "BEGINS TO DANCE WILDLY"))])
+
+
+## Pools' dance (game.json otto_dance effect): every save its carrier rolls fails, the d20 still drawn.
+static func dancing(m: PartyMember) -> bool:
+	var cfg: Dictionary = GameData.game().get("otto_dance", {})
+	return not cfg.is_empty() and m.has_affect(SpecialAffects.own_id(int(cfg.get("effect", 118))))
 
 
 ## Pools of Darkness' Flesh to Stone (game.json pools_kills flesh_to_stone; Combat 248; Talonius' Pools magic.pas
