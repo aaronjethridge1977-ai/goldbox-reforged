@@ -1858,3 +1858,7 @@ when only the listed events are passable). Under ten steps a run, so the patrol'
   clears eclPicState.dirty, eclPicShown and monSpriteShown whenever it redraws: ours now the same under rule
   `exit_redraws_moved` (Pools, Death Knights). After it (`o_fAd`) the line blank as the original's; Taydome's `kG`, `kK`,
   `kL` again equal.
+- **The assassin's offer** (`fB`, 2,2 S): AN ASSASSIN GREETS YOU ..., YES, 300 GEMS, FIGHT / ACCEPT / DEMAND MORE MONEY /
+  REFUSE, DEMAND ('I SEE YOU ARE SHREWD ...', 'FOLLOW ME THROUGH THIS DOOR TO THE SOUTH.'); the closing door and the dragons
+  taking wing (`fC`, 0,3 S); the noise behind the north door (`fD`, 10,3 E); the peephole, journal 66 (`fF`, 4,7 W):
+  **equal**.
