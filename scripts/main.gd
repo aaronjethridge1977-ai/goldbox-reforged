@@ -4944,8 +4944,11 @@ func _start_event_fight() -> void:
 	# start's 0 load in ours, the original's 29399). Combat's own setup does it for the figures it places.
 	for m in _party:
 		(m as PartyMember).refresh_load_word()
+	# Pools: the distance left in bank 0, whatever the session did (EclVM.approach_in_bank; Combat 243).
+	var far_max: int = _vm.read_byte(EclVM.approach_at()) if EclVM.approach_in_bank() else _vm.encounter_max
+	var far_adv: int = 0 if EclVM.approach_in_bank() else _vm.encounter_advances
 	_combat.open_event(_game_path, map, _pos.x, _pos.y, int(_facing), fighters, maxi(_vm_file, 1),
-		_vm.monsters, _vm.encounter_max, _vm.encounter_advances,
+		_vm.monsters, far_max, far_adv,
 		_vm.read_byte(EclVM.MORALE_BASE), _vm.read_byte(EclVM.AMBUSH), opponents, _record_teams(), _vm.monster_morale)
 	_log_fight_lines()
 	if not _battle_keys.is_empty():
