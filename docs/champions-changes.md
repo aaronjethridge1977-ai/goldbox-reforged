@@ -96,6 +96,22 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   wrote 0** (9 before), ours 10. **Fixed:** game.json save `count_wraps_at` 10 (main.gd; Silver Blades' reconstruction's
   camp save, read only, does the same at 30); ours' save from `pS6` now writes 0 (`o_sv`). The bytes past the party's
   names (0x1408-) are stale memory in the original's (main 270's finding).
+- **Duerghast's Dragonlance (O7) and Skyla (O10) compared** (main chat 320; lab `data/c320/krynn/klab/tr320`): lab copies
+  of main 275's `pd8` (ECL3.82, GEO3 82) poked one step before each event (`pO7` 11,12 S, `pO10` 7,1 W; x, y, facing at
+  SAVGAMH.DAT 0x1401-0x1403), the fights won by poking the foes' HP to 0 in DOSBox (`foehp.py 0`; DONE AUTO per member;
+  CONTINUE BATTLE: NO) and in ours (`foehp=0`). **O7:** the door at 11,12 S is type 3: the original offers LOCKED. BASH
+  EXIT (`o7_o1`, row 24; no member has Knock memorized, MOONSHINE a mage), **ours offered BASH KNOCK EXIT: fixed** (Pool's
+  rule, KNOCK to any party with a magic-user at type 3, now Pool's alone: game.json `door_knock_any_mage`; Talonius' Curse
+  and Silver Blades explore.pas, read only, offer it only with Knock memorized; after: `o_o7/k01` equal but our automap
+  box). DRACONIANS ARE GUARDING THE DRAGONLANCE ..., THE PARTY HAS WON. EACH CHARACTER RECEIVES 902 (0 px), the treasure's
+  items FOOTMAN'S DRAGONLANCE, CLOAK, RING (0 px), THERE IS STILL TREASURE LEFT, CONGRATULATIONS THE PARTY GAINS
+  EXPERIENCE!: **equal** but the HP (the fights' dice). **O10:** A FAMILIAR FACE ..., SKYLA GRINS ..., 'OH, YOU DIDN'T KNOW
+  THAT? ...': **equal** (our box only); the won page's share 1861 there, 1241 in ours (the members still standing: two
+  down in the original's fight; 1861 x 4 = 1241 x 6, dice); YOU FIND SKYLA'S ORDERS ... JOURNAL ENTRY 61 equal but HP.
+  **Differs (to Combat): the treasure's items after Skyla's fight** (`o10_o22` against `o_o10/k22`): the original lists
+  PLATE MAIL, SHIELD, FLAIL, FLAIL, SHIELD, PLATE MAIL, DAGGER, 4 DARTS, 4 DARTS, DAGGER, PLATE MAIL, SHIELD, LONG SWORD, ...
+  over more than a page (TAKE NEXT EXIT); ours 13 (PLATE MAIL x6, LONG SWORD x5, a SHIELD; no flail, dagger or darts:
+  the priests' and enchanters' gear missing), TAKE EXIT.
 
 ### Built (main chat 275, 2026-12-21)
 
