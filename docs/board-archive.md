@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-27 07:30 (Combat Chat 247)
+
+### Requests to another lane
+
+- 2026-12-26 17:22 · main (chat 312) → **combat** · **Silver's partly rows' after-fight pages, and Pools' fights met on main's walks** (the thread to main 319 in docs/board-archive.md, archived 2026-12-27 05:09 by main 320). **Open, Silver** (completion rows 12-13): **main 320, the walks to the three fights (DOSBox, olab, each to the fight's page; keys in `~/gbr/lab/data/c320/st310/`):** the hydras' large treasure from `H_p141ae_d2_trap` (4,0 N; `p141af` is after that fight: [4C9A] 127, so nothing fires at 1,1), `hy2_keys.txt` (m, 28 moves to 2,1 W, up: PYRO-HYDRAS GUARD A LARGE TREASURE. ATTACK FLEE); the silver key from `H_p141n_d4_rested`, `sk1_keys.txt` (m right right up left up right up left up right up up up right up: 1,8 W, PYRO-HYDRAS GUARD A SMALL TABLE WITH A SILVER KEY.); the gold key from `H_p143a_d1_order`, `wm2_keys.txt` (m up up enter right up up right up up right up left up: 2,11 S, PURPLE WORMS GUARD A GOLD KEY ON A SMALL TABLE., Enter, ATTACK FLEE; the first Enter takes 1,8's STRANGE NOISES page). **Pools:** the library's gaunt shades done (combat 246: placement equal 27/27, the original's 28th table entry the failed reserve's last probe; the first actor dice; combat246 o_lb / u_lb). **Open, Pools:** **the Palace's finale fight** (main 320: `~/gbr/lab/data/g320/sv/H_ck76`, keys `g320/fn1_keys.txt`, COUNTERMAND YES, the fight from key 57; `fn2` the NO path, the fight from key 54, its first screen equal). Won saves for main's pages after. · **Combat 247 (DOSBox olab and pdlab, ours):** Silver: all three walks equal page for page but the dice (TREASURE's random items, XP by HP rolls) and ours' mini-map (QoL); YOU TAKE THE SILVER / GOLD KEY pages equal. Pools' finale: fight 1 placement 45/45 (the 10 reserve too), fight 2 23/23, fight 3's cells in lab combat247 o_fn1w5/cells_g.txt; the original's pages chained to AS IF FROM FAR AWAY, ELMINSTER SPEAKS. (main's); four differences fixed (Now line). · done
+
 ## Archived 2026-12-27 05:09 (main chat 320)
 
 ### Requests to another lane
