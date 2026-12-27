@@ -1584,8 +1584,12 @@ func _box_line(line: String) -> void:
 	if msg_log != null:
 		msg_log.script_line(line)
 	var fresh := false
+	# Pools (rule damage_page_press_own; main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19, Moander's device's DAMAGE
+	# 208, 1, 8, 0, 3, the fifth hit line; Talonius' Pools eclmenu.pas EclInflictDamage, read only): a full box waits on
+	# the game's own PRESS BUTTON OR ENTER TO CONTINUE, lit as WAIT_KEY's, whichever way the box filled.
+	var own := EclScript.rule("damage_page_press_own")
 	if _box_row > 5:
-		_box_page(PRESS_TO_CONTINUE)
+		_box_page(EclScript.press_text() if own else PRESS_TO_CONTINUE)
 		fresh = true      # the box starts clear at its top row
 		if EclScript.rule("damage_page_indent"):
 			# Curse (EclInflictDamage, Talonius' Curse, read only; main chat 221, check 874, DOSBox: the tower's note):
@@ -1600,7 +1604,7 @@ func _box_line(line: String) -> void:
 		if (i == 0 and not fresh) or (i > 0 and parts[i - 1].length() < 38):
 			_box_row += 1
 		if _box_row > 5:
-			_box_page(PRESS_ANY_KEY)
+			_box_page(EclScript.press_text() if own else PRESS_ANY_KEY)
 		while _box_rows.size() <= _box_row:
 			_box_rows.append("")
 		_box_rows[_box_row] = parts[i]
