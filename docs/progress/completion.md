@@ -18,7 +18,7 @@ as its own line is its own row). Each area is:
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
 | Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
 | Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
-| Pools of Darkness | 26 | 0 | 25 | 1 | **48.1%** (lab only) |
+| Pools of Darkness | 26 | 0 | 26 | 0 | **50.0%** (lab only) |
 
 ---
 
@@ -131,13 +131,13 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 | 4 | Taydome's Keep (Thar) | ECL1.22 | partly | main 309: the arrival (YOU ENTER AN ANCIENT FORTRESS.), the giants' approach (SPRITE_START at 2, two SPRITE_ADVANCEs, DELAY 120 ms) and LEAVE equal against pdlab (fixed: WHAT DO YOU DO?, the area state zeroed at the load, the DELAY); not yet: WAIT, ATTACK, GREET and the keep inside |
 | 5 | Vala's cave | ECL1.37 | partly | §7.19 the giants' question and BLUFF, Vala's YES and NO (equal after GIVE_EXP's colour fix); the giants' fights (Combat's) |
 | 6 | The Temple of Tyr | ECL1.50, 1.54 | partly | §7.16 the entry room, PURSUE/LOOK/IGNORE, the worship area, the meeting room; §7.18 after the ritual, the beds to the coffin and the earth elemental's page (equal); the stairs' other level (library, office) and the fights not reached |
-| 7 | The Hill Giant Steading | ECL1.21 | partly | §7.19 the mercenaries, the training hall, the tavern (Kardal), the peddler (equal after three content fixes; funds and CREATE / CHANGE CLASSES in known-differences); the stench, kitchen and the giants' rooms not reached |
+| 7 | The Hill Giant Steading | ECL1.21 | partly | §7.19 the mercenaries, the training hall, the tavern (Kardal), the peddler (equal after three content fixes; funds and CREATE / CHANGE CLASSES in known-differences); §7.20 the tavern again and the kitchen (equal); the stench (a barricaded door from this side) and the giants' rooms not reached |
 | 8 | The Fire Giant Cave | ECL1.32 | partly | §7.19 the door page (equal after LOOK's rule); the inside not walked |
 | 9 | The Dragons' Aerie | ECL1.33 | partly | §7.19 the cult's scroll (equal); the rest behind fights |
 | 10 | Thorne's Cave | ECL1.34 | partly | §7.19 the gate's question and NO (equal); the arrival square walled, the rest behind fights |
 | 11 | Zhentil Keep | ECL1.19 | partly | §7.16 the walk to the tower's view, the barracks, MYSTIC TALISMANS (equal); the other streets and fights not reached |
 | 12 | Manshoon's Tower | ECL1.48 | partly | §7.16 the front court (equal); 5,11's alarm and the tower inside behind fights; §7.20 the court's loop (47 frames, equal) |
-| 13 | The Descent | - | not checked | no engine work |
+| 13 | The Descent | ECL1.35, 1.41 | partly | §7.20 the dark well, the wagons' ride into the keep, the fancy coach to its fight (equal, the coach with the original's roll); the abbess, Traned, the cells and the captains behind fights |
 | 14 | Silk and the slave pens | ECL1.68, 1.71 | partly | §7.17 Silk's room and the guard station, the prison post (equal); the dice room and cells behind fights |
 | 15 | Kalistes' Temple | ECL1.69, 1.72 | partly | §7.17 the wanderer's page, the altar, the cleansing room, the weapons room (equal); the fights (Combat's) |
 | 16 | The Web Dimension's minis | ECL1.80, 1.83, 1.85 | partly | §7.17 the drider (fixed: the kept quote's colour, the figure), §7.18-7.19 the area map and its seven sites' questions (equal); the sites' insides not entered |
@@ -152,7 +152,7 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 | 25 | Dark Phlan | ECL1.64 | partly | main 315 (lab `g315/pd/dp1_H_p230_arrwon`, `o_dp1`): the dimensional gate back to Limbo and Elminster's 'A GOOD ATTEMPT!' (equal); the streets and the Iron Wall not walked |
 | 26 | The Palace of Gothmenes | ECL1.65, 1.73 | partly | §7.20 Mahasvad's false Elminster (ALLOW, DECLINE NO / YES, equal to the fight), the inner palace's LOOK and the objects of power (fixed: [0019]); the clock, the pool, the finale not reached |
 
-Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 25 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 12.5 / 26 = 48.1%.** Not checked: the Descent (13: its squares open fights).
+Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 26 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 13 / 26 = 50.0%.**
 
 ---
 

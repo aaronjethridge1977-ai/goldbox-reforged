@@ -1653,7 +1653,7 @@ Saves copied into `g315/sv`; ours' game folders `g_ht`, `g_va`, `g_st`, `g_fc`, 
 - **The Cave of the Beholder** (block 36, `H_p225_cave`, 0,0 E): ARCAM'S GARISH HALL OF VICTORY at 5,4 (`be1`): **equal**
   with ours' wander roll given (`be1b`; ours unseeded met the fight at 5,3).
 
-**7.20 Moander's minis, the Testing Ground's rooms, Manshoon's court, Mahasvad, the inner palace's objects of power (main chat
+**7.20 Moander's minis, the Testing Ground's rooms, Manshoon's court, Mahasvad, the inner palace's objects of power, the Steading's kitchen, the Descent (main chat
 316; lab only, `GBR_GAME=pools`).** Lab `data/g316` (`prun316.sh`, `ours316.sh` as 315's; `mmbfs.py` Moander's area-map routes,
 poke [0223] before each step). Saves copied into `g316/sv`; ours' game folders `g_me`, `g_me8`, `g_mm`, `g_tg`, `g_mt`, `g_mh`, `g_rc`.
 - **Moander's minis** (block 52, `H_p209_ear`, 15,5 W): 13,4's BITS OF MOANDER BREAK AWAY FROM THE WALLS. THEY ATTACK! up to the
@@ -1681,5 +1681,15 @@ poke [0223] before each step). Saves copied into `g316/sv`; ours' game folders `
   0x6DCA, which ours keeps that way already; ecl.json now routes 0x0019 there (it read the bank's stale byte). After: `rc1b`
   k01-k16 and the redistribution carried on (`rc2`, k01-k22) **0 cells**; 315's Fire Giant Cave LOOK walk again equal (`fc1c`).
   Blocks 32, 33, 36, 37, 53 and 65 test [0019] too.
+- **The Hill Giant Steading** (block 21, `H_p166m_steading_trained`, 6,8 W; the step counter [00A1] poked to 0 before each step
+  in the original): the Twisted Horn's sign, the tavern's DO YOU STAY? YES, Kardal's DO YOU APPROACH HIM? NO, east to the kitchen
+  (14,8: THE COOKS' DISMAY ... DO YOU AVENGE YOURSELF? YES, THE COOKS SCATTER ...): **equal** (`st5`, 24 frames). The stench (11,7)
+  is reached by the north door at 7,8, which says THE DOOR IS BARRICADED FROM THE OTHER SIDE. from here (`st6`): not reached.
+- **The Descent** (block 35, `H_p172s_wagon_door`, 1,1 E: the save's facing byte is 2, i.e. E; the wander countdown [009A] poked
+  to 4 before each step in the original): the dark well (2,0), the empty wagons (2,4: GET IN AND WAIT? YES, the long wait, the
+  ride, block 41's THE WAGON GRINDS TO A HALT INSIDE THE GATE. DO YOU SNEAK AWAY? YES, NO ONE SEES YOU.: `de1`) **equal**; the fancy
+  coach (4,5, block 41: GET IN ATTACK SLIP BY; ATTACK rolls RANDOM 2 against the choice: the original's 0, YOU MAKE A SOUND!,
+  SPOOKED, THE HORSES DASH OFF ..., ROYAL GUARDS RUSH OUT! and the fight) **equal** with ours given the same roll (`de2r`; a wander
+  square rolls only when the party's facing changed, ECL1.35 0x885A, so the coach's roll was ours' fifth).
 - **Silk's block 71** (`H_p172s_71_guards_door`): from 14,13 only the post (14,12, 7.17), a wander square (13,13) and the dice
   room's fight (12,15): nothing new without a fight.
