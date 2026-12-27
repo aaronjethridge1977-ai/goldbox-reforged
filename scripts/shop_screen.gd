@@ -167,6 +167,7 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	# open_keeps_lit. Pool's opens on BUY.
 	if not bool(GameData.game().get("shop", {}).get("open_keeps_lit", false)):
 		_pick = 0
+	_menu_light = _pick
 	# Curse's shop keeps the script's text in the box as it opens (main chat 203, DOSBox: Hap's general store after BUY
 	# SOMETHING, lab data/c203/ck156 a2; Talonius' Curse shop.pas ShopMainMenu draws through DisplayNoncombatInterface,
 	# which leaves the text box alone, read only); game.json shop open_keeps_text. Pool's opens with it empty.
@@ -231,8 +232,11 @@ func _refresh() -> void:
 	if _mode == "menu":
 		_scr.party_clickable(_party.size(), _buyer)
 	if _mode == "ask_leave":
-		TreasureScreen.draw_ask(_scr, "AS YOU LEAVE THE SHOPKEEPER SAYS, \"EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE.\"",
-			"DO YOU WANT TO GO BACK AND GET YOUR MONEY?")
+		# Pools (game.json shop.leave_text, leave_new_line; Combat 243, DOSBox combat243 s37 k02; Talonius' Pools
+		# gdconsts.pas, read only): its own words, the question on the next row.
+		TreasureScreen.draw_ask(_scr, String(_layout().get("leave_text",
+			"AS YOU LEAVE THE SHOPKEEPER SAYS, \"EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE.\"")),
+			"DO YOU WANT TO GO BACK AND GET YOUR MONEY?", bool(_layout().get("leave_new_line", false)))
 		_scr.update()
 
 
@@ -356,9 +360,9 @@ func _draw_list() -> void:
 	# Death Knights (game.json shop.funds_lines; Combat 213, DOSBox: the outpost's weapons store, o_s2-o_s5): the buyer's
 	# money and the pool under the list, white, each count right-aligned in 10 after its label.
 	if bool(_layout().get("funds_lines", false)) and not _party.is_empty():
-		var purse := CoinPile.gold_of(_party[clampi(_buyer, 0, _party.size() - 1)].money)
+		var purse := _personal(_party[clampi(_buyer, 0, _party.size() - 1)])
 		_scr.text(1, 20, "PERSONAL FUNDS:" + ("%10d" % purse), GameScreen.WHITE)
-		_scr.text(1, 21, "POOLED FUNDS:  " + ("%10d" % CoinPile.gold_of(pile)), GameScreen.WHITE)
+		_scr.text(1, 21, "POOLED FUNDS:  " + ("%10d" % _pooled()), GameScreen.WHITE)
 	if _flash != "":
 		_scr.text(0, 24, _flash, GameScreen.GREEN if _flash_green else GameScreen.YELLOW)
 	else:
@@ -378,6 +382,25 @@ func _selected_index() -> int:
 	return _cursor if _cursor >= 0 and _cursor < _items.size() else -1
 
 
+## Pools (game.json shop.funds_coin, 4: Combat 243 from main 315's request): the funds are one coin's count, the
+## buyer's platinum and then the pile's, not their worth in gold. The buyer pays if his platinum covers the price, else
+## his platinum and the pile's together: his goes to 0 and the pile pays the rest (Talonius' Pools shop.pas
+## DisplayShopMoney and ShopBuyMenu, read only; DOSBox combat243 s36: ALWYN's 5 and the pool's 269 paid a MIRROR of 8,
+## 0 and 266; main 315's g315/pd st4 k09-k10: KELVAN's 100 to 92). -1: the worth in gold (Pool, the rest).
+func _funds_coin() -> int:
+	return int(_layout().get("funds_coin", -1))
+
+
+func _personal(m: PartyMember) -> int:
+	var fc := _funds_coin()
+	return m.money[fc] if fc >= 0 else CoinPile.gold_of(m.money)
+
+
+func _pooled() -> int:
+	var fc := _funds_coin()
+	return pile[fc] if fc >= 0 else CoinPile.gold_of(pile)
+
+
 func _buy() -> void:
 	var i := _selected_index()
 	if i < 0 or _party.is_empty():
@@ -387,10 +410,13 @@ func _buy() -> void:
 	# GAME.OVR 0x7080-0x7136: the money first, the buyer's purse and then the pile ("Not enough
 	# Money."), then the item is added through 0x6F0D (refused as "OverLoaded" by 0x23795, main's
 	# PartyMember.can_take_item), and only then paid for.
-	var purse := CoinPile.gold_of(member.money)
+	var purse := _personal(member)
 	var cost := charge(it)
 	var from_pile := cost > purse
-	if from_pile and cost > CoinPile.gold_of(pile):
+	var fc := _funds_coin()
+	# Pools: the purse and the pile together pay what the purse can't (see _funds_coin).
+	var short: bool = cost > purse + _pooled() if fc >= 0 else from_pile and cost > _pooled()
+	if short:
 		_note.text = "NOT ENOUGH MONEY."
 		_show_flash("NOT ENOUGH MONEY.", true)
 		return
@@ -410,11 +436,28 @@ func _buy() -> void:
 	Conveniences.gained(bought)     # AUTO IDENTIFY (the Conveniences, main chat 201; off in every check)
 	member.items.append(bought)
 	member.refresh_load_word()
-	if from_pile:
+	if fc >= 0:
+		var money := member.money.duplicate()
+		if from_pile:
+			money[fc] = 0
+			var left := pile.duplicate()
+			left[fc] -= cost - purse
+			pile = left
+		else:
+			money[fc] -= cost
+		member.money = money
+	elif from_pile:
 		pile = CoinPile.set_gold(pile, CoinPile.gold_of(pile) - cost)
 	else:
 		member.money = CoinPile.set_gold(member.money, purse - cost)
 	_note.text = ""
+	# Pools (game.json shop.buys_line; Combat 243): the original's own line, light green for the message pause:
+	# "<NAME> BUYS A <ITEM>", a stack "<NAME> BUYS <ITEM>" (Talonius' Pools shop.pas ShopBuyMenu, read only;
+	# DOSBox combat243 s28, s36: TOMAS BUYS A MIRROR, ALWYN BUYS A MIRROR).
+	if bool(_layout().get("buys_line", false)):
+		var line := member.name.to_upper() + (" BUYS " if it.count > 0 else " BUYS A ") + it.name.to_upper()
+		_show_flash(line.left(40), true)
+		return
 	var has := 0
 	for own in member.items:
 		if own.name == it.name:
@@ -451,6 +494,19 @@ func _share() -> void:
 	pile = CoinPile.share(_party, pile)
 	_pick = EclVM.menu_lit(_menu_items().size())
 	_refresh()
+
+
+## Pools (game.json shop.menu_keeps_choice; Combat 243): the shop's menu keeps its own light, the index of the word last
+## taken there (Esc and the arrows leave it); BUY's list, TAKE's coins, APPRAISE and the leaving question come back to
+## it (Talonius' Pools shop.pas ShopMainMenu's defaultSelection, read only; DOSBox combat243: Esc from the list, s29 and
+## s37, BUY lit; TAKE's Esc, s33, TAKE lit; POOL, s26, the longer menu's TAKE, the same index; YES, s38, BUY).
+var _menu_light := 0
+
+
+func _back_light(other: int) -> int:
+	if bool(_layout().get("menu_keeps_choice", false)):
+		return _menu_light
+	return other
 
 
 func _change_buyer(step: int) -> void:
@@ -522,7 +578,7 @@ func _move(step: int) -> void:
 func _exit() -> void:
 	if _mode != "menu":
 		_mode = "menu"
-		_pick = EclVM.menu_lit(_menu_items().size())
+		_pick = _back_light(EclVM.menu_lit(_menu_items().size()))
 		_note.text = ""
 		_refresh()
 		return
@@ -799,7 +855,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_coin = mini(_coin, maxi(_coin_kinds().size() - 1, 0))     # the light keeps its row (GAME.OVR 0x25974: main chat 155)
 			if _coin_kinds().is_empty():
 				_mode = "menu"
-				_pick = 0
+				_pick = _back_light(0)
 		elif key == KEY_ESCAPE:
 			_mode = "coins"
 		get_viewport().set_input_as_handled()
@@ -839,6 +895,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# read only; DOSBox, main chat 198, Zhentil Keep's shop: Enter on the lit APPRAISE, filmed three times, each the NO
 	# GEMS OR JEWELRY line): game.json menus enter_takes_lit.
 	var enter_lit := page or (_mode == "menu" and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)))
+	# Pools' leaving question takes Enter for its lit word (game.json shop.ask_enter; Combat 243, DOSBox combat243 s38: YES).
+	if _mode == "ask_leave" and bool(_layout().get("ask_enter", false)):
+		enter_lit = true
 	if _mode in ["menu", "list"] and bool(GameData.game().get("menus", {}).get("arrows_light", false)):
 		# Silver Blades (game.json menus arrows_light; Talonius' Silver Blades shop.pas and menucore.pas, read only):
 		# Left / Right (4 / 6 at the menu) move the light, wrapping, at the shop's menu and the BUY list; Up / Down (8 / 2)
@@ -879,6 +938,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key == KEY_LEFT or key == KEY_RIGHT:
 		_pick = (_pick + (1 if key == KEY_RIGHT else -1) + items.size()) % items.size()
 		_refresh()
+	elif _mode == "menu" and key in [KEY_UP, KEY_DOWN] and bool(_layout().get("arrows_step_member", false)):
+		# Pools (game.json shop.arrows_step_member; Combat 243): Up / Down step the buyer, the light kept (Talonius' Pools
+		# shop.pas ShopMainMenu, SelectPrevNextChar, read only; DOSBox combat243 s20 ALWYN to HALDOR, s38 again).
+		_change_buyer(1 if key == KEY_DOWN else -1)
 	elif _mode == "menu" and key in [KEY_UP, KEY_DOWN]:
 		# Up and Down do nothing at this horizontal menu: only Home / End (keypad 7 / 1) step the member (their scan codes,
 		# 0x48 / 0x50, are H / P, and the letters test the extended flag; main chat 161, DOSBox after check 100's kobolds:
@@ -899,6 +962,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key == KEY_ESCAPE and _mode == "value":
 		# The original sells on Esc too: original's bug 18 (on under ORIGINAL'S BUGS; off, Esc keeps).
 		choice = "SELL" if OriginalBugs.on() or not _keep_ok else "KEEP"
+	elif key == KEY_ESCAPE and _mode == "menu" and bool(_layout().get("esc_exits", false)):
+		# Pools (game.json shop.esc_exits; Combat 243): Esc at the shop's menu is EXIT, its light kept (Talonius' Pools
+		# shop.pas ShopMainMenu, read only; DOSBox combat243 s37: with money on the pile, the leaving question).
+		get_viewport().set_input_as_handled()
+		_leave()
+		return
 	elif key == KEY_ESCAPE and _mode in ["menu", "ask_leave"]:
 		# The shop's menu and YOU HAVE LEFT SOME MONEY's YES NO ignore Esc; the BUY list and APPRAISE take it as EXIT
 		# (main chat 94, DOSBox at 3:0's arms and armour shop, check 317).
@@ -939,6 +1008,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		keeps_lit = true
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
+	if _mode == "menu":
+		_menu_light = _pick
 	match _mode:
 		"menu":
 			match choice:
@@ -974,12 +1045,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					_mode = "amount"
 			else:
 				_mode = "menu"
-				_pick = _menu_items().find("TAKE") if CoinPile.has_money(pile) else 0
+				_pick = _back_light(_menu_items().find("TAKE") if CoinPile.has_money(pile) else 0)
 			_refresh()
 		"ask_leave":
 			if choice == "YES":
 				_mode = "menu"
-				_pick = 0
+				_pick = _back_light(0)
 				_refresh()
 			else:
 				_close()
