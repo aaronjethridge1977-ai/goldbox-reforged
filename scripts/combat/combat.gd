@@ -1633,12 +1633,27 @@ func _hurt(j: int, dmg: int, kind: int = 0, routine := false) -> void:
 		t.bleeding = past
 	if routine:
 		_routine_fall(j)
+	elif _down_only(tm):
+		message.emit("%s GOES DOWN" % tm.name)
 	elif past > 9:
 		message.emit("%s GOES DOWN" % tm.name)
 		message.emit("%s IS KILLED" % tm.name)
 	else:
 		message.emit("%s GOES DOWN AND IS DYING" % tm.name)
 	_went_down(j)
+
+
+## Pools (game.json down_only_immune: [offset, mask], the record's 0x1A5 bit 3): a figure with the immunity bit only
+## GOES DOWN, under a blow and under the damage routine alike, never AND IS DYING or IS KILLED (its status is set as
+## anyone's). Talonius' Pools cbtacts.pas and fxengine.pas InflictNonWeaponDamage, read only; Silver's routine has no
+## such test. DOSBox (Combat 248, lab combat248 o_n6 b01_05, the Palace finale: NESSA's Delayed Blast, MINION OF BANE
+## (0x1A5 = 0x58) TAKES 52 POINTS OF DAMAGE FROM FIRE / GOES DOWN, its status 6 dead in memory); ours said IS KILLED.
+static func _down_only(tm: PartyMember) -> bool:
+	var cfg: Array = GameData.game().get("down_only_immune", [])
+	if cfg.size() < 2:
+		return false
+	var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	return rec.size() > int(cfg[0]) and (rec[int(cfg[0])] & int(cfg[1])) != 0
 
 
 ## The damage routine's fall words (GAME.OVR 0x2C44A, once the figure is out of the fight): "Goes Down", with
@@ -1648,7 +1663,9 @@ func _hurt(j: int, dmg: int, kind: int = 0, routine := false) -> void:
 ## (0x12AB3: "goes down", "and is Dying", then "is killed").
 func _routine_fall(j: int) -> void:
 	var tm: PartyMember = combatants[j].who
-	if tm.status >= PartyMember.STATUS_DEAD:
+	if _down_only(tm):
+		message.emit("%s GOES DOWN" % tm.name)
+	elif tm.status >= PartyMember.STATUS_DEAD:
 		message.emit("%s IS KILLED" % tm.name)
 	elif tm.status == PartyMember.STATUS_DYING:
 		message.emit("%s GOES DOWN, AND IS DYING" % tm.name)
