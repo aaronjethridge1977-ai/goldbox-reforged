@@ -333,7 +333,7 @@ func open_start_memorize(party: Array[PartyMember], table: SpellTable) -> bool:
 ## Whether `m` has a free slot for a spell in its book (cleric and magic-user, levels 1-3; Curse 1-5).
 func _can_learn(m: PartyMember) -> bool:
 	for id in range(1, SpellTable.named_count() + 1):
-		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level() \
+		if m.knows(id) and spells.spell_class(id) in PartyMember.slot_classes() and spells.level(id) <= m.top_level() \
 				and m.slots_left(spells, spells.spell_class(id), spells.level(id)) > 0:
 			return true
 	return false
@@ -883,7 +883,11 @@ func _draw_list() -> void:
 			_scr.text(1, 18, m.name, GameScreen.CYAN)
 			_scr.text(1, 19, "CAN MEMORIZE:", GameScreen.GREEN)
 			r = 20
-		for c in 2:
+		# Pools (Combat 244; Combat 242's request, DOSBox lab combat242 p12/k04: KELVAN's "     DRUID : 0  0" over
+		# "MAGIC-USER : 0  0"; Talonius' Pools camp.pas DisplaySpellSlots, read only): a row for each list with any
+		# allowance, the cleric's, the druid's, then the magic-user's (game.json menus memorize_count_labels' third).
+		var order: Array = [0, 3, 1] if PartyMember.slot_classes().has(3) else [0, 1]
+		for c in order:
 			var counts := PackedStringArray()
 			var any := false
 			for l in range(1, m.top_level() + 1):
@@ -901,7 +905,8 @@ func _draw_list() -> void:
 				# Death Knights' labels (game.json menus memorize_count_labels; START.EXE 0xE466 / 0xE4A2, twelve
 				# characters: "    Cleric :", "Magic-User :"; DOSBox lab combat216 f/N0, f/R0: "    CLERIC : 0  2  1  0").
 				var labels: Array = GameData.game().get("menus", {}).get("memorize_count_labels", ["    CLERIC SPELLS:", "MAGIC-USER SPELLS:"])
-				_scr.text(1, r, "%s %s" % [labels[c], "  ".join(counts).strip_edges(false, true)], GameScreen.GREEN)
+				var label: String = labels[c] if c < 2 else (labels[2] if labels.size() > 2 else "     DRUID :")
+				_scr.text(1, r, "%s %s" % [label, "  ".join(counts).strip_edges(false, true)], GameScreen.GREEN)
 				r += 1
 	_draw_lines()
 	match _mode:
@@ -1528,7 +1533,9 @@ func _memorize_ids(m: PartyMember) -> Array:
 	# GenerateSpellList, read only): a known spell is listed only where the member has slots at its class and level.
 	var by_slots := bool(GameData.game().get("menus", {}).get("memorize_by_slots", false))
 	for id in range(1, SpellTable.named_count() + 1):
-		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level() \
+		# Pools' druid spells (class 3; Combat 244) are listed as the cleric's and magic-user's are, where the game
+		# names a druid list (PartyMember.slot_classes).
+		if m.knows(id) and spells.spell_class(id) in PartyMember.slot_classes() and spells.level(id) <= m.top_level() \
 				and (not by_slots or m.slots(spells.spell_class(id), spells.level(id)) > 0):
 			ids.append(id)
 	for id in _specials_known(m):
