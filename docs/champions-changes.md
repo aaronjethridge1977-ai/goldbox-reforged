@@ -222,8 +222,15 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     tower's top (TAS, MONSTERS LEAP DOWN FROM THE LADDER., `p13`), the uniformed humans (`p23`), the citadels over Kernen and
     the dragons' ride (`p24`), the dispirited guards (`p25`). **The treasure cache (`p26`): 1358 each in the original, 1225 in
     ours**: the TREASURE's item list 130 makes two random items in the original (RED MU SCROLL, PLATE MAIL; TAKE: MONEY ITEMS)
-    and none in ours (no Champions rules in TreasureMaker; known-differences). Not seen: the windcaptain's chamber after the
-    tower's fight (P20).
+    and none in ours (no Champions rules in TreasureMaker; known-differences). **The windcaptain's chamber after the tower's
+    fight (P20; main chat 327, `g327/kr_p20` = `p13`'s copy; klab `tr327` `p20_*`: the foes poked with `foest.py 0`, DONE's
+    AUTO per member, CONTINUE BATTLE NO; ours `o_p20b` with `foesdead`):** THE PARTY HAS WON., 514 each, VIEW TAKE POOL
+    EXIT, THERE IS STILL TREASURE LEFT ... NO, TAS LEADS YOU UP THE LADDER ... HE HANDS IT TO MOONSHINE ..., THE PARCHMENT
+    CONTAINS A SINGLE SPELL ... DO YOU? and YES's camp **equal** but the fight's own HP and AC (and ours' mini-map) after a
+    **fix**: ECL3.96 0x9B62 hands the parchment to the first member with a magic-user level (window 0xC9) and status 1:
+    MOONSHINE in the original; ours gave AXEL GREASE (a human fighter) one, from Silver Blades' earlier-class term reading
+    record byte 4 (a letter of his name) where Champions has no old levels (scripts/game/silver_rules.gd old_level: 0 with
+    no old_levels_at). The same window term reads R's humans' plot (ECL3.97 0x930E: [7CCC] fighter, [7CD0] ranger).
   - **G (ECL2.67; copies of main 323's `gD`):** the crypt door (`g7`), the test's voice (`g28`), the grating (`g29`), the
     skeletons' roof (`g30`, the damage dice only), the treasure rooms' voice (`g23`), the gems (WHO WILL TAKE SOME?, the
     jewelled serpent, `g24`), the weapons (YES, the spectral minions, 'YOU ARE BEREFT OF HONOR!', `g26`), the steel (the

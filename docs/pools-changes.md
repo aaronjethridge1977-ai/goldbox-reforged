@@ -2032,3 +2032,19 @@ its own (Talonius' Pools EclHMenu, read only), now a seam in ours (after: 0 cell
 the view and walks the spider up (`tr3` k34); ours kept the drow: a NEW_ECL clears the monster flags (Talonius' Pools
 EclNewEcl, read only), so the next figure takes the old picture down (after: the spider, `tr3c`; 38 cells along its outline
 left, known-differences; the village's trapdoor spiders through the same path equal, `tv1` k39).
+
+**7.42 The no-combat-items cell compared (main chat 327; lab only, `GBR_GAME=pools`).** Chat 326's `no_items_cell` (bank 0
+0x1E) against the original, by the drow wagon's ransom (ECL1.41 0x8374: 'WE WILL PAY RANSOM ...' AGREE? NO; 0x1E 1, a drow
+champion and a drow wizard, then 0x1E 0). Lab `data/g327` (326's tools as 327): the copy `H_wg` is the Player's
+`p172s_wagon_won` with [0016] 41 and [022D] 3, so the load runs block 41's init straight into 0x82F3 (THE WAGON PULLS UP IN A
+HALL FULL OF DROW WARRIORS.); `boot327.py` stops at the first page after the code word; the keys `foes[=NAME]` (every
+hostile figure, side byte 1, at HP 0 and status 6) and `wing` / `winq` (GUARD or QUICK each member until CONTINUE BATTLE?,
+then NO). *Seen*, the original twice (`wg8`, `wg10`) and ours (`o_wg8`, `playout,foesdead`, six GUARDs, NO): THE PARTY HAS
+WON., EACH CHARACTER RECEIVES 2666 EXPERIENCE POINTS., THE PARTY HAS FOUND NO TREASURE **equal**. Control (`wg9`):
+`poke001E=0` in the fight, the original's pile is CLOAK, 8 ARROWS, SHORT BOW, two DROW LONG SWORDs, two DROW CHAINs (the
+two drow's items). Notes: a QUICK member may throw a javelin, which lands in the pile (THE PARTY HAS FOUND TREASURE, `wg7`):
+GUARD keeps the pile clean; poking every side-1 record (`wg8`) also killed ten stale GREAT BASILISK records left from an
+earlier fight, and the original counted them (8716 each): name the foes. Not compared: the other four scripts (ECL1.53
+0x95F2, 1.67 0x8826, 1.70 0x90A0, 1.77 0x8388), which take the same cell. Block 70's pincer (map 71, 5,9 / 7,9 event 27, 6,9
+event 26) runs only when [009C] (0x989F's table by the wall value [0032] at the move) is not 0; three approaches to 5,9 from
+a lab copy gave 0 (the copy's wall byte 0x403 not rewritten: mksv writes 0x404 only).
