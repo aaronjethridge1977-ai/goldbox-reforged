@@ -154,6 +154,22 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   - **R (ECL3.97; a copy of `C_r_arrive_12_13` with [4CE5] 7, the patrols spent):** Up, Left, Up to 11,14: YOU SPOT A GROUP
     OF HUMANS ... JOURNAL ENTRY 53., WITH YOUR DISGUISE ... RETREAT TALK ATTACK, TALK: THEY SLIP YOU A MAP ... 81. equal
     (the mini-map's place-line wrap only, known-differences line 101).
+- **The partly rows' named gaps** (main chat 323, the same tools; `ORIGONLY=1` the original's half alone):
+  - **G (ECL2.67, the tomb; lab copies of `D_p382_tomb_hf`, no patrols there):** 11,13 E, Up: 12,13's A VOICE ECHOES ...
+    'WHAT DOES THE MEASURE SAY ON DUELS?', WHO WILL ANSWER? (Enter, SIR LOIN), YOU MAY PASS. (`gd`); 8,13 E, Up: 9,13's
+    'HOW SHOULD A KNIGHT ACT DURING A COUNCIL?', YOU SHOW GREAT KNOWLEDGE ..., SIR LOIN GAINS EXPERIENCE, his sheet 53102
+    (`gc`): **equal**.
+  - **H (ECL3.99; a copy of `A_ogre_entry` at 5,8 E, [4CD7] 8):** Gravnak's offer at 6,8, YES (Enter takes the lit YES), HE
+    GOES ON TO EXPLAIN HIS PLANS ... JOURNAL ENTRY 32, out to the overland (YOU ARE NEAR AN OGRE BASE. DO YOU ENTER?) and
+    back in: **equal** (the picture's animation phase only; the 5,000 XP printed no page in either, not read off a sheet).
+  - **K (ECL2.66; copies of `J_k_lord_door`, [4C04] 5):** 9,11 S with [4C98] 6, Up: 'GOOD WORK, ALL THE SLAVES ARE FREE. ...'
+    and SIR LOIN's sheet after (86805, the 5,000) (`ks`); 3,13 S, Up: THIS CAVERN IS THE LAIR OF THE PRISON'S GREEN DRAGONS
+    (`kd`, the picture's phase; the fight Combat's): **equal**.
+  - **L (ECL3.80; copies of `E_p397_sanction_in_E` with [4CB3] 255, [4C09] 255):** 5,1 S, Up: THE WAREHOUSE IS CRAWLING WITH
+    MINOTAURS. ..., then WHAT DO YOU DO? **on row 18** after PRINT_CLEAR "" (a third look at this chat's leading-return
+    fix, another block), LEAVE: ANOTHER AGONIZED SCREAM ... (`lw`); 9,5 S, Up: THE WOMAN GASPS HER THANKS ..., 'MEET ME AT
+    THE END OF THE SOUTH PIER.', the party's 4,000 and the sheet after (128605) (`lt`): **equal** (the picture's phase and
+    the place-line wrap only).
 
 ### Built (main chat 275, 2026-12-21)
 
