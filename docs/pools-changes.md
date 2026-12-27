@@ -1878,3 +1878,20 @@ belfry's A BELL TOWER REACHES HIGH OVERHEAD menu, CLIMB LADDER to the platform, 
 kept the crater picture's flag through the CALL 1 redraws, so `picture_blocks_monster` hid the figure. Pools' refresh CALL
 clears the picture flags when it redraws (rule `refresh_clears_picture`, as Death Knights'; second look Talonius' Pools
 eclvm.pas ShowPicture and eclmenu.pas UpdateEclDisplay, read only). The fights (the banshee on a third pull) are Combat's.
+
+**7.29 The Temple of Tyr's library, office and quarters; the camp's CAST list (main chat 322; lab only, `GBR_GAME=pools`).**
+Lab `data/g322`; the Player's `p167d_tyr_office_rested` (block 50) and lab copies. The office's 'THIS OFFICE LOOKS
+UNDISTURBED.' (entered facing west), the library's 'WHAT WAS ONCE A STATELY LIBRARY IS NOW IN UTTER CHAOS.' and its empty
+treasure (no page), the quarters' 'WRECKED BY THIEVES.' (15,5 facing north) (`tyB`, `tyC`); the high priest's journal
+(15,5 facing south: the red leather book, JOURNAL ENTRY 65; `tyH`); after the temple is freed ([0181] 1): the books
+'NEATLY PUT AWAY AND DUSTED.' (`tyG` from `p167g_tyr_freed`, no PRIAM: no more) and with PRIAM along 'HOW ODD.' over
+PICTURE 113 (`tyI`, a lab copy of p167d with [0181] 1): **equal**. A stray Enter left MOVE and opened NESSA's camp CAST
+list (`tyD`); there two fixes: **display:** after a cast the original keeps the list's light on the row cast from, a
+row now a heading moving it up (MINOR GLOBE OF INVULNERABILITY, the fourth level's last: ICE STORM (2) lit; ours CLOUD
+KILL, Pool's last-row rule): game.json `cast_keeps_light`, as Curse's and Silver's; **input:** Left / Right move the
+CHOOSE SPELL light, wrapping (Right: NEXT, Right: EXIT; ours kept CAST, Pool's rule): game.json `list_arrows_move` (the
+same in Silver, silver-blades-changes 58). Second look Talonius' Pools camp.pas NoncombatCastMenu and menucore.pas
+MenuVertical / MenuHorizontal (read only). After the fixes `tyD` is equal but k33: the original's '<NAME> CASTS' line
+is a PauseOnly of game speed x 100 ms in Crt.Delay (the save's speed 4; the music driver runs that five times fast, 7.10:
+about 80 ms, gone in the first burst frame, `tyF`); ours holds it at speed 4's pace, Jeremy's P104 (QoL). Not reached
+yet: the brazier's lighting (the spirit flame, the lamp), the undead priest's fight (Combat's).

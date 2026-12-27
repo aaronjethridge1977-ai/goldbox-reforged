@@ -2088,3 +2088,13 @@ ours by `g311/sbours311.sh`, compared by `st282/cmpdir.sh`; paths by `c310/st310
   ours does for a full line; frames `scream`, `s_scream`).
 Left in row 13: the hydras' large treasure (a fight first), the gold key (after its fight), the blind mage's cells.
 
+
+## 58. Camp's spell lists: Left / Right move CHOOSE SPELL's light (main chat 322, 2026-12-27)
+
+Found in Pools first (docs/pools-changes.md 7.29). **Fixed, input:** in a camp spell list (CHOOSE SPELL: CAST / MEMORIZE /
+SCRIBE ... NEXT PREV EXIT) the original's Left and Right move the light along the menu, wrapping (*seen*: olab from the
+Player's `H_p137l_mine1_hulks`, ENCAMP, MAGIC, Up to NESSA, CAST, Right, Right: CAST lit, EXIT lit, CAST lit again; lab
+`data/c321/st310/sbl2` k04-k06). Ours kept the light, Pool's rule (main chat 92: Pool's and Curse's MenuHorizontal
+return the arrow unread). Second look: Talonius' Silver Blades menucore.pas MenuHorizontal moves the choice on an
+extended Left / Right (read only). game.json `list_arrows_move` (camp_screen.gd); ours after it pixel-equal on k03-k06
+(`data/g311/s_sbl2`).
