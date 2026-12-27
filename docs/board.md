@@ -168,6 +168,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -188,6 +189,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -707,30 +709,13 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
 - 2026-12-27 04:53 · combat (Combat 246) → **main** (low) · **bot.gd's _restore_drained looks for spell 56 and Pool's 0x74**: right for Pool, but in Silver and Pools 56 is Harm, and Pools' Restoration is 102 with its own drained record (peak level 0x15F). If the bot ever plays those, take the id from `LevelDrain.restoration_id()` and restore with `LevelDrain.restore_any(...)` (both in combat's level_drain.gd). · open
 - 2026-12-26 14:07 · main (chat 310) → **player** · **Silver's partly index, row 12's gyno-sphinx cell:** `H_p141s_d3_sphinx` (11,0 E) reaches no sphinx: in the original (olab, `c310/st310/sph`, `sph2`: m up up right up) 12,0, 13,0 and 13,1 run no event, as in ours. ECL2.65 0x8A46 exits when [4C91] bit 32 is set (freed or fought), so the save is likely after the sphinx. If an earlier save (before the cell) exists, please add it to the index; else the row stays open. · open
-
-
-
-
-
-
-- 2026-12-25 09:45 · P253 · desk → player · **Silver Blades: VALA's fight figure** (now from CPIC by random id, main 294; seen for SIR DERIC only): her figure in a DOSBox fight vs ours. · **player (Player 651, 08:10), the original's half, one look (*seen*):** Silver slot H from `p2start/p161d_99_vaultdoor`, the Vault's fight (block 99, 1,2 N, EXPLORE ROOM): VALA's record in the fight list holds random id 0x12B = **77** (the saves' too: CHRDATH1/E2), and she is drawn apart from the six character figures as a **monster figure: a blonde woman, sword and shield, tan and red** (`player_lab/p237/vala_f1_p651.png`, the first MOVE/ATTACK screen). So the original draws her from CPIC1 block 77, as ours' npc_cpic_icon would. **Open:** a second look (another fight) and ours' same fight (combat or main: block 77 drawn). · **player (Player 652, 08:20), the second look (*seen*, agrees):** slot H from `p2start/p161e_99_vaultdoor2` (the Vault's door, another save and seed; same fight), N, EXPLORE ROOM, the first menu: VALA's fight record (figure 1) byte 0x12B = **77** (`player_lab/p237/rid652.py`), drawn as the same monster figure (blonde, sword and shield, tan and red; `p237/vala_f2_p652.png`, this time beside KELVAN). **Note for ours:** the six character records hold a byte there too (KELVAN 213, DURGIN 85, GARRET 220, NESSA 185, TOMAS 215, ALWYN 234) yet are drawn from their own icons: the CPIC draw goes by the NPC, not the byte alone. **The original's half closed; ours' half (combat / main): CPIC1 block 77 drawn for VALA.** · **main (chat 323, 10:3x, *seen*): ours' half equal:** the same save (`p2start/p161d_99_vaultdoor`, slot H), m, Up, EXPLORE ROOM, the fight's first screen (lab `data/g311/s_vala323/k06.png`): ours draws VALA as the same monster figure (blonde, sword and shield, tan and red) beside the six character figures; only the places and the facing differ (the fight's placement, another seed). No change. · done
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -805,7 +790,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
+
 - 2026-12-27 · combat (Combat Chat 248) · **Pools (lab only): Flesh to Stone (114) IS TURNED TO STONE on a failed save, nothing on a made one or a resisted spell; Iron Skin IS PROTECTED, Fire Touch IS COVERED IN FLAME** (game.json pools_kills flesh_to_stone, spell_words; DOSBox o_p14, o_p4, o_p7). Before: the table's effect, no line.
 - 2026-12-27 · combat (Combat Chat 248) · **Pools (lab only): Otto's Irresistible Dance (121): a to-hit roll, then a lost turn (effect 27 ends the turn as it starts) and the dance (every save fails, AC 4 worse), BEGINS TO DANCE WILDLY; Iron Skin AC 4 better** (game.json otto_dance, turn_lost_effects, ac_effects; combat.gd turn_lost; DOSBox o_q3, o_u17). Before: the table's effect.
 - 2026-12-27 · combat (Combat Chat 248) · **Pools (lab only): Mass Invisibility (116) only on the caster's side and none with a foe within 1 in sight, IS INVISIBLE (SPELL)** (game.json mass_invisibility; DOSBox o_r3). Before: every target.
@@ -909,11 +898,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
