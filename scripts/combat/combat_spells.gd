@@ -771,6 +771,110 @@ func _lay_killcloud(i: int, cell: Vector2i, lvl: int) -> void:
 		killcloud_check(j)
 
 
+## Pools' Blade Barrier (game.json blade_barrier; Combat 248; Talonius' Pools magic.pas SpellStinkingCloud's 101 and
+## fxengine.pas ConsiderTerrainEffects / CountDownAreaEffects, combatai.pas, read only): four squares from the aim (the
+## aim, then E, SE, S), each whose ground can be walked, for three times the caster's level in rounds. Whoever stands in
+## it as it is laid saves vs spells, the save keeping it whole; at each round's end and after each step there is no save:
+## spell resistance (the record's byte, as pools_kill's) turns the blades away, else IS CUT BY KNIVES and 8d8 FROM
+## MAGIC. The computer won't step into it unless turned. Its ground keeps its own picture: the screen draws the
+## barrier's sprite over it (combat_screen.gd). DOSBox (lab combat248, the Palace finale, ALWYN's on himself): the four
+## rings at 26,12 27,12 27,13 26,13 (o_bb3 k01); at the next round's ends HALDOR 43 -> 0 (o_bb5) and ALWYN TAKES 36
+## POINTS OF DAMAGE FROM MAGIC, IS KILLED (o_bb6 at 988.9 and 989.0; the lab's text speed left IS CUT BY KNIVES no
+## frame).
+const BARRIER_STEPS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]
+var barriers: Array = []         # {cells: Array[Vector2i], rounds: int, owner: int, lvl: int}
+
+
+func _lay_barrier(i: int, cell: Vector2i, lvl: int, cfg: Dictionary) -> void:
+	if c.curse_view():
+		c.view_scroll(cell, 255)
+	var b := {"cells": [] as Array[Vector2i], "rounds": maxi(lvl, 1) * int(cfg.get("rounds_per_level", 3)),
+			"owner": i, "lvl": lvl, "id": int(cfg.get("id", 101))}
+	var who: Array[int] = []
+	for d in BARRIER_STEPS:
+		var p: Vector2i = cell + d
+		if c.field == null or not c.field.in_bounds(p.x, p.y):
+			continue
+		var j := c.occupant(p)
+		if j >= 0 and not who.has(j):
+			who.append(j)
+		if c.field.walkable(p.x, p.y) or in_killcloud(p) or c.field.tile(p.x, p.y) == CLOUD_GROUND:
+			b.cells.append(p)
+	if not (b.cells as Array).is_empty():
+		barriers.append(b)
+	for j in who:
+		barrier_check(j, true)
+
+
+## Is cell `p` inside a Blade Barrier?
+func in_barrier(p: Vector2i) -> bool:
+	for b in barriers:
+		if p in (b.cells as Array):
+			return true
+	return false
+
+
+## ConsiderTerrainEffects' Blade Barrier half for figure j (its own square), `allow_save` only as the barrier is laid.
+func barrier_check(j: int, allow_save: bool) -> void:
+	if barriers.is_empty():
+		return
+	var e: Dictionary = c.combatants[j]
+	if e.down:
+		return
+	var here: Dictionary = {}
+	for b in barriers:
+		if e.cell in (b.cells as Array):
+			here = b
+			break
+	if here.is_empty():
+		return
+	var cfg: Dictionary = GameData.game().get("blade_barrier", {})
+	var t: PartyMember = e.who
+	var rec: PackedByteArray = t.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var ra := int(cfg.get("resist_at", -1))
+	var resist: int = rec[ra] if ra >= 0 and rec.size() > ra else 0
+	if resist > 0 and c.roll(1, 100, "%s resists" % t.name) <= ((resist + 5 * (11 - int(here.lvl))) & 0xFF):
+		return
+	if allow_save and save(t, 4, 0, null):
+		return
+	var was := c.fx_subject
+	c.fx_subject = j
+	c.message.emit("%s %s" % [t.name, String(cfg.get("words", "IS CUT BY KNIVES"))])
+	c.fx_subject = was
+	var owner := int(here.owner)
+	if owner < 0 or owner >= c.combatants.size():
+		owner = j
+	_damage(owner, int(here.id), j, c.roll(8, 8, "blade barrier"), 8, false, true)
+
+
+## The round's end (combat.pas EndOfRound): the barriers' clocks first (CountDownAreaEffects: one at 1 goes, "THE AIR
+## CLEARS A LITTLE..."), then every figure in one, in list order.
+func barrier_round() -> void:
+	if barriers.is_empty():
+		return
+	var keep: Array = []
+	for b in barriers:
+		if int(b.rounds) <= 1:
+			continue
+		b.rounds = int(b.rounds) - 1
+		keep.append(b)
+	if keep.size() < barriers.size():
+		barriers = keep
+		c.message.emit("THE AIR CLEARS A LITTLE...")
+	for j in c.combatants.size():
+		barrier_check(j, false)
+
+
+## Would the computer balk at a step onto `cells` (AiCanStep: the barrier's cost over the movement unless turned)?
+func barrier_balks(cells: Array, turned: bool) -> bool:
+	if barriers.is_empty() or turned:
+		return false
+	for p in cells:
+		if in_barrier(p):
+			return true
+	return false
+
+
 ## Is cell `p` under a Cloudkill?
 func in_killcloud(p: Vector2i) -> bool:
 	for cl in killclouds:
@@ -1777,6 +1881,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			if not near:
 				kept.append(j)
 		targets = kept
+	var bb: Dictionary = GameData.game().get("blade_barrier", {})
+	if not bb.is_empty() and id == int(bb.get("id", -1)):
+		_lay_barrier(i, _cast_cell, lvl, bb)
+		return
 	var mc: Dictionary = GameData.game().get("mass_charm", {})
 	if not mc.is_empty() and id == int(mc.get("id", -1)):
 		pools_mass_charm(i, id, targets, dur, lvl, mc)
