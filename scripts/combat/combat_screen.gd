@@ -3450,7 +3450,11 @@ func _begin_spell(id: int, item: GameItem) -> void:
 			_spell_cell = _combatants[me].cell
 			_finish_cast()
 			return
-	if bool(_fight_menu().get("aim_clears_message", false)):
+	if bool(_fight_menu().get("aim_clears_message", false)) \
+			or (item != null and bool(_fight_menu().get("item_aim_clears_message", false))):
+		# Pools clears an item's USES AN ITEM before the aim (fight_menu item_aim_clears_message; Talonius' Pools
+		# viewchar.pas UseItem, read only; DOSBox, Combat 251: NESSA's Wand of Paralyzation, the aim's panel the target
+		# alone, ITEM:WAND kept on row 23).
 		# Death Knights: the aim's panel shows the figure aimed at with the message rows cleared (DOSBox, Combat 211:
 		# MOONSHINE's STINKING CLOUD and BOO BEGONE's CURE SERIOUS WOUNDS, lab combat211 n3, q3: no CASTS A SPELL under
 		# the panel; Talonius' Pools magic.pas, read only, prints that line before the aim, as Pool).

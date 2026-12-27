@@ -247,6 +247,21 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 		var itm := DaxFile.open(itm_path)
 		if itm and itm.blocks.has(id):
 			item_data = itm.blocks[id]
+	var def_size := int(GameData.game().get("monster_item_def", 0))
+	if def_size > 0 and not item_data.is_empty():
+		# Pools' MON1ITM holds each item's definition alone (17 bytes: type, name ids, plus ... special), copied into the
+		# item record after its name (Talonius' Pools saveload.pas LoadCreatureData, read only): here at byte 46 of an
+		# empty 63-byte item, so the name is built from the ids (Combat 251: ours read them as 63-byte items, and a
+		# ZHENTIL WARRIOR had no weapon and AC 7; the original AC -3 and LONG SWORD).
+		var full := PackedByteArray()
+		var i := 0
+		while i + def_size <= item_data.size():
+			var rec := PackedByteArray()
+			rec.resize(GameItem.SIZE - def_size)
+			rec.append_array(item_data.slice(i, i + def_size))
+			full.append_array(rec)
+			i += def_size
+		item_data = full
 	var block: PackedByteArray = cha.blocks[id]
 	var game_raw := PackedByteArray()
 	if RecordMap.active() and block.size() >= RecordMap.game_size():
