@@ -5649,7 +5649,11 @@ func _arrive_deferred() -> void:
 ## The second half of _enter_script: the new block's init, then (arriving) its on-move and event.
 func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bool, from_step: bool) -> void:
 	_jump_next = true
-	_vm.clear_output()
+	# Pools (rule new_ecl_keeps_text; main chat 317, *seen*: pdlab data/g317/pd/tp1_H_tp k30-k31, the Testing Ground's pen
+	# at 2,10: YOU FREE THEM. ... GLEE., NEW_ECL 86's riddle printed after it, NEW_ECL 81's THEY RUN FROM THE PEN. after
+	# that, paged; ours started each block's text afresh): a script's NEW_ECL leaves the box and the printer's cursor as
+	# they were (Talonius' Pools eclvm.pas EclNewEcl, eclmenu.pas EclInit and LoadEclScript, read only: no clear).
+	_vm.clear_output(_arrive_by_script and not loading and EclScript.rule("new_ecl_keeps_text"))
 	_vm.area_map = []
 	var from_wild := _vm.on_overland and arrive
 	# Main chat 194 (DOSBox, check 712: Tilverton's guild to the sewers): in Curse an area entered from another 3D
@@ -6830,8 +6834,9 @@ func _draw_screen() -> void:
 	elif press24:
 		var prompt := String(_vm.menu[0]) if not _vm.menu.is_empty() else EclVM.PRESS_TO_CONTINUE
 		# GAME.OVR 0x37CD, colour 15; the printer's own PRESS ANY KEY TO CONTINUE is colour 13 (chat 114, DOSBox: 8:13's rocks)
-		if prompt == EclScript.press_text() and EclScript.rule("damage_page_press_own"):
-			# Pools (main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19): a DAMAGE page's own prompt lit, as WAIT_KEY's
+		if prompt == EclScript.press_text() and EclScript.rule("page_press_own"):
+			# Pools (main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19, tp1_H_tp k30): a DAMAGE's or the printer's page
+			# waits on the game's own prompt, lit as WAIT_KEY's
 			_screen.menu_line(24, [prompt], 0, 0)
 			_screen.forget_menu(24)
 		else:

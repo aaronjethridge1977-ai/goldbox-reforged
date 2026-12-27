@@ -402,15 +402,18 @@ func _print_colour() -> int:
 	return 10 if c == 0 or c > 15 else c
 
 
-func clear_output() -> void:
+## keep_text (Pools, rule new_ecl_keeps_text): the box's text stays as the printer left it, so the next block's PRINT goes
+## on after it (see main.gd _init_and_arrive).
+func clear_output(keep_text := false) -> void:
 	# Main chat 313 (Pools, *seen*: pdlab from p175h_web_arrival, the Web's drider at 6,4: ECL1.85's yellow quote, then
 	# NEW_ECL 83 with the text still up, frames wb1 k06-k07; Talonius' Pools eclvm.pas NewEclDone redraws the view, not
 	# the box, read only): text kept on screen over a new block keeps its colours. The runs stay with the text they were
 	# made for (colour_runs_of); the first colour is kept for a one-colour text (kept_colour_of). Ours drew it green.
 	_kept_colour = [text, text_colour] if text != "" and text_colour >= 0 else []
-	text = ""
-	white_from = -1
-	text_colour = -1
+	if not keep_text:
+		text = ""
+		white_from = -1
+		text_colour = -1
 	damage_page = false
 	picture = -1
 	menu = []
@@ -732,6 +735,8 @@ func choose(index: int) -> State:
 			text = _print_rest[0]
 			_seams = _print_rest[1]
 			_seams_text = text
+			if _print_rest.size() > 2:
+				_set_runs(text, _print_rest[2])
 			_print_rest = []
 			print_chars = typed_chars(text)
 			text_changed = true
@@ -1584,10 +1589,10 @@ func _box_line(line: String) -> void:
 	if msg_log != null:
 		msg_log.script_line(line)
 	var fresh := false
-	# Pools (rule damage_page_press_own; main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19, Moander's device's DAMAGE
+	# Pools (rule page_press_own; main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19, Moander's device's DAMAGE
 	# 208, 1, 8, 0, 3, the fifth hit line; Talonius' Pools eclmenu.pas EclInflictDamage, read only): a full box waits on
 	# the game's own PRESS BUTTON OR ENTER TO CONTINUE, lit as WAIT_KEY's, whichever way the box filled.
-	var own := EclScript.rule("damage_page_press_own")
+	var own := EclScript.rule("page_press_own")
 	if _box_row > 5:
 		_box_page(EclScript.press_text() if own else PRESS_TO_CONTINUE)
 		fresh = true      # the box starts clear at its top row
@@ -1698,6 +1703,45 @@ func _rows_text(rows: PackedStringArray) -> Array:
 	return [s, seams]
 
 
+## Where each laid-out row begins in the text it was laid out from (the printer drops the spaces and breaks between rows).
+func _row_starts(s: String, rows: PackedStringArray) -> Array:
+	var out := []
+	var at := 0
+	for r in rows:
+		var i := s.find(r, at) if r != "" else -1
+		if i < 0:
+			i = at
+		out.append(i)
+		at = i + r.length()
+	return out
+
+
+## The colour runs of rows put back into one text (_rows_text; seams: where rows 1.. begin in it), from the runs of the
+## text they came from (starts: each row's place there); [] when that text had none.
+func _rows_runs(rows: PackedStringArray, starts: Array, seams: PackedInt32Array, runs: Array) -> Array:
+	if runs.is_empty():
+		return []
+	var out := []
+	for i in rows.size():
+		var at := 0 if i == 0 else seams[i - 1]
+		for j in maxi(rows[i].length(), 1):
+			var c := -1
+			for r in runs:
+				if int(r[0]) <= int(starts[i]) + j:
+					c = int(r[1])
+			if out.is_empty() or int(out[-1][1]) != c:
+				out.append([at + j, c])
+	return out
+
+
+## A paged text's runs (main chat 317): its first colour as the text's own.
+func _set_runs(s: String, runs: Array) -> void:
+	colour_runs = runs
+	_runs_text = s
+	if not runs.is_empty():
+		text_colour = int(runs[0][1])
+
+
 ## After a PRINT (before: the text it was added to; "" for PRINT_CLEAR): pages the box if this string ran past it.
 func _print_page(before: String) -> void:
 	if text.begins_with("\n") or text.begins_with(" \n"):
@@ -1714,12 +1758,23 @@ func _print_page(before: String) -> void:
 			return      # the cursor was already past the box: the original prints over it from the top, no page
 	var page := _rows_text(rows.slice(0, 6))
 	var rest := _rows_text(rows.slice(6))
+	# Pools (main chat 317, *seen*: pdlab data/g317/pd/tp1_H_tp k30: block 86's yellow riddle on the page the printer
+	# stopped at): the page and the rest keep each PRINT's colour (colour_runs), mapped onto their rows.
+	var runs: Array = colour_runs if _runs_text == text and not colour_runs.is_empty() else []
+	var starts := _row_starts(text, rows)
+	page.append(_rows_runs(rows.slice(0, 6), starts.slice(0, 6), page[1], runs))
+	rest.append(_rows_runs(rows.slice(6), starts.slice(6), rest[1], runs))
 	_print_rest = rest
 	text = page[0]
 	_seams = page[1]
 	_seams_text = text
-	_show_page([text, PRESS_ANY_KEY, _party_snap(), -1, 0] + _page_lit())
-	_pause_for_menu({}, [PRESS_ANY_KEY])
+	_set_runs(text, page[2])
+	# Pools (rule page_press_own; main chat 317, *seen*: pdlab data/g317/pd/tp1_H_tp k30, the Testing Ground's pen at
+	# 2,10: ECL1.81's THEY RUN FROM THE PEN. after block 86's riddle filled the box; Talonius' Pools textrend.pas
+	# PauseContinue, read only): the printer's page waits on the game's own prompt, lit.
+	var press := EclScript.press_text() if EclScript.rule("page_press_own") else PRESS_ANY_KEY
+	_show_page([text, press, _party_snap(), -1, 0] + _page_lit())
+	_pause_for_menu({}, [press])
 	_menu_kind = "press"
 
 
