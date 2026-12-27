@@ -6851,6 +6851,10 @@ func _draw_screen() -> void:
 		# What's typed, as the original shows it (lab, chat 23, the Slums' booth: "WHAT DO YOU
 		# SAY?" then O, H: " OH" in white on row 24 from column 1, no box, no cursor seen). P53.
 		_screen.text(1, 24, _typed.text.to_upper(), GameScreen.WHITE)
+		# Main chat 314 (Pools, *seen*: pdlab, the Eyes of Kalistes' WHO HELPED YOU?): a steady white block one cell past
+		# the text (game.json "menus" "input_cursor"; Talonius' Pools textrend.pas ReadString, read only). Curse, Silver: none.
+		if bool(GameData.game().get("menus", {}).get("input_cursor", false)) and _typed.text.length() + 1 < 40:
+			_screen.img.fill_rect(Rect2i((_typed.text.length() + 1) * 8, 24 * 8, 8, 8), GameScreen.EGA[15])
 		_screen.update()
 	if who_label != "":
 		_screen.text(0, 24, who_label, 13)

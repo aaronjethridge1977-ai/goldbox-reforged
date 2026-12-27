@@ -646,7 +646,14 @@ static func _with_commas(v: int) -> String:
 
 
 func _heading(m: PartyMember, what: String) -> void:
-	_t(1, 1, m.name + "'S", GameScreen.CYAN)
+	# Pools (main chat 314, *seen*: pdlab from H_p178_foyer, the scrolls room's loot VIEW, ITEMS, data/g314/pd/pa2_H_p178_foyer
+	# k17: HALDOR'S in light magenta; Talonius' Pools charhlp.pas DisplayCreatureName, read only, names the heading as the
+	# list does): a member who can level up is named in the level-up colour here too, as on the sheet's first line.
+	var name_col := GameScreen.CYAN
+	var lu: Dictionary = GameData.game().get("name_level_up", {})
+	if lu.has("at") and String(lu["at"]).hex_to_int() < m.raw.size() and m.raw[String(lu["at"]).hex_to_int()] != 0:
+		name_col = int(lu.get("colour", name_col))
+	_t(1, 1, m.name + "'S", name_col)
 	_t(m.name.length() + 4, 1, what, GameScreen.GREEN)
 
 
