@@ -55,6 +55,9 @@ signal item_used(item: GameItem)
 ## A READY in a fight whose item hurt the member (an aligned sword of another alignment): its damage line, and when it
 ## put the member down `past` = the HP short (else -1). The fight shows the line, then gives the list back (resume).
 signal member_hurt(words: String, past: int)
+## In a fight: CAST from a scroll's page by a member who can't read it (game.json item_use oops_in_fight): the fight shows
+## <NAME> / OOPS!, then ends the turn with the spell spent (end_for_turn) or gives the list back (resume).
+signal scroll_oops(item: GameItem)
 
 ## Set once by the game: the item types (slots, hands, classes) and spell table.
 static var types: ItemTypes
@@ -1467,6 +1470,24 @@ static func _oops_at_cast() -> bool:
 	return bool(GameData.game().get("item_use", {}).get("oops_at_cast", false))
 
 
+## Pools (game.json item_use oops_in_fight; Talonius' Pools viewchar.pas UseItem, read only; Silver Blades' reads the same,
+## not set there): in a fight the non-reader's OOPS! shows on the fight's screen, and a spell castable in a fight ends the
+## turn and is gone from the scroll (EndActions, then RemoveSpellFromScroll); a camp-only one keeps the scroll and the list.
+static func _oops_in_fight() -> bool:
+	return bool(GameData.game().get("item_use", {}).get("oops_in_fight", false))
+
+
+## USE IT?'s lit choice: NO (1), or YES (0) where game.json item_use use_yes (Pools: Talonius' Pools magic.pas CastSpell
+## asks YesNoMenu with yesChoice, read only; DOSBox, Combat 252: RAIZEL's scroll, USE IT? with YES lit, o_r7 k01).
+static func _use_pick() -> int:
+	return 0 if bool(GameData.game().get("item_use", {}).get("use_yes", false)) else 1
+
+
+## The fight ends the member's turn after a scroll's OOPS! (scroll_oops): the sheet closes as after a USE.
+func end_for_turn() -> void:
+	_close()
+
+
 ## Curse's reader: a cleric or magic-user level now or as an earlier class; else a thief over 9 on 1d100 <= 75.
 func _scroll_caster(m: PartyMember) -> bool:
 	if m.level_in(0) > 0 or m.level_in(5) > 0 or CurseTraining.old_level(m, 0) > 0 \
@@ -1511,7 +1532,7 @@ func _use_item(m: PartyMember, it: GameItem, wasted: bool) -> String:
 		_pending = "use"
 		_question = "THAT ITEM IS A COMBAT-ONLY ITEM..."
 		_mode = "confirm"
-		_pick = 1
+		_pick = _use_pick()
 		return "\u0001"
 	_use_asks = combat_only
 	if wasted:
@@ -1558,7 +1579,7 @@ func _after_uses() -> void:
 		_pending = "use"
 		_question = "THAT ITEM IS A COMBAT-ONLY ITEM..."
 		_mode = "confirm"
-		_pick = 1
+		_pick = _use_pick()
 		return
 	if SpellCaster.needs_member(spells, _use_id):
 		_mode = "use_whom"
@@ -1603,7 +1624,10 @@ func _scroll_slot() -> int:
 
 
 func _draw_scroll(m: PartyMember, lit := true) -> void:
-	_frame(2)
+	# The scroll's page in the list frame as the item list's (game.json menus list_title_rope; Talonius' Pools and Silver
+	# Blades viewchar.pas SpellMenu, Border.DrawListFrame, read only; DOSBox, Combat 252: Pools' RAIZEL'S SPELLS ON SCROLL
+	# with no rope under the title, o_r6 k01; ours drew Pool's).
+	_frame(2 if bool(GameData.game().get("menus", {}).get("list_title_rope", true)) else -1)
 	_heading(m, "SPELLS ON SCROLL")
 	var ids := _scroll_ids()
 	var row := 5
@@ -1724,8 +1748,8 @@ static func item_spell(m: PartyMember, it: GameItem) -> int:
 		if bool(GameData.game().get("item_use", {}).get("scroll_class_list", false)):
 			if scroll_spells(m, it, true).is_empty():
 				return 0
-		elif m.class_level(0) == 0 and m.class_level(1) == 0:
-			return 0
+		elif m.class_level(0) == 0 and m.class_level(1) == 0 and not (_oops_at_cast() and _oops_in_fight()):
+			return 0        # Pools: any reader gets the page, CAST decides (oops_in_fight)
 		var k0: int = scroll_pick.get(it, -1)
 		if k0 >= 60 and it.raw[k0] & 0x7F > 0:
 			return it.raw[k0] & 0x7F
@@ -2005,6 +2029,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				_mode = "items"
 			elif choice == "CAST" and not ids.is_empty():
 				var id: int = ids[clampi(_scroll_cursor, 0, ids.size() - 1)]
+				if in_combat and _oops_at_cast() and _oops_in_fight() and not _scroll_caster(m):
+					var missed := _scroll
+					scroll_pick[missed] = _scroll_slot()
+					_scroll = null
+					_mode = "items"
+					scroll_oops.emit(missed)
+					return
 				if not in_combat and _oops_at_cast() and not _scroll_caster(m):
 					_mode = "scroll_oops"
 					_held_key.clear()
@@ -2022,7 +2053,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_pending = "use"
 					_question = "THAT ITEM IS A COMBAT-ONLY ITEM..."
 					_mode = "confirm"
-					_pick = 1
+					_pick = _use_pick()
 				elif SpellCaster.needs_member(spells, id):
 					_mode = "scroll_whom"
 					_pick = 0

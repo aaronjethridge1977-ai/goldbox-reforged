@@ -563,6 +563,7 @@ func _build() -> void:
 	_sheet.spell_chosen.connect(_on_spell_chosen)
 	_sheet.item_used.connect(_on_item_used)
 	_sheet.member_hurt.connect(_on_ready_hurt)
+	_sheet.scroll_oops.connect(_on_scroll_oops)
 	add_child(_sheet)
 	_flash_timer = Timer.new()
 	_flash_timer.one_shot = true
@@ -3383,6 +3384,37 @@ func _on_ready_hurt(words: String, past: int) -> void:
 	_sheet.resume()
 
 
+## CAST from a scroll's page by a member who can't read it, in a fight (CharacterSheet.scroll_oops; game.json item_use
+## oops_in_fight; Talonius' Pools viewchar.pas UseItem, read only): the fight's screen, <NAME> / OOPS! under the panel,
+## then a spell castable in a fight ends the turn and leaves the scroll (EndActions, RemoveSpellFromScroll); a camp-only
+## spell keeps it and gives the item list back. Outside a fight seen in DOSBox (Combat 252: RAIZEL, thief 20, a MAGE
+## SCROLL 3 SPELLS: RAIZEL / OOPS! on rows 18-19 over the page, the item list after, the scroll whole); in a fight read only.
+func _on_scroll_oops(it: GameItem) -> void:
+	if _combat == null or _combat.active < 0:
+		return
+	var j: int = _combat.active
+	var m: PartyMember = _combatants[j].who
+	var id := CharacterSheet.item_spell(m, it)
+	_sheet.visible = false
+	var was := _combat.fx_subject
+	_combat.fx_subject = j
+	_combat.message.emit("%s OOPS!" % m.name)
+	_combat.fx_subject = was
+	_refresh()
+	while _draining and is_inside_tree():
+		await SafeWait.frame(self)
+	if id > 0 and _combat.magic != null and _combat.magic.table.when(id) != SpellTable.WHEN_CAMP:
+		CharacterSheet.spend_use(m, it, id)
+		_sheet.end_for_turn()
+		_combat.done()
+		_refresh()
+		_advance()
+		return
+	_panel_msgs.clear()
+	_refresh()
+	_sheet.resume()
+
+
 var _spell_resolving := false        # aiming a begun spell at the turn it goes off (P80)
 
 
@@ -3546,6 +3578,11 @@ func _abort_spell() -> void:
 	_selected = me
 	if _use_item == null:
 		(_combatants[me].who as PartyMember).forget(_spell_id)
+	elif bool(GameData.game().get("item_use", {}).get("abort_spends", false)):
+		# Pools (game.json item_use abort_spends; Talonius' Pools viewchar.pas UseItem, read only: after CastSpell a
+		# fight's EndActions makes the use done, aborted or not): the item's use is spent. DOSBox, Combat 252: RAIZEL's
+		# BURNING HANDS from a MAGE SCROLL 3 SPELLS, ABORT SPELL? YES: the scroll's byte 62 cleared, word 1 102 -> 101.
+		CharacterSheet.spend_use(_combatants[me].who as PartyMember, _use_item, _spell_id)
 	_use_item = null
 	_combat.magic.item_in_use = false
 	_spell_resolving = false
