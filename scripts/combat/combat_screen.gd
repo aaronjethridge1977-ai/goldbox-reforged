@@ -964,6 +964,7 @@ func _load_monsters() -> void:
 		# GAME.OVR loads it (lab: ROLF is a stock swordsman, not the duelist's icon).
 		_monsters.append(m)
 		_pictures.append(11)
+	_add_reserve()
 	_place()
 	_selected = 0
 	_centre_on_selected()
@@ -972,6 +973,49 @@ func _load_monsters() -> void:
 		# men's fight opened centred on THRENDER, killed by the barrels before it; ours was a row higher).
 		_centre_on(_start_cell)
 	_refresh()
+
+
+## Pools' reserve (game.json fight_reserve; Combat 243): before every fight the original puts `count` copies of the
+## area's monster at the end of the list, each with record status 9 (game.json reserve_status: placed, then off the
+## field until a summoning gates it in), the monster by the tile set (backdrop.tile_set_cell, engine 0xD039) from the
+## unpacked GAME.EXE's byte table at monsters_at, its combat picture from pictures_at, while fewer than 63 are loaded.
+## They count in the foes' first line (Placement: half the team, rounded up) and take their grid slots, never a cell.
+## DOSBox combat243 q3 (Myth Drannor's spectres from main 311's md13z, the running list read from DS:0x9CF2): six
+## SPECTREs then ten GREAT BASILISKs at status 9, the spectres at 25,11 25,12 26,12 26,13 27,13 28,14 (combat242 q7
+## k01-k02: the sixth at 28,14, the first line's fourth; ours, without the reserve, 24,11). Talonius' Pools eclmenu.pas
+## CharFightsAlone, eclvm.pas (COMBAT), combatst.pas PlaceAllCreatures, read only.
+func _add_reserve() -> void:
+	var cfg: Dictionary = GameData.game().get("fight_reserve", {})
+	if cfg.is_empty() or _monsters.is_empty() or Combat.reserve_status() < 0:
+		return
+	if _reserve_image.is_empty():
+		_reserve_image = Exepack.unpack(GameData.read_bytes(_game_path.path_join(String(cfg.get("exe", "GAME.EXE")))))
+	var cell := String(GameData.game().get("backdrop", {}).get("tile_set_cell", ""))
+	var t := int(GameScreen.read_cell.call(cell.hex_to_int())) if cell != "" and GameScreen.read_cell.is_valid() else 0
+	var at := String(cfg.get("monsters_at", "")).hex_to_int()
+	var pics := String(cfg.get("pictures_at", "")).hex_to_int()
+	var kinds := int(cfg.get("tile_sets", 5))
+	if t < 0 or t >= kinds or at <= 0 or at + kinds > _reserve_image.size() or pics + kinds > _reserve_image.size():
+		return
+	var first := PartyMember.load_monster(_game_path, _mon_file, _reserve_image[at + t])
+	if first == null:
+		return
+	first.recalculate(_types)
+	first.status = Combat.reserve_status()
+	for i in int(cfg.get("count", 10)):
+		if _monsters.size() >= 63:
+			break
+		var m := first if i == 0 else first.clone()
+		if i > 0:
+			m.items.reverse()
+			m.affects.reverse()
+			m.recalculate(_types)
+		m.status = Combat.reserve_status()
+		_monsters.append(m)
+		_pictures.append(int(_reserve_image[pics + t]))
+
+
+static var _reserve_image := PackedByteArray()
 
 
 ## Silver Blades' difficulty (game.json difficulty; LOAD_MON's row carries the level at the load): a hostile monster's
