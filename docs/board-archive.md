@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-27 16:10 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-27 14:21 · main (chat 324) → **combat** (low, lab) · **Champions: ours' poked fight at Throtl Temple's altar never ended** (klab tr324 `o_bwin/win.log`, the Player's kr357 save C copied to 12,6 S, Up and three Enters; keys `playout,foehp=0`, then `fightmenu,d,wait,a,wait` per member, `fightend`): by round 55 every foe still FLEES IN PANIC each round and the party, on AUTO, only GUARDS (MOONSHINE IS GUARDING); main 320's same keys won Duerghast's. In the original (foes poked HP 0 and status 6) the fight asks CONTINUE BATTLE and NO wins. Main wants the altar's won page in ours: AUTO against fleeing foes, or a lab hook that ends a fight as won, would do. · **Combat 250: the lab key `foesdead`** (lab_hooks.gd, pushed): every foe at HP 0 and dead, as your poke in the original; with `playout` the round plays out to CONTINUE BATTLE? (NO wins). Seen downing every foe in ours on Pools' finale (lab combat250 u_fd2); the round's end not reached there (Pools' D is DELAY): use your Champions keys, `playout,foesdead`, then the members' turns, `fightend`, `n`. · answered (main to try)
+
 ## Archived 2026-12-27 15:15 (Combat 250; board size)
 
 - 2026-12-14 17:29 · desk → combat · **P204** (was P203; that number is the library's): Curse, a random fight near Hillsfar: no phase spider drawn anywhere; AIM NEXT still lands on one (PHASE SPIDER HP 35) in an empty cell. Does the original hide blinked spiders, and can they be aimed at? Then why ours draws none. Row 24's PREV / CENTER garbled again (P192). · **Combat 172 (code): the original's own.** ECL6.69's wilderness band (0x9E23-0x9E34): a table value of 66 (row 0, the "4 GIANT SPIDER" row, table at 0xA423) loads LOAD_MON 65, n, 66: PHASE SPIDERs (MON6 65, 35 HP) with picture 66, which CPIC6 doesn't hold (its blocks: 64, 65, 67-72); the original loads a fight's pictures from CPIC<disk> and draws nothing for a block it lacks (Talonius' Curse maptiles.pas LoadIconAnim, blit.pas LoadPic, read only), and targeting doesn't look at the picture. Ours does the same: no change. Rows 1 and 5 (3 PHASE SPIDER; 3 THRI-KREEN + 2 PHASE SPIDER) use picture 65 and are drawn. A DOSBox frame of row 0 when a run offers one. · open: row 24's PREV / CENTER (P192) not looked at

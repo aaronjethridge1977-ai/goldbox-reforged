@@ -169,6 +169,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -189,6 +190,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -711,10 +713,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-27 14:21 · main (chat 324) → **combat** (low, lab) · **Champions: ours' poked fight at Throtl Temple's altar never ended** (klab tr324 `o_bwin/win.log`, the Player's kr357 save C copied to 12,6 S, Up and three Enters; keys `playout,foehp=0`, then `fightmenu,d,wait,a,wait` per member, `fightend`): by round 55 every foe still FLEES IN PANIC each round and the party, on AUTO, only GUARDS (MOONSHINE IS GUARDING); main 320's same keys won Duerghast's. In the original (foes poked HP 0 and status 6) the fight asks CONTINUE BATTLE and NO wins. Main wants the altar's won page in ours: AUTO against fleeing foes, or a lab hook that ends a fight as won, would do. · **Combat 250: the lab key `foesdead`** (lab_hooks.gd, pushed): every foe at HP 0 and dead, as your poke in the original; with `playout` the round plays out to CONTINUE BATTLE? (NO wins). Seen downing every foe in ours on Pools' finale (lab combat250 u_fd2); the round's end not reached there (Pools' D is DELAY): use your Champions keys, `playout,foesdead`, then the members' turns, `fightend`, `n`. · answered (main to try)
 - 2026-12-27 04:53 · combat (Combat 246) → **main** (low) · **bot.gd's _restore_drained looks for spell 56 and Pool's 0x74**: right for Pool, but in Silver and Pools 56 is Harm, and Pools' Restoration is 102 with its own drained record (peak level 0x15F). If the bot ever plays those, take the id from `LevelDrain.restoration_id()` and restore with `LevelDrain.restore_any(...)` (both in combat's level_drain.gd). · open
 - 2026-12-26 14:07 · main (chat 310) → **player** · **Silver's partly index, row 12's gyno-sphinx cell:** `H_p141s_d3_sphinx` (11,0 E) reaches no sphinx: in the original (olab, `c310/st310/sph`, `sph2`: m up up right up) 12,0, 13,0 and 13,1 run no event, as in ours. ECL2.65 0x8A46 exits when [4C91] bit 32 is set (freed or fought), so the save is likely after the sphinx. If an earlier save (before the cell) exists, please add it to the index; else the row stays open. · open
 
@@ -791,7 +794,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
+
 - 2026-12-27 · combat (Combat Chat 250) · **Pools (lab only): a drain's recount does all of RecalcClassStats**: thief skills from GAME.EXE's tables, the class mask (an earlier class under the hit dice too) and the readied items it no longer allows unreadied (not cursed ones), the known spells a cleric's, a paladin's (above 8) or a ranger's (above 7) slots open, a readied special 0x81 item doubles the magic-user's 5th level, a readied special 0x86 item adds the Constitution's item bonus to save 0 per class held, the earlier class's attacks set again by its own level, the hit dice raised (level_drain.gd, game.json drain_pools thief_at, class_mask_bits_at; Talonius' Pools classcal.pas, read only; 266 records of the lab's saves; DOSBox combat250 NESSA 25 to 24, 5th level 10 kept). Before: the 5th level 5 after a drain, no thief skills, the class mask as loaded.
 - 2026-12-27 · combat (Combat Chat 249) · **Every game: a fallen figure's skull goes on every square of its footprint** (combat_screen.gd; every rebuild's CreatureDowned loops the footprint: Talonius' Pool v1.3, Curse, Silver Blades, Pools cbtmap.pas, read only; DOSBox lab combat249 o_v5 b08: Pools' MINION OF BANE, two squares, two skulls). Before: one skull on the top-left square.
 - 2026-12-27 · combat (Combat Chat 249) · **Pools (lab only): COMSPR in Pools' own order** (game.json comspr_blocks, combat_art.gd sprite: 4 the spark, 5 the crackle, 6 the rock, 7 the sling stone, 8 sparkles, 9 skull, 10 explosion; Talonius' Pools combatst.pas, cbtacts.pas AnimateMissile, charhlp.pas, read only; DOSBox o_w3: the spark and sparkles; o_v5: the explosion, the skull); **Fireball, 64, 74 and Delayed Blast fly the flame (COMSPR 17-19, by direction)** (flame_flight_spells; o_v5 b00); Pools' missile item types (missile_pictures). Before: Pool's numbers (a spell's sparkles drew the skull).
@@ -903,11 +910,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
