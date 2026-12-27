@@ -1768,7 +1768,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		return
 	if curse_kind == "cure_light":
 		id = 3     # Silver Blades' druid Cure Light Wounds (98): Cure Light Wounds' 1d8 (P244, Combat 216)
-	match (3 if serious else (-1 if curse_kind == "neutralize_poison" else id)):
+	# Silver Blades' and Pools' ids whose handler is another id's (game.json spell_as; Combat 246: their 98 is the druid's
+	# Cure Light Wounds, Talonius' Silver Blades and Pools magic.pas SpellDruidCureLightWounds, read only; ours ran
+	# Curse's Wand of Defoliation for it).
+	var as_id := int((GameData.game().get("spell_as", {}) as Dictionary).get(str(id), id))
+	match (3 if serious else (-1 if curse_kind == "neutralize_poison" else as_id)):
 		-1:         # Curse's Neutralize Poison: a poisoned target (not an animated one) has its poison, its slowing and its
 			# ticks lifted, 0 HP made 1, and is back in the fight (enabled, OKAY: no line of its own, no square test),
 			# "IS UNPOISONED"; anyone else "IS UNAFFECTED" (Curse's PrintCreatureMessage: no sparkle, no sound).
@@ -2150,6 +2154,15 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				# Silver Blades: "IS HASTENED" (game.json speed_words; DOSBox, Combat Chat 181: GARRET's Potion).
 				c.message.emit("%s %s" % [t.name, String(GameData.game().get("speed_words", "IS SPEEDY"))])
 				haste_mark(t)
+		_ when id == int(GameData.game().get("youth_id", -1)):
+			# Silver Blades' and Pools' Elixir of Youth (game.json youth_id 63; Talonius' Silver Blades and Pools magic.pas
+			# SpellYouth, read only; code only, Combat 246): the caster's age less 1d4 + 1; under 18: 18, "<NAME> IS NOW
+			# 18 YEARS OLD", else "<NAME> BECOMES YOUNGER". Ours ran Pool's Dust of Disappearance for it.
+			var age := m.age - (c.roll(1, 4, "youth") + 1)
+			m.age = maxi(age, 18)
+			if m.raw.size() > 0x31:
+				m.raw.encode_u16(0x30, m.age)     # the record keeps it (the saves write the record)
+			c.message.emit(("%s IS NOW 18 YEARS OLD" if age < 18 else "%s BECOMES YOUNGER") % m.name)
 		63:         # Dust of Disappearance: the caster's whole side (Pool). Curse (Combat Chat 102; Talonius' Curse cbtacts.pas
 			# CastSpellCombat's last case, read only: target type 7, so (7 and 3) + 1 = 4 picks, Escape ends them; seen in
 			# DOSBox, Combat 101: MATHEW's two TARGETs dusted MATHEW and MARK): the figures picked, a duration drawn for each (ResolveSpell).
