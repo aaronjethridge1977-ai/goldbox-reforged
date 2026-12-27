@@ -1936,3 +1936,9 @@ Player's `H_p225_inn` (block 26 on map 19). The bar (14,5, entered from 14,4 S o
 on 6,4 (`ar3`); YES, HE RAISES HIS STUMP ..., the coliseum's page (`ar5`, the fight next); the pens' THE GRATING BEFORE YOU
 LEADS INTO AN ARENA. (5,6 E, `pn`): **equal** (k01 of `ar3`/`ar5`, before a step, shows the inn's backdrop the copy kept
 in the original: the lab copy's, not a rule). Not yet: the arena's fights and what follows (Combat's).
+
+**7.35 Zhentil Keep: Mabril (main chat 322; lab only, `GBR_GAME=pools`).** A lab copy of the Player's `H_p171a_zk_inside`
+(block 19) at 14,14 E: A MAN STEPS FROM THE SHADOWS ... 'ARE YOU OPPOSED TO BANE? ANSWER HONESTLY.' YES: 'EXCELLENT! I AM
+MABRIL.', JOURNAL ENTRY 36, the map (JOURNAL ENTRY 23), TRANED's messages, the hidden door north, HE LEAVES. (`zm1`); NO: HE
+IMMEDIATELY TURNS AND LEAPS FROM A WINDOW. (`zm2`): **equal** but the place line's known wrap at two-digit squares (ours
+puts the time above 15,14 E). The tavern ([0032] 0) was not met from 10,14 E, 11,13 S or 6,1 N: not reached.
