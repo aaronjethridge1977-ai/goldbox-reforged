@@ -16,7 +16,7 @@ as its own line is its own row). Each area is:
 | Port | Areas | Checked | Partly | Not checked | % |
 |---|---|---|---|---|---|
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
-| Champions of Krynn | 20 | 2 | 14 | 4 | **45.0%** |
+| Champions of Krynn | 20 | 2 | 18 | 0 | **55.0%** |
 | Death Knights of Krynn | 16 | 16 | 0 | 0 | **100%** |
 | Pools of Darkness | 26 | 0 | 26 | 0 | **50.0%** (lab only) |
 
@@ -65,7 +65,7 @@ work follows the Player's saves, so most areas have a few events compared, not a
 |---|---|---|---|---|
 | 0 | Start (first outpost) | ECL1.36, 1.16, 1.17 | checked | main 269: the inn, the escort, the commandant "text for text, ... equal to the pixel" to the outpost's menu; the outpost's places, the tithe, the overland; caravan fight is Combat's |
 | A | Throtl | ECL1.32 | partly | main 269 "Throtl in 3D": move mode and one encounter's page equal; main 270 TRAIN in Throtl's hall; Caramon (A13) not mentioned; main 322: A13's YOU SEE A CHAINED FIGURE TO THE SOUTH. equal |
-| B | Throtl Temple | - | not checked | not in the doc |
+| B | Throtl Temple | ECL1.33 | partly | main 323 (klab tr323 `b2r`, `b2s`, `b2l`, `b2m`, the Player's kr357 save C): B2's cleric (the mutterings, A CLERIC APPROACHES., ADVANCE, PARLAY: MEEK and SLY, the letter, SPEAK TO CLERIC AGAIN LEAVE) equal after two fixes (PARLAY takes Enter, its column; the leading return); the altar (B5) and the rest not compared |
 | C | Throtl Catacombs | - | partly | main 322 (klab tr322 `c2`, the Player's C2 door save): C2's FIGHTERS SURGE ... WARN THE OTHERS. equal, the fight Combat's; the rest of the catacombs not compared |
 | D | Gargath | ECL2.48 | partly | main 271: the load and walk to 7,1 equal; "the walk on to the gate (7,15) waits" |
 | E | Gargath Keep | - | partly | main 322 (klab tr322 `e18`): E18's stairs (UP DOWN STAY), the tower top (Myrtani on the red dragon) and the black shapes' page equal (our place line's SEARCH wrap only, known-differences line 101); the rest of the keep not compared |
@@ -77,14 +77,14 @@ work follows the Player's saves, so most areas have a few events compared, not a
 | K | Neraka Prison | ECL2.66 | partly | main 275: the LOCKED door, the jewelry trap, events 2-18 and 25 equal; the slaves (K23) not named; main 322: the Prison Lord's page equal, the fight Combat's |
 | L | Sanction Docks | - | partly | main 275: the tavern and magic shop only |
 | M | Temple of Huerzyd | ECL3.81 | partly | main 275: casks, cells, books, conclave, presence, statues, inscription equal; the high cleric's chamber XP differs (dice, open); M9 trap only in the Player's play |
-| N | Shadowpeople's Tunnel | - | not checked | not in the doc |
+| N | Shadowpeople's Tunnel | ECL3.81 (events 17-28) | partly | main 275 (filed under M): the conclave (N15) and the presence (N17, journal 63) equal; main 323 (klab tr323 `nt`, a lab copy at 10,12 E): the passage's link 11,12 to 0,14 and the cave's view equal; the rest spot (N16) and the way into Duerghast not compared |
 | O | Temple of Duerghast | ECL3.82 | partly | main 275: shadowperson, rich room, scrapes, tobacco, stairs, trumpets; main 320 (lab copies poked, fights won by pokes): the Dragonlance (O7: the door menu fixed, the pages and treasure equal) and Skyla (O10: equal but the treasure's items after the fight, Combat's); main 321: the arena's pages to the corpses' fight (O16) and O18's dragons' page equal; the fights Combat's |
-| P | Citadel | - | not checked | not in the doc |
+| P | Citadel | ECL3.96 | partly | main 323 (klab tr323 `pa`, `pt`): the arrival from dragonback (the Player's o18 save I: 'I THINK WE'RE GETTING CLOSE' to the courtyard, six pages) and P13 (YOU BURST INTO THE MAIN TOWER, to the fight, Combat's) equal; the towers and P20 not compared |
 | Q | Second Citadel | - | partly | main 322 (klab tr322 `qst`, `q9`): the stairway's DO YOU WISH TO GO DOWN? and Q9's uniformed humans (DO YOU ATTACK?) equal; below the stairs ours met ECL3.96's wandering castle guards and the original didn't (a RANDOM 99 roll after ten steps); the rest not compared |
-| R | Kernen Square | - | not checked | not in the doc |
+| R | Kernen Square | ECL3.97 | partly | main 323 (klab tr323 `r3`, the Player's r arrival save C, patrols spent by a poke): the humans' discussion (R4's event at 11,14: journal 53, WITH YOUR DISGUISE ..., TALK, the map, journal 81) equal; the barracks, the crown, R11 and the gate not compared |
 | S | Kernen Base | ECL3.98 (the ending) | checked | main 276: the vault's LOOK, the passage, S5 (Myrtani) pages; main 319 (S6 from a poked lab save): the roof, the won page, the treasure question, the nine pages after (VICTORY to the outpost), the saved XP, items and cells (one fix: the save count's wrap) |
 
-**Champions: 2 checked, 14 partly, 4 not checked of 20: (2 + 7) / 20 = 45.0%.** (main 319: S checked; main 322: C, E, Q partly)
+**Champions: 2 checked, 18 partly, 0 not checked of 20: (2 + 9) / 20 = 55.0%.** (main 319: S checked; main 322: C, E, Q partly; main 323: B, N, P, R partly)
 
 ---
 
