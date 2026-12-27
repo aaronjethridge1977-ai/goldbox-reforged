@@ -3400,6 +3400,10 @@ func _begin_spell(id: int, item: GameItem) -> void:
 		_picks_left = 255
 	var self_spell := _combat.magic.aim_kind(_spell_id) == "self"
 	if self_spell and item != null:
+		# A scroll's spell with no aim goes off as the aimed ones below: no USES AN ITEM (Talonius' Pool v1.3 magic.pas
+		# UseItemSpell and Pools viewchar.pas UseItem name only an item that isn't readable, read only; DOSBox, Combat
+		# 246 o_sm c2: NESSA's Monster Summoning from a scroll, MINION OF BANE / GATES IN with nothing before it).
+		_announced = PartyMember.is_scroll(item)
 		_spell_cell = _combatants[_combat.active].cell
 		_finish_cast()
 		return
