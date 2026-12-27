@@ -873,6 +873,7 @@ func end_combat(result: int) -> State:
 		return state
 	write_byte(COMBAT_RESULT, result)
 	_clear_fight_mods()
+	_post_combat_rules(result)
 	monsters = []
 	monster_teams = []
 	monster_morale = []
@@ -881,6 +882,22 @@ func end_combat(result: int) -> State:
 	PartyMember.colours_drawn.clear()
 	state = State.RUNNING
 	return run()
+
+
+## Pools' end of a COMBAT (ecl.json rules post_combat_compare and post_combat_clears_count; Combat 247, Talonius' Pools
+## postcbt.pas PostCombat and charhlp.pas ClearEncounterState, read only): the comparison is EQ unless the party fled
+## (or fell), NE then, the other four flags clear, so a script's IF_EQ after COMBAT asks "won?"; and the count of loaded
+## monsters goes back to 0, so a script that loads and fights again gets its monsters. DOSBox (main 320's finale walk
+## fn1, ECL1.75 0x8850 COMPARE [025C], 2 with [025C] 1: THE BRAVE ACT IS SOMEWHAT SUCCESSFUL, NE; the fight won, the
+## original's IF_EQ at 0x8A44 went on to THE DUEL BETWEEN GOTHMENES AND ELMINSTER; lab combat247 o_fn1w2 k01-k02). Ours
+## kept the countermand's NE: SUDDENLY YOU HEAR GOTHMENES COMMAND, 'RETURN!', and the fight again had no monsters
+## (63 loaded since no CLEAR_MON), so the script looped (u_fn2).
+func _post_combat_rules(result: int) -> void:
+	if EclScript.rule("post_combat_compare"):
+		compare = 1 if result & 1 else 0
+		compare_eq_only = true
+	if EclScript.rule("post_combat_clears_count"):
+		monsters_loaded = 0
 
 
 ## Continues after a DELAY pause.
@@ -3500,6 +3517,7 @@ func _exec(ins: Dictionary) -> void:
 				_note("combat")
 				write_byte(COMBAT_RESULT, 0)
 				_clear_fight_mods()
+				_post_combat_rules(0)    # Pools runs PostCombat with nothing loaded too (eclvm.pas EclCombat)
 		"ENCOUNTER_MENU":
 			typewriter = false      # GAME.OVR 0x32E0, at the menu's end
 			_enc = {"dest": a[3], "reactions": [], "texts": [],
@@ -3550,7 +3568,9 @@ func _exec(ins: Dictionary) -> void:
 		"LOAD_MON":
 			# GAME.OVR 0x1196: at most 63 creatures since the last CLEAR_MON (0x4435), a count of 0 loads 1;
 			# with 63 loaded already it does nothing (Pool's fights stay under 57: 7:17 loads 56 - n).
-			if monsters_loaded < 63:
+			# Pools (ecl.json rule load_mon_first_below 48; Combat 247, Talonius' Pools eclvm.pas EclLoadMonster, read
+			# only): the first copy only below 48 loaded, its clones to 63.
+			if monsters_loaded < int(EclScript.rule_value("load_mon_first_below", 63)):
 				var n := mini(maxi(_value(a[1]), 1), 63 - monsters_loaded)
 				monsters_loaded += n
 				monsters.append([_value(a[0]), n, _value(a[2])])
