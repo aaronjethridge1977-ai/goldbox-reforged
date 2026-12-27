@@ -2146,6 +2146,11 @@ func _award_experience(a: Array) -> void:
 		msg_log.script_text(msg, true)
 	text = msg
 	white_from = -1
+	# Pools (main chat 315, *seen*: pdlab from p166a_vala_entrance, Vala at 2,6, ECL1.37 0x866C GIVE_EXP 1, 500 after her
+	# yellow question, frame va2 k11; Talonius' Pools eclvm.pas EclAwardExperience, read only: DisplayMessageWindow in
+	# colour 10): green whatever 0x39 holds. Ours drew it yellow.
+	text_colour = 10 if _print_colour() >= 0 else -1
+	colour_runs = []
 	print_chars = typed_chars(msg)
 	typewriter = false
 	text_changed = true
