@@ -513,8 +513,11 @@ static func restore_pools(m: PartyMember) -> String:
 ## at 6-9 under Intelligence 12, 14, 16, 18; the saves, 20 or the best of the classes held at the level (saves_at:
 ## 7 classes of 21 levels of 5, at most 21), save 0 worse by 1-4 for Constitution 19 and over, once per class held.
 ## Seen: ALWYN, cleric 29 drained to 27 (Wisdom 18): 11 11 10 10 9 9 5, his THAC0 and saves as before (lab combat246
-## o_sm). Not built: the item powers (a readied item's save bonus, the 5th-level doubling), the thief's skills, the
-## known spells a cleric's level opens, the class mask's readied items.
+## o_sm). Combat 250 (code; the same routines, read only): a readied item of special 0x81 doubles the magic-user's 5th
+## level; any readied item of special 0x86 adds the Constitution's item bonus to save 0 (4-6 1, 7-10 2, 11-13 3, 14-17 4,
+## 18 5) once per class held; the earlier class, once active, sets the attacks again by its own level; the hit dice rise
+## to the highest effective level; the thief's skills (_pools_thief), the class mask and its unreadied items
+## (_pools_class_mask), the known spells a cleric's, paladin's or ranger's slots open (_pools_learn).
 static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary) -> PackedByteArray:
 	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
 	var lt: Dictionary = LevelFlag.cfg()
@@ -550,6 +553,24 @@ static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteAr
 				m.half_attacks = 4
 			elif lv > 7:
 				m.half_attacks = 3
+	# The earlier class, once active, sets the attacks again by its own level alone (fighter, paladin 3 from 7, 4
+	# from 13; ranger 3 from 8, 4 from 15): a later class's 4 can drop to the earlier class's 3.
+	var earlier: bool = human and current > dual
+	if earlier:
+		for i in [2, 3, 4]:
+			var ol: int = g[old_at + i]
+			var at3 := 8 if i == 4 else 7
+			var at4 := 15 if i == 4 else 13
+			if ol >= at4:
+				m.half_attacks = 4
+			elif ol >= at3:
+				m.half_attacks = 3
+	# The hit dice (the record's highest level): raised to the highest effective level, never lowered.
+	var hd := 0
+	for i in 7:
+		hd = maxi(hd, eff.call(i))
+	if m.raw[0x73] < hd:
+		m.raw[0x73] = hd
 	m.base_thac0_60 = best
 	m.raw[0x2D] = best
 	m.raw[0xA1] = m.half_attacks
@@ -575,22 +596,29 @@ static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteAr
 					s[5] = 0
 				if wis < 18:
 					s[6] = 0
+				_pools_learn(m, g, s, [0], cfg)
 			3:
 				if lv > 8:
 					for j in range(1, 5):
 						s[j - 1] += row.call(3, lv, j)
+					_pools_learn(m, g, s, [0], cfg)
 			4:
 				if lv > 7:
 					for j in range(1, 4):
 						s[9 + j - 1] += row.call(4, lv, j)
 					for j in range(5, 7):
 						s[18 + j - 5] += row.call(4, lv, j)
+					_pools_learn(m, g, s, [1, 2], cfg)
 			5:
 				for j in range(1, 10):
 					s[18 + j - 1] += row.call(5, lv, j)
 				for e in [[12, 6], [14, 7], [16, 8], [18, 9]]:
 					if intl < int(e[0]):
 						s[18 + int(e[1]) - 1] = 0
+	# A readied item of special 0x81 doubles the magic-user's 5th-level spells (a byte).
+	for it in m.items:
+		if it.readied and it.raw.size() > 62 and it.raw[62] == 0x81:
+			s[22] = (s[22] * 2) & 0xFF
 	var ss: Dictionary = GameData.game().get("spell_slots", {})
 	var slots_at := String(ss.get("at", "0x17D")).hex_to_int()
 	for k in 27:
@@ -602,6 +630,14 @@ static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteAr
 		m.raw[0xB5 + l] = s[18 + l]
 	# Saves.
 	var con: int = m.raw[0x14]
+	var item6 := false
+	for it in m.items:
+		if it.readied and it.raw.size() > 62 and it.raw[62] > 0x80 and (it.raw[62] & 0x7F) == 6:
+			item6 = true
+	var item_bonus := 0
+	for e in [[4, 6, 1], [7, 10, 2], [11, 13, 3], [14, 17, 4], [18, 18, 5]]:
+		if item6 and con >= int(e[0]) and con <= int(e[1]):
+			item_bonus = int(e[2])
 	var saves := PackedInt32Array([20, 20, 20, 20, 20])
 	for k in 5:
 		for i in 7:
@@ -610,6 +646,7 @@ static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteAr
 				continue
 			saves[k] = mini(saves[k], img[sv + (i * 21 + mini(lv, 21) - 1) * 5 + k])
 			if k == 0:
+				saves[k] += item_bonus
 				if con == 19 or con == 20:
 					saves[k] += 1
 				elif con == 21 or con == 22:
@@ -621,8 +658,83 @@ static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteAr
 	m.saves = saves
 	for k in 5:
 		m.raw[0x6D + k] = saves[k]
+	if m.level_in(6) > 0 or (earlier and g[old_at + 6] > 0):
+		_pools_thief(m, g, img, cfg, mini(eff.call(6), 18))
+	_pools_class_mask(m, g, img, cfg, old_at)
 	m.raise_highest()
 	return g
+
+
+## Pools' thief skills (RecalcThiefSkills; Talonius' Pools classcal.pas, read only; Combat 250): GAME.EXE's tables from
+## thief_at: 18 levels of 8, then 6 races of 8 (Pools' race byte, elf 0 to human 5; the human row holds the half-orc's
+## figures, as the original's), then Dexterity 9-19 of 5 (read where the score falls, as the original's array is): the
+## level's figure plus the race's, 0 where a negative race figure is above the level's, the first five plus Dexterity's.
+static func _pools_thief(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary, lv: int) -> void:
+	var ts := String(cfg.get("thief_at", "0")).hex_to_int()
+	if ts <= 0 or lv < 1 or ts + 18 * 8 + 6 * 8 + 11 * 5 > img.size():
+		return
+	var race: int = g[0xAD]
+	var dex: int = m.raw[0x13]
+	for k in 8:
+		var b: int = img[ts + (lv - 1) * 8 + k]
+		var ra: int = img[ts + 18 * 8 + race * 8 + k]
+		ra = ra - 256 if ra > 127 else ra
+		var v := 0
+		if not (ra < 0 and b < absi(ra)):
+			v = b + ra
+			if k < 5:
+				var p := ts + 18 * 8 + 6 * 8 + (dex - 9) * 5 + k
+				var d: int = img[p] if p >= 0 and p < img.size() else 0
+				v += d - 256 if d > 127 else d
+		m.raw[0x77 + k] = v & 0xFF
+		g[0x13B + k] = v & 0xFF
+
+
+## Pools' class mask after the recount (Talonius' Pools classcal.pas RecalcClassStats, read only; Combat 250): the bits
+## (class_mask_bits_at) of every class held, and of an earlier class whose level is under the hit dice; then a readied,
+## uncursed item no class of the mask may use (ITEMS' class flags) is unreadied.
+static func _pools_class_mask(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary,
+		old_at: int) -> void:
+	var at := String(cfg.get("class_mask_bits_at", "0")).hex_to_int()
+	if at <= 0 or at + 7 > img.size():
+		return
+	var hd: int = m.raw[0x73]
+	var mask := 0
+	for i in 7:
+		var ol: int = g[old_at + i]
+		if m.level_in(i) > 0 or (ol > 0 and ol < hd):
+			mask += img[at + i]
+	mask &= 0xFF
+	m.class_flags = mask
+	m.raw[0xB0] = mask
+	g[0x17B] = mask
+	var types := ItemTypes.load_file(CharacterSheet.game_path) if CharacterSheet.game_path != "" else null
+	if types == null:
+		return
+	for it in m.items:
+		if it.readied and not it.cursed and (types.class_flags(it.type) & mask) == 0:
+			it.readied = false
+
+
+## Pools' known spells after a recount (RecalcSpellSlots; Combat 250): a cleric, a paladin above 8 and a ranger above 7
+## know every spell of their lists (`lists`: the original's 0 cleric, 1 druid, 2 magic-user) at a level the slots
+## counted so far hold (the ranger's magic-user ones before the magic-user class adds its own), as known bytes from
+## spells_known at (126 of them, the 126th on the byte after the list, as the original's) and the engine's book for 1-56.
+static func _pools_learn(m: PartyMember, g: PackedByteArray, s: Array, lists: Array, _cfg: Dictionary) -> void:
+	var table := SpellTable.shared(CharacterSheet.game_path) if CharacterSheet.game_path != "" else null
+	if table == null:
+		return
+	var sk: Dictionary = GameData.game().get("spells_known", {})
+	var at := String(sk.get("at", "0xB3")).hex_to_int()
+	for id in range(1, int(sk.get("count", 126)) + 1):
+		var c := table.field(id, 0)
+		var l := table.level(id)
+		if not c in lists or l < 1 or l > 9 or s[c * 9 + l - 1] <= 0:
+			continue
+		if at + id - 1 < g.size():
+			g[at + id - 1] = 1
+		if id <= m.spell_book.size():
+			m.spell_book[id - 1] = 1
 
 
 ## Pools' drain forgets what no longer fits (PruneSpells): in the record's order the ready spells take their class's
