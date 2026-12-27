@@ -1724,3 +1724,14 @@ with a fight's or a step's flag set, the same copy in both games (saves in `g317
   (textrend.pas PauseContinue: PRESS BUTTON OR ENTER TO CONTINUE, lit), then THEY RUN FROM THE PEN. at the top. Ours began each
   block's text afresh (the riddle never showed). Rules `new_ecl_keeps_text` and `page_press_own`; the printer's page keeps each
   PRINT's colour. After (`tp1c`): 0 cells in every frame; 316's `de1`, `mh4` and `mh1` still equal.
+- **The Descent's coach and Traned** (block 35, from `H_p172s_wagon_door`, 316's `de2` keys to the coach at 4,5, GET IN):
+  ATTACK (`dc1`): the rig breaks, DAMAGE 224 on the party with a full box of hit lines and the lit page prompt (a second look at
+  `page_press_own`): **equal** but the dice. PARLEY (`dc2`): the hall, the ransom AGREE, the treasure: **equal** but the experience,
+  583 each in the original, 633 in ours (Pools counts a platinum as 2, ours' spoils as 5 gold: Combat's request, known-differences).
+  HOLD HOSTAGE (`dc3`): the same hall. Traned comes on the third step onto event 7's squares ([0193]): from the wreck at 2,11 E,
+  `Left Left Up Right Up Up Right Right Up` (`dc6`): her entrance, journal 97, LET THE HALFLING JOIN? YES: **equal** but the HP
+  dice; NPC_ADD logs SCRIPT ERRORs (Pools has no class tables yet: known-differences).
+- **Fixed: AREA's map** (this push). Ours drew an empty frame: Pools' symbols are 8X8D0's block 202 (symbol set 1), VGA, walls from
+  0 and arrows from 16 (game.json `area_symbols`; Talonius' Pools gameinit.pas, sym8x8.pas, view3d.pas DrawAutoMap, read only).
+  After (`dc6b` k31): the map equal; left: the place line (the original drew none after the crash script, k30 and k32, and ours
+  draws it again with AREA: known-differences).

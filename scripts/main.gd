@@ -7137,14 +7137,22 @@ func _draw_runes(lines: PackedStringArray) -> void:
 func _area_picture() -> Image:
 	var im := Image.create(88, 88, false, Image.FORMAT_RGBA8)
 	im.fill(Color.BLACK)
+	# Pools (game.json area_symbols file; main chat 317, *seen*: pdlab data/g317/pd/dc6_H_p172s_wagon_door k31, the
+	# Descent's AREA: Talonius' Pools gameinit.pas and sym8x8.pas, read only: symbol set 1 is 8X8D0's block 202).
+	var syms: Dictionary = GameData.game().get("area_symbols", {})
 	if _area_tiles.is_empty():
-		var dax := DaxFile.open(_game_path.path_join("8X8D1.DAX"))
+		var dax := DaxFile.open(_game_path.path_join(String(syms.get("file", "8X8D1.DAX"))))
 		if dax != null:
-			_area_tiles = WallSet._tiles_from(dax.blocks.get(202, PackedByteArray()))
+			var blk: PackedByteArray = dax.blocks.get(202, PackedByteArray())
+			if EgaPicture.vga_game():
+				# Pools: a VGA picture, each byte a slot of the block's own palette (as its wall sets: WallSet).
+				_area_tiles = WallSet._vga_tiles(blk)
+				_area_pal = WallSet.vga_palette(blk)
+			else:
+				_area_tiles = WallSet._tiles_from(blk)
 	# Death Knights' block 202 holds its frame and moons first: the walls' 16 symbols from 25, the arrows from 41
 	# (game.json area_symbols; Combat 212, DOSBox: lab combat212 o_area.png at 6,9 S, green lines on magenta and the
 	# arrow south, as Talonius' Pools of Darkness view3d.pas DrawAutoMap, read only: base + the wall bits, arrow + facing).
-	var syms: Dictionary = GameData.game().get("area_symbols", {})
 	var wall_base := int(syms.get("walls", 4))
 	var arrow_base := int(syms.get("arrows", 0))
 	if _area_tiles.size() < wall_base + 16:
@@ -7164,13 +7172,18 @@ func _area_picture() -> Image:
 
 
 var _area_tiles: Array[PackedByteArray] = []
+var _area_pal := PackedByteArray()     # a VGA game's AREA symbols' palette (768 bytes; empty: EGA)
 
 
 func _area_tile(im: Image, col: int, row: int, tile: PackedByteArray) -> void:
 	if col < 0 or row < 0 or col > 10 or row > 10:
 		return
 	for i in 64:
-		im.set_pixel(col * 8 + i % 8, row * 8 + i / 8, GameScreen.EGA[tile[i]])
+		var c: Color = GameScreen.EGA[tile[i] & 15]
+		if _area_pal.size() == 768:
+			var p: int = tile[i] * 3
+			c = Color8(_area_pal[p], _area_pal[p + 1], _area_pal[p + 2])
+		im.set_pixel(col * 8 + i % 8, row * 8 + i / 8, c)
 
 
 func _exit_tree() -> void:
