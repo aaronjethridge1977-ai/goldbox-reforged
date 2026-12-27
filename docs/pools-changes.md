@@ -1942,3 +1942,17 @@ in the original: the lab copy's, not a rule). Not yet: the arena's fights and wh
 MABRIL.', JOURNAL ENTRY 36, the map (JOURNAL ENTRY 23), TRANED's messages, the hidden door north, HE LEAVES. (`zm1`); NO: HE
 IMMEDIATELY TURNS AND LEAPS FROM A WINDOW. (`zm2`): **equal** but the place line's known wrap at two-digit squares (ours
 puts the time above 15,14 E). The tavern ([0032] 0) was not met from 10,14 E, 11,13 S or 6,1 N: not reached.
+
+**7.36 Zhentil Keep's wounded man; the Steading past the barricaded door (main chat 323; lab only, `GBR_GAME=pools`).**
+Lab `data/g323` (322's tools as 323; `source runpair.sh; run <tag> <save> <keys>`). **Zhentil Keep** (a copy of
+`H_p171a_zk_inside` at 7,0 S with [0181] 0): YOU SEE A WOUNDED MAN IN THE CORNER. DO YOU INVESTIGATE? YES, 'THE LAMP OF
+VIGILANCE. IN DANGER OF BEING DESTROYED. GO TO THE TEMPLE OF TYR.', HE SLUMPS IN YOUR ARMS AS DROW BURST INTO THE ROOM. to
+the fight (`zw1`): **equal**, the fight Combat's. The tavern (6,0): chat 322's copy stood on it (`zt4` walk.txt: 6,0 N)
+and no event ran in the original; why not ([0032], ECL1.19 0x9504) not read yet. **The Hill Giant Steading** (copies of
+`H_p166m_steading_trained` beyond chat 320's barricaded door, [00A1] poked to 0 before the step in the original): the
+stench (12,7 W to 11,7: THE STENCH OF CARRION PERVADES THIS AREA., `zs1`); the bellowing voices (3,5 N to 3,4, `zv1`);
+Kardal captured (6,5 N to 6,4: RESCUE HIM SNEAK PAST LEAVE, SNEAK PAST: THE MONSTERS NOTICE YOU. THEY ATTACK!, `zk1`; the
+sneak is RANDOM 99 over 70 (ECL1.21 0x9737): ours rolled past it the first time, `GBR_ROLLS=10` gives the original's page,
+`zk1b`); the rear guard (3,7 N to 3,6: LEAVE ATTACK CHALLENGE THEIR AUTHORITY, CHALLENGE, WHO CHALLENGES?, THE GIANTS LOOK
+AT EACH OTHER, PUZZLED. THE OGRES HURL INSULTS ..., `zr1`): **equal** to each fight (Combat's). Not yet: the dagger (8,3),
+the shaman and the dragons (fights).
