@@ -1751,6 +1751,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pwb.is_empty() and id == int(pwb.get("id", -1)):
 		power_word_blind(id, targets, dur, lvl, pwb)
 		return
+	if not pk.is_empty() and id == int(pk.get("flesh_to_stone", -1)):
+		pools_flesh_to_stone(i, id, targets, pk)
+		return
 	if not pk.is_empty() and id == int(pk.get("slay_living", -1)):
 		pools_slay_living(i, id, targets, pk)
 		return
@@ -2508,6 +2511,22 @@ static func _pools_immune(tm: PartyMember, cfg: Dictionary) -> bool:
 	return rec.size() > int(immune[0]) and (rec[int(immune[0])] & int(immune[1])) != 0
 
 
+## Pools of Darkness' Flesh to Stone (game.json pools_kills flesh_to_stone; Combat 248; Talonius' Pools magic.pas
+## SpellFleshToStone, read only): its first target, unless the condition-9 effects stop it, saves vs spells (type 4);
+## failed, IS TURNED TO STONE (stoned, out of the fight); a made save or a resisted spell prints nothing. DOSBox (lab
+## combat248 o_p14, the Palace finale, the spell poked into NESSA's memory, cast on herself): she saved, no line in 16
+## frames, her status 0 after. Ours before: the table's effect.
+func pools_flesh_to_stone(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
+	if targets.is_empty() or c.combatants[targets[0]].down:
+		return
+	var j: int = targets[0]
+	var tm: PartyMember = c.combatants[j].who
+	if _pools_cancelled(tm, level_of(c.combatants[i].who, id), id, cfg):
+		return
+	if not save(tm, 4, 0, c.combatants[i].who):
+		c._ray_kill(j, SpecialAffects.STONED, "IS TURNED TO STONE")
+
+
 ## Pools of Darkness' Slay Living (game.json pools_kills slay_living; Combat 248; Talonius' Pools magic.pas SpellSlayLiving,
 ## read only): its first target, unless the condition-9 effects stop it (IS UNAFFECTED), saves vs spells (type 4); a
 ## failed save without the record's immunity bit (0x1A5 bit 3) IS SLAIN, else 2d8 + 1 of magic. Silver's form tests its
@@ -2713,7 +2732,8 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 	var words: String = OWN_WORDS.get(id, "") if effect >= SpecialAffects.OWN else SpellCaster.WORDS.get(id, "")
 	# A game's own words for its new spells (game.json spell_words; Pools: Combat 248, Talonius' Pools magic.pas, read
 	# only: SpellGlobeOfInvulnerability, SpellProtection for Mind Blank, SpellIronSkin "is protected", SpellFireTouch "is
-	# covered in flame"; DOSBox lab combat248 o_g2 b01_06 NESSA IS PROTECTED (Globe), o_g6 b01_03 (Mind Blank)).
+	# covered in flame"; DOSBox lab combat248 o_g2 b01_06 NESSA IS PROTECTED (Globe), o_g6 b01_03 (Mind Blank), o_p4 b01_05 (Iron
+	# Skin), o_p7 b01_03 IS COVERED IN FLAME (Fire Touch); the last two poked into her memory).
 	words = String((GameData.game().get("spell_words", {}) as Dictionary).get(str(id), words))
 	for j in targets:
 		var t: PartyMember = c.combatants[j].who
