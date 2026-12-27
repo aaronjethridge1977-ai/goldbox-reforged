@@ -17,7 +17,7 @@ as its own line is its own row). Each area is:
 |---|---|---|---|---|---|
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
 | Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
-| Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
+| Death Knights of Krynn | 16 | 16 | 0 | 0 | **100%** |
 | Pools of Darkness | 26 | 0 | 1 | 25 | **1.9%** (lab only) |
 
 ---
@@ -99,22 +99,24 @@ compared. The revisits (C, M again) are rows of their own, as the route file lis
 | 0 | The opening (commemoration, set fight) | ECL1.36 | checked | Combat 211: the fight's field, AIM, after the fight; Combat 212: the walk to the temple, results page "0 pixels" |
 | B | Gargath Outpost | ECL1.36, 1.35 (bank) | checked | Combat 212-214: the keep, the commander, the cemetery duty, inn, shop, bar, bank and vault, Ayn, the patrol, Sir Thom (journal 8), the gate: "every frame equal" / "pixel-equal" |
 | C | Kalaman | ECL1.32 | checked | Combat 215-219: greeting and lanes, the dream pavilion, the commander's square, the note, the bazaar centre, EVIL ATTACKS, Ariela's HQ, the sivak ambush, out: equal after fixes; the dragons' branch (NO) not taken (an alternative) |
-| D | Vingaard Keep | ECL1.33 | partly | Combat 219-220: main street, the dread wolf, the dream merchant, the dream's walk, the hiding man, leaving: pixel-equal; but Combat 221's "Next on the path" lists "Vingaard's pages after the hiding man" |
+| D | Vingaard Keep | ECL1.33 | checked | Combat 219-220: main street, the dread wolf, the dream merchant, the dream's walk, the hiding man, leaving: pixel-equal; Combat 224-230: training, the temple's HEAL, shops, inn, the card game, Sebas' hideout, the toughs, the random rooms, events 0, 12, 26, 38, the signs, the gangs (three fixes, Combat 229); Combat 238: the gaunt man's chain 0 to 4 (133 frames, by pokes past 1) |
 | J | High Clerist's Tower | ECL2.48 | checked | Combat 220: arrival, tour, first fight, SIR DURFEY's join; Combat 221: the crypts' events, 93 pages, Sturm's tomb: "all pixel-equal" |
 | K | Tunnels Beneath Tower | ECL2.49 | checked | Combat 221: the dragon and SIR GARREN, the sword, Soth's bolt and fight, YOU PROCEED INTO THE FRESH AIR: "all pixel-equal after nine fixes" |
-| L | Dragon Pit | - | not checked | not reached (Combat 221's next is the map of the lands from H) |
-| C | Kalaman (again) | ECL1.32 | not checked | not reached |
-| M | Cerberus | - | not checked | not reached |
-| N | Graveyard | - | not checked | not reached |
-| Q | Dargaard Keep - First Floor | - | not checked | not reached |
-| M | Cerberus (again) | - | not checked | not reached |
-| O | Dulcimer | - | not checked | not reached |
-| P | Voice Wood | - | not checked | not reached |
-| R | Dargaard Keep - Second Floor | - | not checked | not reached |
-| S | Dargaard Keep - Third Floor | - | not checked | not reached (Lord Soth) |
+| L | Dragon Pit | ECL2.50 | checked | Combat 231: the cave from its entry to the precipice (two fixes); Combat 232: from 12,4 on (SPARK, the temple's shapes, the nightmares, the barracks, SIR KARL, the courtyard, Maya's fall, the death dragon, the lair; five fixes); Combat 238: ECL2.50 again from the map with [4C57] 2 poked, 267 of 268 frames |
+| C | Kalaman (again) | ECL1.32 | checked | Combat 237: Daine, Ariela's fight and the captive (166 frames, the state by pokes: no save holds it), no difference |
+| M | Cerberus | ECL3.80 | checked | Combat 233: Cerberus at peace after the cave (seven fixes with the funeral); Combat 234: [4CA5] 1's loot and XP (fixed), [4CA5] 2 equal |
+| N | Graveyard | ECL2.64 | checked | Combat 233: the funeral; Combat 234: the graveyard after it: equal |
+| Q | Dargaard Keep - First Floor | ECL3.96 | checked | Combat 234: the gate (DAMAGE's save bits fixed) and the first rooms; Combat 235: the rest of the ground floor (417 frames, no difference) |
+| M | Cerberus (again) | ECL3.80 | checked | Combat 233-234: Cerberus' later states compared ([4CA5] 1 and 2: the loot and XP fixed, 2 equal) |
+| O | Dulcimer | ECL3.81 | checked | Combat 236: Dulcimer and Voice Wood, 206 frames equal but dice digits and one view cell (b126); Combat 237: b126 fixed (the no-wrap list by the loaded script) |
+| P | Voice Wood | ECL3.82 | checked | Combat 236: the hall's voice, the rod, [4CB8] set (with Dulcimer, 206 frames) |
+| R | Dargaard Keep - Second Floor | ECL3.97 | checked | Combat 236: to the second floor, 230 frames equal after the guards' DARTS fix; Combat 237: the rest (211 frames) |
+| S | Dargaard Keep - Third Floor | ECL3.98 | checked | Combat 237: the third floor, Soth and the game's end (173 frames); Combat 239: the last branches, TALK at the statues, Durfey with them, the spiked doors (236 frames, dice) |
 
-**Death Knights: 5 checked, 1 partly, 10 not checked of 16: (5 + 0.5) / 16 = 34.4%.** (Counting each area once,
-revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
+**Death Knights: 16 checked, 0 partly, 0 not checked of 16: 16 / 16 = 100%** (Combat 243 remeasured, 2026-12-26, from
+Combat 224-239's entries in docs/death-knights-changes.md and the chat log: before, 5 checked and 1 partly, 34.4%).
+Some states were reached by bank pokes where no save holds them (the Dragon Pit, Kalaman again, the gaunt man's chain
+past 1). (Counting each area once, revisits dropped: 14 of 14.)
 
 ---
 
