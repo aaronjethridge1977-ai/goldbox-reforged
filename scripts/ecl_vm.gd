@@ -682,7 +682,10 @@ func answer_input(text: String) -> State:
 			return state
 		_write(_input_dest, v & 0xFFFF)
 	else:
-		_write_string(_input_dest, text)
+		# Combat 247 (*seen*: Pools' finale, ECL1.75 0x8F80 INPUT_STRING then COMPARE [033F], "": Enter on nothing gave
+		# 'WRONG! BUT MY BLACK HEART LEAPS...', not YOU SAY NOTHING, lab combat247 o_fn1w4 k04-k05; Talonius' Pool v1.3,
+		# Curse, Silver and Pools eclvm.pas EclInputString, read only): an empty answer is stored as one space.
+		_write_string(_input_dest, text if text != "" else " ")
 	state = State.RUNNING
 	return run()
 
