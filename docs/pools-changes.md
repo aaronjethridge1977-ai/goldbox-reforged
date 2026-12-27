@@ -1779,5 +1779,8 @@ rooms are reached from lab copies placed next to them (`g318/sv`, [009B] and [00
 - **The Testing Ground's last rooms** (block 81, lab copies of 317's `H_tp`): Balia's room at 10,1 (the table, Dennia's whisper,
   journal 28, TAKE BASIN GRAB WAND RETREAT, RETREAT: `ba`), Locaste's at 4,1 (journal 55: `lo`), the north pens at 2,5 facing W and
   13,5 facing E (FREE THEM, the experience, each pen's clue: `np1`, `np2`): **equal**.
+- **The library** (event 15 at 13,4, from 13,5 N crossing the wall of type 7, [0098] 7: NEW_ECL 74; the first step from the copy
+  crosses none in either game, so step off and back, `an2`): AN INCREDIBLY VAST LIBRARY., THE EVIL LORD MUST HAVE TOILED ...:
+  **equal**.
 - Not reached: the exhibits' SEARCH YES (RANDOM 5, a fight or crumbling), the clock's STOP and WIND (dice and fights), the strikes
-  running out (NEW_ECL 65) and Gothmenes' return, block 74 (event 15) and the finale (block 75).
+  running out (NEW_ECL 65) and Gothmenes' return, the library's rooms past its entry (block 74) and the finale.
