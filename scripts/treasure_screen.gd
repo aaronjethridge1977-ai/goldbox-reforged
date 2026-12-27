@@ -616,7 +616,7 @@ static func amount_digit(typed: String, digit: String, most: int) -> String:
 
 ## A question under the view, as the original prints it from row 17 (GAME.OVR 0x73A4, 0x709:0x768
 ## with 1, 17, 38, 22): `green` in light green, then `white` after two spaces, word-wrapped together.
-static func draw_ask(scr: GameScreen, green: String, white: String) -> void:
+static func draw_ask(scr: GameScreen, green: String, white: String, new_line := false) -> void:
 	var words := []
 	for w in green.strip_edges().split(" "):
 		words.append([w, GameScreen.GREEN])
@@ -624,13 +624,15 @@ static func draw_ask(scr: GameScreen, green: String, white: String) -> void:
 	# left. " then the question; DOSBox, the patrol's fight, lab combat214 o_r2: game.json loot ask_one_space).
 	if not bool(GameData.game().get("loot", {}).get("ask_one_space", false)):
 		words.append(["", GameScreen.GREEN])
+	var first_white := words.size()
 	for w in white.split(" "):
 		words.append([w, GameScreen.WHITE])
 	var col := 1
 	var row := 17
-	for p in words:
+	for i in words.size():
+		var p: Array = words[i]
 		var w: String = p[0]
-		if col > 1 and col + w.length() > 39:
+		if col > 1 and (col + w.length() > 39 or (new_line and i == first_white)):
 			col = 1
 			row += 1
 		scr.text(col, row, w, p[1])
