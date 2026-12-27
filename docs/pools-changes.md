@@ -1784,3 +1784,25 @@ rooms are reached from lab copies placed next to them (`g318/sv`, [009B] and [00
   **equal**.
 - Not reached: the exhibits' SEARCH YES (RANDOM 5, a fight or crumbling), the clock's STOP and WIND (dice and fights), the strikes
   running out (NEW_ECL 65) and Gothmenes' return, the library's rooms past its entry (block 74) and the finale.
+
+**7.23 The Palace's library rooms and the clock running out (main chat 319; lab only, `GBR_GAME=pools`).** Lab `data/g319`
+(318's tools as 319: `prun319.sh`, `ours319.sh`, `mk.sh`, `mksv.py`, `nb.py`; a `peek`/`poke` key is skipped by ours). Block 74
+on map 65 from 318's library copy `H_an` (13,5 N; the entry from 13,4 as in 7.22), the script's rolls given to ours by
+`GBR_ROLLS` in the original's order.
+- **The library's rooms** (events 20-33, rows 0-5 east of column 10; `lb2`-`lb6`): each stack's page and LOOK THROUGH THEM?
+  (13,3 illumined texts, 11,3 lexicons, 11,4 monographs, 11,5 manuscripts, 15,4 geomancy, 15,5 spellbooks, 13,2 sloth and fear,
+  12,2 letters), YES's YOU FIND NOTHING. and the crumbling line (RANDOM 6: the folios, the collection, the explosion, the dust,
+  the papers), the stack again (IN TATTERS HERE.), the quiet reading room's wraiths at 11,1, the regretted books at 10,0, the
+  banners at 14,0 (FLAGS RAIN DOWN, LOOT!, THE PARTY HAS FOUND TREASURE, 1,408 experience each, the loot menu, VIEW, EXIT's
+  question), Gothmenes' favorites at 14,2 (they explode; again: THEY ARE RUINED.), the clock's strikes on the way, LOOK's
+  objects of power and the horn's voices (`lb1`): **equal**, 70 frames in `lb5` and 69 in `lb6`.
+- **Fixed: Left / Right at THERE IS STILL TREASURE LEFT's YES NO** (`lb4` k42-k59: NO lit as asked, Right lit YES, Left and
+  Right wrap; Enter took the lit word back to the loot menu). Ours ignored the arrows there (Pool's rule): game.json loot
+  `ask_arrows` (treasure_screen.gd, Combat's file, one small block). After: 61 frames equal (`o_lb4`).
+- **The clock running out** (a lab copy of `H_an` with [01CE] 76, the limit [01CD] 77: `ck76`): BONGG! THE CLOCK STRIKES 77!
+  on the second step, then INSIDE A SPLASH OF THUNDER, GOTHMENES RETURNS!, the summons to the pool (8,8) and the seven pages
+  of Gothmenes, Elminster and the balor: **equal** but the big picture's animation phase (the original's own frames differ
+  from each other there) and the first view after the load (the old square's, as 7.22).
+- **Met, for Combat:** the library's gaunt shades (a stack seen again when RANDOM [00A1] rolls 0, [0099] bit 16 clear: `lb6`
+  k70, from 13,2 east into 14,2 after six NOTHINGs; the first screen differs by placement and the first actor, dice).
+- Not reached: the finale at the pool after Gothmenes' return (the crystal from the pool, the balor's fight).
