@@ -4373,7 +4373,8 @@ func body_at(cell: Vector2i) -> int:
 	for d in combatants.size():
 		var e: Dictionary = combatants[d]
 		if e.down and not e.get("fled", false) and not e.who.is_monster and e.cell == cell \
-				and not e.get("aside_body", false):
+				and not e.get("aside_body", false) and not (e.who.status == LevelDrain.STATUS_GONE \
+				and GameData.game().get("gone_leaves_no_body", false)):   # Pools: no body (combat_screen.gd)
 			return d
 	# (the bodies of the fight's start come first in the fallen list, so one fallen since on the square wins)
 	var n := aside_body_at(cell)

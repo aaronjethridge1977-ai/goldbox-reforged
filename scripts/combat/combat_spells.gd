@@ -1731,6 +1731,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == int((GameData.game().get("death_spell", {}) as Dictionary).get("id", -1)):
 		death_spell(targets)
 		return
+	var pk: Dictionary = GameData.game().get("pools_kills", {})
+	if not pk.is_empty() and (id == int(pk.get("destruction", -1)) or id == int(pk.get("power_word_kill", -1))):
+		pools_kill(i, id, targets, pk)
+		return
 	if id == int((GameData.game().get("delayed_blast", {}) as Dictionary).get("id", -1)):
 		# Silver Blades' Delayed Blast Fireball (P256): a player's caster answers the delay on row 24 (the fight screen
 		# asks, then calls delayed_blast); a computer's goes off at once (the original asks whoever casts; code only).
@@ -2327,6 +2331,54 @@ func disintegrate(i: int, id: int, targets: Array) -> void:
 		c.roll(1, 100, "%s resists" % tm.name)
 	if not save(tm, 4, 0, c.combatants[i].who):
 		c._ray_kill(j, PartyMember.STATUS_DEAD, "DISINTEGRATES")
+
+
+## Pools of Darkness' Destruction and Power Word Kill (game.json pools_kills; Combat 247; Talonius' Pools magic.pas
+## SpellDestruction and SpellPowerWordKill, fxengine.pas CheckSpellResistance, read only). Neither saves. Destruction: its
+## one target, unless its record's immunity bit (immune: [offset, mask], 0x1A5 bit 3) or the condition-9 effects stop it,
+## IS DESTROYED (status 8, gone, no body); else IS UNAFFECTED. Power Word Kill: a first target of 11-60 maximum HP, else
+## every target of 10 or less, IS SLAIN (dead) unless the condition-9 effects stop it (no line then). The condition-9
+## effects ours reads: spell resistance, the record's byte (resist_at 0x1EB), a d100 at or under it + 5 x (11 - the
+## caster's level) cancels, then a mirror image takes it. DOSBox (lab combat247, the Palace's finale, g320 H_ck76): o_sp5
+## b01_02 NESSA's Power Word Kill, MINION OF BANE (45 HP) IS SLAIN, its figure gone; o_d13 b01_00 ALWYN's Destruction on
+## himself (range 0: only the caster or a figure beside him), ALWYN IS DESTROYED, no body (b01_06), his status 8, HP 0.
+## Ours before: the table's effect (nothing happened).
+func pools_kill(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
+	var destruction := id == int(cfg.get("destruction", -1))
+	var lvl := level_of(c.combatants[i].who, id)
+	var picked: Array = []
+	if destruction:
+		picked = targets.slice(0, 1)
+	elif not targets.is_empty():
+		var hp0: int = (c.combatants[targets[0]].who as PartyMember).hp_max
+		if hp0 > 10 and hp0 <= 60:
+			picked = [targets[0]]
+		else:
+			for j in targets:
+				if (c.combatants[j].who as PartyMember).hp_max <= 10:
+					picked.append(j)
+	for j in picked:
+		if c.combatants[j].down:
+			continue
+		var tm: PartyMember = c.combatants[j].who
+		var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		var cancelled := false
+		var ra := int(cfg.get("resist_at", -1))
+		var resist: int = rec[ra] if ra >= 0 and rec.size() > ra else 0
+		if resist > 0:
+			var chance := (resist + 5 * (11 - lvl)) & 0xFF
+			cancelled = c.roll(1, 100, "%s resists" % tm.name) <= chance
+		if not cancelled and image_takes_it(tm, id):
+			cancelled = true
+		var immune: Array = cfg.get("immune", [0x1A5, 8])
+		var is_immune: bool = rec.size() > int(immune[0]) and (rec[int(immune[0])] & int(immune[1])) != 0
+		if destruction:
+			if cancelled or is_immune:
+				c.message.emit("%s IS UNAFFECTED" % tm.name)
+			else:
+				c._ray_kill(j, LevelDrain.STATUS_GONE, "IS DESTROYED")
+		elif not cancelled:
+			c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
 
 
 ## Silver Blades' Delayed Blast Fireball (game.json delayed_blast; P256, Combat 233; Talonius' Silver Blades magic.pas
