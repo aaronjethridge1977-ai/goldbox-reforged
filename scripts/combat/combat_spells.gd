@@ -1744,6 +1744,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pk.is_empty() and (id == int(pk.get("destruction", -1)) or id == int(pk.get("power_word_kill", -1))):
 		pools_kill(i, id, targets, pk)
 		return
+	if id == int((GameData.game().get("meteor_swarm", {}) as Dictionary).get("id", -1)):
+		meteor_swarm(i, id)
+		return
 	var pwb: Dictionary = GameData.game().get("power_word_blind", {})
 	if not pwb.is_empty() and id == int(pwb.get("id", -1)):
 		power_word_blind(id, targets, dur, lvl, pwb)
@@ -2390,6 +2393,76 @@ func pools_kill(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
 			c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
 
 
+## Pools' Meteor Swarm (game.json meteor_swarm; Combat 248; Talonius' Pools magic.pas SpellMeteorSwarm, pathing.pas
+## WalkLine, read only). Four meteors, one for each diagonal of the aim point (up-left, up-right, down-left, down-right):
+## each lands on the first of four cells with a clear line from the caster (the diagonal; the aim's column on the row
+## left by the last try; the diagonal's column on the aim's row; the aim's column), a blocked line cutting its cell to
+## the blocking one (kept for the next try, as the original's shared cell is). The figures on the line from the caster
+## to it (the cone walk, one ray, the line's own length) take 10d4 of fire with no save, then those within 1 of it
+## (nearest first, a clear line from it) 10d4, a save vs spells halving it; the caster's side too, a figure met twice
+## hit twice; each figure's dice before its save. DOSBox (lab combat248 o_ms4, the Palace finale, NESSA at 27,11 aiming
+## at the minion at 29,13 beside GARRET 28,12): GARRET TAKES 25 ... FROM FIRE (the first line), then the first blast's
+## HALDOR 15, MINION OF BANE 15, NESSA 20 (and GARRET's 24 between frames: 62 -> 13 with the 25 and the last 19), the
+## second blast's MINION OF BANE 29 / GOES DOWN, the third line's HALDOR 18, the fourth line's GARRET 19 / GOES DOWN, AND
+## IS DYING; memory after: HALDOR 159 -> 126, NESSA 70 -> 50. Ours before: the table's effect (nothing).
+func meteor_swarm(i: int, id: int) -> void:
+	var o: Vector2i = c.combatants[i].cell
+	var aim := _cast_cell
+	var cell := aim
+	for mode in 4:
+		var dx := -1 if mode % 2 == 0 else 1
+		var dy := -1 if mode < 2 else 1
+		var reach := 0
+		for dir in 4:
+			match dir:
+				0:
+					cell = aim + Vector2i(dx, dy)
+				1, 3:
+					cell.x = aim.x
+				2:
+					cell = Vector2i(aim.x + dx, aim.y)
+			var w := _meteor_walk(o, cell)
+			cell = w[1]
+			reach = int(w[2]) / 2
+			if w[0]:
+				break
+		var hit: Array[int] = cone_targets(i, cell, 1, reach)
+		var first := hit.size()
+		var near: Array[int] = []
+		for j in c.combatants.size():
+			if c.combatants[j].down:
+				continue
+			for q in c.cells(c.combatants[j]):
+				if c.range_between(cell, q) <= 1 and c.line_steps(cell, q).y == 1:
+					near.append(j)
+					break
+		c.by_distance_from(cell, near)
+		hit.append_array(near)
+		for k in hit.size():
+			var j: int = hit[k]
+			if c.combatants[j].down:
+				continue
+			var dmg := c.roll(10, 4, "meteor swarm damage")
+			if k < first:
+				_damage(i, id, j, dmg)
+			else:
+				var sv := save(c.combatants[j].who, 4, 0, c.combatants[i].who)
+				_damage(i, id, j, dmg / 2 if sv else dmg, 10, sv)
+
+
+## WalkLine (Pools pathing.pas): [clear, end cell, length in half steps]; a cell whose ground blocks the view ends the
+## line there.
+func _meteor_walk(o: Vector2i, t: Vector2i) -> Array:
+	var w := _cline(o, t)
+	while true:
+		var p: Vector2i = w.cur
+		if c.field != null and (not c.field.in_bounds(p.x, p.y) or not c.field.see_through(p.x, p.y)):
+			return [false, p, int(w.dist)]
+		if not _cline_step(w):
+			break
+	return [true, w.cur, int(w.dist)]
+
+
 ## Pools' Power Word Blind (game.json power_word_blind; Combat 248; Talonius' Pools magic.pas SpellPowerWordBlind, read
 ## only): the aim's figures in order while their maximum HP stay within the budget (100): each one whose maximum HP fits
 ## what is left is blinded (the blind effect, 33, no save, the spell's own duration, "IS BLINDED"); one that doesn't fit
@@ -2885,6 +2958,8 @@ static func kind_of(id: int) -> int:
 			return SpecialAffects.FIRE      # Curse's Flame Strike (element 9)
 		115 when SpellTable.named_count() > 112:
 			return SpecialAffects.FIRE      # Silver Blades' Delayed Blast Fireball (element 9)
+		124 when SpellTable.named_count() > 123:
+			return SpecialAffects.FIRE      # Pools' Meteor Swarm (element 9)
 		20, 51, 60:
 			return SpecialAffects.ELECTRIC
 		87, 92:     # Curse's Ice Storm, Cone of Cold (element 10)
