@@ -78,7 +78,7 @@ work follows the Player's saves, so most areas have a few events compared, not a
 | L | Sanction Docks | - | partly | main 275: the tavern and magic shop only |
 | M | Temple of Huerzyd | ECL3.81 | partly | main 275: casks, cells, books, conclave, presence, statues, inscription equal; the high cleric's chamber XP differs (dice, open); M9 trap only in the Player's play |
 | N | Shadowpeople's Tunnel | - | not checked | not in the doc |
-| O | Temple of Duerghast | ECL3.82 | partly | main 275: shadowperson, rich room, scrapes, tobacco, stairs, trumpets; main 320 (lab copies poked, fights won by pokes): the Dragonlance (O7: the door menu fixed, the pages and treasure equal) and Skyla (O10: equal but the treasure's items after the fight, Combat's); the arena, O18 not |
+| O | Temple of Duerghast | ECL3.82 | partly | main 275: shadowperson, rich room, scrapes, tobacco, stairs, trumpets; main 320 (lab copies poked, fights won by pokes): the Dragonlance (O7: the door menu fixed, the pages and treasure equal) and Skyla (O10: equal but the treasure's items after the fight, Combat's); main 321: the arena's pages to the corpses' fight (O16) and O18's dragons' page equal; the fights Combat's |
 | P | Citadel | - | not checked | not in the doc |
 | Q | Second Citadel | - | not checked | not in the doc |
 | R | Kernen Square | - | not checked | not in the doc |
