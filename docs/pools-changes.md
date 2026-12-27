@@ -1611,3 +1611,44 @@ square and prints the event bytes reached). Frames `pd/<tag>_<save>`, ours `o_<t
   YOU CAN USE., the loot screen, VIEW, ITEMS, `pa2`): **fixed**: the items page's heading HALDOR'S in light magenta
   (a member who can level up; Talonius' Pools charhlp.pas DisplayCreatureName, read only), ours cyan; character_sheet.gd
   `_heading` now as the sheet's first line (name_level_up): after, 0 cells (`pa2b`). The servant's room (13,6) not walked.
+
+**7.19 The Parlor's servant, the Web's sites, Moander's heart, Vala's cave, the Steading, the Fire Giant Cave, the Aerie,
+the Cave of the Beholder (main chat 315; lab only, `GBR_GAME=pools`).** Lab `data/g315` (`prun315.sh` with `shots315.py`:
+a key `pokeAAAA=V` writes a script variable in the running original; `ours315.sh` skips those keys; `cmptext315.sh` counts
+text rows 16-24 only; `webbfs.py` the Web's area-map routes; `evpeek.py <block> x y` a block's events and first lines).
+Saves copied into `g315/sv`; ours' game folders `g_ht`, `g_va`, `g_st`, `g_fc`, `g_ae`, `g_th`, `g_be`.
+- **The Parlor's servant** (block 82, `H_p178_foyer`, 13,6 E; two tries met wandering fights at 8,9 and 9,8, the third
+  went through, `g314/pd/pa7`, `pa8`): YOU SEE A WEB-DRAPED ROOM ..., the scrying mirror, SHOULD YOU LOOK? YES, journal 2:
+  **equal** (k01-k33, `g314/o_pa8`).
+- **The Web's area map** (block 80, `H_p176h_rested80`, 18,4): the wander counter [01E7] poked to 0 before each terrain
+  step in the original (no fight; ours `GBR_ROLLS=99,...`). The sites at 23,10 (FOREST VILLAGE), 13,11 (RAMPARTS), 3,13
+  (RUINED TEMPLE), 37,6 (RUINED CITY), 34,1 (the structure, no question), 33,1 (VILLAGE BESIDE THE ROAD) and 5,5
+  (SPIDERLIKE STRUCTURE, reached only by a diagonal: Home from 6,6), each DO YOU ENTER? NO (`wb1`-`wb3`): **equal** in the
+  text rows; the lava's colour cycling as 7.17. Lava 0, cliff 2 and mountain 5 refuse a step (ECL1.80 0x89CA).
+- **Moander's heart** (block 53, `H_p221_heart`, 2,15 N): the west artery north; each artery step rolls a wandering
+  encounter (0x92F8, RANDOM 99 under 5 or 10); the original met YOU SEE THE REMAINS OF THE ARMY ... (block 55's [0240] 13)
+  at 2,5 once and 2,8 another time, and on a bump into the wall at 2,6 YOU SCRAPE OFF SLIME ...: with the same rolls
+  (`GBR_ROLLS`) **equal** (`ht1r`, `ht2r0`-`ht2r3`); a wall bump runs the square's event in both.
+- **Vala's cave** (block 37, `H_p166a_vala_entrance`, 0,8 E): 'YOU COME TO SEE SILVER LADY?' YES, the giants' 'YOU NOT
+  WEAR SILVER LADY'S SIGN' and BLUFF (`va1`), Vala at 2,6 and her YES (`va2`) and NO (`va3`, journal 63): **equal** but
+  one: **fixed**: GIVE_EXP's CONGRATULATIONS THE PARTY GAINS EXPERIENCE! after her yellow question is light green in the
+  original (`va2` k11; Talonius' Pools eclvm.pas EclAwardExperience, read only: colour 10), ours yellow (ecl_vm.gd
+  `_award_experience` now sets the text colour 10); after, 0 cells (`va2b`).
+- **The Hill Giant Steading** (block 21, `H_p166m_steading_trained`, 6,8 W): the mercenaries at 5,8 (DO YOU JOIN THEM? YES,
+  PROGRAM 0: the training hall, then BEGIN ADVENTURING and YOU ARE GIVEN A HEARTY SLAP ...; `st1`, `st2`), the Twisted
+  Horn's sign and Kardal in the tavern (`st3`, journal 31), the peddler at 5,11 (`st4`). **Fixed** (content): the hall's
+  functions are a vertical menu at column 9, rows 12-22, SELECT alone on row 24, HUMAN CHANGE CLASSES after TRAIN
+  CHARACTER (Talonius' Pools chargen.pas MainMenu, read only; ours drew Pool's letters and CHOOSE A FUNCTION; game.json
+  `party_menu` as Death Knights'); after, `st2b` equal. The peddler's SHOP runs at bank 0's price scale [0028] = 32,
+  double (Talonius' Pools shop.pas, read only; game.json shop `scale_cell` 0xD027, `price_by_count`), rows 1-18 (`rows`
+  18): after, `st4b` equal but the funds (known-differences: the original shows and charges platinum, ours the gold
+  value; Combat's). CREATE NEW CHARACTER and HUMAN CHANGE CLASSES not built (known-differences).
+- **The Fire Giant Cave** (block 32, `H_p168b_cave_entry`, 3,14): SUDDENLY, A MAN BURSTS THROUGH THE DOOR ... **equal**;
+  **fixed**: LOOK draws the place line before its ten minutes (23:25 kept, 23:35 after a second LOOK; Talonius' Pools
+  explore.pas, read only: PrintMiscInfo, then AdvanceTime), as Champions' rule `look_line_before_time`; after, `fc1b` equal.
+- **The Dragons' Aerie** (block 33, `H_p168x_aerie_gate_won`, 8,15 N): the cult's scroll at 10,12 (DO YOU KEEP THE
+  SCROLL? YES, `ae1`): **equal** but ours' mini-map QoL (with x and y two digits the time goes up to row 14, main chat 118).
+- **Thorne's Cave** (block 34, `H_p170b_arrival_won`, 1,13 S): DO YOU GO THROUGH THE GATE? NO (`th2`): **equal** but the
+  gate picture's animation phase (timing); the arrival square's region is walled (no way east).
+- **The Cave of the Beholder** (block 36, `H_p225_cave`, 0,0 E): ARCAM'S GARISH HALL OF VICTORY at 5,4 (`be1`): **equal**
+  with ours' wander roll given (`be1b`; ours unseeded met the fight at 5,3).
