@@ -120,6 +120,9 @@ var sprite_distance := 0
 ## (DOSBox: 6:28's tour, after the commandant's PICTURE 50 the guard's SPRITE_START 16, 1, 6 at the barracks, the
 ## watch towers and the quarters shows nothing; ours drew the guard). The figure's distance still counts.
 var picture_up := false
+## Pools (picture_blocks_monster): a NEW_ECL since the last PICTURE or SPRITE_START cleared the monster flags (Talonius'
+## Pools eclvm.pas EclNewEcl zeroes them, read only) with the picture still drawn (main chat 326).
+var _mon_flags_clear := false
 ## Curse (game.json "picture_drops_keys"): a PICTURE that loads (a portrait, a big picture, a PIC animation not already
 ## loaded) drops the keys typed ahead (Talonius' Curse portrait.pas LoadAnimation, LoadPortraitBufs and blit.pas LoadPic
 ## end with GameIo.DiscardPendingKeys, read only; DOSBox, main chat 198: an Enter typed during the Cave's corridor walk
@@ -3180,6 +3183,16 @@ func _exec(ins: Dictionary) -> void:
 			# the script's end clear it). DOSBox lab combat232 f/h8: ECL2.50 0x8B07 PICTURE 5 (SPARK), LEAVE with
 			# [4C81] 1, then 0x8DC0 SPRITE_START 255, 0, 1, 0 and A SILENT WARRIOR SKELETON ... over SPARK's picture;
 			# ours drew the skeleton. The barracks' same START after a step (0x900A, f/r3) draws it.
+			if _mon_flags_clear and sprite_id != 255 and EclScript.rule("picture_blocks_monster"):
+				# Main chat 326 (Pools, *seen*: pdlab, the Web's ramparts 1,4, ECL1.83 0x95EA SPRITE_START 255, 2, 38 (the
+				# drow), the page through NEW_ECL 85 and back, HELP HER? YES, 0x9603 SPRITE_START 5, 2, 255: the spider walks
+				# up over the redrawn view; ours kept the drow): with the flags cleared by a NEW_ECL the figure draws as with
+				# no picture (DisplayMonster redraws the view first; Talonius' Pools eclmenu.pas, read only): a picture still
+				# drawn from before the NEW_ECL (the init's run starts with picture_up false) is taken down.
+				picture_up = false
+				sprite_hidden = false
+				picture = 255
+			_mon_flags_clear = false
 			if picture_up and EclScript.rule("picture_blocks_monster"):
 				sprite_hidden = true
 				if sprite_id == 255:
@@ -3273,6 +3286,7 @@ func _exec(ins: Dictionary) -> void:
 				return
 			picture = _value(a[0])
 			picture_head = _picture_head_cell()
+			_mon_flags_clear = false
 			if CurseOverland.is_big(picture):
 				# Main chat 231 (Talonius' Curse eclvm.pas EclPicture, portrait.pas DisplayBigPic, read only; DOSBox,
 				# check 993: the Standing Stones' TYRANTHRAXUS, PICTURE 123): a full-screen picture redraws the window
@@ -3339,7 +3353,17 @@ func _exec(ins: Dictionary) -> void:
 						colour_runs.append([text.length(), 10])
 				if text == "":
 					text_colour = 10
+			if text != "" and box_q != "":
+				# Main chat 326 (Pools, *seen*: pdlab, the Web's stockade 1,9, ECL1.83 0x8C36 "STORM SAYS. " filling its row):
+				# the question is a string of its own (EclHMenu's DisplayMessageWindow, read only), so the last PRINT's
+				# trailing space is never skipped at the new row and the question starts at column 1 there (a seam).
+				if _seams_text != text:
+					_seams = PackedInt32Array()
+				_seams.append(text.length())
+			elif text == "":
+				_seams = PackedInt32Array()
 			text += box_q
+			_seams_text = text
 			_runs_text = text
 			text_changed = true
 			var items := []
@@ -3413,6 +3437,7 @@ func _exec(ins: Dictionary) -> void:
 			# WANT TO LEAVE looks for PRINCESS FATIMA with LOAD_CHAR 0..7 and leaves the last member lit; the
 			# original's camp at 8:27 opens on DORN, seen in DOSBox from p22c3's s16c).
 			_script_pick = false
+			_mon_flags_clear = true
 		"LOAD_AREA_MAP":
 			area_map = [_value(a[0]), _value(a[1]), _value(a[2])]
 			# The original keeps the loaded map's id at 0x49C5 (lab, chat 10: save F in New
