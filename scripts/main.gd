@@ -1665,8 +1665,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				# (0x2F18) never. With two or more choices only the letters (and the mouse) choose;
 				# Enter and the arrows do nothing.
 				choice = 0
-			elif _vm.menu.size() > 1 and _vm._menu_kind in ["", "encounter", "yes_no"] and event.is_action("ui_accept") and key != KEY_SPACE \
+			elif _vm.menu.size() > 1 and (_vm._menu_kind in ["", "encounter", "yes_no"] or (_vm._menu_kind == "parlay" \
+					and bool(GameData.game().get("menus", {}).get("parlay_enter_takes_lit", false)))) \
+					and event.is_action("ui_accept") and key != KEY_SPACE \
 					and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)):
+				# Champions' PARLAY too (main chat 323, DOSBox twice, Throtl Temple's cleric at 8,7: MEEK lit, Enter took it,
+				# THE CLERIC LETS YOU GO.; Left Left lit SLY, Enter: THE CLERIC NODS ...; lab krynn/klab/tr323 b2s, b2l):
+				# game.json menus.parlay_enter_takes_lit. Curse's and Silver's PARLAY don't (Talonius' eclvm.pas EclParlay
+				# passes enterOk False, read only).
 				# Curse (main chat 192, DOSBox three times at Yulash's edge, ENTER CITY JOURNEY ON CAMP SEARCH AREA: Enter
 				# took ENTER CITY; after '.', JOURNEY ON): a script's MENU_HORIZONTAL of several words takes Enter as its
 				# lit word (game.json menus.enter_takes_lit; Talonius' Curse rebuild ignores it there: not the GOG game's).
