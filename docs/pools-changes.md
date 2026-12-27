@@ -1868,3 +1868,13 @@ when only the listed events are passable). Under ten steps a run, so the patrol'
 62, 'LEAVE ME. ...' (`dA`, 9,10 N); the woman's screams facing east (`dB`, 4,8 E: neither SOUTH. nor NORTH., as the script's
 facing test gives); the temple's congregation (`dC`, 2,2 N); the guards' DO YOU OBEY? YES, a step back (`dD`, 12,8 W);
 Sasha paraded, PICTURE 130 (`dE`, 7,4 E); the monument's DO YOU STOP THEIR WORK? NO (`dF`, 3,5 E): **equal**.
+
+**7.28 The Temple of Tyr's bell tower (main chat 321; lab only, `GBR_GAME=pools`).** Lab `data/g321`; a lab copy of the
+Player's `p167d_tyr_office_rested` (block 50, 9,4 W; ours with `GBR_ROLLS` 50s, under the upper level's 2% a step): the
+belfry's A BELL TOWER REACHES HIGH OVERHEAD menu, CLIMB LADDER to the platform, the crater page (PICTURE 113) with PRIAM's
+'THEY WILL PAY FOR THIS!', the climb down, PULL ROPES' THE BELLS ROCK ... GHOSTLY WOMAN. and the banshee's two pages
+(`tyA`): **equal** but one (one original frame, `tyA` k12, not captured). **Fixed, display:** at 0x91C9 SPRITE_START 108, 2,
+255, 0 the original draws the ghostly woman's figure over the tower room (`tyA` k18, k19), ours a room with no one: ours
+kept the crater picture's flag through the CALL 1 redraws, so `picture_blocks_monster` hid the figure. Pools' refresh CALL
+clears the picture flags when it redraws (rule `refresh_clears_picture`, as Death Knights'; second look Talonius' Pools
+eclvm.pas ShowPicture and eclmenu.pas UpdateEclDisplay, read only). The fights (the banshee on a third pull) are Combat's.
