@@ -1941,6 +1941,15 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			for l in lines:
 				c.message.emit(l)
 		return
+	if curse_kind == "remove_curse":
+		# Curse's, Silver's and Pools' Remove Curse (43, 89) in a fight too: the camp's handler (SpellCaster, Talonius'
+		# rebuilds' magic.pas SpellRemoveCurse, read only; Combat 248). Ours before: the table's effect, no line.
+		if not targets.is_empty():
+			var rl := PackedStringArray()
+			SpellCaster._curse_remove_curse(c.combatants[targets[0]].who, rl)
+			for l in rl:
+				c.message.emit(l)
+		return
 	if curse_kind == "cure_light":
 		id = 3     # Silver Blades' druid Cure Light Wounds (98): Cure Light Wounds' 1d8 (P244, Combat 216)
 	# Silver Blades' and Pools' ids whose handler is another id's (game.json spell_as; Combat 246: their 98 is the druid's

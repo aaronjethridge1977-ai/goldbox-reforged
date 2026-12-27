@@ -537,6 +537,10 @@ static func _record_resists(m: PartyMember, off: int, roll_d100: Callable, caste
 	var chance: int = (gate + 5 * (11 - lvl)) & 0xFF
 	if not OriginalBugs.on():
 		chance = clampi(gate + 5 * (11 - lvl), 0, 100)
+	# Pools (game.json resistance_integer; Combat 248; Talonius' Pools fxengine.pas CheckSpellResistance, read only): the
+	# chance is an Integer, no byte wrap: past 100 always, under 1 never.
+	if bool(GameData.game().get("resistance_integer", false)):
+		chance = gate + 5 * (11 - lvl)
 	var resisted := int(roll_d100.call()) <= chance
 	if resisted and last_effect != 91 and last_effect != 82:
 		last_effect = 0
