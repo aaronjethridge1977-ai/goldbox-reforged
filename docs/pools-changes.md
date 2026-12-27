@@ -1806,3 +1806,21 @@ on map 65 from 318's library copy `H_an` (13,5 N; the entry from 13,4 as in 7.22
 - **Met, for Combat:** the library's gaunt shades (a stack seen again when RANDOM [00A1] rolls 0, [0099] bit 16 clear: `lb6`
   k70, from 13,2 east into 14,2 after six NOTHINGs; the first screen differs by placement and the first actor, dice).
 - Not reached: the finale at the pool after Gothmenes' return (the crystal from the pool, the balor's fight).
+
+**7.24 After Combat 244's won fights, Moander's heart against ours, the Palace's finale (main chat 320; lab only, `GBR_GAME=pools`).**
+Lab `data/g320` (319's tools as 320: `prun320.sh`, `ours320.sh`, `mk.sh`, `runpair.sh`; saves in `g320/sv`). Ours' rolls are
+printed in the lab copy (`LABROLL top value` in `data/r306/p`'s ecl_vm.gd, lab only) and given back by `GBR_ROLLS`.
+- **The prison post after its fight** (`H_c244_71_post_won`, block 71 on map 68, 14,12 N; `pc1`): Silk's QUICKLY NOW! at 12,11,
+  the cells at 10,11 (USING THE KEYS ..., WE HAVE FOUND THEM!, the swanmays, the halfling, the citizens, SILK SPEAKS., journal 89),
+  the loot (VIEW TAKE POOL EXIT, VIEW's sheet and items): **equal** (21 frames; only ours' mini-map frame, QoL).
+- **After Mahasvad** (`H_c244_mahasvad_won`, block 73, 5,0 N; `mw1`): LOOK's objects of power and REDISTRIBUTE's WHO prompts
+  **equal** (k02-k09).
+- **Moander's heart** (319's `ht1`-`ht4` in the original from `H_ht`, against ours `o_ht1`-`o_ht4`): the muscle tissue, the
+  arteries, the gold cornucopia (YES, TOGETHER YOU CAN JUST CARRY IT.), LINKING HANDS, YOU WEDGE YOURSELVES: **equal**, 134 frames.
+- **The Palace's finale** (block 75; from `H_ck76` after Gothmenes' return, then 9,8 S, Up (the pool ahead), YES, TOMAS, GO ON?
+  NO, the ring YES; `fn1`, `fn2`): the crystal, ACROSS THE REALMS, THE OUTPOUR OF HATE, NEW_ECL 75 (GOTHMENES SUMMONS ..., the
+  pool, the dracoliches, the bits of Moander, the pets of Kalistes, NO END TO THEM, IN TOMAS'S FIST ...), COUNTERMAND YES (the
+  cost, SOMEWHAT SUCCESSFUL / SOME with the original's roll given: RANDOM 25 at least [0416]) and NO, BANE LOATHES COWARDS, Xoham's
+  pages: **equal** but the animated pictures' phase (139 the pool, 7 the spider, 31 the beholder: the original's own frames differ
+  from each other there by 6.4-6.8k pixels in the picture) and the damage (79 in the original, ours' DAMAGE dice). The fight's
+  first screen on the NO path equal (`fn2` k54); the fight itself for Combat.
