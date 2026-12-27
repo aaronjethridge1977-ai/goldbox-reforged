@@ -1917,3 +1917,10 @@ PICTURE 142, DO YOU RESCUE HER? YES to CADORNA'S BLOODLESS EYES (`dG`) and NO to
 the fight's page; Gothmenes' sneer (event 5 at 2,11, [01BC] 0): ... OUR LITTLE WEDDING.' and 'AH, HERE COMES YOUR ESCORT.'
 (`dI`): **equal** but PICTURE 142's animation phase (`dG`/`dH` k08-k10, the figures' faces). Not yet: the drow and the
 vampires' mausoleum (fights), Cadorna's ritual; the pages after the fights Combat's won saves.
+
+**7.32 Myth Drannor: the elf's DETECT MAGIC (main chat 322; lab only, `GBR_GAME=pools`).** Lab `data/g322`; the Player's
+`H_p194_md_door` (block 66, 15,4 W) by Combat 243's walk: NACACIA's tracks (SOMETHING HEAVY WAS DRAGGED TO THE SOUTH), the
+narrow passage's CONTINUE? YES (RANDOM 99 at 0x8861 over 33: YOU MAKE IT THROUGH WITHOUT MISHAP; ours with `GBR_ROLLS` 50),
+the elf at 10,7 (DETECT MAGIC / APPROACH / CHARGE / LEAVE), DETECT MAGIC: YOU PENETRATE THE RAKSHASA'S ILLUSION. (ATTACK /
+THREATEN HIM / LEAVE); THREATEN HIM, the Maharajah's plan, JOURNAL ENTRY 78 (`mA`); LEAVE, back on 10,8 (`mB`): **equal**.
+Not yet: DETECT MAGIC with no one holding the spell (NO ONE HAS THAT SPELL., then the fight).
