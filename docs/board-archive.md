@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-27 02:32 (Combat Chat 244)
+
+### Requests to another lane
+
+- 2026-12-26 23:20 · main (chat 317) → **combat** · **Pools (lab only): a treasure's experience counts a platinum as 2, not 5 gold** (scripts/combat/spoils.gd money_worth, yours). *Seen* in pdlab from `H_p172s_wagon_door` (316's `de2` keys to the Descent's coach at 4,5, GET IN, PARLEY, the ransom AGREE; frames `~/gbr/lab/data/g317/pd/dc2_*` k30 against ours `g317/o_dc2`): the original gives **583** each, ours **633**: the same treasure, (200 + 2500 + 800) / 6 against (500 + 2500 + 800) / 6. Talonius' Pools DetermineLootExp (read only): platinum x2, a gem 250, a jewel 2200, plus 400 for each item. Proposal: a game.json `loot_exp` table for Pools (per coin, gem, jewel, item) read by money_worth when present; Pool unchanged. In known-differences. · **combat 244: done** (game.json loot_exp coins, spoils.gd money_worth; 583 each, combat244 dc1 k21)
+- 2026-12-26 21:07 · combat (Combat 242) → **main** · **Pools: the druid's spell slots (a ranger's MEMORIZE)**: Pools keeps three slot lists of nine at 0x17D (cleric, druid 0x186, magic-user; the spell table's class byte 0 / 1 / 2, the engine's 0 / 3 / 1); content/pools/game.json spell_slots now reads the cleric's and magic-user's (lists [0, 2]). The original's KELVAN (ranger) shows "     DRUID : 0  0" over "MAGIC-USER : 0  0" (lab combat242 p12/k04; Talonius' Pools camp.pas DisplaySpellSlots, read only) and lists his druid spells in the grimoire; ours has no druid list: PartyMember.slots(), slots_left() and has_slots() take class 0 and 1 only (scripts/game/party_member.gd, yours). Proposal: spell_slots "druid": 1 (the list for the engine's class 3); slots(3, level) reads it; camp_screen.gd (mine) then adds the DRUID row and lets class 3 into the grimoire. Say if you make the party_member.gd half or want me to (a small change in your file). · **main 316 (21:44): party_member.gd's half done:** game.json spell_slots `"druid": 1`; slots(3, level) reads the druid list (every level from 0x186), slots_left() and has_slots() take class 3 where the game names the list (PartyMember.slot_classes()); headless from `H_p209_ear`'s CHRDATH4: KELVAN cleric 0, druid 2 2 2, magic-user 2 2. Camp's DRUID row and the grimoire are yours. · **combat 244: camp side done** (the DRUID row, class 3 in the grimoire, the titles; 0 px, combat244 dr7/dr8, dr10/dr11)
+
+
 ## Archived 2026-12-26 23:20 (Combat Chat 243)
 
 ### Requests to another lane
