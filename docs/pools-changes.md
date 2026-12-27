@@ -1652,3 +1652,34 @@ Saves copied into `g315/sv`; ours' game folders `g_ht`, `g_va`, `g_st`, `g_fc`, 
   gate picture's animation phase (timing); the arrival square's region is walled (no way east).
 - **The Cave of the Beholder** (block 36, `H_p225_cave`, 0,0 E): ARCAM'S GARISH HALL OF VICTORY at 5,4 (`be1`): **equal**
   with ours' wander roll given (`be1b`; ours unseeded met the fight at 5,3).
+
+**7.20 Moander's minis, the Testing Ground's rooms, Manshoon's court, Mahasvad, the inner palace's objects of power (main chat
+316; lab only, `GBR_GAME=pools`).** Lab `data/g316` (`prun316.sh`, `ours316.sh` as 315's; `mmbfs.py` Moander's area-map routes,
+poke [0223] before each step). Saves copied into `g316/sv`; ours' game folders `g_me`, `g_me8`, `g_mm`, `g_tg`, `g_mt`, `g_mh`, `g_rc`.
+- **Moander's minis** (block 52, `H_p209_ear`, 15,5 W): 13,4's BITS OF MOANDER BREAK AWAY FROM THE WALLS. THEY ATTACK! up to the
+  fight (`mb1`; the first fight screen differs by who acts first, dice). The hermit's corner (14,2) is walled off behind 13,4's and
+  15,2's fights ([0238] 128 and 64): a lab copy `H_p209_ear_b8` with [0238] 192 and the wander count [00A6] 1 (both games): THE
+  HERMIT RAISES HIS CANE ... TALK, GIVE_EXP, his story, journal 58, the army, the armour's YES, the treasure page, VIEW and ITEMS:
+  **equal** (`mh1`, 36 frames). **Moander's area map** (block 51, `H_p210_patrol_won`, ov 8,4; a 38x15 table at ECL 0x8B23, sites
+  30-38 each a line and DO YOU ENTER?): the depression (12,4), the wall of flesh (4,2) and the deep wound (21,3), NO each (`mm1`):
+  **equal** in the text rows; the picture's stars twinkle frame to frame in the original itself (the phase).
+- **The Testing Ground** (block 81, `H_p176l_tg_arrival`, 5,15 N; [009A] the wander count poked to 0 before each step in the
+  original, ours `GBR_ROLLS=99,...`): the odd east wall at 8,14 (DO YOU INVESTIGATE? YES, the door, YES, GIVE_EXP, the eerie
+  chamber at 9,14: `tg3`); the two drow at 12,10 (DO YOU AMBUSH THEM? NO, YOU LEAVE.) and the lizard barracks at 13,14 (YOU HAVE NOT
+  BEEN NOTICED. ATTACK SNEAK AWAY; SNEAK's RANDOM 1 came up 1 in the original: THEY HEAR YOU! and the fight, ours given the same:
+  `tg4`): **equal** but the place line's width where x has two digits (known-differences) and the fight's first screen.
+- **Manshoon's Tower's court** (block 48, `H_p171c_tower_court`, 1,11 E): the loop north along column 0, east along row 0, south
+  down column 10 to 9,11 (the wander countdown [009A] poked to 4 in the original): **equal** (`mt2`, 47 frames).
+- **Mahasvad** (block 65, `H_p234_mahdoor`, 6,0 W): the scene at 5,0 runs when [0098], the wall crossed or bumped (the on-move's
+  [0032]), is not 0: west from 6,0 crosses none (nothing), a bump north at 5,0 (wall 5) runs it. THE GRAND INNER PALACE ...,
+  DARKNESS POURS ..., ELMINSTER! (picture 131), ALLOW (`mh4`), DECLINE then NO (THE FIGURE TURNS AND WALKS AWAY., `mh6`), DECLINE then
+  YES to the transformation and the fight (`mh7`): **equal** up to the fight (its first screen: placement and who acts first, dice).
+- **The inner palace** (block 73 on map 65, `H_p236_rc73`, 5,0 N): **fixed**: LOOK there opens YOU HOLD 3 OBJECTS OF POWER - THE
+  TALISMAN OF BANE, THE CRYSTAL RING AND THE HORN OF DOOM. and the REDISTRIBUTE USE EXIT menu (ECL1.73 0x866A: COMPARE [0019], 1);
+  ours showed nothing and passed ten minutes. Bank 0's 0x19 is travelFlags (bit 0 SEARCH, bit 1 LOOK; 1 for the whole of a LOOK's
+  script, the SEARCH bit again after: Talonius' Pools explore.pas MapMainMenu and eclvm.pas, read only), the engine's SEARCH_FLAG
+  0x6DCA, which ours keeps that way already; ecl.json now routes 0x0019 there (it read the bank's stale byte). After: `rc1b`
+  k01-k16 and the redistribution carried on (`rc2`, k01-k22) **0 cells**; 315's Fire Giant Cave LOOK walk again equal (`fc1c`).
+  Blocks 32, 33, 36, 37, 53 and 65 test [0019] too.
+- **Silk's block 71** (`H_p172s_71_guards_door`): from 14,13 only the post (14,12, 7.17), a wander square (13,13) and the dice
+  room's fight (12,15): nothing new without a fight.

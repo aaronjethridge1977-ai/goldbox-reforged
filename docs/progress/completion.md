@@ -18,7 +18,7 @@ as its own line is its own row). Each area is:
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
 | Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
 | Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
-| Pools of Darkness | 26 | 0 | 23 | 3 | **44.2%** (lab only) |
+| Pools of Darkness | 26 | 0 | 25 | 1 | **48.1%** (lab only) |
 
 ---
 
@@ -136,23 +136,23 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 | 9 | The Dragons' Aerie | ECL1.33 | partly | §7.19 the cult's scroll (equal); the rest behind fights |
 | 10 | Thorne's Cave | ECL1.34 | partly | §7.19 the gate's question and NO (equal); the arrival square walled, the rest behind fights |
 | 11 | Zhentil Keep | ECL1.19 | partly | §7.16 the walk to the tower's view, the barracks, MYSTIC TALISMANS (equal); the other streets and fights not reached |
-| 12 | Manshoon's Tower | ECL1.48 | partly | §7.16 the front court (equal); 5,11's alarm and the tower inside behind fights |
+| 12 | Manshoon's Tower | ECL1.48 | partly | §7.16 the front court (equal); 5,11's alarm and the tower inside behind fights; §7.20 the court's loop (47 frames, equal) |
 | 13 | The Descent | - | not checked | no engine work |
 | 14 | Silk and the slave pens | ECL1.68, 1.71 | partly | §7.17 Silk's room and the guard station, the prison post (equal); the dice room and cells behind fights |
 | 15 | Kalistes' Temple | ECL1.69, 1.72 | partly | §7.17 the wanderer's page, the altar, the cleansing room, the weapons room (equal); the fights (Combat's) |
 | 16 | The Web Dimension's minis | ECL1.80, 1.83, 1.85 | partly | §7.17 the drider (fixed: the kept quote's colour, the figure), §7.18-7.19 the area map and its seven sites' questions (equal); the sites' insides not entered |
-| 17 | The Testing Ground | ECL1.81 | partly | §7.17 the edge, Dennia, the gates' page (equal); the rooms not reached |
+| 17 | The Testing Ground | ECL1.81 | partly | §7.17 the edge, Dennia, the gates' page; §7.20 the odd east wall and the eerie chamber, the drow pair's NO, the lizard barracks to the fight (equal); the pens, Balia's and Locaste's rooms and the tests not reached |
 | 18 | Kalistes' Parlor | ECL1.82, 1.84 | partly | §7.17 the chute and the brazier room, §7.18 the hall, books, food, scrolls (fixed: the items heading's colour), §7.19 the servant's mirror (equal); the throne fight (Combat's) |
 | 19 | Myth Drannor | ECL1.66 | partly | §7.13 the streets, FIND_NPC (fixed), the hit's lit member (fixed); §7.15 the knights' bodies, the skeleton (fixed: GIVE_EXP, Boots, the no-XP cell), a dusty room; §7.18 the tracks, passage, fine home, the elf's LEAVE (equal); the elf's other answers and the rest fights |
 | 20 | The Tower of Marcus | ECL1.70, 1.67 | partly | §7.18 the garden's rolls and the upper level's mosaic, closet, shrine, vines (equal); the inner court and the bunks not reached |
-| 21 | Moander's minis | - | not checked | no engine work |
+| 21 | Moander's minis | ECL1.52, 1.51 | partly | §7.20 13,4's page to the fight, the hermit (a lab copy past two fights), the area map's three sites (equal); the devices, the woman, the captives and the throat behind fights |
 | 22 | Moander's heart | ECL1.53, 1.55 | partly | §7.19 the west artery with the original's encounter rolls, a wall bump (equal); the other arteries and the heart's fight not reached |
 | 23 | Mulmaster | ECL1.26 (map 19) | partly | §7.12 the gate, the chant, signs, recruiter, the shop's question (equal after the can-level-up colours); §7.16 the inn (equal); the bar, the arena and pens (fights) not reached |
 | 24 | The Cave of the Beholder | ECL1.36 | partly | §7.19 Arcam's hall of victory (equal with ours' wander roll given); the rest behind fights |
 | 25 | Dark Phlan | ECL1.64 | partly | main 315 (lab `g315/pd/dp1_H_p230_arrwon`, `o_dp1`): the dimensional gate back to Limbo and Elminster's 'A GOOD ATTEMPT!' (equal); the streets and the Iron Wall not walked |
-| 26 | The Palace of Gothmenes | - | not checked | no engine work |
+| 26 | The Palace of Gothmenes | ECL1.65, 1.73 | partly | §7.20 Mahasvad's false Elminster (ALLOW, DECLINE NO / YES, equal to the fight), the inner palace's LOOK and the objects of power (fixed: [0019]); the clock, the pool, the finale not reached |
 
-Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 23 partly of 26 (main 316 from pools-changes §7.11-7.19 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 11.5 / 26 = 44.2%.** Not checked: the Descent (13: its squares open fights), Moander's minis (21), the Palace of Gothmenes (26).
+Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 25 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 12.5 / 26 = 48.1%.** Not checked: the Descent (13: its squares open fights).
 
 ---
 
