@@ -1480,11 +1480,10 @@ var _runs_text := ""
 func colour_runs_of(s: String) -> Array:
 	if s == "":
 		return []
-	if colour_runs.is_empty():     # a cleared window's one PRINT keeps its colour in text_colour only
-		return [[0, text_colour]] if text_colour >= 0 and text_colour != 10 and text.begins_with(s) else []
-	if not _runs_text.begins_with(s):
-		return []
-	return colour_runs if colour_runs.size() > 1 or int(colour_runs[0][1]) != 10 else []
+	if not colour_runs.is_empty() and _runs_text.begins_with(s):
+		return colour_runs if colour_runs.size() > 1 or int(colour_runs[0][1]) != 10 else []
+	# no runs for this text (a cleared window's one PRINT keeps its colour in text_colour only)
+	return [[0, text_colour]] if text_colour >= 0 and text_colour != 10 and text.begins_with(s) else []
 
 
 ## The colour of a text clear_output took from the VM while it stays on screen (main chat 313); -1 none.
