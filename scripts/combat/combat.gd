@@ -2742,6 +2742,13 @@ func drain(j: int, levels: int) -> void:
 	var m: PartyMember = t.who
 	if int(t.team) == 0:
 		drained[m] = int(drained.get(m, 0)) + levels
+	if not (GameData.game().get("drain_pools", {}) as Dictionary).is_empty():
+		# Pools of Darkness' own drain (LevelDrain.drain_pools; Combat 246).
+		for line in LevelDrain.drain_pools(m, levels, func(n: int, d: int) -> int: return roll(n, d, "drain hp")):
+			message.emit(line)
+		if m.status == LevelDrain.STATUS_GONE or m.status == PartyMember.STATUS_UNCONSCIOUS:
+			t.down = true
+		return
 	var ct := ClassTables.shared(CharacterSheet.game_path) if CharacterSheet.game_path != "" else null
 	if ct == null or m.raw.size() <= LevelDrain.DRAINED_HP:
 		message.emit("%s IS DRAINED %s" % [m.name, "A LEVEL" if levels == 1 else "%d LEVELS" % levels])

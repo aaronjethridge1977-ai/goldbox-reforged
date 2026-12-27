@@ -230,3 +230,197 @@ static func recount(m: PartyMember, t: ClassTables, spells: SpellTable) -> void:
 	m.raw[HIGHEST] = maxi(m.raw[HIGHEST], top)
 	if CharacterSheet.types != null:
 		m.recalculate(CharacterSheet.types)      # THAC0 and the rest from the new levels
+
+
+## Pools of Darkness' drain (game.json drain_pools; Combat 246; Talonius' Pools effhndlr.pas DrainLevels, viewchar.pas
+## AdjustLevelHitPoints and HitPointCap, classcal.pas XpForLevel, read only). "<NAME> GETS DRAINED", then for each
+## level: the class with the highest level (on equal levels the one whose level's experience total is lower; a later
+## class only when lower); the record keeps its peak level (peak_at), the old experience (old_exp_at) and the old
+## maximum HP (old_hp_max_at), each raised, never lowered; the experience becomes the middle of the totals for the
+## level below and the level (level 2: 0 and the level-2 total; level 1: 0); the class loses a level; at or above the
+## class change's level (dual_at) the HP come off: for each class held of the drained class's bits (class_bits_at:
+## the cleric's take the druid's too) below its fixed-HP level (fixed_level_at) the better of two rolls of its die
+## (die_sides_at; first_dice_at dice at level 1) plus its Constitution bonus (temple.repair_con_hp's warrior / other)
+## a die, from that level on 3 a level (fighter, paladin), 2 (cleric, ranger, thief), 1 (magic-user); divided by
+## the classes held, at least 1 off the rolled and maximum HP, more if the maximum stays above the levels' cap
+## (_pools_hp_cap); the damage taken stays. No class left or no maximum HP: "<NAME> DIES FROM DRAINNING" (status 8);
+## at 0 HP: "<NAME> COLLAPSES FROM DRAINNING" (unconscious). DOSBox (Combat 246, lab combat246 o_sm, drec.py, the
+## library's gaunt shades from main 319's H_an): HALDOR, fighter 27, drained twice to 25: experience 5,052,908 (kept
+## as the old) to 4,375,001 = (4,250,001 + 4,500,001) / 2, maximum HP 159 (kept) to 153, rolled 123 to 117, peak 27;
+## ALWYN, cleric 29, to 27: 4,387,501 = (4,275,001 + 4,500,001) / 2, maximum HP 104 to 100. Not built yet: the stats'
+## recount after each level (THAC0, saves, spells per day and the memorized spells over them; classcal.pas
+## RecalcClassStats): ours keeps them (both drains above left THAC0 and saves as they were; ALWYN's 7th-level spells
+## per day went 7 to 5).
+static func drain_pools(m: PartyMember, levels: int, roll: Callable) -> PackedStringArray:
+	var cfg: Dictionary = GameData.game().get("drain_pools", {})
+	var out := PackedStringArray()
+	out.append("%s GETS DRAINED" % m.name)
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var img := LevelFlag._img()
+	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
+	var peak_at: int = hx.call("peak_at")
+	var oexp_at: int = hx.call("old_exp_at")
+	var ohp_at: int = hx.call("old_hp_max_at")
+	if g.size() < 0x180 or img.size() < hx.call("die_sides_at") + 7:
+		return out
+	var dual: int = g[hx.call("dual_at")]
+	for n in levels:
+		var active := 0
+		var top := 0
+		var sel := -1
+		for i in 7:
+			var lv := m.level_in(i)
+			if lv > 0 or g[peak_at + i] > 0:
+				active += 1
+			if lv > top:
+				top = lv
+				sel = i
+			elif lv == top and top != 0 and LevelFlag.pools_xp(sel, lv) > LevelFlag.pools_xp(i, top):
+				sel = i
+		if sel < 0:
+			break
+		if g[peak_at + sel] <= m.level_in(sel):
+			g[peak_at + sel] = m.level_in(sel)
+		if g.decode_s32(oexp_at) <= m.experience:
+			g.encode_s32(oexp_at, m.experience)
+		if g[ohp_at] <= m.hp_max:
+			g[ohp_at] = m.hp_max
+		var lo := 0
+		var hi := 0
+		if top == 2:
+			hi = LevelFlag.pools_xp(sel, 2)
+		elif top > 2:
+			lo = LevelFlag.pools_xp(sel, top - 1)
+			hi = LevelFlag.pools_xp(sel, top)
+		m.experience = lo + (hi - lo) / 2
+		if m.level_in(sel) > 0:
+			m.set_level(sel, m.level_in(sel) - 1)
+		if m.level_in(sel) >= dual:
+			_pools_hp_down(m, g, img, cfg, img[hx.call("class_bits_at") + sel], active, dual, roll)
+		m.raise_highest()
+	m.set_meta(PartyMember.GAME_RECORD_META, g)
+	var any := false
+	for i in 7:
+		any = any or m.level_in(i) > 0
+	if not any or m.hp_max <= 0:
+		m.status = STATUS_GONE
+		out.append("%s DIES FROM DRAINNING" % m.name)
+	elif m.hp <= 0:
+		m.status = PartyMember.STATUS_UNCONSCIOUS
+		out.append("%s COLLAPSES FROM DRAINNING" % m.name)
+	return out
+
+
+const _POOLS_FIXED_HP := [2, 0, 3, 3, 2, 1, 2]    # a level from the fixed-HP level on: cleric, druid (none), fighter...
+const _POOLS_WARRIORS := [2, 3, 4]                # fighter, paladin, ranger
+
+
+## The HP a drain takes off (AdjustLevelHitPoints with nothing added): see drain_pools.
+static func _pools_hp_down(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary, bits: int,
+		active: int, dual: int, roll: Callable) -> void:
+	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
+	var rc: Dictionary = GameData.game().get("temple", {}).get("repair_con_hp", {})
+	var con: int = m.raw[0x14]
+	var slot := 0
+	var weighted := 0
+	for i in 7:
+		var lv := m.level_in(i)
+		if lv <= 0 or (img[hx.call("class_bits_at") + i] & bits) == 0:
+			continue
+		if lv < img[hx.call("fixed_level_at") + i]:
+			var dice: int = 1 if lv > 1 else img[hx.call("first_dice_at") + i]
+			var sides: int = img[hx.call("die_sides_at") + i]
+			var a: int = roll.call(dice, sides)
+			var b: int = roll.call(dice, sides)
+			slot = (slot + maxi(a, b)) & 0xFF
+			var bonus: Array = rc.get("warrior" if i in _POOLS_WARRIORS else "other", [])
+			weighted = (weighted + (int(bonus[con]) if con < bonus.size() else 0) * dice) & 0xFF
+		elif _POOLS_FIXED_HP[i] > 0:
+			slot = _POOLS_FIXED_HP[i]
+	if active <= 0:
+		m.hp = 0
+		m.hp_rolled = 0
+		m.hp_max = 0
+	else:
+		slot = maxi(slot / active, 1)
+		weighted = weighted / active
+		var spent := m.hp_max - m.hp
+		m.hp_rolled = m.hp_rolled - slot if m.hp_rolled > slot else 0
+		var cost := slot + weighted
+		var cap := _pools_hp_cap(m, g, img, cfg, dual, con)
+		if m.hp_max - cost > cap:
+			cost = m.hp_max - cap
+		m.hp_max = 0 if cost > m.hp_max else m.hp_max - cost
+		m.hp = 0 if spent > m.hp_max else m.hp_max - spent
+	m.raw[0x32] = m.hp_max
+	m.raw[0xB1] = m.hp_rolled
+
+
+## The most HP the levels allow (HitPointCap): for each class held above the class change's level, or held before it
+## (old_levels_at), its die plus its Constitution adjustment a level below the fixed-HP level, then 3 / 2 / 1 a level;
+## averaged over the classes held now. The adjustment: Constitution 3 -2, 4-6 -1, 15 +1, 16 +2, 17-19 +2 (fighter,
+## paladin and ranger: Constitution - 14); the original sets none above 19 (ours 0).
+static func _pools_hp_cap(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary, dual: int,
+		con: int) -> int:
+	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
+	var old_at: int = hx.call("old_levels_at")
+	var total := 0
+	var count := 0
+	for i in 7:
+		var lv := m.level_in(i)
+		var old: int = g[old_at + i]
+		if not ((lv > 0 and lv > dual) or old > 0):
+			continue
+		var adj := 0
+		if con == 3:
+			adj = -2
+		elif con >= 4 and con <= 6:
+			adj = -1
+		elif con == 15:
+			adj = 1
+		elif con == 16:
+			adj = 2
+		elif con >= 17 and con <= 19:
+			adj = con - 14 if i in _POOLS_WARRIORS else 2
+		var at := 0
+		var flag := false
+		if old > 0:
+			at = old
+			flag = true
+		else:
+			count += 1
+			at = lv
+			flag = dual == 0
+		var fixed: int = img[hx.call("fixed_level_at") + i]
+		var die: int = img[hx.call("die_sides_at") + i] + adj
+		if fixed > at:
+			if not flag and at > dual:
+				at -= dual
+				flag = true
+			elif i == 4:
+				at += 1
+			if flag:
+				total += die * at
+		else:
+			var ta := 0
+			var tb := 0
+			if not flag and at > dual:
+				flag = true
+				if dual >= fixed - 1:
+					ta = at - dual
+				else:
+					tb = (fixed - dual - 1) * die
+					ta = at - fixed + 1
+			else:
+				ta = at - fixed + 1
+				tb = (fixed - 1) * die
+			if i == 4:
+				tb += die
+			if flag and _POOLS_FIXED_HP[i] > 0:
+				total += (tb & 0xFF) + (ta & 0xFF) * _POOLS_FIXED_HP[i]
+		total &= 0xFFFF
+	if count > 0:
+		total /= count
+	elif dual == 0:
+		total = 0
+	return total & 0xFF
