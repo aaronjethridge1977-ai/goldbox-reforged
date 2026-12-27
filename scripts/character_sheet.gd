@@ -1634,10 +1634,10 @@ func _cast_scroll(m: PartyMember, target: PartyMember) -> void:
 	var it := _scroll
 	var id: int = _scroll_ids()[clampi(_scroll_cursor, 0, _scroll_ids().size() - 1)]
 	var lines := PackedStringArray()
-	if id == 56:
+	if id == LevelDrain.restoration_id():
 		var ct := ClassTables.shared(game_path) if game_path != "" else null
 		if ct != null:
-			var said := LevelDrain.restore(target, ct, spells)
+			var said := LevelDrain.restore_any(target, ct, spells)
 			if said != "":
 				lines.append(said)
 	else:

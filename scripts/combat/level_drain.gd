@@ -424,3 +424,78 @@ static func _pools_hp_cap(m: PartyMember, g: PackedByteArray, img: PackedByteArr
 	elif dual == 0:
 		total = 0
 	return total & 0xFF
+
+
+## Restoration's id in this game (game.json restoration_id): Pool's and Curse's 56; Silver Blades has none (its 56 is
+## Harm: -1), Pools 102 (Talonius' Silver Blades and Pools magic.pas spell tables, read only; Combat 246).
+static func restoration_id() -> int:
+	return int(GameData.game().get("restoration_id", 56))
+
+
+## Restoration as the game does it: Pools' own (drain_pools) or Pool's (restore).
+static func restore_any(m: PartyMember, t: ClassTables, spells: SpellTable) -> String:
+	if not (GameData.game().get("drain_pools", {}) as Dictionary).is_empty():
+		return restore_pools(m)
+	return restore(m, t, spells)
+
+
+## Pools' Restoration (spell 102; Talonius' Pools magic.pas SpellRestoration, read only; code only, Combat 246): with
+## any class under its peak level (drain_pools peak_at), the one whose next level's experience total is least (a later
+## class on equal totals) gains a level; if the maximum HP is under the old maximum (old_hp_max_at), the difference over
+## the levels still drained comes back to the current and maximum HP, and to the rolled HP less, below the class's
+## fixed-HP level, its Constitution adjustment over the classes ever held; the experience becomes the old (one level
+## drained and the old above it) or that total. No words of its own. Not built: the stats' recount (as drain_pools).
+static func restore_pools(m: PartyMember) -> String:
+	var cfg: Dictionary = GameData.game().get("drain_pools", {})
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var img := LevelFlag._img()
+	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
+	var peak_at: int = hx.call("peak_at")
+	if g.size() < 0x180 or img.size() < hx.call("die_sides_at") + 7:
+		return ""
+	var count := 0
+	var lost := 0
+	var cls := -1
+	var least := 0x7FFFFFFF
+	for i in 7:
+		if g[peak_at + i] > 0:
+			count += 1
+	for i in 7:
+		var lv := m.level_in(i)
+		if lv < g[peak_at + i]:
+			lost += g[peak_at + i] - lv
+			var need := LevelFlag.pools_xp(i, lv + 1)
+			if need <= least:
+				least = need
+				cls = i
+	if cls < 0:
+		return ""
+	var old_hp: int = g[hx.call("old_hp_max_at")]
+	if m.hp_max < old_hp:
+		var gain := (old_hp - m.hp_max) / lost
+		var bonus := 0
+		if m.level_in(cls) + 1 < img[hx.call("fixed_level_at") + cls] and count > 0:
+			var con: int = m.raw[0x14]
+			var adj := 0
+			if con == 3:
+				adj = -2
+			elif con >= 4 and con <= 6:
+				adj = -1
+			elif con == 15:
+				adj = 1
+			elif con == 16:
+				adj = 2
+			elif con >= 17 and con <= 19:
+				adj = con - 14 if cls in _POOLS_WARRIORS else 2
+			bonus = (adj / count) & 0xFF
+		m.hp = (m.hp + gain) & 0xFF
+		m.hp_rolled = (m.hp_rolled + gain - bonus) & 0xFF
+		m.hp_max = (m.hp_max + gain) & 0xFF
+		m.raw[0x32] = m.hp_max
+		m.raw[0xB1] = m.hp_rolled
+	m.set_level(cls, m.level_in(cls) + 1)
+	m.raise_highest()
+	var old_exp := g.decode_s32(hx.call("old_exp_at"))
+	m.experience = old_exp if lost == 1 and m.experience < old_exp else least
+	LevelFlag.refresh(m)
+	return ""
