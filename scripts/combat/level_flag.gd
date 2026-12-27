@@ -78,6 +78,27 @@ static func refresh(m: PartyMember) -> void:
 
 
 
+## Pools' experience total for `level` in class `cls` (Talonius' Pools classcal.pas XpForLevel, read only): the class's
+## row of GAME.EXE's image (class_xp_at) to class_xp_last, past it the last plus (level - last) times the class's
+## increment; 0 below level 2; 0x7FFFFFFF from level 41 (the level drain's experience, Combat 246).
+static func pools_xp(cls: int, level: int) -> int:
+	var c := cfg()
+	if level >= 41:
+		return 0x7FFFFFFF
+	if level < 2 or not c.has("class_xp_at"):
+		return 0
+	var img := _img()
+	var last := int(c.get("class_xp_last", 11))
+	var at := String(c.class_xp_at).hex_to_int() + cls * int(c.get("class_xp_stride", 0)) + (mini(level, last) - 2) * 4
+	if at < 0 or at + 4 > img.size():
+		return 0
+	var v := img.decode_s32(at)
+	var inc_at := String(c.get("xp_increment_at", "")).hex_to_int()
+	if level > last and inc_at > 0 and inc_at + cls * 4 + 4 <= img.size():
+		v += (level - last) * img.decode_s32(inc_at + cls * 4)
+	return v
+
+
 ## Pools of Darkness (game.json level_up_table with class_xp_at; Combat 239, main 308's request; Talonius' Pools
 ## charhlp.pas CanLevelUp and classcal.pas XpForLevel, read only): for each class 0-6 the member has at a level under
 ## level_max, the experience for the next level is the class's row of the unpacked GAME.EXE (class_xp_at, a row of
