@@ -1963,3 +1963,15 @@ THE DEPTHS., `ms1`); 4,14 N to the lower chamber (MANSHOON'S LOWER CHAMBER. IN I
 CENTER OF IT, A NECKLACE GLEAMS!, `mc1`); 4,14 E to the necklace's square (the treasure, VIEW TAKE POOL EXIT, VIEW's sheet
 and items, `mn1`): **equal** (the place line shows only the facing and the time inside, in both). Not yet: A SPELL TAKES
 EFFECT! after the treasure, the examination's signs and the gelt's gaze rooms, the adjutant (a fight).
+
+**7.38 The Dragons' Aerie and Thorne's Cave past their fights (main chat 323; lab only, `GBR_GAME=pools`).** Lab copies of
+`H_p168x_aerie_gate_won` (block 33) and `H_p170b_arrival_won` (block 34). **The Aerie:** the pit (9,4 E to 10,4: A LARGE
+PIT ... DO YOU BURN THE CORPSES? YES, THE PARTY GAINS EXPERIENCE, DRAGONS STORM THROUGH THE OTHER DOOR. THEY ATTACK!, `ap1`);
+Modthryth's challenge (7,5 S to 7,6: TWO DRAGONS, ONE BLUE AND THE OTHER BLACK ..., WATCH SNEAK PAST ATTACK RETREAT, WATCH:
+JOURNAL ENTRY 54, the duel, MODTHRYTH ORDERS THE BODY TAKEN TO THE PIT ..., `am3`): **equal** (fights Combat's). **A lab
+lesson:** a copy must also carry the square's byte at file offset 0x404 (the original's move script reads the saved one:
+`am1` kept the gate square's 0x92 and asked DO YOU WANT TO LEAVE THE AERIE? at 7,5 instead of stepping; `g323/mksv.py` now
+writes it from GEO1). **Thorne's Cave:** Raizel at 12,7 (`tr1`), the old man at 9,6 (`to1`), the ki-rin's spirit at 9,4
+(`tk1`), the prisoners at 9,12 (DO YOU HELP THEM? YES, the release, Raizel's story, JOURNAL ENTRY 72, `tp1`): **equal**
+(the place line's known wrap at 10,13 only). Not yet: the green dragon's cell and the skeletons (squares reached only
+through the zones' event squares), Thorne himself (a fight).
