@@ -112,6 +112,17 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   PLATE MAIL, SHIELD, FLAIL, FLAIL, SHIELD, PLATE MAIL, DAGGER, 4 DARTS, 4 DARTS, DAGGER, PLATE MAIL, SHIELD, LONG SWORD, ...
   over more than a page (TAKE NEXT EXIT); ours 13 (PLATE MAIL x6, LONG SWORD x5, a SHIELD; no flail, dagger or darts:
   the priests' and enchanters' gear missing), TAKE EXIT.
+- **Duerghast's arena (O16) and the dragons' swoop (O18) compared** (main chat 321; lab `data/c321/krynn/klab/tr321`, `runk.sh`
+  original-only with `ONLYO=1`, ours `ours321.sh`): from `pAR` (3,10 N) the first step met a wandering fight again once
+  (`ar4`, at 3,7) and not once (`ar3`: 3,9, then 3,8's YOU SEE DEAD BODIES BEING TAKEN INTO AN ARENA TO THE NORTH.: **equal**,
+  `o_ar3`); a lab copy at 2,6 N (`pA26`, SAVGAMH.DAT 0x1401-0x1403): 2,5's YOU HEAR HORRIFYING GROANS COMING FROM THE DOORS TO
+  THE NORTH., 2,4, 2,3's YOU SEE PILES OF BODIES ... SOME OF THE CORPSES COME ALIVE! (`b27` k01-k06): **equal** (our automap box
+  only); the corpses' fight Combat's (ECL3.82's search table: events 22-25 the arena, 0x93E3-0x98AC; the walkway and the
+  death knight's cry, 0x9901-0x9B99, on no square of this map). **O18** from the Player's `J_o18_door_2_7_buffed` (slot J:
+  SAVGAMJ.DAT names its members CHRDATJ1-6, so a copy on another slot loads that slot's stale J files; run on J): 2,8's GIANT
+  SHAPES SWOOP DOWN ON YOU! ... ONE, A BLUE, PEELS OFF FROM THE PACK AND ATTACKS! **equal** (`r18` against `o_q18`); the
+  fight Combat's. (Ours' first frame there showed THE QUICK SAVE DOESN'T FIT THIS GAME. on row 24: the lab's `load=J` key
+  against the lab cfg, not the game.)
 
 ### Built (main chat 275, 2026-12-21)
 
