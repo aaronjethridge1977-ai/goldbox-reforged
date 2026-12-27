@@ -856,6 +856,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		"ask_exit": items = ASK_MENU
 	var was_lit := _pick
 	var choice := ""
+	# Pools (game.json loot ask_arrows; main chat 319, pdlab g319/pd/lb4 k42-k59: Right at THERE IS STILL TREASURE LEFT's
+	# NO lit YES, Left back, wrapping; Talonius' Pools postcbt.pas LootMenu's YesNoMenu is a MenuHorizontal, read only).
+	if _mode == "ask_exit" and key in [KEY_LEFT, KEY_RIGHT] and bool(_layout().get("ask_arrows", false)):
+		_pick = posmod(EclVM.menu_lit(ASK_MENU.size()) + (1 if key == KEY_RIGHT else -1), ASK_MENU.size())
+		_refresh()
+		return
 	if _plain() and _mode in ["menu", "take"] and not _vault:
 		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
 		if key in [KEY_ENTER, KEY_KP_ENTER]:
