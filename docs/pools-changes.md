@@ -1737,7 +1737,8 @@ with a fight's or a step's flag set, the same copy in both games (saves in `g317
   draws it again with AREA: known-differences).
 
 **7.22 The Palace of Gothmenes: the clock, the pool and Bane's crystal, the clerics, the vampires, the chambers, the exhibits, the
-tapestries, the ghostly servant (main chat 318; lab only, `GBR_GAME=pools`).** Lab `data/g318` (317's tools; `bfs318.py` routes
+tapestries, the ghostly servant; the Descent's spots, Moander's throat, the Testing Ground's last rooms (main chat 318; lab only,
+`GBR_GAME=pools`).** Lab `data/g318` (317's tools; `bfs318.py` routes
 on (x, y, facing), `tour.py` chains them, `mk.sh` makes ours' game folder, `runpair.sh` runs both games and compares). Block 73 on
 map 65 from `H_p236_rc73` (5,0 N); every square below event 10 summons the bell's defenders when stepped on facing N or W (the
 facing is [0011]; ECL1.73 0x8A8D: no route to the middle avoids them, `rc1`, the fight at 6,3 equal but the first actor), so the
@@ -1764,5 +1765,19 @@ rooms are reached from lab copies placed next to them (`g318/sv`, [009B] and [00
   prison devices, the art and the tools, each SEARCH HERE FOR THE CRYSTAL? NO: **equal**. **The tapestries** (9,12 from 9,11 S;
   `ta1`): the alcove's pages, TORCH SLASH MOVE, SLASH (the vorpal blade), the spiders mending them at 8,12: **equal**. **The
   ghostly servant** (8,7 north from 8,8; `gs1`): GO ON? NO, then YES to the bell and NO, then YES twice (he steps aside): **equal**.
+- **The Descent's spots** (block 35, lab copies of `H_p172s_wagon_door` next to each, [009A] 60 so no wander roll, [00A0] the
+  facing, [00A7] 0: a copy keeping the save's [00A7] 16 runs the wagon's AHEAD MANY DROW DRAG SLAVES ... GO ON? on its first step,
+  ECL1.35 0x8165, in both games): the cell at 3,9 with [0191] 0 (NEW_ECL 41's YOU SURPRISE DROW WARRIORS! to the fight, `cs0`),
+  the captains at 9,3 (`cap`) and the abbess at 10,6 (her page, `abb`) to their fights: **equal** but the fights' first screens
+  (placement and the first actor, dice); with [0191] 7 (the legions beaten) the cell at 4,1 (A PRISON CELL., `c41`), the idol at
+  14,7 and the pillar at 0,13 (THE EYES BLAZE RED, the trapdoor under a member: **equal** with ours given the original's member,
+  `idlr3`, `pilr2`), the shackles at 6,11 (`sh`), the slaves at 13,9 and the Zhentilar at 7,4 (nothing from here in either):
+  **equal**.
+- **Moander's throat** (block 52, lab copies of `H_p209_ear`, [00A6] 1): the chasm at 10,6 from 11,6 W: DO YOU GO DOWN? NO, then
+  the slide, the boom and the ear's DO YOU ENTER? and the old man (`th1`); with [0234] 128 the amphora's YES (`th2`); the captives'
+  belongings at 8,7 and their treasure page (`bel`): **equal** (the area map's stars twinkle in the original itself).
+- **The Testing Ground's last rooms** (block 81, lab copies of 317's `H_tp`): Balia's room at 10,1 (the table, Dennia's whisper,
+  journal 28, TAKE BASIN GRAB WAND RETREAT, RETREAT: `ba`), Locaste's at 4,1 (journal 55: `lo`), the north pens at 2,5 facing W and
+  13,5 facing E (FREE THEM, the experience, each pen's clue: `np1`, `np2`): **equal**.
 - Not reached: the exhibits' SEARCH YES (RANDOM 5, a fight or crumbling), the clock's STOP and WIND (dice and fights), the strikes
   running out (NEW_ECL 65) and Gothmenes' return, block 74 (event 15) and the finale (block 75).
