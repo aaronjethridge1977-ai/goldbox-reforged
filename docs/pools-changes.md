@@ -1895,3 +1895,25 @@ MenuVertical / MenuHorizontal (read only). After the fixes `tyD` is equal but k3
 is a PauseOnly of game speed x 100 ms in Crt.Delay (the save's speed 4; the music driver runs that five times fast, 7.10:
 about 80 ms, gone in the first burst frame, `tyF`); ours holds it at speed 4's pace, Jeremy's P104 (QoL). Not reached
 yet: the brazier's lighting (the spirit flame, the lamp), the undead priest's fight (Combat's).
+
+**7.30 The Fire Giant Cave: the mage, the assassin's other answers, Ungleow's bag (main chat 322; lab only, `GBR_GAME=pools`).**
+Lab `data/g322`. From the Player's `p168j_ungleow_door` (2,4 S, [0134] 130: the assassin's DEMAND taken): THE FIRE GIANT MAGE
+PULLS AWAY ... SIT DOWN / ATTACK / WAIT, SIT DOWN, 'PERHAPS I WAS WRONG ABOUT YOU', JOURNAL ENTRY 53, 'WILL YOU KILL
+MANSHOON?' YES, 'GOOD. RETURN TO ME WHEN HE IS DEAD. ...' (`fG`); NO, 'SO, MY MONEY IS NOT GOOD ENOUGH! ...' to SHE MOTIONS
+TO THE GUARDS (`fH`, the fight's page). From chat 321's `H_fB`: the assassin's ACCEPT ('FOLLOW ME THROUGH THIS DOOR TO THE
+SOUTH.', `fI`) and REFUSE ('THE MAGE WARNED ME OF YOUR ARROGANCE. ... GUARDS!', `fJ`). Ungleow's bag (event 4 at 5,12; a lab
+copy of `p168d_giants_block_won` at 5,13 N with [0132] 35, its bit 4 clear): the mage and her guards, JOURNAL ENTRY 12,
+'FOR KILLING THE HILL GIANT SHAMAN ...', 'MANY HAVE TRIED ...', SHE VANISHES, the treasure's VIEW TAKE POOL SHARE EXIT and
+VIEW (`fK`): **equal**. Not yet: the spinning floors and the coruscating light (rolls), the skulls (a roll), the
+assassins' table; the fights Combat's.
+
+**7.31 Dark Phlan: the Iron Wall, the wedding, Gothmenes' sneer (main chat 322; lab only, `GBR_GAME=pools`).** Lab `data/g322`.
+The Iron Wall from the Player's `p231_walldoor` (15,12 W): THE IRON WALL STANDS BEFORE YOU ... USE HORN OF DOOM / KNOCK /
+BASH / NOTHING, KNOCK, THE WALL REMAINS UNTOUCHED (`fL`); a lab copy with [01B9] 145 (the horn's fight won): USE HORN OF
+DOOM, HOW MANY TIMES DO YOU BLOW THE HORN? 6 ([0020]), PICTURE 143 and the wall's shattering, the experience, THE IRON WALL
+IS NOW IN RUINS. ... YES, the Palace's antechamber (`fM`); from `p231_wallwon`: the ruins' question again, NO (`fN`). The
+wedding (event 18, lab copies of `p231_inn3` at 2,2 N through the congregation): GOTHMENES STANDS AT THE TWISTED ALTAR,
+PICTURE 142, DO YOU RESCUE HER? YES to CADORNA'S BLOODLESS EYES (`dG`) and NO to THE CROWD QUICKLY BREAKS UP (`dH`), each
+the fight's page; Gothmenes' sneer (event 5 at 2,11, [01BC] 0): ... OUR LITTLE WEDDING.' and 'AH, HERE COMES YOUR ESCORT.'
+(`dI`): **equal** but PICTURE 142's animation phase (`dG`/`dH` k08-k10, the figures' faces). Not yet: the drow and the
+vampires' mausoleum (fights), Cadorna's ritual; the pages after the fights Combat's won saves.
