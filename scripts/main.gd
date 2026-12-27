@@ -5297,7 +5297,16 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 		pile.push_front(it)
 	pile.append_array(found)
 	found = pile
-	var spoils := Spoils.gather(defeated, coins, found, _vm.read_byte(0x6DE3) != 1, field_items.size())
+	# Pools (game.json no_items_cell; Combat 251's request, main chat 326): the script's no-combat-items cell is bank 0
+	# 0x1E, read when the pile is gathered and cleared at the fight's end (Talonius' Pools postcbt.pas DetermineLootExp and
+	# PostCombat, read only); Pool's, Curse's and Silver's 0x6DE3 (GAME.OVR 0x567D), cleared by _clear_fight_mods.
+	var keep_items := _vm.read_byte(0x6DE3) != 1
+	var no_items := String(GameData.game().get("no_items_cell", ""))
+	if no_items != "":
+		var icell := EclScript.to_engine(no_items.hex_to_int())
+		keep_items = _vm.read_var(icell) != 1
+		_vm.write_var(icell, 0)
+	var spoils := Spoils.gather(defeated, coins, found, keep_items, field_items.size())
 	var hidden := _hirelings_take_shares(spoils)
 	var standing: Array = []
 	for m in _party:
