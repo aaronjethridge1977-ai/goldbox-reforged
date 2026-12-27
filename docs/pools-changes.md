@@ -1824,3 +1824,18 @@ printed in the lab copy (`LABROLL top value` in `data/r306/p`'s ecl_vm.gd, lab o
   pages: **equal** but the animated pictures' phase (139 the pool, 7 the spider, 31 the beholder: the original's own frames differ
   from each other there by 6.4-6.8k pixels in the picture) and the damage (79 in the original, ours' DAMAGE dice). The fight's
   first screen on the NO path equal (`fn2` k54); the fight itself for Combat.
+
+**7.25 Taydome's Keep: the giants' menu and the keep's rooms (main chat 321; lab only, `GBR_GAME=pools`).** Lab `data/g321`
+(320's tools as 321; saves in `g321/sv`; lab copies by `mksv.py`; `comp.py <dax> <blk> ev,...` prints a block's connected parts
+when only the listed events are passable). Under ten steps a run, so the patrol's roll (ECL1.22 0x9B1D, from the tenth step) never runs.
+- **The giants' question** (the Player's `p164f_thar_rested` on the overland at the keep, `H_thar`): WAIT (`tw2`) and GREET
+  (`tg1`): 'UNFORTUNATE. A GOOD FIGHT HAS TWO WILLING PARTIES.' AN OGRE LOCKS THE GATE., then the fight; ATTACK (`ta1`) the
+  fight at once: **equal** to the fight's first frame (the fight Combat's: ours opens on an OGRE's turn, the original on HALDOR's).
+- **The keep's rooms** (lab copies of `p164g_thar_hall_won`, block 22): the tapestries (`kA`, 7,15 N), the library and the
+  tomes (`kB`, 10,11 E; equal but the place line's known wrap), the training hall, the barracks, the ceiling's note, the man at
+  the pot (`kC`, 4,5 W; 24 frames), the decayed weapons, the cloth's NO (`kD`, 6,9 N), the cupboard and journal 95 (`kE`, 4,3 W):
+  **equal**.
+- **Fixed, *seen*:** the cloth's YES (`kD2`): AS YOU REACH OUT, THE ROOM IS ENGULFED IN GREEN FLAME. (0x8D33 DAMAGE 210, 5, 6,
+  0, 4): the original lists KELVAN, GARRET, NESSA, TOMAS, ALWYN and skips HALDOR (unconscious at 0 HP, k07-k08); ours hit him for
+  6 too. Talonius' Pools EclInflictDamage (read only) acts only on a member in play: rule `damage_in_play_only` (content/pools
+  ecl.json). After it (`o_kD2b`) equal but the dice (the HP and the damage).
