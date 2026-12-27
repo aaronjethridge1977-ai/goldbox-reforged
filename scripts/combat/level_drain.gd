@@ -247,10 +247,8 @@ static func recount(m: PartyMember, t: ClassTables, spells: SpellTable) -> void:
 ## at 0 HP: "<NAME> COLLAPSES FROM DRAINNING" (unconscious). DOSBox (Combat 246, lab combat246 o_sm, drec.py, the
 ## library's gaunt shades from main 319's H_an): HALDOR, fighter 27, drained twice to 25: experience 5,052,908 (kept
 ## as the old) to 4,375,001 = (4,250,001 + 4,500,001) / 2, maximum HP 159 (kept) to 153, rolled 123 to 117, peak 27;
-## ALWYN, cleric 29, to 27: 4,387,501 = (4,275,001 + 4,500,001) / 2, maximum HP 104 to 100. Not built yet: the stats'
-## recount after each level (THAC0, saves, spells per day and the memorized spells over them; classcal.pas
-## RecalcClassStats): ours keeps them (both drains above left THAC0 and saves as they were; ALWYN's 7th-level spells
-## per day went 7 to 5).
+## ALWYN, cleric 29, to 27: 4,387,501 = (4,275,001 + 4,500,001) / 2, maximum HP 104 to 100. After each
+## level the stats' recount (_pools_recount) and the memorized spells over the spells per day forgotten (_pools_prune).
 static func drain_pools(m: PartyMember, levels: int, roll: Callable) -> PackedStringArray:
 	var cfg: Dictionary = GameData.game().get("drain_pools", {})
 	var out := PackedStringArray()
@@ -297,7 +295,8 @@ static func drain_pools(m: PartyMember, levels: int, roll: Callable) -> PackedSt
 			m.set_level(sel, m.level_in(sel) - 1)
 		if m.level_in(sel) >= dual:
 			_pools_hp_down(m, g, img, cfg, img[hx.call("class_bits_at") + sel], active, dual, roll)
-		m.raise_highest()
+		g = _pools_recount(m, g, img, cfg)
+		_pools_prune(m)
 	m.set_meta(PartyMember.GAME_RECORD_META, g)
 	var any := false
 	for i in 7:
@@ -444,7 +443,7 @@ static func restore_any(m: PartyMember, t: ClassTables, spells: SpellTable) -> S
 ## class on equal totals) gains a level; if the maximum HP is under the old maximum (old_hp_max_at), the difference over
 ## the levels still drained comes back to the current and maximum HP, and to the rolled HP less, below the class's
 ## fixed-HP level, its Constitution adjustment over the classes ever held; the experience becomes the old (one level
-## drained and the old above it) or that total. No words of its own. Not built: the stats' recount (as drain_pools).
+## drained and the old above it) or that total. No words of its own; the stats' recount after (_pools_recount).
 static func restore_pools(m: PartyMember) -> String:
 	var cfg: Dictionary = GameData.game().get("drain_pools", {})
 	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
@@ -494,8 +493,160 @@ static func restore_pools(m: PartyMember) -> String:
 		m.raw[0x32] = m.hp_max
 		m.raw[0xB1] = m.hp_rolled
 	m.set_level(cls, m.level_in(cls) + 1)
-	m.raise_highest()
+	g = _pools_recount(m, g, img, cfg)
+	m.set_meta(PartyMember.GAME_RECORD_META, g)
 	var old_exp := g.decode_s32(hx.call("old_exp_at"))
 	m.experience = old_exp if lost == 1 and m.experience < old_exp else least
 	LevelFlag.refresh(m)
 	return ""
+
+
+## Pools' recount after a drain or Restoration (RecalcClassStats; Talonius' Pools classcal.pas RecalcClassStats,
+## RecalcSpellSlots, RecalcClericSlots, TrimHighSpellSlots, RecalcSaves, read only; Combat 246): the class levels
+## (a human's earlier class's when its current class has passed the change's level, dual_at / old_levels_at) give:
+## THAC0 base, the best of every class's row at the level, at most 21 (thac0_at: 7 rows of 22 from level 0; a class
+## not held reads its level-0 entry too); attacks (fighter, paladin 3 above 6, 4 above 12; ranger 3 above 7, 4 above
+## 14; otherwise kept); spells per day from the class rows (level_up_table class_xp_at, after the 40 bytes of
+## experience: 29 levels of 9; at most level 29): the cleric's levels 1-7 with Wisdom's extras (13, 14 a 1st; 15,
+## 16 a 2nd; 17 a 3rd; 18 a 4th, where the class has one) and none at 6 under 17 or 7 under 18; the paladin's 1-4
+## above 8 and the ranger's 1-3 (druid) and 5-6 (as magic-user 1-2) above 7 added; the magic-user's 1-9 with none
+## at 6-9 under Intelligence 12, 14, 16, 18; the saves, 20 or the best of the classes held at the level (saves_at:
+## 7 classes of 21 levels of 5, at most 21), save 0 worse by 1-4 for Constitution 19 and over, once per class held.
+## Seen: ALWYN, cleric 29 drained to 27 (Wisdom 18): 11 11 10 10 9 9 5, his THAC0 and saves as before (lab combat246
+## o_sm). Not built: the item powers (a readied item's save bonus, the 5th-level doubling), the thief's skills, the
+## known spells a cleric's level opens, the class mask's readied items.
+static func _pools_recount(m: PartyMember, g: PackedByteArray, img: PackedByteArray, cfg: Dictionary) -> PackedByteArray:
+	var hx := func(k: String) -> int: return String(cfg.get(k, "0")).hex_to_int()
+	var lt: Dictionary = LevelFlag.cfg()
+	var rows := String(lt.get("class_xp_at", "0")).hex_to_int()
+	var stride := int(lt.get("class_xp_stride", 301))
+	var th: int = hx.call("thac0_at")
+	var sv: int = hx.call("saves_at")
+	if rows <= 0 or th <= 0 or sv <= 0 or sv + 735 > img.size():
+		return g
+	var old_at: int = hx.call("old_levels_at")
+	var dual: int = g[hx.call("dual_at")]
+	var human: bool = g[0xAD] == int(GameData.game().get("temple", {}).get("repair_con_hp", {}).get("human", 5))
+	var current := 0
+	if human:
+		for i in 7:
+			current = m.level_in(i)
+			if current > 0 or i == 6:
+				break
+	var eff := func(i: int) -> int:
+		var prev: int = g[old_at + i] if human and current > dual else 0
+		return maxi(m.level_in(i), prev)
+	var best := 0
+	for i in 7:
+		var lv: int = eff.call(i)
+		best = maxi(best, img[th + i * 22 + mini(lv, 21)])
+		if i in [2, 3]:
+			if lv > 12:
+				m.half_attacks = 4
+			elif lv > 6:
+				m.half_attacks = 3
+		elif i == 4:
+			if lv > 14:
+				m.half_attacks = 4
+			elif lv > 7:
+				m.half_attacks = 3
+	m.base_thac0_60 = best
+	m.raw[0x2D] = best
+	m.raw[0xA1] = m.half_attacks
+	# Spells per day: three lists of nine (cleric, druid, magic-user).
+	var s := []
+	for k in 27:
+		s.append(0)
+	var row := func(c: int, lv: int, j: int) -> int: return img[rows + c * stride + 40 + (mini(lv, 29) - 1) * 9 + j - 1]
+	var wis: int = m.raw[0x12]
+	var intl: int = m.raw[0x11]
+	for i in 7:
+		var lv: int = eff.call(i)
+		if lv <= 0:
+			continue
+		match i:
+			0:
+				for j in range(1, 8):
+					s[j - 1] = row.call(0, lv, j)
+				for e in [[13, 1], [14, 1], [15, 2], [16, 2], [17, 3], [18, 4]]:
+					if wis >= int(e[0]) and s[int(e[1]) - 1] > 0:
+						s[int(e[1]) - 1] += 1
+				if wis < 17:
+					s[5] = 0
+				if wis < 18:
+					s[6] = 0
+			3:
+				if lv > 8:
+					for j in range(1, 5):
+						s[j - 1] += row.call(3, lv, j)
+			4:
+				if lv > 7:
+					for j in range(1, 4):
+						s[9 + j - 1] += row.call(4, lv, j)
+					for j in range(5, 7):
+						s[18 + j - 5] += row.call(4, lv, j)
+			5:
+				for j in range(1, 10):
+					s[18 + j - 1] += row.call(5, lv, j)
+				for e in [[12, 6], [14, 7], [16, 8], [18, 9]]:
+					if intl < int(e[0]):
+						s[18 + int(e[1]) - 1] = 0
+	var ss: Dictionary = GameData.game().get("spell_slots", {})
+	var slots_at := String(ss.get("at", "0x17D")).hex_to_int()
+	for k in 27:
+		g[slots_at + k] = s[k] & 0xFF
+	for l in 3:
+		m.spell_slots[0][l] = s[l]
+		m.spell_slots[1][l] = s[18 + l]
+		m.raw[0xB2 + l] = s[l]
+		m.raw[0xB5 + l] = s[18 + l]
+	# Saves.
+	var con: int = m.raw[0x14]
+	var saves := PackedInt32Array([20, 20, 20, 20, 20])
+	for k in 5:
+		for i in 7:
+			var lv: int = eff.call(i)
+			if lv <= 0:
+				continue
+			saves[k] = mini(saves[k], img[sv + (i * 21 + mini(lv, 21) - 1) * 5 + k])
+			if k == 0:
+				if con == 19 or con == 20:
+					saves[k] += 1
+				elif con == 21 or con == 22:
+					saves[k] += 2
+				elif con == 23 or con == 24:
+					saves[k] += 3
+				elif con == 25:
+					saves[k] += 4
+	m.saves = saves
+	for k in 5:
+		m.raw[0x6D + k] = saves[k]
+	m.raise_highest()
+	return g
+
+
+## Pools' drain forgets what no longer fits (PruneSpells): in the record's order the ready spells take their class's
+## spells per day at their level first, then those still being memorized; the rest go.
+static func _pools_prune(m: PartyMember) -> void:
+	var table := SpellTable.shared(CharacterSheet.game_path) if CharacterSheet.game_path != "" else null
+	if table == null:
+		return
+	var counts := {}
+	var drop := {}
+	for learning in [false, true]:
+		for k in range(m.memorized.size() - 1, -1, -1):
+			var v: int = m.memorized[k]
+			if (v >= PartyMember.LEARNING) != learning:
+				continue
+			var id := v - PartyMember.LEARNING if learning else v
+			var key := Vector2i(table.spell_class(id), table.level(id))
+			var have: int = counts.get(key, 0)
+			if have >= m.slots(key.x, key.y):
+				drop[k] = true
+			else:
+				counts[key] = have + 1
+	var keep: Array[int] = []
+	for k in m.memorized.size():
+		if not drop.has(k):
+			keep.append(m.memorized[k])
+	m.memorized = keep
