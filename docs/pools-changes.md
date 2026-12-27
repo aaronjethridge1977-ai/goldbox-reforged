@@ -1844,3 +1844,17 @@ when only the listed events are passable). Under ten steps a run, so the patrol'
   note that teleports to 11,6 (`kJ`); KIMARR AND HIS MONSTERS APPEAR. and his speech (`kK`); Kimarr's room, the RETREAT
   question YES (`kL`) and NO (KIMARR WHIRLS AROUND ..., QUIL WHISPERS A SPELL ...; `kL2`); the drow round the corner (`kM`):
   **equal** to each fight's first frame (the fights Combat's). Not compared: the pages after Kimarr's fight.
+
+**7.26 The Fire Giant Cave inside (main chat 321; lab only, `GBR_GAME=pools`).** Lab `data/g321`; a lab copy of the Player's
+`p168c_ring_thrown` at 10,13 N (`H_fA`; block 32; the wanderers' roll, ECL1.32 0x82D1, only from the twentieth step).
+- **The hill giants and the cave-in** (`fA`, 40 keys): TWO HILL GIANTS ARE FUMBLING ... LEAVE / DEMAND TO SEE THE OBJECT /
+  ATTACK, DEMAND, the iron bar, DO YOU TELL THEM ...? YES, the plan, journal 86, THEY ASK YOU TO FOLLOW ...; the walk to 6,10
+  (THE HILL GIANTS MOTION TO YOU FROM THE WEST), 4,7 (the loose rock, the peephole's point of light), 3,6 (DO YOU HELP
+  THEM? YES, the grinding noise, the wall falls, the party moved to 4,8 S, THE WALL COLLAPSES ...), the rocks' DAMAGE:
+  **equal** but the place line's known wrap at two-digit squares and the dice (the hits and HP).
+- **Fixed, *seen*:** after the cave-in's DAMAGE and 0x8D2A CLEAR_TEXT_EXIT the original leaves the place line blank (k37-k40);
+  ours drew it at the exit: its redraw test still saw the hill giants' figure (gfx_shown, from 10,12's script) and the
+  script's moves (pos_dirty), though the refresh CALLs in between had redrawn. Talonius' Pools UpdateEclDisplay (read only)
+  clears eclPicState.dirty, eclPicShown and monSpriteShown whenever it redraws: ours now the same under rule
+  `exit_redraws_moved` (Pools, Death Knights). After it (`o_fAd`) the line blank as the original's; Taydome's `kG`, `kK`,
+  `kL` again equal.
