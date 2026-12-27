@@ -77,8 +77,25 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   ALLEY. at 10,15 W (`fo_o1-6`); the ragged man's LISTEN (journals 87, 13) and TURN HIM IN (`rl`, `rt`). A street
   square (15,7) gave THE OUTPOST IS QUIET. in the original and A GROUP OF GUARDS in ours: ECL2.68 8385 and 8396 roll
   RANDOM 99 twice (dice, one sample each).
-- **Not reached:** S6's lines and the end (VICTORY ...) follow S5 at once with no save between: each needs S5 won in both.
-  S5's fight screen as Combat's (the first figure, the view's column).
+- **Not reached (main 276):** S6's lines and the end (VICTORY ...) follow S5 at once with no save between: each needs S5
+  won in both. S5's fight screen as Combat's (the first figure, the view's column). **Reached in main 319:** below.
+- **S6 and the end compared** (main chat 319, the Lead's 01:08 note; lab `data/c319/krynn/klab/tr319`): the state made
+  by pokes in a lab copy of the Player's save (`pS6/`: S5 done, the party at 4,1 W under the roof; `put.py` lays it on
+  slot G of klab's copy). The original: MOVE, Up onto 3,1: THE ROOF HAS BEEN OPENED TO THE SKY ... (`s6_o2`), A BATTLE
+  BEGINS (3 RED DRAGON); the dragons' HP poked 0 in DOSBox's memory, AUTO, THE PARTY HAS WON with 6195 XP each
+  (`s6g_0`), the treasure menu, EXIT: THERE IS STILL TREASURE LEFT ... YES NO, NO; the nine pages after (VICTORY. YOU
+  HAVE SAVED THE GOOD ARMIES. to the flight back to the outpost and the overland, `s6h_0-8`); camp, SAVE (the word
+  asked) to G (`afterS6/`). Ours (`ours319.sh pS6 s6`, foehp=1, AUTO for each member; `o_s6/k01-k18`): **the won page,
+  the treasure menu and pages 2-9 after equal to the pixel**; the roof page and VICTORY's differ only by our automap box
+  (SEARCH a row up, QoL) and VICTORY's time (20:54 there, 20:53 in ours: the fights' lengths differ, the dragons'
+  HP poked at different rounds); the fight's first screen is Combat's (placement, the first actor; all six AFRAID in
+  ours' log, MOONSHINE shown in the original's frame). **The saves:** every member's XP equal (SIR LOIN +36,195 =
+  6,195 + GIVE_EXP 30,000 with no prime bonus, the others +36,814 with 10%; MYSELLIA and STRANGBOURN none), HP, knight
+  levels and the items left (DESTROY_ITEM: STF sizes equal for all eight); SAVGAMG.DAT's cells equal but two:
+  [4BC7] (the clock, see the time above) and **the save count 0x4C3C: the original asked the copy-protection word and
+  wrote 0** (9 before), ours 10. **Fixed:** game.json save `count_wraps_at` 10 (main.gd; Silver Blades' reconstruction's
+  camp save, read only, does the same at 30); ours' save from `pS6` now writes 0 (`o_sv`). The bytes past the party's
+  names (0x1408-) are stale memory in the original's (main 270's finding).
 
 ### Built (main chat 275, 2026-12-21)
 

@@ -2403,7 +2403,11 @@ func _save_original(letter: String) -> bool:
 	if count_at > 0:
 		# Champions (main chat 269, DOSBox: the Player's p351 save G, 7, loaded and saved to H 8, then I 9 in the same
 		# camp): each save adds 1 to the cell before writing it.
-		_vm.write_var(count_at, _vm.read_var(count_at) + 1)
+		# Main 319 (klab tr319, S6's save: 9 → the copy-protection word asked → 0 in the file; 7, 8, 9 before with no
+		# word): at count_wraps_at the original asks its word and writes 0 (Silver Blades' camp save does the same at 30).
+		var n: int = _vm.read_var(count_at) + 1
+		var wrap := int(GameData.game().get("save", {}).get("count_wraps_at", 0))
+		_vm.write_var(count_at, 0 if wrap > 0 and n >= wrap else n)
 	_pics_to_mem()
 	var mem := _vm.mem.duplicate()
 	mem[EclVM.FILE_SET] = _vm_file

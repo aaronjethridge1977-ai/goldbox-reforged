@@ -16,7 +16,7 @@ as its own line is its own row). Each area is:
 | Port | Areas | Checked | Partly | Not checked | % |
 |---|---|---|---|---|---|
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
-| Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
+| Champions of Krynn | 20 | 2 | 11 | 7 | **37.5%** |
 | Death Knights of Krynn | 16 | 16 | 0 | 0 | **100%** |
 | Pools of Darkness | 26 | 0 | 26 | 0 | **50.0%** (lab only) |
 
@@ -82,9 +82,9 @@ work follows the Player's saves, so most areas have a few events compared, not a
 | P | Citadel | - | not checked | not in the doc |
 | Q | Second Citadel | - | not checked | not in the doc |
 | R | Kernen Square | - | not checked | not in the doc |
-| S | Kernen Base | ECL3.98 (the ending) | partly | main 276: the vault's LOOK, the passage, S5 (Myrtani) pages; "Not reached: S6's lines and the end (VICTORY ...)" |
+| S | Kernen Base | ECL3.98 (the ending) | checked | main 276: the vault's LOOK, the passage, S5 (Myrtani) pages; main 319 (S6 from a poked lab save): the roof, the won page, the treasure question, the nine pages after (VICTORY to the outpost), the saved XP, items and cells (one fix: the save count's wrap) |
 
-**Champions: 1 checked, 12 partly, 7 not checked of 20: (1 + 6) / 20 = 35.0%.**
+**Champions: 2 checked, 11 partly, 7 not checked of 20: (2 + 5.5) / 20 = 37.5%.** (main 319: S checked)
 
 ---
 
