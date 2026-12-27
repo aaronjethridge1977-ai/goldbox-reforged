@@ -1721,6 +1721,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == int((GameData.game().get("feeblemind", {}) as Dictionary).get("spell", -1)):
 		feeblemind(i, id, targets, dur, lvl)
 		return
+	if id == int(GameData.game().get("monster_summoning_id", -1)):
+		# Pools' Monster Summoning: the fight's reserve gates in on the caster's side (Combat.summon_reserve).
+		c.summon_reserve(i)
+		return
 	if id == int(GameData.game().get("disintegrate_id", -1)):
 		disintegrate(i, id, targets)
 		return

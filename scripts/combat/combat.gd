@@ -4998,6 +4998,68 @@ func _lebaum_gates(i: int) -> void:
 	_take_off(m, 76)
 
 
+## Pools' Monster Summoning (spell 126, game.json monster_summoning_id; a 9th-level magic-user spell no monster holds, met
+## on random scrolls): the fight's reserve (status 9, _add_reserve) gates in, at most two, on the caster's side, run by
+## the computer. The reserve's figures in list order from its first; the anchors: every figure in list order from the
+## first (dead or not, at its cell), until one whose ring is done is a reserve figure or the last, then the caster (one
+## more ring, the last). Round each anchor the 8 squares N NE E SE S SW W NW, the direction running on after a placing:
+## a square in the field, with no figure, plain floor and no body, where the whole footprint is free and walkable,
+## takes the next figure: HP its maximum, status 0, "<NAME> GATES IN". None placed: "<CASTER> SUMMONS IS NOT ANSWERED".
+## DOSBox (Combat 246, lab combat246 o_sm: the library's gaunt shades from main 319's H_an, NESSA given a scroll of three
+## (THG item 5: type 39, spells 126)): two MINIONs OF BANE at 26,13 (HALDOR's S) and 28,14 (ALWYN's SE; his E and the
+## SE before it held), then at her next cast 24,13 and 23,13 (TOMAS's S and SW; size-2 footprints tested: HALDOR's W
+## 25,12 refused for KELVAN at 25,13). The second look: Talonius' Pools magic.pas SpellMonsterSummoning, fxengine.pas
+## ReviveDeadCreature, read only. Not seen: outdoors (the original wants ground 69 there; ours takes plain floor), and a
+## square off the field (the original's loop doesn't count the direction on there and would hang; ours goes on).
+func summon_reserve(i: int) -> void:
+	var caster: Dictionary = combatants[i]
+	var gate := -1
+	for k in combatants.size():
+		if combatants[k].get("reserve", false):
+			gate = k
+			break
+	var placed := 0
+	var anchor := 0
+	var k := 0
+	var done := gate < 0
+	while not done:
+		if k > 7:
+			if anchor >= combatants.size() - 1 or combatants[anchor].get("reserve", false):
+				anchor = i
+				done = true
+			else:
+				anchor += 1
+			k = 0
+		var found := false
+		while not found and k <= 7:
+			var at: Vector2i = combatants[anchor].cell + DIRS[k]
+			k += 1
+			if at.x < 0 or at.x > 49 or at.y < 0 or at.y > 24 or occupant(at) >= 0 \
+					or field.tile(at.x, at.y) != Battlefield.FLOOR or _body_at(at) or not fits(gate, at)[0]:
+				continue
+			var g: Dictionary = combatants[gate]
+			var gm: PartyMember = g.who
+			g.cell = at
+			g.team = caster.team
+			g.quick = true
+			g.down = false
+			g.fled = false
+			g.reserve = false
+			gm.status = PartyMember.STATUS_OKAY
+			gm.hp = gm.hp_max
+			var was := fx_subject
+			fx_subject = gate
+			message.emit("%s GATES IN" % gm.name)
+			fx_subject = was
+			found = true
+			placed += 1
+			gate += 1
+			if placed == 2 or gate >= combatants.size() or not combatants[gate].get("reserve", false):
+				done = true
+	if placed == 0:
+		message.emit("%s SUMMONS IS NOT ANSWERED" % (caster.who as PartyMember).name)
+
+
 ## SIR LEBAUM's 71 (conditions 6 and 9, first in both: the damage routine and the effect's add; GAME.OVR 0x12F8C; code
 ## only): a d10, then the last spell's aiming byte (START.EXE's table, entry byte 6; DS:0x31B9 + 16 x DS:0x6B33, the
 ## spell number kept after it goes off): above 0x0E (Silence 15' Radius, Snake Charm, Animate Dead) always, below 8
