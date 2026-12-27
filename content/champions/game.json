@@ -25,6 +25,8 @@
 	"_program_arms": "PROGRAM 9 (camp) 5 uses, 0 (the main menu) 3, 3 once (ECL1.17) (docs/champions-changes.md section 4, files); no PROGRAM 8: the game's end is a story end (ECL3.98), the game goes on.",
 	"save": {
 		"count_cell": "0x4A3C",
+		"count_wraps_at": 10,
+		"_count_wraps_at": "Main chat 319 (klab tr319: S6's save G held 9; after S6 the camp's SAVE asked the copy-protection word and wrote 0): the count reaching 10 asks the word (left out in ours) and starts again at 0.",
 		"_count_cell": "Each save adds 1 to the cell (game 0x4C3C, save byte 0x279) before writing (main chat 269, DOSBox: the Player's p351 save G held 7; loaded, camped and saved to H: 8; saved again to I in the same camp: 9; two camps before one save: 8). No script reads it in the blocks listed so far.",
 		"party_names": "0x1415",
 		"size": "0x155D",
