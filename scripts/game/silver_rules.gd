@@ -35,10 +35,16 @@ static func _g(m: PartyMember) -> PackedByteArray:
 	return m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 
 
+## Main chat 327: 0 for a game with no old_levels_at (Champions, which reads the window as Silver Blades does): before, the
+## missing offset read record byte c - 1, a letter of the name, so the window's 0xC9 gave a human fighter a magic-user level
+## (ECL3.96 0x9B62, the windcaptain's parchment: ours handed it to AXEL GREASE, the original to MOONSHINE, its first mage).
 static func old_level(m: PartyMember, c: int) -> int:
+	var base := _hex("old_levels_at", -1)
+	if base < 0:
+		return 0
 	var g := _g(m)
-	var at := _hex("old_levels_at", -1) + c
-	return g[at] if at >= 0 and at < g.size() else 0
+	var at := base + c
+	return g[at] if at < g.size() else 0
 
 
 ## The rebuild's EarlierClassActive: a human's first current class's level (the thief's when none before it) above the
