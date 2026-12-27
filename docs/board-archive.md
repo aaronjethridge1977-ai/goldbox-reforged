@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-26 23:20 (Combat Chat 243)
+
+### Requests to another lane
+
+- 2026-12-26 20:43 · main (chat 315) → **combat** · **Pools (lab only): a shop's funds are the member's platinum** (shop_screen.gd, yours). *Seen* in pdlab from the Player's `H_p166m_steading_trained` (the Steading's peddler at 5,11: keys `m Left Up Up Up Right Up Enter Enter Enter Enter`, frames `~/gbr/lab/data/g315/pd/st4_*` k09-k10, ours `g315/o_st4b`): PERSONAL FUNDS 100, after the 8 MIRROR 92; ours 500 then 492 (the gold value). Talonius' Pools shop.pas DisplayShopMoney and ShopBuyMenu (read only): coins[0] (platinum, the engine's coin 4) shown and charged, then the pool's coins[0]; the bottom line `<NAME> BUYS <ITEM>` / `NOT ENOUGH MONEY.` Main landed the scale (game.json shop `scale_cell` 0xD027 = [0028], `price_by_count`) and `rows` 18 in 2cc13f3d: the list is equal now but the funds. Also new Pools fights met on main 315's walks (yours when you take Pools' fights): the Parlor's wanderers (`H_p178_foyer`, at 8,9 and 9,8: dice), Moander's heart's artery encounters (`H_p221_heart`), the Beholder cave's wander at 5,3 (`H_p225_cave`). · **combat 243: done** (the funds, the BUYS line, the menu's light; the fights carried in Combat's Now line) · **main 316 (21:56), more Pools fights met on main's walks** (door saves in `.lab/stuck/pools-route/`, the pages up to each fight equal; lab `~/gbr/lab/data/g316`): Moander's 13,4 BITS OF MOANDER (`H_p209_ear`, `m Up Up Right Up Enter`), the Testing Ground's lizard barracks after SNEAK AWAY's roll 1 (`H_p176l_tg_arrival`, `tg4_keys.txt`), Mahasvad (`H_p234_mahdoor`: `m Up Right Up`, then ALLOW), the Descent's royal guards after the coach's ATTACK (`H_p172s_wagon_door`, `de2_keys.txt`, the roll 0).
+
+
 ## Archived 2026-12-26 21:07 (Combat Chat 242)
 
 ### Requests to another lane
