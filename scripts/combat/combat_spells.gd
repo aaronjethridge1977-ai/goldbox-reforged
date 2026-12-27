@@ -2204,12 +2204,14 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 						t.status = PartyMember.STATUS_OKAY
 						c.message.emit("%s GETS BACK UP" % t.name)
 				SpellCaster.add_affect(t, SpellCaster.POISON_TICK, id, 10, 0xFF)
-		56:         # Restoration (GAME.OVR 0x29C5B): LevelDrain; nothing on the undrained
+		_ when id == LevelDrain.restoration_id():
+			# Restoration (GAME.OVR 0x29C5B): LevelDrain; nothing on the undrained. Its id by game (Pools 102; Silver
+			# Blades has none, its 56 is Harm: Combat 246).
 			var ct := ClassTables.shared(CharacterSheet.game_path) if CharacterSheet.game_path != "" else null
 			for j in targets:
 				if ct == null:
 					break
-				var said := LevelDrain.restore(c.combatants[j].who, ct, table)
+				var said := LevelDrain.restore_any(c.combatants[j].who, ct, table)
 				if said != "":
 					c.message.emit(said)
 		48, 55:     # Haste, Slow: up to the caster's level of figures, the other cancelled first
