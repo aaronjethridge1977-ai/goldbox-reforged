@@ -123,6 +123,17 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   SHAPES SWOOP DOWN ON YOU! ... ONE, A BLUE, PEELS OFF FROM THE PACK AND ATTACKS! **equal** (`r18` against `o_q18`); the
   fight Combat's. (Ours' first frame there showed THE QUICK SAVE DOESN'T FIT THIS GAME. on row 24: the lab's `load=J` key
   against the lab cfg, not the game.)
+- **Door saves of the route compared** (main chat 322; lab `data/c322/krynn/klab/tr322`, `door322.sh <save> <tag>`: the
+  Player's `.lab/stuck/champions-route` saves on their own slot letters, the original one step up then Enters, ours the
+  same, frame for frame): **I11** (`J_so_i11_door`: the commandant's YOU SEE ... LISTEN, YOU HEAR ..., THE COMMANDANT IS
+  REALLY A DRACONIAN!), **C2** (FIGHTERS SURGE FROM AROUND THE CORNER.), **E18** (the circular stairs, the tower top with
+  Myrtani, the black shapes), **A13** (YOU SEE A CHAINED FIGURE TO THE SOUTH.), **Jadefang** (LOCKED. BASH EXIT, the green
+  dragon, journal 22, THEY ATTACK!), **the Prison Lord** (the barracks' page), **Q's stairway** (DO YOU WISH TO GO DOWN?)
+  and **Q9** (the uniformed humans, DO YOU ATTACK?): **equal** up to each fight (our automap box, the place line's SEARCH
+  wrap of known-differences line 101 and one PICTURE's animation phase only); the first fight screens differ by initiative
+  only (Combat's). Below Q's stairs ours met ECL3.96's wandering castle guards ([4C0B] ten steps, then RANDOM 99) and the
+  original didn't; at R's arrival (11,13 W) ours met a wandering DRACONIANS APPROACH, FOOLED BY YOUR DISGUISE.: rolls, one run
+  each, not a rule. B10, I22, Throtl's door and P's courtyard didn't step into an event (a wall, or the overland).
 
 ### Built (main chat 275, 2026-12-21)
 

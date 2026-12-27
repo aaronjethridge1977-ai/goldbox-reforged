@@ -16,7 +16,7 @@ as its own line is its own row). Each area is:
 | Port | Areas | Checked | Partly | Not checked | % |
 |---|---|---|---|---|---|
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
-| Champions of Krynn | 20 | 2 | 11 | 7 | **37.5%** |
+| Champions of Krynn | 20 | 2 | 14 | 4 | **45.0%** |
 | Death Knights of Krynn | 16 | 16 | 0 | 0 | **100%** |
 | Pools of Darkness | 26 | 0 | 26 | 0 | **50.0%** (lab only) |
 
@@ -64,27 +64,27 @@ work follows the Player's saves, so most areas have a few events compared, not a
 | # | Area | Blocks | Status | Evidence |
 |---|---|---|---|---|
 | 0 | Start (first outpost) | ECL1.36, 1.16, 1.17 | checked | main 269: the inn, the escort, the commandant "text for text, ... equal to the pixel" to the outpost's menu; the outpost's places, the tithe, the overland; caravan fight is Combat's |
-| A | Throtl | ECL1.32 | partly | main 269 "Throtl in 3D": move mode and one encounter's page equal; main 270 TRAIN in Throtl's hall; Caramon (A13) not mentioned |
+| A | Throtl | ECL1.32 | partly | main 269 "Throtl in 3D": move mode and one encounter's page equal; main 270 TRAIN in Throtl's hall; Caramon (A13) not mentioned; main 322: A13's YOU SEE A CHAINED FIGURE TO THE SOUTH. equal |
 | B | Throtl Temple | - | not checked | not in the doc |
-| C | Throtl Catacombs | - | not checked | not in the doc |
+| C | Throtl Catacombs | - | partly | main 322 (klab tr322 `c2`, the Player's C2 door save): C2's FIGHTERS SURGE ... WARN THE OTHERS. equal, the fight Combat's; the rest of the catacombs not compared |
 | D | Gargath | ECL2.48 | partly | main 271: the load and walk to 7,1 equal; "the walk on to the gate (7,15) waits" |
-| E | Gargath Keep | - | not checked | not in the doc (the black dragons E18) |
+| E | Gargath Keep | - | partly | main 322 (klab tr322 `e18`): E18's stairs (UP DOWN STAY), the tower top (Myrtani on the red dragon) and the black shapes' page equal (our place line's SEARCH wrap only, known-differences line 101); the rest of the keep not compared |
 | F | Jelek | ECL2.50 | partly | main 272: step script, Skyla, F13 equal; main 273: safehouse, F14 page; [4CF8] (Mysellia's offer / RUMOR) open |
 | G | Tomb of Sir Dargaard | - | partly | main 273: the undead dragons' page and the spirit's pages, the treasure equal; the rest of the tomb not named |
 | H | Ogre Base | - | partly | main 274: H9 bedroom, old ogre, manor guards, the meeting (H15) equal; no statement the area's events are covered |
-| I | Southern Outpost | ECL2.68 | partly | main 275: tavern, bar, evil door, card players, stable; main 276: the ragged man (I4), the large force; I7, I11, I22, the children (I10), Jadefang not |
+| I | Southern Outpost | ECL2.68 | partly | main 275: tavern, bar, evil door, card players, stable; main 276: the ragged man (I4), the large force; I7, I11, I22, the children (I10), Jadefang not; main 322: I11 (the commandant's three pages to the fight) and Jadefang's LOCKED door, BASH, the green dragon (journal 22) and THEY ATTACK! equal (the dragon's animation phase only); I22's door save didn't step |
 | J | Neraka City and Base | ECL2.64 | partly | main 274: Maya leads to Neraka; main 275: J7 (Sir Karl dies), the base's bedroom, passage up |
-| K | Neraka Prison | ECL2.66 | partly | main 275: the LOCKED door, the jewelry trap, events 2-18 and 25 equal; the slaves (K23) and Prison Lord not named |
+| K | Neraka Prison | ECL2.66 | partly | main 275: the LOCKED door, the jewelry trap, events 2-18 and 25 equal; the slaves (K23) not named; main 322: the Prison Lord's page equal, the fight Combat's |
 | L | Sanction Docks | - | partly | main 275: the tavern and magic shop only |
 | M | Temple of Huerzyd | ECL3.81 | partly | main 275: casks, cells, books, conclave, presence, statues, inscription equal; the high cleric's chamber XP differs (dice, open); M9 trap only in the Player's play |
 | N | Shadowpeople's Tunnel | - | not checked | not in the doc |
 | O | Temple of Duerghast | ECL3.82 | partly | main 275: shadowperson, rich room, scrapes, tobacco, stairs, trumpets; main 320 (lab copies poked, fights won by pokes): the Dragonlance (O7: the door menu fixed, the pages and treasure equal) and Skyla (O10: equal but the treasure's items after the fight, Combat's); main 321: the arena's pages to the corpses' fight (O16) and O18's dragons' page equal; the fights Combat's |
 | P | Citadel | - | not checked | not in the doc |
-| Q | Second Citadel | - | not checked | not in the doc |
+| Q | Second Citadel | - | partly | main 322 (klab tr322 `qst`, `q9`): the stairway's DO YOU WISH TO GO DOWN? and Q9's uniformed humans (DO YOU ATTACK?) equal; below the stairs ours met ECL3.96's wandering castle guards and the original didn't (a RANDOM 99 roll after ten steps); the rest not compared |
 | R | Kernen Square | - | not checked | not in the doc |
 | S | Kernen Base | ECL3.98 (the ending) | checked | main 276: the vault's LOOK, the passage, S5 (Myrtani) pages; main 319 (S6 from a poked lab save): the roof, the won page, the treasure question, the nine pages after (VICTORY to the outpost), the saved XP, items and cells (one fix: the save count's wrap) |
 
-**Champions: 2 checked, 11 partly, 7 not checked of 20: (2 + 5.5) / 20 = 37.5%.** (main 319: S checked)
+**Champions: 2 checked, 14 partly, 4 not checked of 20: (2 + 7) / 20 = 45.0%.** (main 319: S checked; main 322: C, E, Q partly)
 
 ---
 
