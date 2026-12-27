@@ -3,7 +3,7 @@ class_name LabHooks
 ## Methods 2). Owned by the side lane; main.gd keeps one call into it. Lab only.
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightready", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
-		"ending", "fxlog", "fxwatch", "origaim", "playout", "aimwhy"]
+		"ending", "fxlog", "fxwatch", "origaim", "playout", "aimwhy", "foesdead"]
 const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist=", "hover=", "vault="]
 
 
@@ -185,6 +185,17 @@ static func handle(main: Node, n: String) -> bool:
 				var c: Dictionary = combat._combat.combatants[j]
 				if c.team == 0 and not c.down and c.who.name == m.name:
 					SpellCaster.add_affect(c.who, SpecialAffects.POISONED, 0, 0, 0xFF)
+					c.who.hp = 0
+					c.who.status = PartyMember.STATUS_DEAD
+					c.down = true
+					combat._combat._went_down(j)
+	elif n == "foesdead":               # every foe in the open fight at HP 0 and dead, as a poke of HP 0 and status 6 in the
+		# original (main chat 324's Champions altar, board 2026-12-27 14:21; Combat 250): with playout the round plays out,
+		# then CONTINUE BATTLE?, and NO wins. foehp=0 only leaves them a blow from death, so fleeing foes never end a fight.
+		if combat._combat != null:
+			for j in combat._combat.combatants.size():
+				var c: Dictionary = combat._combat.combatants[j]
+				if c.team != 0 and not c.down:
 					c.who.hp = 0
 					c.who.status = PartyMember.STATUS_DEAD
 					c.down = true
