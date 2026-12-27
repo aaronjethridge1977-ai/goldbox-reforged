@@ -1116,11 +1116,20 @@ func aim_point(i: int, id: int, cell: Vector2i, targets: Array) -> Vector2i:
 	return cell
 
 
+## Pools' Delayed Blast Fireball (game.json delayed_blast_now; Combat 248; Talonius' Pools magic.pas SpellFireball, read
+## only): Fireball's routine with the caster's level added to the level d6, at once (no delay asked, no blast kept).
+## DOSBox (lab combat248, the Palace finale g320 H_ck76; NESSA's cast on the last minion, ALWYN beside it): o_n6 the aim
+## straight after CAST (no BLAST DELAY prompt), b01_05 MINION OF BANE TAKES 52 POINTS OF DAMAGE FROM FIRE, GOES DOWN,
+## b01_15 ALWYN TAKES 52 POINTS OF DAMAGE FROM FIRE (his record 96 -> 44). Ours before: the table's effect (nothing).
+static func blast_now_id() -> int:
+	return int(GameData.game().get("delayed_blast_now", -1))
+
+
 func radius(id: int) -> int:
 	# The wilderness field (no 3D view): 2 (Talonius' Pool v1.3 and Curse SpellFireball's BuildTargetList(2) when VIEW_3D
 	# is 0, read only). Combat Chat 110: the flag was never set, so every Fireball took 3 (seen in Curse: check 706's
 	# start, the original's 7 saves at draws 6039-6045, ours 9).
-	if (id == FIREBALL or id == NECKLACE) and (outdoors or (c.field != null and c.field.outdoors)):
+	if (id == FIREBALL or id == NECKLACE or id == blast_now_id()) and (outdoors or (c.field != null and c.field.outdoors)):
 		return 2
 	return area_code(id) & 7
 
@@ -1959,6 +1968,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			if id == NECKLACE:
 				dice = c.roll(1, 3, "necklace missile") * 2 + 1
 			var dmg := c.roll(dice, 6, "%s damage" % (table.name_of(id).to_lower()))
+			if id == blast_now_id():
+				dmg += lvl
 			if id == LIGHTNING:
 				# Combat Chat 36 (GAME.OVR 0x29BCF; the spell lab's lb1, BAKSHI hit by his own bolt): the
 				# breath's bolt routines, the aim square first (0x298D4), then the walk from it, 8 squares'
