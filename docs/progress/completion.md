@@ -18,7 +18,7 @@ as its own line is its own row). Each area is:
 | Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
 | Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
 | Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
-| Pools of Darkness | 26 | 0 | 1 | 25 | **1.9%** (lab only) |
+| Pools of Darkness | 26 | 0 | 23 | 3 | **44.2%** (lab only) |
 
 ---
 
@@ -126,33 +126,33 @@ revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
 | # | Area | Blocks | Status | Evidence |
 |---|---|---|---|---|
 | 1 | Phlan | ECL1.64, 1.16, 1.23 (GEO1 64, 16) | partly | pools-changes §7.8-7.9: the inn and the town's walks out of it (12-28 frames each, equal), Phlan's streets to the temple of Sune (35 of 36, the 36th the PIC's cycling, built after) the council chambers (31 frames, Sasha's audience) and a tour of block 16's signs, priest, training hall, park, Traitor's Gate and two temples (122 of 124, the other two a PIC's cycle phase) equal; block 17's streets (144 of 146, one logged) equal; main 308: the crossing's frame fixed (w17 84/84 but the PIC phase), the two shops' pages (the greeting, NO; after YES the thank-you, the shop screen logged: Combat's), the Lakeside and Spendthrift inns' insides and the Troll Toss Tavern's sign (195 frames, equal but the PIC phase, the fountain's random line and two blank DOSBox captures); a PIC's frame animation by the clock (ECL1.82's pets); Sasha's YES at block 17's 0,5 and the departure (105 frames to the fight's end, 104 equal, the treasure page logged: Combat's), then Bane's pages (party list colours on rows 5-8 differ; A SPECTRAL HAND's BIGPIC 243 now drawn and turned as the original); main 309: Kuto's gate (Sasha's escort at 0,4 W, NO and again: fixed, `exit_reads_square`; YES and the advance equal, the treasure pages Combat's) and the gate's dragons (from the overland's red tower, `p225_realm`: the tower's pages, the warriors, DRAGONS DESCEND equal; the fight's field Combat's); not yet: after the dragons' fight (YOU MAKE IT THROUGH KUTO'S GATE., the warrior) |
-| 2 | Limbo | - | not checked | no engine work |
+| 2 | Limbo | ECL1.18 | partly | §7.16 Elminster's camp (HEAL, STORAGE, MOVE ON's AERIE THORNE REALM STAY; temple's REPAIR and menu open, Combat's), §7.18 MOVE ON to Kalistes Land and the arrival (equal); later visits (before Dark Phlan) not walked |
 | 3 | The Realms' overland minis | ECL1.17 | partly | main 309: the red tower's site after Marcus (26 at 5,10-11: the ruin's pages, the warriors' question) and Taydome's Keep's site (A STOCKADE ... DO YOU ENTER?) equal against pdlab but the cycled river's phase |
 | 4 | Taydome's Keep (Thar) | ECL1.22 | partly | main 309: the arrival (YOU ENTER AN ANCIENT FORTRESS.), the giants' approach (SPRITE_START at 2, two SPRITE_ADVANCEs, DELAY 120 ms) and LEAVE equal against pdlab (fixed: WHAT DO YOU DO?, the area state zeroed at the load, the DELAY); not yet: WAIT, ATTACK, GREET and the keep inside |
-| 5 | Vala's cave | - | not checked | no engine work |
-| 6 | The Temple of Tyr | - | not checked | no engine work |
-| 7 | The Hill Giant Steading | - | not checked | no engine work |
-| 8 | The Fire Giant Cave | - | not checked | no engine work |
-| 9 | The Dragons' Aerie | - | not checked | no engine work |
-| 10 | Thorne's Cave | - | not checked | no engine work |
-| 11 | Zhentil Keep | - | not checked | no engine work |
-| 12 | Manshoon's Tower | - | not checked | no engine work |
+| 5 | Vala's cave | ECL1.37 | partly | §7.19 the giants' question and BLUFF, Vala's YES and NO (equal after GIVE_EXP's colour fix); the giants' fights (Combat's) |
+| 6 | The Temple of Tyr | ECL1.50, 1.54 | partly | §7.16 the entry room, PURSUE/LOOK/IGNORE, the worship area, the meeting room; §7.18 after the ritual, the beds to the coffin and the earth elemental's page (equal); the stairs' other level (library, office) and the fights not reached |
+| 7 | The Hill Giant Steading | ECL1.21 | partly | §7.19 the mercenaries, the training hall, the tavern (Kardal), the peddler (equal after three content fixes; funds and CREATE / CHANGE CLASSES in known-differences); the stench, kitchen and the giants' rooms not reached |
+| 8 | The Fire Giant Cave | ECL1.32 | partly | §7.19 the door page (equal after LOOK's rule); the inside not walked |
+| 9 | The Dragons' Aerie | ECL1.33 | partly | §7.19 the cult's scroll (equal); the rest behind fights |
+| 10 | Thorne's Cave | ECL1.34 | partly | §7.19 the gate's question and NO (equal); the arrival square walled, the rest behind fights |
+| 11 | Zhentil Keep | ECL1.19 | partly | §7.16 the walk to the tower's view, the barracks, MYSTIC TALISMANS (equal); the other streets and fights not reached |
+| 12 | Manshoon's Tower | ECL1.48 | partly | §7.16 the front court (equal); 5,11's alarm and the tower inside behind fights |
 | 13 | The Descent | - | not checked | no engine work |
-| 14 | Silk and the slave pens | - | not checked | no engine work |
-| 15 | Kalistes' Temple | - | not checked | no engine work |
-| 16 | The Web Dimension's minis | - | not checked | no engine work |
-| 17 | The Testing Ground | - | not checked | no engine work |
-| 18 | Kalistes' Parlor | - | not checked | no engine work |
-| 19 | Myth Drannor | - | not checked | no engine work |
-| 20 | The Tower of Marcus | - | not checked | no engine work |
+| 14 | Silk and the slave pens | ECL1.68, 1.71 | partly | §7.17 Silk's room and the guard station, the prison post (equal); the dice room and cells behind fights |
+| 15 | Kalistes' Temple | ECL1.69, 1.72 | partly | §7.17 the wanderer's page, the altar, the cleansing room, the weapons room (equal); the fights (Combat's) |
+| 16 | The Web Dimension's minis | ECL1.80, 1.83, 1.85 | partly | §7.17 the drider (fixed: the kept quote's colour, the figure), §7.18-7.19 the area map and its seven sites' questions (equal); the sites' insides not entered |
+| 17 | The Testing Ground | ECL1.81 | partly | §7.17 the edge, Dennia, the gates' page (equal); the rooms not reached |
+| 18 | Kalistes' Parlor | ECL1.82, 1.84 | partly | §7.17 the chute and the brazier room, §7.18 the hall, books, food, scrolls (fixed: the items heading's colour), §7.19 the servant's mirror (equal); the throne fight (Combat's) |
+| 19 | Myth Drannor | ECL1.66 | partly | §7.13 the streets, FIND_NPC (fixed), the hit's lit member (fixed); §7.15 the knights' bodies, the skeleton (fixed: GIVE_EXP, Boots, the no-XP cell), a dusty room; §7.18 the tracks, passage, fine home, the elf's LEAVE (equal); the elf's other answers and the rest fights |
+| 20 | The Tower of Marcus | ECL1.70, 1.67 | partly | §7.18 the garden's rolls and the upper level's mosaic, closet, shrine, vines (equal); the inner court and the bunks not reached |
 | 21 | Moander's minis | - | not checked | no engine work |
-| 22 | Moander's heart | - | not checked | no engine work |
-| 23 | Mulmaster | - | not checked | no engine work |
-| 24 | The Cave of the Beholder | - | not checked | no engine work |
-| 25 | Dark Phlan | - | not checked | no engine work |
+| 22 | Moander's heart | ECL1.53, 1.55 | partly | §7.19 the west artery with the original's encounter rolls, a wall bump (equal); the other arteries and the heart's fight not reached |
+| 23 | Mulmaster | ECL1.26 (map 19) | partly | §7.12 the gate, the chant, signs, recruiter, the shop's question (equal after the can-level-up colours); §7.16 the inn (equal); the bar, the arena and pens (fights) not reached |
+| 24 | The Cave of the Beholder | ECL1.36 | partly | §7.19 Arcam's hall of victory (equal with ours' wander roll given); the rest behind fights |
+| 25 | Dark Phlan | ECL1.64 | partly | main 315 (lab `g315/pd/dp1_H_p230_arrwon`, `o_dp1`): the dimensional gate back to Limbo and Elminster's 'A GOOD ATTEMPT!' (equal); the streets and the Iron Wall not walked |
 | 26 | The Palace of Gothmenes | - | not checked | no engine work |
 
-Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 1 partly of 26: 0.5 / 26 = 1.9%.**
+Dave's Challenge (optional, after the ending) left out. **Pools: 0 checked, 23 partly of 26 (main 316 from pools-changes §7.11-7.19 and main 315's Dark Phlan run; every area's fights are Combat's, so none is checked yet): 11.5 / 26 = 44.2%.** Not checked: the Descent (13: its squares open fights), Moander's minis (21), the Palace of Gothmenes (26).
 
 ---
 
