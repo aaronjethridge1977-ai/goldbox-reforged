@@ -3779,6 +3779,18 @@ func _refresh() -> void:
 	# sixth picture, a body in its own colours; not when the ground is 0x1E), takes the figure
 	# off the map, and puts the ground back when it gets up (0x3188C). Monsters leave nothing.
 	# 0x1F is walkable and see-through (the ground table, DS:0x2744), so only the picture changes.
+	# Pools' Blade Barrier (game.json blade_barrier sprite; Combat 248, *seen*: lab combat248 o_bb3 k01, the four rings
+	# over the floor; Talonius' Pools gdconsts.pas terrain 27, tile 14, cbtmap.pas DrawTerrainCell, read only): COMSPR's
+	# block 14 over the ground, as the corpse's 21.
+	var bb_sprite := int((GameData.game().get("blade_barrier", {}) as Dictionary).get("sprite", -1))
+	if bb_sprite >= 0 and _combat and _combat.magic and not _combat.magic.barriers.is_empty():
+		var rings := _art.sprite(bb_sprite)
+		if rings:
+			for b in _combat.magic.barriers:
+				for cell in b.cells:
+					var at: Vector2i = (cell - _view) * CELL
+					if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
+						img.blend_rect(rings, Rect2i(0, 0, CELL, CELL), at)
 	var body := _art.tile(Battlefield.picture("body", 39))
 	# Pools of Darkness (game.json arena_pictures body_sprite; Combat 242, *seen*: pdlab RUOLN's giants from main 312's
 	# H_p164g_thar_hall_won, lab combat242 r2/k09: HALDOR, dead, lies on his square): the corpse cell (terrain 31, tile

@@ -415,6 +415,7 @@ func _end_round() -> void:
 		if not GameData.game().get("curse_stink", false):
 			magic.cloud_round()
 		magic.killcloud_round()  # Curse's Cloudkill (EndOfRound: every figure)
+		magic.barrier_round()    # Pools' Blade Barrier (EndOfRound, CountDownAreaEffects first)
 	acid_round()     # Champions' kapaks' pools (0x34D6E in the round's end pass, after the cloud's part)
 	# Curse's end test (combat.pas EndOfRound, after the round's effects): the counter (the rounds played) at the limit.
 	if _no_blow_rounds() > 0 and round_no >= blow_limit:
@@ -2112,6 +2113,7 @@ func step(dir: int) -> String:
 		if not was_sick and c.who.has_affect(CombatSpells.EFFECT_HELPLESS) and (c.team == 1 or c.get("quick", false)):
 			c.sick_stop = true
 		magic.killcloud_check(active)     # and Curse's Cloudkill (ConsiderTerrainEffects after the step)
+		magic.barrier_check(active, false)     # Pools' Blade Barrier (the same call, no save)
 	acid_check(active)     # Champions' kapaks' pools (0x34D6E after the step: 0xBDE2, 0xD256)
 	return "moved"
 
@@ -3714,6 +3716,8 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 		if in_cloud and not _cloud_step_ok(c, cost):
 			return false
 		if magic.killcloud_balks(c.who, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))), bool(c.get("turned_undead", false))):
+			return false
+		if magic.barrier_balks(cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))), bool(c.get("turned_undead", false))):
 			return false
 	if ai_balks_acid(c, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1)))):
 		return false
