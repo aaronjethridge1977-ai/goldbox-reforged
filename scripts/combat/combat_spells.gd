@@ -1735,6 +1735,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pk.is_empty() and (id == int(pk.get("destruction", -1)) or id == int(pk.get("power_word_kill", -1))):
 		pools_kill(i, id, targets, pk)
 		return
+	if not pk.is_empty() and id == int(pk.get("slay_living", -1)):
+		pools_slay_living(i, id, targets, pk)
+		return
 	if id == int((GameData.game().get("delayed_blast", {}) as Dictionary).get("id", -1)):
 		# Silver Blades' Delayed Blast Fireball (P256): a player's caster answers the delay on row 24 (the fight screen
 		# asks, then calls delayed_blast); a computer's goes off at once (the original asks whoever casts; code only).
@@ -2361,17 +2364,8 @@ func pools_kill(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
 		if c.combatants[j].down:
 			continue
 		var tm: PartyMember = c.combatants[j].who
-		var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
-		var cancelled := false
-		var ra := int(cfg.get("resist_at", -1))
-		var resist: int = rec[ra] if ra >= 0 and rec.size() > ra else 0
-		if resist > 0:
-			var chance := (resist + 5 * (11 - lvl)) & 0xFF
-			cancelled = c.roll(1, 100, "%s resists" % tm.name) <= chance
-		if not cancelled and image_takes_it(tm, id):
-			cancelled = true
-		var immune: Array = cfg.get("immune", [0x1A5, 8])
-		var is_immune: bool = rec.size() > int(immune[0]) and (rec[int(immune[0])] & int(immune[1])) != 0
+		var cancelled := _pools_cancelled(tm, lvl, id, cfg)
+		var is_immune := _pools_immune(tm, cfg)
 		if destruction:
 			if cancelled or is_immune:
 				c.message.emit("%s IS UNAFFECTED" % tm.name)
@@ -2379,6 +2373,46 @@ func pools_kill(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
 				c._ray_kill(j, LevelDrain.STATUS_GONE, "IS DESTROYED")
 		elif not cancelled:
 			c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
+
+
+## Pools' condition-9 check for a spell on `tm` (pools_kill, pools_slay_living): spell resistance, the record's byte
+## (cfg resist_at, 0x1EB): a d100 at or under it + 5 x (11 - the caster's level) cancels; then a mirror image takes it.
+func _pools_cancelled(tm: PartyMember, lvl: int, id: int, cfg: Dictionary) -> bool:
+	var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var ra := int(cfg.get("resist_at", -1))
+	var resist: int = rec[ra] if ra >= 0 and rec.size() > ra else 0
+	if resist > 0:
+		var chance := (resist + 5 * (11 - lvl)) & 0xFF
+		if c.roll(1, 100, "%s resists" % tm.name) <= chance:
+			return true
+	return image_takes_it(tm, id)
+
+
+## Pools' immunity bit (cfg immune: [offset, mask], the record's 0x1A5 bit 3).
+static func _pools_immune(tm: PartyMember, cfg: Dictionary) -> bool:
+	var rec: PackedByteArray = tm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var immune: Array = cfg.get("immune", [0x1A5, 8])
+	return rec.size() > int(immune[0]) and (rec[int(immune[0])] & int(immune[1])) != 0
+
+
+## Pools of Darkness' Slay Living (game.json pools_kills slay_living; Combat 248; Talonius' Pools magic.pas SpellSlayLiving,
+## read only): its first target, unless the condition-9 effects stop it (IS UNAFFECTED), saves vs spells (type 4); a
+## failed save without the record's immunity bit (0x1A5 bit 3) IS SLAIN, else 2d8 + 1 of magic. Silver's form tests its
+## immunity flag first and leaves an immune target UNAFFECTED. DOSBox (lab combat248, the Palace's finale, g320 H_ck76,
+## every foe but one minion downed by pdfoes.py; ALWYN beside it): o_m5 b01_02, MINION OF BANE (0x1A5 = 0x58) TAKES 9
+## POINTS OF DAMAGE FROM MAGIC, 45 -> 36 (its record's +0x1FC 36 after). Ours before: Curse's form (slain on a failed
+## save whatever the bit).
+func pools_slay_living(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
+	if targets.is_empty() or c.combatants[targets[0]].down:
+		return
+	var j: int = targets[0]
+	var tm: PartyMember = c.combatants[j].who
+	if _pools_cancelled(tm, level_of(c.combatants[i].who, id), id, cfg):
+		c.message.emit("%s IS UNAFFECTED" % tm.name)
+	elif not save(tm, 4, 0, c.combatants[i].who) and not _pools_immune(tm, cfg):
+		c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
+	else:
+		_damage(i, id, j, c.roll(2, 8, "slay living") + 1, 1, false, true)
 
 
 ## Silver Blades' Delayed Blast Fireball (game.json delayed_blast; P256, Combat 233; Talonius' Silver Blades magic.pas
@@ -2691,7 +2725,9 @@ func _touch_roll(i: int, j: int) -> bool:
 
 
 ## `saved`: the target saved (its damage already cut): Curse's Fire Shield doubles only damage not saved against.
-func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -> void:
+## `from_magic`: the line ends FROM MAGIC whatever the spell (a handler that sets the element mask to 8 itself: Pools'
+## Slay Living, pools_slay_living).
+func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false, from_magic := false) -> void:
 	if c.combatants[j].down:
 		return
 	j = c.reflects(j)       # Champions' 71, first in the damage routine's condition 6 (GAME.OVR 0x35D78)
@@ -2760,7 +2796,7 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	else:
 		if c.curse_view():
 			c.view_line(c.combatants[j])     # the damage line (fxengine.pas: PrintNameStringAnim)
-		var words := kind if kind != SpecialAffects.MAGIC or id == 15 or id == 65 else 0
+		var words := kind if kind != SpecialAffects.MAGIC or id == 15 or id == 65 or from_magic else 0
 		c.message.emit(SpecialAffects.damage_words(t.name, dmg, words))
 	c.fx_subject = was
 	c.hurt(j, dmg, kind)
