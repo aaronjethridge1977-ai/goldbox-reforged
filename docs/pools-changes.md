@@ -1988,3 +1988,18 @@ APPRAISE EXIT and the BUY list, `zy`); 14,4 S: the magic shop's NO (`zm`); 8,4 W
 ('I'VE GOT A ONCE IN LIFETIME DEAL', the MACE +4 for 10 gems, YES: WHO WILL PAY?, `zp`); the FINE WEAPONS and PURPLE PLUME
 TAVERN signs (`zf`, `zq`): **all equal** (the place line's known wrap at two-digit squares only). Not yet: the tavern's
 second visit ([00FA] bit 8) and its guards' line ([00A7]), the barracks' drow (fights).
+
+**7.40 The Web's forest village inside (main chat 325; lab only, `GBR_GAME=pools`).** Lab `data/g325` (324's tools as
+325; `bfs325.py <dax> <blk> x y facing tx ty`, a key path by a GEO block's walls). **The area map's place is [0025],
+[0026]** (bank 0, file offsets 0x24, 0x25), not the save's square: lab copies of `H_p176h_rested80` with 0025=22 0026=10
+(beside the village at 23,10), [01E7] 0 and [009C] 0 (block 83's wander counter, poked before each step in the
+original; ours `GBR_ROLLS=99,...`), and [021F] 2 (the drow guards' square 8,7, on the only way in, marked done).
+Right, THE GOSSAMERED WALLS OF A FOREST VILLAGE BECKON TO YOU. DO YOU ENTER? YES: block 83 at 0,8 E (`wv2`); 12 steps to
+8,8, YOU SPOT A DAGGER NEAR A DEEP FUNNEL WEB. INVESTIGATE FURTHER? NO (`wv4`), YES: WHO CLIMBS IN?, HALDOR ENTERS THE WEB
+... WHAT DO YOU DO? (`wv5`); LEAVE and WAIT run DAMAGE 160, 5, 3, 6, 132 (the chosen member's save vs kind 3, Talonius'
+Pools eclvm.pas EclDamage, read only, as ours): the original hit HALDOR for 13 once (`wv6`) and not the other time
+(`wv7`), ours not both times (the dice), then 'A TRAP. YOU WERE WISE NOT TO FOLLOW.'; ENTER goes to the spiders' fight
+(Combat's). 9,1's LONG COCOON, OPEN IT? YES: A SCIMITAR!, the loot menu (`wv8`; its items not listed): **equal**. **Fixed** (content): VIEW, T: the
+original's TRADE TO? keeps EXIT lit (Enter goes back to the view page; `wv8` k51-k52, `wv9` k52), ours lit SELECT
+(Pool's); `content/pools/game.json` menus `trade_to_keeps_lit` (Champions' flag): after, `wv9` equal. Not yet: the
+village's other squares (1 at 4,4 and 15 at 3,4 run block-wide pages by [021A]), the six other sites' insides.
