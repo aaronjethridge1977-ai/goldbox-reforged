@@ -1693,3 +1693,34 @@ poke [0223] before each step). Saves copied into `g316/sv`; ours' game folders `
   square rolls only when the party's facing changed, ECL1.35 0x885A, so the coach's roll was ours' fifth).
 - **Silk's block 71** (`H_p172s_71_guards_door`): from 14,13 only the post (14,12, 7.17), a wander square (13,13) and the dice
   room's fight (12,15): nothing new without a fight.
+
+**7.21 Moander's brain, the woman and the captives; the Testing Ground's pens (main chat 317; lab only, `GBR_GAME=pools`).**
+Lab `data/g317` (`prun317.sh`, `ours317.sh` as 316's; `shots317.py` adds a `peekAAAA,...` key; `mksv.py` makes a lab copy of a
+save with its position and bank-0 cells set; `bfs317.py` is bfs.py without the edge wrap). Each page here is reached from a lab copy
+with a fight's or a step's flag set, the same copy in both games (saves in `g317/sv`, ours' folders `g_<tag>`).
+- **Moander's brain** (block 52, from `H_p221_walldoor` moved to 0,13 N with [0232] 232: the mage at 2,12 gone; [00A6] 1: no wander;
+  [0236] 1: the device met without its fight, ECL1.52 0x89A4): YOU ENTER MOANDER'S BRAIN. (2,11, its own square, text only), then
+  the devices at 3,9, 4,11, 0,8 and 0,10: YOU COME UPON ANOTHER OF THE DEVICES., THE DEVICE SHUDDERS ... DESTROY IT LOOK INTO IT;
+  LOOK with [0237] 0, 1, 2 gives journal entries 30, 69 and 21, with 3 THE DEVICE WAS DAMAGED IN THE FIGHT. (`bd1`-`bd4`):
+  **equal**. **DESTROY IT** (`bd5`): YOU SMASH THE DEVICE. ... and DAMAGE 208, 1, 8, 0, 3 on the party: **fixed** (below).
+- **The woman** (3,0; from `H_p221_walldoor` at 0,3 E with [0232] 192, the captives not freed, and [023F] 193, 3,3's cultists
+  beaten): A WOMAN IS HIDING IN HERE. ..., WILL YOU HELP THE WOMAN? YES: her gift, the treasure page (VIEW TAKE POOL EXIT, THERE IS
+  STILL TREASURE LEFT ...) (`wm1`); NO: THE WOMAN BREAKS INTO SOBS ... (`wm2`): **equal**. **The captives** (6,3, the same copy):
+  PEOPLE ARE ENCASED ... DO YOU HELP THEM? YES: YOU CUT THE CAPTIVES FREE ..., the party carried north to 6,0, GIVE_EXP 500, THE
+  CAPTIVES THANK YOU ... (`cp1`); NO: YOU LEAVE THE CAPTIVES TO THEIR FATE. and back to 6,4 (`cp3`): **equal**.
+- **The Testing Ground's pens** (block 81, from `H_p176l_tg_arrival` with [01F8] 240: the four drow pairs dispatched, so each
+  pair's square says YOU SEE NO SIGN OF THE GUARDS YOU DISPATCHED EARLIER.; [009A] poked to 0 before each step in the original,
+  ours `GBR_ROLLS=99,...`): the pen at 2,10 W, THE ENCLOSURE CONTAINS PENS FILLED WITH DRIDER. ... FREE THEM LEAVE; FREE THEM: the
+  experience, YOU FREE THEM. THEY DANCE ABOUT IN GLEE., NEW_ECL 86's yellow riddle ('YOU SEE ME, I SEE YOU. ...'), NEW_ECL 81's THEY
+  RUN FROM THE PEN. (`tp1`): **fixed** (below); LEAVE: YOU LEAVE. and back a square (`tp3`); the pen at 13,10 E, FREE THEM: THEY RUN
+  FROM THE PEN. with no riddle (`tp2`): **equal** but the two-digit place line (known-differences). The pens at 2,5 and 13,5 and
+  Balia's and Locaste's rooms are past the middle's tests (no way round from the arrival without the edge wrap): not reached.
+- **Fixed: DAMAGE's 0x10** (54676d9a). Ours read it as +16 to the save, so all six saved and nothing was printed; in Pools, as in
+  Death Knights, bits 0-3 are the save bonus and 0x10 halves the damage of a member who makes the save (`bd5`: four hit for 4, two
+  for 8; Talonius' Pools eclvm.pas EclDamage, read only). And a full box of hit lines waits on the game's own PRESS BUTTON OR ENTER
+  TO CONTINUE, lit (eclmenu.pas EclInflictDamage), not Pool's printer's magenta PRESS ANY KEY. After (`bd5c`): equal but the dice.
+- **Fixed: a NEW_ECL keeps the box** (e9417a2e). Pools' EclNewEcl, EclInit and LoadEclScript never clear the box or move the text
+  cursor (read only), so the riddle printed after GLEE. and the pen's line after the riddle overflowed the box: the printer's page
+  (textrend.pas PauseContinue: PRESS BUTTON OR ENTER TO CONTINUE, lit), then THEY RUN FROM THE PEN. at the top. Ours began each
+  block's text afresh (the riddle never showed). Rules `new_ecl_keeps_text` and `page_press_own`; the printer's page keeps each
+  PRINT's colour. After (`tp1c`): 0 cells in every frame; 316's `de1`, `mh4` and `mh1` still equal.
