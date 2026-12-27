@@ -104,11 +104,15 @@ static func _d10() -> int:
 ## A game's own coins (game.json money) count against its fourth coin the same way: Champions' steel (50 silver) is 2
 ## platinum (25), so 8,000 steel are 16,000 (main chat 274, DOSBox at the Ogre Base's bedroom, 11,12: 2666 each of
 ## six, 3200 each of five; ours had counted steel as Pool's platinum, 6666 each).
+## Pools (game.json loot_exp coins: the experience per coin of each kind; main 317's request, *seen* by main in pdlab at the
+## Descent's coach ransom, 583 each against ours' 633; Talonius' Pools postcbt.pas DetermineLootExp, read only: a
+## platinum counts 2, not its 5 gold).
 func money_worth() -> int:
 	var gold := 0
 	var v := PartyMember.coin_values()
+	var per: Array = GameData.game().get("loot_exp", {}).get("coins", [])
 	for i in 5:
-		gold += money[i] * int(v[i]) / int(v[3])
+		gold += money[i] * int(per[i]) if per.size() == 5 else money[i] * int(v[i]) / int(v[3])
 	return gold + money[5] * GEM_GOLD + money[6] * JEWELRY_GOLD
 
 
