@@ -2204,6 +2204,19 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 						t.status = PartyMember.STATUS_OKAY
 						c.message.emit("%s GETS BACK UP" % t.name)
 				SpellCaster.add_affect(t, SpellCaster.POISON_TICK, id, 10, 0xFF)
+		_ when id == int(GameData.game().get("harm_id", -1)):
+			# Silver Blades' and Pools' Harm (game.json harm_id 56; Talonius' Silver Blades and Pools magic.pas SpellHarm,
+			# read only; code only, Combat 246): on its one target, no save: the disease effect (34, Pool's own id kept;
+			# no time), "<NAME> IS DISEASED", then damage from magic of its HP less 1d4 (none when that is 0 or less).
+			# Ours ran Pool's Restoration (56) for it: nothing happened.
+			if not targets.is_empty():
+				var j: int = targets[0]
+				var t: PartyMember = c.combatants[j].who
+				SpellCaster.add_affect(t, int(GameData.game().get("harm_effect", 34)), id, 0, 0)
+				c.message.emit("%s IS DISEASED" % t.name)
+				var dmg := t.hp - c.roll(1, 4, "harm")
+				if dmg > 0:
+					_damage(i, id, j, dmg)
 		_ when id == LevelDrain.restoration_id():
 			# Restoration (GAME.OVR 0x29C5B): LevelDrain; nothing on the undrained. Its id by game (Pools 102; Silver
 			# Blades has none, its 56 is Harm: Combat 246).
