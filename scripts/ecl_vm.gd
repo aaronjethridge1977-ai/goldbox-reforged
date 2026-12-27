@@ -33,6 +33,23 @@ const AMBUSH := 0x6DCB          # surprise: 1 the party is surprised, 2 the mons
 ## the open squares ahead (0x2549-0x2568) and places the monsters there (0xE015). Scripts read them as
 ## an ENCOUNTER_MENU's maximum (7:17's kobold waves: SPRITE_START 0,2,0 then ENCOUNTER_MENU 0, [6DC0]).
 const APPROACH_MAX := 0x6DC0
+## Pools (game.json approach_cells; Combat 243): the approach's distance and its limit live in bank 0 (engine 0xD036 and
+## 0xD037, ECL [0037] / [0038]), kept in the save, and a COMBAT with no SPRITE_START of its own reads the distance left
+## there (Talonius' Pools types.pas encounterDist / encounterDistLimit, eclvm.pas EclSetupMonster and the COMBAT step,
+## read only; DOSBox combat243 e7-e10: Myth Drannor's elf, CHARGE from H_p194_md_door with [0037] 2, the RAKSHASA RAJAH
+## out of sight two squares off; ours, with the session's 0, beside the party). Other games: Pool's 0x6DC1 / 0x6DC0.
+static func approach_at() -> int:
+	var c := String(GameData.game().get("approach_cells", {}).get("distance", ""))
+	return c.hex_to_int() if c != "" else APPROACH_DISTANCE
+
+
+static func approach_max_at() -> int:
+	var c := String(GameData.game().get("approach_cells", {}).get("max", ""))
+	return c.hex_to_int() if c != "" else APPROACH_MAX
+
+
+static func approach_in_bank() -> bool:
+	return GameData.game().get("approach_cells", {}).has("distance")
 const APPROACH_DISTANCE := 0x6DC1
 const SHOP_FLAG := 0x6E6C       # 1 = the next COMBAT opens the treasure list as a shop
 const ALLY_ATTACKED := 0x6E33   # 1 = a player answered YES at ATTACK ALLY in this fight (chat 17)
@@ -3038,7 +3055,7 @@ func _exec(ins: Dictionary) -> void:
 			if a.size() > 3 and EclScript.rule("hostile_directions"):
 				hostile_dirs = _value(a[3])
 			if EclScript.rule("sprite_3d_only") and read_byte(VIEW_3D) == 0:
-				write_byte(APPROACH_MAX, _value(a[1]))
+				write_byte(approach_max_at(), _value(a[1]))
 				return
 			sprite_id = _value(a[0])
 			sprite_started = true
@@ -3050,12 +3067,12 @@ func _exec(ins: Dictionary) -> void:
 			figure_kept = false
 			encounter_max = _value(a[1])
 			encounter_advances = 0
-			write_byte(APPROACH_MAX, encounter_max)
-			write_byte(APPROACH_DISTANCE, mini(int(open_ahead.call()) if open_ahead.is_valid() else 2, encounter_max))
+			write_byte(approach_max_at(), encounter_max)
+			write_byte(approach_at(), mini(int(open_ahead.call()) if open_ahead.is_valid() else 2, encounter_max))
 			# GAME.OVR 0x10FA: the figure is drawn at that distance (0x6DC1: the given one, nearer with a wall
 			# in the way), and SPRITE_ADVANCE counts it down (0x155D); ours drew it at the given one, so with a
 			# wall one square nearer it took one ADVANCE more to become the picture (chat 63).
-			sprite_distance = read_byte(APPROACH_DISTANCE)
+			sprite_distance = read_byte(approach_at())
 			sprite_picture = _value(a[2])
 			sprite_head = _picture_head_cell()
 			sprite_hidden = picture_up and sprite_distance > 0
@@ -3094,10 +3111,10 @@ func _exec(ins: Dictionary) -> void:
 			# The original's APPROACH shows the figure again only when it comes nearer (Talonius' Curse eclvm.pas
 			# EclApproach, read only): at distance 0 already it does nothing (check 909: the first owl bear room's
 			# figure starts at 0 against a wall and stays its START head portrait).
-			var approached := read_byte(APPROACH_DISTANCE) > 0
+			var approached := read_byte(approach_at()) > 0
 			if approached:
-				write_byte(APPROACH_DISTANCE, read_byte(APPROACH_DISTANCE) - 1)
-			sprite_distance = read_byte(APPROACH_DISTANCE)
+				write_byte(approach_at(), read_byte(approach_at()) - 1)
+			sprite_distance = read_byte(approach_at())
 			sprite_hidden = picture_up and sprite_distance > 0
 			# Main chat 226 (Combat 131's check 908, the Wizard's Tower's owl bears, ECL5.51 B06B: WRITE_MEM 49, [6DE1],
 			# SPRITE_START 49, 2, 49, WRITE_MEM 255, [6DE1], two ADVANCEs): DisplayMonster reads the head cell when
@@ -3422,8 +3439,8 @@ func _exec(ins: Dictionary) -> void:
 			# Chat 20, p13b5: 2:20's kobolds after the goblins' SPRITE_ADVANCE stood 1 square too near).
 			encounter_advances = 0
 			encounter_distance = mini(ahead, encounter_max)
-			write_byte(APPROACH_MAX, encounter_max)
-			write_byte(APPROACH_DISTANCE, encounter_distance)
+			write_byte(approach_max_at(), encounter_max)
+			write_byte(approach_at(), encounter_distance)
 			# The monsters' figure stands at that distance (it becomes their picture
 			# when they reach the party).
 			sprite_id = _value(a[0])
@@ -3605,7 +3622,7 @@ func _close_in() -> bool:
 	if encounter_distance > 0:
 		encounter_distance -= 1
 		encounter_advances += 1
-		write_byte(APPROACH_DISTANCE, encounter_distance)
+		write_byte(approach_at(), encounter_distance)
 		sprite_distance = encounter_distance
 		sprite_hidden = picture_up and sprite_distance > 0
 		_arrived(true)
