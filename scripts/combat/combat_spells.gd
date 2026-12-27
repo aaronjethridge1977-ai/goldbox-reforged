@@ -1744,6 +1744,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pk.is_empty() and (id == int(pk.get("destruction", -1)) or id == int(pk.get("power_word_kill", -1))):
 		pools_kill(i, id, targets, pk)
 		return
+	var pwb: Dictionary = GameData.game().get("power_word_blind", {})
+	if not pwb.is_empty() and id == int(pwb.get("id", -1)):
+		power_word_blind(id, targets, dur, lvl, pwb)
+		return
 	if not pk.is_empty() and id == int(pk.get("slay_living", -1)):
 		pools_slay_living(i, id, targets, pk)
 		return
@@ -2386,6 +2390,31 @@ func pools_kill(i: int, id: int, targets: Array, cfg: Dictionary) -> void:
 			c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
 
 
+## Pools' Power Word Blind (game.json power_word_blind; Combat 248; Talonius' Pools magic.pas SpellPowerWordBlind, read
+## only): the aim's figures in order while their maximum HP stay within the budget (100): each one whose maximum HP fits
+## what is left is blinded (the blind effect, 33, no save, the spell's own duration, "IS BLINDED"); one that doesn't fit
+## is passed over. A d4 is drawn first for a duration ((d4 + 1), x 10 under 51 HP) that the original never uses.
+## DOSBox (lab combat248 o_g9 b01_05, the Palace finale, two minions of 45 kept): NESSA's cast, MINION OF BANE IS
+## BLINDED (the one in the aim's reach). Ours before: nothing.
+func power_word_blind(id: int, targets: Array, dur: int, lvl: int, cfg: Dictionary) -> void:
+	var budget := int(cfg.get("budget", 100))
+	c.roll(1, 4, "power word blind duration (unused)")
+	var effect := SpecialAffects.own_id(int(cfg.get("effect", 33)))
+	var total := 0
+	for j in targets:
+		if total > budget:
+			break
+		var t: PartyMember = c.combatants[j].who
+		if c.combatants[j].down or t.hp_max > budget or t.hp_max + total > budget:
+			continue
+		total += t.hp_max
+		if resists(t, effect):
+			c.message.emit("%s IS UNAFFECTED" % t.name)
+			continue
+		_add_spell_effect(t, effect, id, dur, lvl)
+		c.message.emit("%s %s" % [t.name, String(cfg.get("words", "IS BLINDED"))])
+
+
 ## Pools' condition-9 check for a spell on `tm` (pools_kill, pools_slay_living): spell resistance, the record's byte
 ## (cfg resist_at, 0x1EB): a d100 at or under it + 5 x (11 - the caster's level) cancels; then a mirror image takes it.
 func _pools_cancelled(tm: PartyMember, lvl: int, id: int, cfg: Dictionary) -> bool:
@@ -2609,6 +2638,10 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 	var m: PartyMember = c.combatants[i].who
 	var effect := SpecialAffects.own_id(table.effect(id))    # Curse's own ids (game.json effects_own; Combat Chat 94)
 	var words: String = OWN_WORDS.get(id, "") if effect >= SpecialAffects.OWN else SpellCaster.WORDS.get(id, "")
+	# A game's own words for its new spells (game.json spell_words; Pools: Combat 248, Talonius' Pools magic.pas, read
+	# only: SpellGlobeOfInvulnerability, SpellProtection for Mind Blank, SpellIronSkin "is protected", SpellFireTouch "is
+	# covered in flame"; DOSBox lab combat248 o_g2 b01_06 NESSA IS PROTECTED (Globe), o_g6 b01_03 (Mind Blank)).
+	words = String((GameData.game().get("spell_words", {}) as Dictionary).get(str(id), words))
 	for j in targets:
 		var t: PartyMember = c.combatants[j].who
 		# The effect routine (GAME.OVR 0x278DB) rolls the save for any save kind but 0 (0x2797F); the add (0x2C540) lets
