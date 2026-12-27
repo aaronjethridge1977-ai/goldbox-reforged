@@ -3799,6 +3799,30 @@ func _refresh() -> void:
 	# Pools' Blade Barrier (game.json blade_barrier sprite; Combat 248, *seen*: lab combat248 o_bb3 k01, the four rings
 	# over the floor; Talonius' Pools gdconsts.pas terrain 27, tile 14, cbtmap.pas DrawTerrainCell, read only): COMSPR's
 	# block 14 over the ground, as the corpse's 21.
+	# Pools' clouds (game.json cloud_sprites; Combat 249, *seen*: lab combat249 o_r6 c02 and o_r8 k01, NESSA's Cloudkill,
+	# nine blue-white puffs over the floor, a figure inside drawn over them; o_t6 k00, her Stinking Cloud, four
+	# yellow-green; Talonius' Pools gdconsts.pas terrains 29 and 28, tiles 12 and 13, cbtmap.pas DrawTerrainCell and
+	# ResolveTerrain, read only): the ground the cloud covers, then COMSPR's block over it. Ours drew the field's tile
+	# 38 / 36 (none in the 25-tile dungeon sets: bare floor; ours u_cl2 k62 now as the original).
+	var cloud_cfg: Dictionary = GameData.game().get("cloud_sprites", {})
+	if not cloud_cfg.is_empty() and _combat and _combat.magic:
+		for kind in [["cloud", _combat.magic.clouds, CombatSpells.CLOUD_GROUND],
+				["killcloud", _combat.magic.killclouds, CombatSpells.KILLCLOUD_GROUND]]:
+			var puff := _art.sprite(int(cloud_cfg.get(kind[0], -1)))
+			if puff == null:
+				continue
+			for cl in kind[1]:
+				for k in (cl.cells as Array).size():
+					var cell: Vector2i = cl.cells[k]
+					if unseen.has(cell) or _field.tile(cell.x, cell.y) != int(kind[2]):
+						continue     # not shown yet, or a later cloud over it
+					var at: Vector2i = (cell - _view) * CELL
+					if at.x < 0 or at.y < 0 or at.x >= size or at.y >= size:
+						continue
+					var under := _art.tile(int(cl.under[k]))
+					if under:
+						img.blit_rect(under, Rect2i(0, 0, CELL, CELL), at)
+					img.blend_rect(puff, Rect2i(0, 0, CELL, CELL), at)
 	var bb_sprite := int((GameData.game().get("blade_barrier", {}) as Dictionary).get("sprite", -1))
 	if bb_sprite >= 0 and _combat and _combat.magic and not _combat.magic.barriers.is_empty():
 		var rings := _art.sprite(bb_sprite)
