@@ -139,7 +139,7 @@ past 1). (Counting each area once, revisits dropped: 14 of 14.)
 | 10 | Thorne's Cave | ECL1.34 | partly | §7.19 the gate's question and NO (equal); the arrival square walled, the rest behind fights |
 | 11 | Zhentil Keep | ECL1.19 | partly | §7.16 the walk to the tower's view, the barracks, MYSTIC TALISMANS (equal); the other streets and fights not reached |
 | 12 | Manshoon's Tower | ECL1.48 | partly | §7.16 the front court (equal); 5,11's alarm and the tower inside behind fights; §7.20 the court's loop (47 frames, equal) |
-| 13 | The Descent | ECL1.35, 1.41 | partly | §7.20 the dark well, the wagons' ride into the keep, the fancy coach to its fight (equal, the coach with the original's roll); the abbess, Traned, the cells and the captains behind fights |
+| 13 | The Descent | ECL1.35, 1.41 | partly | §7.20 the dark well, the wagons' ride into the keep, the fancy coach to its fight (equal, the coach with the original's roll); §7.21 the coach's ATTACK, PARLEY (the ransom and treasure: equal but the platinum's experience, Combat's) and HOLD HOSTAGE, Traned's join (equal), AREA (a fix); the abbess, the cells and the captains behind fights |
 | 14 | Silk and the slave pens | ECL1.68, 1.71 | partly | §7.17 Silk's room and the guard station, the prison post (equal); the dice room and cells behind fights |
 | 15 | Kalistes' Temple | ECL1.69, 1.72 | partly | §7.17 the wanderer's page, the altar, the cleansing room, the weapons room (equal); the fights (Combat's) |
 | 16 | The Web Dimension's minis | ECL1.80, 1.83, 1.85 | partly | §7.17 the drider (fixed: the kept quote's colour, the figure), §7.18-7.19 the area map and its seven sites' questions (equal); the sites' insides not entered |
