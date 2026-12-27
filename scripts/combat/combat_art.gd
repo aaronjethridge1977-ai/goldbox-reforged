@@ -80,6 +80,14 @@ func tile(t: int) -> Image:
 ## 7/135 a boulder, 8/136 a sling stone, 9/137 sparkles, 10/138 an explosion, 11/139 the skull,
 ## 25/153 the grey cursor box. The pairs n / n + 128 are a missile's two frames.
 func sprite(block: int) -> Image:
+	# A game whose COMSPR holds the pictures in another order (game.json comspr_blocks: Pool's block -> the game's, the
+	# second frame's 128 bit kept). Pools (Combat 249; Talonius' Pools combatst.pas COMSPR 0-21 into icon slots 13-34,
+	# cbtacts.pas AnimateMissile, charhlp.pas PrintNameStringAnim, magic.pas's spell flight, read only; ours' blocks
+	# read in the lab, combat249 spr_pools24.png): 4 the spell's spark, 5 the crackle, 6 the rock, 7 the sling stone,
+	# 8 the sparkles, 9 the skull, 10 the explosion; no flask (Pools' unknown missiles fly the rock).
+	var remap: Dictionary = GameData.game().get("comspr_blocks", {})
+	if not remap.is_empty() and remap.has(str(block & 127)):
+		block = int(remap[str(block & 127)]) | (block & 128)
 	var key := "s%d" % block
 	if _cache.has(key):
 		return _cache[key]

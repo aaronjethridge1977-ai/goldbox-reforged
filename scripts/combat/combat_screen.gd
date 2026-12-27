@@ -1640,7 +1640,7 @@ func _show_messages() -> void:
 				var sf := _spell_flight
 				_spell_flight = {}
 				if sf.has("from"):
-					_fly(sf.from, sf.to, [5, 133], 240.0)
+					_fly(sf.from, sf.to, sf.get("frames", [5, 133]), 240.0)
 					await flight_done
 					# The spell's first line follows the spark at once (DOSBox at speed 6, Combat Chat 71: o70a f165-f166
 					# and o71sl f242-f243, ~0.02 s; ours left the panel empty MESSAGE_GAP, 0.2 s). Not Fireball's (its burst).
@@ -1708,7 +1708,7 @@ func _show_messages() -> void:
 				var sf := _spell_flight
 				_spell_flight = {}
 				if sf.has("from"):
-					_fly(sf.from, sf.to, [5, 133], 240.0)
+					_fly(sf.from, sf.to, sf.get("frames", [5, 133]), 240.0)
 					await flight_done
 					# The spell's first line follows the spark at once (DOSBox at speed 6, Combat Chat 71: o70a f165-f166
 					# and o71sl f242-f243, ~0.02 s; ours left the panel empty MESSAGE_GAP, 0.2 s). Not Fireball's (its burst).
@@ -1902,7 +1902,7 @@ func _show_messages() -> void:
 					_pending_subj.pop_front()
 			_refresh()
 			if sf.has("from"):
-				_fly(sf.from, sf.to, [5, 133], 240.0)
+				_fly(sf.from, sf.to, sf.get("frames", [5, 133]), 240.0)
 				await flight_done
 			if sf.has("centre"):
 				_ensure_view(sf.centre, 0)
@@ -2917,6 +2917,11 @@ func _on_spell_cast(i: int, id: int, cell: Vector2i, targets: Array) -> void:
 		_spell_flight = {"from": _combatants[i].cell, "to": to}
 	if id == CombatSpells.FIREBALL:
 		_spell_flight["centre"] = cell
+	if not _spell_flight.is_empty() and id in GameData.game().get("flame_flight_spells", []):
+		# Pools (game.json flame_flight_spells; Combat 249; Talonius' Pools magic.pas's cast in a fight, read only:
+		# spells 47, 64, 74, 115 build icon 30, COMSPR 17-19 by the flight's direction; every other spell icon 17, the
+		# spark): the flame flies, pointed as the arrow is.
+		_spell_flight["frames"] = ["flame"]
 	if _cast_announced and not _muted:
 		# No line after the aim: the cast's sound and its flight go first, before the spell's lines.
 		_pending_msgs.append(CAST_MARK)
@@ -3035,12 +3040,13 @@ static func missile_frames(type: int, f: int) -> Array:
 
 ## The arrow sprite for a flight from a to b, mirrored for the left diagonals (lab: Darkstar's
 ## dart thrown down-left).
-func _arrow(a: Vector2i, b: Vector2i) -> Image:
+## `base`: the first of the three facings (0 the arrow; Pools' flame 17).
+func _arrow(a: Vector2i, b: Vector2i, base := 0) -> Image:
 	var d := Vector2(b - a)
 	var sector := int(round(atan2(d.x, -d.y) / (PI / 4.0))) % 8
 	if sector < 0:
 		sector += 8
-	var block: int = [0, 1, 2, 129, 128, 129, 130, 1][sector]
+	var block: int = [0, 1, 2, 129, 128, 129, 130, 1][sector] + base
 	var img := _art.sprite(block)
 	if img != null and sector in [5, 7]:
 		img = img.duplicate() as Image
@@ -3099,9 +3105,10 @@ func _fly(a: Vector2i, b: Vector2i, frames: Array, speed: float, sound := 0) -> 
 		elif stepping and gone >= length and not _on_screen(b):
 			_ensure_view(b, 3)
 			at = w - Vector2(_view * CELL)
-		var img: Image = _arrow(a, b) if frames[0] is String else _art.sprite(frames[int(t * 15.0) % frames.size()])
+		var img: Image = _arrow(a, b, 17 if frames[0] == "flame" else 0) if frames[0] is String \
+				else _art.sprite(frames[int(t * 15.0) % frames.size()])
 		_flight = {"img": img, "at": Vector2i(int(at.x) / 8 * 8, int(at.y) / 8 * 8)}
-		if frames == [5, 133] and _posed >= 0 and _combatants[_posed].cell == a and gone >= CELL:
+		if (frames == [5, 133] or frames == ["flame"]) and _posed >= 0 and _combatants[_posed].cell == a and gone >= CELL:
 			# A spell's spark that has left the caster's square: the field drawn under it again shows the caster
 			# standing (DOSBox, Combat Chat 65: sc_orc1 and sl_kob1 at speed 6, BAKSHI's cast pose for the
 			# spark's first ~0.12 s only; ours kept it to the end of the spell's lines).
@@ -3912,9 +3919,13 @@ func _refresh() -> void:
 	for i in _combatants.size():
 		var e: Dictionary = _combatants[i]
 		if _skulls.has(i):
+			# The skull on every square of the figure (every rebuild's CreatureDowned loops the icon's footprint: Talonius'
+			# Pool v1.3, Curse, Silver Blades and Pools cbtmap.pas, read only; DOSBox, Combat 249, lab combat249 o_v5 b08:
+			# NESSA's Fireball, the MINION OF BANE, one square wide and two high, a skull on each). Ours drew one.
 			var sk := _art.sprite(11)
 			if sk != null:
-				img.blend_rect(sk, Rect2i(Vector2i.ZERO, sk.get_size()), (e.cell - _view) * CELL)
+				for p in Combat.cells_at(e.cell, int(e.get("fp", 1))):
+					img.blend_rect(sk, Rect2i(Vector2i.ZERO, sk.get_size()), (p - _view) * CELL)
 			continue
 		if e.get("down", false) and not _lingering.has(i):
 			continue
