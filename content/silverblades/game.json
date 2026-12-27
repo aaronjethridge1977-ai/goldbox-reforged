@@ -54,6 +54,7 @@
 		"racial_order": {"1": [47, 26, 97], "3": [48, 7, 97]}, "default_icon": {"head": {"0,2": 5, "0,1": 0, "1,2": 9, "1,1": 7}, "body": [[0, 23], [4, 1], [3, 24], [2, 24], [5, 29]], "body_else": 5},
 		"portraits": false, "reroll": "REROLL STATS?", "save_prompt": "SAVE %s?", "money_names": ["COPPER", "SILVER", "ELECTRUM", "GOLD", "PLATINUM"]},
 	"scroll_count": {"_about": "A scroll's spell-count name word (main chat 257; Talonius' Silver Blades magic.pas RemoveSpellFromScroll, read only; the saves' scrolls: 102 MAGE SCROLL 3 SPELLS, 100 one): the item byte at, one less a spell scribed or read, the scroll gone below least (Pool and Curse: byte 48, 210). A bundle's scrolls (kind 73) likewise, the bundle a scroll again when one is left. scroll_types: the item kinds read as scrolls (ItemReadable: 39, 40 and a bundle, 73; Silver Blades' ITEMS gives them slot 10, not Pool's 11-13).", "at": 47, "least": 100},
+	"spell_as": {"98": 3}, "youth_id": 63, "_spell_as": "Combat 246 (Talonius' Silver Blades and Pools magic.pas spell tables, read only): 98 is the druid's Cure Light Wounds (Cure Light Wounds' handler; ours ran Curse's Wand of Defoliation), 63 the Elixir of Youth (ours ran Pool's Dust of Disappearance). Code only.",
 	"harm_id": 56, "_harm_id": "Combat 246 (Talonius' Silver Blades magic.pas SpellHarm, read only; code only): Harm, as Pools'.",
 	"restoration_id": -1, "_restoration_id": "Combat 246 (Talonius' Silver Blades magic.pas spell table, read only): no Restoration; its 56 is Harm (ours ran Pool's Restoration for it).",
 	"scroll_types": [39, 40, 73],
