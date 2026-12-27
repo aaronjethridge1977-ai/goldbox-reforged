@@ -1956,3 +1956,10 @@ sneak is RANDOM 99 over 70 (ECL1.21 0x9737): ours rolled past it the first time,
 `zk1b`); the rear guard (3,7 N to 3,6: LEAVE ATTACK CHALLENGE THEIR AUTHORITY, CHALLENGE, WHO CHALLENGES?, THE GIANTS LOOK
 AT EACH OTHER, PUZZLED. THE OGRES HURL INSULTS ..., `zr1`): **equal** to each fight (Combat's). Not yet: the dagger (8,3),
 the shaman and the dragons (fights).
+
+**7.37 Manshoon's Tower inside (main chat 323; lab only, `GBR_GAME=pools`).** Lab copies of the Player's
+`H_p171c_tower_court` (block 48) past the court's fights: 5,5 N to the shaft (A DEEP SHAFT! WAGONS ARE LOWERED HERE INTO
+THE DEPTHS., `ms1`); 4,14 N to the lower chamber (MANSHOON'S LOWER CHAMBER. IN ITS CENTER IS AN INTRICATE DIAGRAM., IN THE
+CENTER OF IT, A NECKLACE GLEAMS!, `mc1`); 4,14 E to the necklace's square (the treasure, VIEW TAKE POOL EXIT, VIEW's sheet
+and items, `mn1`): **equal** (the place line shows only the facing and the time inside, in both). Not yet: A SPELL TAKES
+EFFECT! after the treasure, the examination's signs and the gelt's gaze rooms, the adjutant (a fight).
