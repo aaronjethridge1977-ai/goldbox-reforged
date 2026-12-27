@@ -2003,3 +2003,32 @@ Pools eclvm.pas EclDamage, read only, as ours): the original hit HALDOR for 13 o
 original's TRADE TO? keeps EXIT lit (Enter goes back to the view page; `wv8` k51-k52, `wv9` k52), ours lit SELECT
 (Pool's); `content/pools/game.json` menus `trade_to_keeps_lit` (Champions' flag): after, `wv9` equal. Not yet: the
 village's other squares (1 at 4,4 and 15 at 3,4 run block-wide pages by [021A]), the six other sites' insides.
+
+**7.41 The Web's six other sites inside (main chat 326; lab only, `GBR_GAME=pools`).** Lab `data/g326` (325's tools as
+326; `pk.py <src> <dst> AAAA=V` pokes bank 0 only, the square kept; `bfs326.py` takes `AVOID='x,y ...'`; `runpair.sh` now
+gives ours `GBR_ROLLS=99,...` for block 83's wander roll). Block 83 is one map for all seven sites: [01E8] (0 temple, 1
+stockade, 2 ramparts, 3 forest village, 4 ruined city, 5 village beside the road, 6 spiderlike structure; block 80 writes it
+from the area map's terrain code, 30 + site) picks the step table (ECL1.83 0x888B), whose entries index the square's event
+(GEO1 83, plane 2 & 63: one table per site); the temple, stockade, ruined city and village enter at 7,9 N, the others at 0,8 E.
+The sites on the area map (lab copies of `H_p176h_rested80` beside each: [0025], [0026] the square before, [01E7] 0, [009C] 0
+poked before each step): the temple 3,13 (from 4,13, Left), **the stockade 19,3** (from 18,3, Right), the ramparts 13,11, the
+ruined city 37,6, the village 33,1, the spiderlike structure 5,5 (Home from 6,6). Walked, every page **equal** to its fight
+(the fights Combat's): **temple** (`tt1`-`tt7`): the black pool at 8,4 (YOU STAND BEFORE THE BLACK POOL ..., Storm's 'BUT
+WHAT ABOUT MY SISTER?', STORM STAYS BEHIND., back to Limbo), the drider's riddle (6,4), the cave (6,1, [0221] 100: FIREFLIES
+..., DO YOU TAKE THEM?, SOMETHING GLIMMERS!, the loot), the drow patrol's CAPTURE (4,4, [0221] 64: DAMAGE, WITH DIFFICULTY
+YOU CAPTURE THE DROW., the experience; the dice only); **stockade** (`ts1`-`ts6`, [021E] 128, [021F] 0, [021D] 1): the fresh
+dirt's DIG (the weapon) and SING (to the fight), the brutes (1,9, Storm's 'THOSE ARE DWARF CLOTHES!'), the cocoons (3,8),
+Storm at 5,6 (journal 35, LET HIM JOIN?), the guardshack's PICK (the weapons); **ramparts** (`tr1`-`tr4`): the tumbleweb
+(YOU SPEAR IT., the loot), the thief at 0,1, the female drow at 1,4 ([0220] 16: HELP HER?), the stash at 6,1; **ruined city**
+(`tc1`-`tc5`): the large patrol's DISGUISE (THEY GRUMBLE AMENITIES AND MOVE ON.), the trapdoor's ELFIN CHAIN, the slender
+cocoon YES and NO; **village** (`tv1`-`tv3`): the trapdoors' SPIDERS!, the pickpockets' LECTURE AND LET GO, the cavity's
+coins; **spiderlike structure** (`tx1`-`tx3`, [0219] 1 for the slave): the patrol hidden from ('HIDE,' THE SLAVE TELLS
+YOU ...), the spiders' chase, the drow slave's offer (DO YOU AGREE?, YES); **forest village** (`fv1`-`fv3`): 4,4's pets and
+Valardis (AGREE ... ARE WE TOGETHER? YES), 3,4's wispy webs to the fight. **Fixed** (scripts/ecl_vm.gd, two): (1) the
+stockade's 1,9 (ECL1.83 0x8C36): "'THOSE ARE DWARF CLOTHES!' STORM SAYS. " fills its row; in the original its last space
+goes to the next row and WHAT DO YOU DO? follows from column 1 (`ts3` k34): MENU_HORIZONTAL_BOX's question is a string of
+its own (Talonius' Pools EclHMenu, read only), now a seam in ours (after: 0 cells, `ts3b`); (2) the ramparts' 1,4: SPRITE_START
+255 (the drow, 0x95EA), the page through NEW_ECL 85 and back, HELP HER? YES, 0x9603 SPRITE_START 5: the original redraws
+the view and walks the spider up (`tr3` k34); ours kept the drow: a NEW_ECL clears the monster flags (Talonius' Pools
+EclNewEcl, read only), so the next figure takes the old picture down (after: the spider, `tr3c`; 38 cells along its outline
+left, known-differences; the village's trapdoor spiders through the same path equal, `tv1` k39).

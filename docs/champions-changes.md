@@ -198,18 +198,26 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     surprised clerics (PARLAY, `b5`), the egg carriers and the zombies' cleric (with [4C61] 255, `b6`, `b7`), the stairs
     (`b8`). **After the altar's fight** (the original only, the foes poked HP 0 and status 6 with `tr324/foest.py`, AUTO,
     CONTINUE BATTLE NO): THE PARTY HAS WON., 589 each, the treasure, then A FEW BAAZ RUN INTO THE TEMPLE ... THE OPPRESSIVE
-    ATMOSPHERE LIFTS. ... (`bwr_0`); ours' half not seen: ours' poked fight never ended (the foes fled in panic each round,
-    the party guarding on AUTO, round 55; `o_bwin/win.log`).
+    ATMOSPHERE LIFTS. ... (`bwr_0`). **Ours (main chat 326, Combat 250's lab key `foesdead`; klab `tr326` `o_bwin3`):**
+    THE PARTY HAS WON., 589 each, the treasure's VIEW TAKE POOL SHARE EXIT, EXIT's THERE IS STILL TREASURE LEFT ... NO, the
+    baaz's page and EXIT **equal** but the fight's own HP, AC and clock (09:51 against 09:54: the original's fight ran longer).
   - **H (ECL3.99; copies of main 323's `hG`, [4CD7] 8):** the dining room (`hT`), the kitchens' TALK (`hK`), the meat room
     (`hM`), the barracks' GREET with [4CD6] 1 (the sergeant, `hB`), the ogre under the bed (ATTACK: YOU SKEWER ..., `hD`), the
-    bodies (`hY`), the table ogres' WALK PAST to 'SPIES!' and its fight (`hS`). Not seen: the six ogres' room's agreement
-    (after its fight), the draconians' rooms (fights).
+    bodies (`hY`), the table ogres' WALK PAST to 'SPIES!' and its fight (`hS`). **The six ogres' room** (main chat 326,
+    `g326/kr_h6`: `hS` at 12,12 N, Up to 12,11; klab `tr326` `h6_*`: the foes poked with `foest.py 0`, DONE's AUTO per member,
+    CONTINUE BATTLE NO; ours `o_h6b` with `playout,foesdead`): SIX OGRES ARE GUARDING THIS ROOM ..., THE PARTY HAS WON.,
+    180 each, VIEW POOL EXIT, then A SEARCH OF THE ROOM TURNS UP AN AGREEMENT BETWEEN AN OGRE NAMED MOROG ... and EXIT
+    **equal** but the fight's own (BAND AIDA hit for 9 in the original; in ours her AC 0 after AUTO took up her staff sling,
+    -1 in the original; the clock 06:06 against 06:07). Not seen: the draconians' rooms (fights).
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
     SNICKER ..., `rG4`), Gravnak again (`rN`), the trainer (NO, `rT`; YES to the hall's menu equal, then CREATE NEW
-    CHARACTER: **ours' PICK RACE empty**, `rT2`, known-differences: creation unbuilt). Not seen: the gate's waves and THE GATE
-    TO MYRTANI'S BASE IS SECURED. (after the fights), YOUR HOSTAGES ESCAPE.
+    CHARACTER: **ours' PICK RACE empty**, `rT2`, known-differences: creation unbuilt). **The gate taken** (main chat 326,
+    `g326/kr_g6`: `rG` with [4CEB] 6, A VERY DIFFICULT FIGHT NOW., ATTACK, one fight; klab `tr326` `g6_*` poked as H's; ours
+    `o_g6b`): THE PARTY HAS WON., 712 each, VIEW TAKE POOL SHARE EXIT, THERE IS STILL TREASURE LEFT ... NO, THE GATE TO
+    MYRTANI'S BASE IS SECURED. at 7,8 W 03:33 and EXIT **equal** but the fight's own HP. Not seen: the waves ([4CEB] under 3),
+    YOUR HOSTAGES ESCAPE.
   - **P (ECL3.96; copies of `H_p_courtyard_landed`):** the gate towers (`p2`), the swarm (`p4`), the bursting door (`p7`), the
     tower's top (TAS, MONSTERS LEAP DOWN FROM THE LADDER., `p13`), the uniformed humans (`p23`), the citadels over Kernen and
     the dragons' ride (`p24`), the dispirited guards (`p25`). **The treasure cache (`p26`): 1358 each in the original, 1225 in
