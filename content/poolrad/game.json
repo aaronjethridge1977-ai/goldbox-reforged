@@ -1,6 +1,7 @@
 {
 	"_about": "Pool of Radiance (DOS): the game's description for the engine (main chat 181, scripts/game_data.gd). folder: where the game's files sit beside the project; marker: a file every copy has; marker_not: a file no copy has (SOUND.DAX: a Silver Blades folder has GEO1.DAX too; main chat 252). start_exe: the offsets (in START.EXE's data segment, hex) of the tables the engine reads from it, by reader; the data segment is found by its anchor (the race names, a byte pattern every copy has) less the anchor's offset.",
 	"id": "poolrad",
+	"door_knock_any_mage": true, "_door_knock_any_mage": "A barred door (type 3) offers KNOCK to any party with a magic-user, though only a memorized Knock opens it (Pool's rule, from GAME.OVR, commit 4f40e145; Talonius' Pool explore.pas DoorMenu notes it, read only). Curse, Silver Blades and Champions offer it only to a member with Knock memorized (Talonius' Curse and Silver Blades explore.pas, read only; Champions in DOSBox, main chat 320: klab tr320 o7_o1, a type-3 door at 11,12 S in ECL3.82 with MOONSHINE a mage and no Knock memorized: LOCKED. BASH EXIT).",
 	"title": "POOL OF RADIANCE",
 	"series": "Forgotten Realms",
 	"year": 1988,

@@ -3029,7 +3029,10 @@ func _locked_door(direction: int) -> void:
 		options += "B"
 	if _vm.read_byte(DOOR_TRY_PICK) != 0 and any_class.call(6):
 		options += "P"
-	if _vm.read_byte(DOOR_TRY_KNOCK) != 0 and (any_class.call(5) if kind == 3 else _knock_caster() != null):
+	# A barred door (type 3): Pool's code offers KNOCK to any party with a magic-user (game.json door_knock_any_mage);
+	# Curse, Silver Blades and Champions only to a member with Knock memorized, as at type 2 (main chat 320).
+	var any_mage: bool = kind == 3 and bool(GameData.game().get("door_knock_any_mage", false))
+	if _vm.read_byte(DOOR_TRY_KNOCK) != 0 and (any_class.call(5) if any_mage else _knock_caster() != null):
 		options += "K"
 	if options == "":
 		# Pool makes the side a plain wall; Curse and Silver Blades leave it a door (game.json door_none_keeps; main
