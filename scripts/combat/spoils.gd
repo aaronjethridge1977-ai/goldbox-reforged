@@ -49,6 +49,7 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 	# (Combat Chat 16; DOSBox, the Player's p11t1: DIRTEN's items listed last to first after the fight).
 	var theirs: Array[GameItem] = []
 	var all_items: bool = GameData.game().get("monster_items_all", false)
+	var join: bool = GameData.game().get("loot_join", false)
 	for m in defeated:
 		var pm: PartyMember = m
 		s.fought = true
@@ -76,6 +77,8 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 				if c.count > 1 and words.size() == 2 and words[0].is_valid_int():
 					c.name = "%d %s" % [c.count, words[1]]
 			theirs.push_front(c)
+			if join and c.count > 0:
+				_join(theirs, c)
 	# Only the items ahead of the last thrown weapon that landed count (both games keep it as they throw, and the
 	# count stops there): with one thrown, just the defeated figures' items; the thrown ones and the event's TREASURE
 	# don't (Talonius' Pool v1.3 and Curse postcbt.pas DetermineLootExp, cbtacts.pas, read only; DOSBox, check 920:
@@ -92,6 +95,42 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 			worth += s.items[k].plus * ITEM_PLUS_XP
 	s.experience = worth
 	return s
+
+
+## Pools joins a stack put on the pile with every older one of its kind (game.json loot_join; Talonius' Pools postcbt.pas
+## CoalesceItem, read only): same name ids, kind, plus, save bonus, curse and weight, the older one with a count and
+## fewer than 2 charges (its charges, effect and special are tested against themselves, so nothing else counts); the
+## older one goes and its count joins the new one's, up to 255 (past it the new one keeps 255 and the older one the rest,
+## and takes the join on). DOSBox, Combat 251 (H_p171c_tower_court's gate, every foe down): 6 DARTS where ours piled the
+## two red mages' 3 DARTS apart, 16 ARROWS (o_tr3 k01); the plus experience counts each joined stack once (11560 each).
+static func _join(pile: Array[GameItem], it: GameItem) -> void:
+	var target := it
+	var qty := it.count
+	for p in pile.duplicate():
+		if p == target or p.count <= 0 or p.raw.size() < GameItem.SIZE or p.raw[60] >= 2:
+			continue
+		var same: bool = p.raw[46] == target.raw[46] and p.raw[50] == target.raw[50] and p.raw[51] == target.raw[51] \
+				and p.raw[54] == target.raw[54] and p.raw.decode_u16(55) == target.raw.decode_u16(55)
+		for k in [47, 48, 49]:
+			same = same and p.raw[k] == target.raw[k]
+		if not same:
+			continue
+		if qty + p.count <= 255:
+			qty += p.count
+			pile.erase(p)
+		else:
+			_set_count(target, 255)
+			qty = p.count - (255 - qty)
+			target = p
+	_set_count(target, qty)
+
+
+static func _set_count(it: GameItem, n: int) -> void:
+	it.count = n
+	it.raw[57] = n
+	var words := it.name.split(" ", false, 1)
+	if words.size() == 2 and words[0].is_valid_int():
+		it.name = ("%d %s" % [n, words[1]]) if n > 1 else words[1]
 
 
 static func _d10() -> int:
