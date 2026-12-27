@@ -2526,6 +2526,12 @@ func _exec(ins: Dictionary) -> void:
 			if gfx_shown or picture_up or sprite_id >= 0 or (pos_dirty and EclScript.rule("exit_redraws_moved")):
 				view_redrawn = true
 				pos_dirty = false
+				# Pools (rule exit_redraws_moved): the redraw clears the picture and figure flags (UpdateEclDisplay: eclPicShown,
+				# monSpriteShown; Talonius' Pools eclmenu.pas, read only), so a later script's exit doesn't draw again for an old
+				# figure. Main chat 321 (*seen*, pdlab g321 fA k37-k40: the Fire Giant Cave, the hill giants' figure at 10,12,
+				# then the cave-in's DAMAGE and 0x8D2A CLEAR_TEXT_EXIT at 4,8: the place line stays blank; ours drew it).
+				if EclScript.rule("exit_redraws_moved"):
+					gfx_shown = false
 				# Combat 221 (DOSBox lab combat221 f/g34: ECL2.49 0x8E1E after DAMAGE's hit lines blanked it, PICTURE 78
 				# up): the redraw prints the place line again (UpdateEclDisplay's PrintMiscInfo); ours left it blank.
 				place_blank = []
@@ -2851,6 +2857,14 @@ func _exec(ins: Dictionary) -> void:
 						_box_blank = false
 						view_blank = false
 					draw_dirty = false
+					# Pools (rule exit_redraws_moved): the redraw clears the moved mark and the picture and figure flags too
+					# (UpdateEclDisplay: eclPicState.dirty, eclPicShown, monSpriteShown; Talonius' Pools eclmenu.pas, read
+					# only), so a later exit doesn't draw again. Main chat 321 (*seen*, pdlab g321 fA k37-k40: the Fire Giant
+					# Cave's cave-in, ECL1.32 0x8C7D-0x8C99 moves the party with refreshes, then DAMAGE and 0x8D2A
+					# CLEAR_TEXT_EXIT: the place line stays blank; ours drew it at the exit).
+					pos_dirty = false
+					if EclScript.rule("exit_redraws_moved"):
+						gfx_shown = false
 					dirty_from_damage = false
 					dirty_kept = false
 					refresh_carry = false
