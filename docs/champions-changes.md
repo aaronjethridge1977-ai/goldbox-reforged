@@ -170,6 +170,41 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     fix, another block), LEAVE: ANOTHER AGONIZED SCREAM ... (`lw`); 9,5 S, Up: THE WOMAN GASPS HER THANKS ..., 'MEET ME AT
     THE END OF THE SOUTH PIER.', the party's 4,000 and the sheet after (128605) (`lt`): **equal** (the picture's phase and
     the place-line wrap only).
+- **The partly rows' remaining gaps** (main chat 324; lab `data/c324/krynn/klab/tr324`, 323's tools as 324; lab copies by
+  `data/g324/krsv.py <src> <dst> x y facing [AAAA=V]`, which also writes the wall ahead and the square byte, 0x1404-0x1405,
+  from the GEO block; `data/g324/nbr.py <dax> <blk> x y` every open neighbour with its event). Each event entered by one
+  step from an empty square; every frame equal up to its fight (the fights' first screens Combat's: placement, first actor)
+  but where said:
+  - **B (ECL1.33; copies of `C_kr357_temple_b11_won_C`, [4C09] 255 against the 10% wandering roll):** the altar B5 (12,6 S
+    to 12,7: YOU LOOK DOWN UPON CLERICS, MAGES AND DRACONIANS ..., THE EGGS SUDDENLY EXPLODE ..., A CLERIC SPOTS YOU ...,
+    `bA`); the stench (FLEE: YOU AVOID THE UNCLEAN MONSTERS., ... CARAMON'S PARTY., `b1`), the manuscript cleric (LET HIM GO,
+    journal 10, `b3`), the opulent temple behind its LOCKED door (BASH, the two pages, YOU'RE JUMPED BY BAAZ., `b4`), the
+    surprised clerics (PARLAY, `b5`), the egg carriers and the zombies' cleric (with [4C61] 255, `b6`, `b7`), the stairs
+    (`b8`). **After the altar's fight** (the original only, the foes poked HP 0 and status 6 with `tr324/foest.py`, AUTO,
+    CONTINUE BATTLE NO): THE PARTY HAS WON., 589 each, the treasure, then A FEW BAAZ RUN INTO THE TEMPLE ... THE OPPRESSIVE
+    ATMOSPHERE LIFTS. ... (`bwr_0`); ours' half not seen: ours' poked fight never ended (the foes fled in panic each round,
+    the party guarding on AUTO, round 55; `o_bwin/win.log`).
+  - **H (ECL3.99; copies of main 323's `hG`, [4CD7] 8):** the dining room (`hT`), the kitchens' TALK (`hK`), the meat room
+    (`hM`), the barracks' GREET with [4CD6] 1 (the sergeant, `hB`), the ogre under the bed (ATTACK: YOU SKEWER ..., `hD`), the
+    bodies (`hY`), the table ogres' WALK PAST to 'SPIES!' and its fight (`hS`). Not seen: the six ogres' room's agreement
+    (after its fight), the draconians' rooms (fights).
+  - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
+    (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
+    humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
+    SNICKER ..., `rG4`), Gravnak again (`rN`), the trainer (NO, `rT`; YES to the hall's menu equal, then CREATE NEW
+    CHARACTER: **ours' PICK RACE empty**, `rT2`, known-differences: creation unbuilt). Not seen: the gate's waves and THE GATE
+    TO MYRTANI'S BASE IS SECURED. (after the fights), YOUR HOSTAGES ESCAPE.
+  - **P (ECL3.96; copies of `H_p_courtyard_landed`):** the gate towers (`p2`), the swarm (`p4`), the bursting door (`p7`), the
+    tower's top (TAS, MONSTERS LEAP DOWN FROM THE LADDER., `p13`), the uniformed humans (`p23`), the citadels over Kernen and
+    the dragons' ride (`p24`), the dispirited guards (`p25`). **The treasure cache (`p26`): 1358 each in the original, 1225 in
+    ours**: the TREASURE's item list 130 makes two random items in the original (RED MU SCROLL, PLATE MAIL; TAKE: MONEY ITEMS)
+    and none in ours (no Champions rules in TreasureMaker; known-differences). Not seen: the windcaptain's chamber after the
+    tower's fight (P20).
+  - **G (ECL2.67; copies of main 323's `gD`):** the crypt door (`g7`), the test's voice (`g28`), the grating (`g29`), the
+    skeletons' roof (`g30`, the damage dice only), the treasure rooms' voice (`g23`), the gems (WHO WILL TAKE SOME?, the
+    jewelled serpent, `g24`), the weapons (YES, the spectral minions, 'YOU ARE BEREFT OF HONOR!', `g26`), the steel (the
+    spiked pit, the dice only, `g27`). Not seen: the creatures' question (33), the minions' rooms 16-22, the draconians at the
+    crypt door.
 
 ### Built (main chat 275, 2026-12-21)
 

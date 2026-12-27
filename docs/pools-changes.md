@@ -1975,3 +1975,16 @@ writes it from GEO1). **Thorne's Cave:** Raizel at 12,7 (`tr1`), the old man at 
 (`tk1`), the prisoners at 9,12 (DO YOU HELP THEM? YES, the release, Raizel's story, JOURNAL ENTRY 72, `tp1`): **equal**
 (the place line's known wrap at 10,13 only). Not yet: the green dragon's cell and the skeletons (squares reached only
 through the zones' event squares), Thorne himself (a fight).
+
+**7.39 Zhentil Keep's tavern and streets (main chat 324; lab only, `GBR_GAME=pools`).** Lab `data/g324` (323's tools as
+324). **Why the tavern never ran** (*code*: Talonius' Pools eclmenu.pas ReadGbvm, read only): the script's [0032] is not a
+bank byte but the wall ahead (the read answers the map's wall on the faced side; ours' ecl.json already routes it to
+0xC04E). ECL1.19 0x9504 runs only when [0032] is 0: 6,0 has walls N 9 and E 11 (the door), so stepping in from 6,1 facing N
+(chat 322's tries) faces a wall; the door is on the east side, entered from 7,0 facing W. Lab copies of
+`H_p171a_zk_inside`: 7,0 W, Up: THE TAVERN IS VERY QUIET ... 'DRINKS ARE HALF PRICE. WILL YOU STAY?' YES, THE
+TAVERNKEEPER GOES ON TO EXPLAIN ... (`zt5`), NO back to 7,0 (`zt6`); 10,11 N: the TEMPLE OF BANE sign, then 'WELCOME TO
+BANE'S TEMPLE. ... BEGONE!' (`zg2`); 4,4 E: the store's NO ('I BID YOU GOOD DAY THEN.', `zs`) and YES (BUY VIEW POOL
+APPRAISE EXIT and the BUY list, `zy`); 14,4 S: the magic shop's NO (`zm`); 8,4 W: the TRADING POST sign, then 7,5's man
+('I'VE GOT A ONCE IN LIFETIME DEAL', the MACE +4 for 10 gems, YES: WHO WILL PAY?, `zp`); the FINE WEAPONS and PURPLE PLUME
+TAVERN signs (`zf`, `zq`): **all equal** (the place line's known wrap at two-digit squares only). Not yet: the tavern's
+second visit ([00FA] bit 8) and its guards' line ([00A7]), the barracks' drow (fights).
