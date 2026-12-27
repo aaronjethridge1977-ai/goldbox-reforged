@@ -1839,3 +1839,8 @@ when only the listed events are passable). Under ten steps a run, so the patrol'
   0, 4): the original lists KELVAN, GARRET, NESSA, TOMAS, ALWYN and skips HALDOR (unconscious at 0 HP, k07-k08); ours hit him for
   6 too. Talonius' Pools EclInflictDamage (read only) acts only on a member in play: rule `damage_in_play_only` (content/pools
   ecl.json). After it (`o_kD2b`) equal but the dice (the HP and the damage).
+- **The rest of the keep to its fights** (lab copies of `p164g`): the voices behind the door and Quil's line (`kF`), the drow's
+  menu: LEAVE steps back (`kG`), GREET to the fight (`kG2`); the giants at the table, LEAVE (`kH`); the parchment (`kI`); the
+  note that teleports to 11,6 (`kJ`); KIMARR AND HIS MONSTERS APPEAR. and his speech (`kK`); Kimarr's room, the RETREAT
+  question YES (`kL`) and NO (KIMARR WHIRLS AROUND ..., QUIL WHISPERS A SPELL ...; `kL2`); the drow round the corner (`kM`):
+  **equal** to each fight's first frame (the fights Combat's). Not compared: the pages after Kimarr's fight.
