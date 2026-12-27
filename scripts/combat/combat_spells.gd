@@ -1777,6 +1777,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			if not near:
 				kept.append(j)
 		targets = kept
+	var mc: Dictionary = GameData.game().get("mass_charm", {})
+	if not mc.is_empty() and id == int(mc.get("id", -1)):
+		pools_mass_charm(i, id, targets, dur, lvl, mc)
+		return
 	var dance: Dictionary = GameData.game().get("otto_dance", {})
 	if not dance.is_empty() and id == int(dance.get("id", -1)):
 		otto_dance(i, targets, lvl, dance)
@@ -2567,6 +2571,56 @@ func otto_dance(i: int, targets: Array, lvl: int, cfg: Dictionary) -> void:
 		return
 	_add_spell_effect(t, eff, id, d, lvl)
 	c.message.emit("%s %s" % [t.name, String(cfg.get("words", "BEGINS TO DANCE WILDLY"))])
+
+
+## Pools' Mass Charm (game.json mass_charm; Combat 248; Talonius' Pools magic.pas SpellMassCharm, fxengine.pas
+## AddEffectWithMessage, read only): hit dice up to twice the caster's level, the targets in order: one of the caster's
+## side is passed over (DOSBox, lab combat248 o_s2, the Palace finale, the spell poked into NESSA's memory and aimed at
+## herself: no line at all); one without the record's charmable bit (immune: [0x1A5, 2]) or larger than 1 IS UNAFFECTED
+## and costs nothing; any other whose hit dice still fit costs them, saves vs spells at -2 (made: IS UNAFFECTED), then the
+## condition-9 effects; taken, the charm (11, power the caster's side x 128 + its level) IS CHARMED, its handler moving
+## the figure to the caster's side at once. The budget spent exactly ends the spell.
+func pools_mass_charm(i: int, id: int, targets: Array, dur: int, lvl: int, cfg: Dictionary) -> void:
+	var me: Dictionary = c.combatants[i]
+	var limit := lvl * 2
+	var total := 0
+	var flag: Array = cfg.get("immune", [0x1A5, 2])
+	for j in targets:
+		if total == limit and limit > 0:
+			break
+		var e: Dictionary = c.combatants[j]
+		var t: PartyMember = e.who
+		if int(e.team) == int(me.team):
+			continue
+		var rec: PackedByteArray = t.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		var at := int(flag[0])
+		var charmable := rec.size() > at and (rec[at] & int(flag[1])) != 0
+		if not charmable or t.is_large():
+			c.message.emit("%s IS UNAFFECTED" % t.name)
+			continue
+		var cost: int = t.raw[0x73] if t.raw.size() > 0x73 else 1
+		if cost + total > limit:
+			continue
+		total += cost
+		var kept := save(t, 4, -2, me.who)
+		SpecialAffects.note_effect(EFFECT_CHARM)
+		if kept or resists(t, EFFECT_CHARM):
+			c.message.emit("%s IS UNAFFECTED" % t.name)
+			continue
+		_add_spell_effect(t, EFFECT_CHARM, id, dur, ((int(me.team) << 7) + lvl) & 0xFF)
+		c.message.emit("%s IS CHARMED" % t.name)
+		for a in t.affects:
+			if int(a.effect) != EFFECT_CHARM:
+				continue
+			if (int(a.value) & 0x20) == 0:
+				a.value = (int(a.value) + 0x20 + int(e.team) * 0x40) & 0xFF
+				e.team = int(a.value) >> 7
+				e.quick = true
+				e.target = -1
+				if t.morale <= 0x7F:
+					SpellCaster.set_control(t, 0xB3)
+			c.combat_morale = 100
+			break
 
 
 ## Pools' dance (game.json otto_dance effect): every save its carrier rolls fails, the d20 still drawn.
