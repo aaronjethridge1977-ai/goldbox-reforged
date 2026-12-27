@@ -1512,14 +1512,6 @@ func _effect_line(msg: String) -> bool:
 	return false
 
 
-## A line shown with no hold (game.json lines_no_hold: the endings of lines the original prints without its pause).
-func _no_hold(msg: String) -> bool:
-	for w in GameData.game().get("lines_no_hold", []):
-		if msg.ends_with(String(w)):
-			return true
-	return false
-
-
 ## A message that goes under the last one instead of replacing it.
 func _continues(msg: String) -> bool:
 	# Silver Blades' REFLECTS IT! goes on row 12 under the gaze's GAZES... (row 10), the lines kept (Talonius' Silver
@@ -1856,16 +1848,7 @@ func _show_messages() -> void:
 			_ensure_view(cs.aim, -1)
 			_refresh()
 		var routine_burst := _sparkle >= 0 and (subj <= Combat.ROUTINE_SUBJECT or (msg.contains(" TAKES ") and msg.contains(" OF DAMAGE")))
-		if _no_hold(msg):
-			# A line the original prints with no pause (game.json lines_no_hold): Pools' GETS DRAINED (Talonius' Pools
-			# effhndlr.pas DrainLevels, PrintCreatureMessage's pause False, read only; DOSBox, Combat 249, lab combat249
-			# o_q6.txt at speed 5: MINION OF BANE / GETS DRAINED up for one watch poll, the next figure's step at once).
-			# Drawn for a frame, then the next line or panel over it.
-			_sparkle = -1
-			_spark_who = -1
-			_after_sparkles = false
-			await SafeWait.frame(self)
-		elif _sparkle >= 0:
+		if _sparkle >= 0:
 			# P85: START.EXE 0x2B8B shows the effect's 4 frames 70 ms apart (speed + 1) times with the message up
 			# (GAME.OVR 0x2C617), and no hold after: 0.28 s at SPEED 0, 1.4 s at 4 (ours had at least 1.2 s).
 			# The damage routine's burst (0x2C3C7) shows its 4 frames once, then the line holds a message's time
