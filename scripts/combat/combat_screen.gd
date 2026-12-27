@@ -3787,10 +3787,14 @@ func _refresh() -> void:
 	var body_over := int((GameData.game().get("arena_pictures", {}) as Dictionary).get("body_sprite", -1))
 	if body_over >= 0:
 		body = _art.sprite(body_over)
+	# Pools of Darkness (game.json gone_leaves_no_body; Combat 247, *seen*: lab combat247 o_d13 b01_06 and b01_17, ALWYN
+	# destroyed by his own Destruction, status 8: his square bare; Talonius' Pools cbtmap.pas CreatureDowned, read only:
+	# a GONE figure is taken off the map without the corpse cell or the fallen list). Ours drew his body.
+	var no_gone_body := bool(GameData.game().get("gone_leaves_no_body", false))
 	for i in _combatants.size():
 		var e: Dictionary = _combatants[i]
 		if body == null or not e.get("down", false) or e.get("fled", false) or not _party.has(e.who) \
-				or _lingering.has(i) or _skulls.has(i) or _field.tile(e.cell.x, e.cell.y) == CombatSpells.CLOUD_GROUND:
+				or (no_gone_body and e.who.status == LevelDrain.STATUS_GONE) or _lingering.has(i) or _skulls.has(i) or _field.tile(e.cell.x, e.cell.y) == CombatSpells.CLOUD_GROUND:
 			continue
 		var at: Vector2i = (e.cell - _view) * CELL
 		if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
