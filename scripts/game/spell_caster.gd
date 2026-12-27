@@ -880,10 +880,16 @@ static func heal(t: PartyMember, d4: int, out: PackedStringArray, in_fight: bool
 ## cursed item is unreadied, its curse byte kept, an item effect over 0x7F taken off ("HAS AN ITEM UN-CURSED"). Pool's
 ## clears the byte and leaves it readied (check 211). Seen in DOSBox (check 844, lab `data/c216/rc`): ALWYN's 43 on
 ## GARRET took his cursed Shield off; NESSA's 89 found the Shield again: his cursed Banded Mail stayed readied.
+## Pools (game.json remove_curse_effect 43, Combat 248; Talonius' Pools magic.pas SpellRemoveCurse and fxengine.pas
+## RemoveEffectWithMessage, read only): its effect is 43, taken with "IS CURED" and then "IS UN-CURSED".
 static func _curse_remove_curse(t: PartyMember, out: PackedStringArray) -> void:
+	var own := int(GameData.game().get("remove_curse_effect", 0x24))
 	for b in t.affects:
-		if int(b.effect) == 0x24:
+		if int(b.effect) == own:
 			t.affects.erase(b)
+			if own != 0x24:
+				ended(t, b, PackedStringArray())
+				out.append("%s IS CURED" % t.name)
 			out.append("%s IS UN-CURSED" % t.name)
 			return
 	for it in t.items:
