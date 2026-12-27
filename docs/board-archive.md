@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-27 18:31 (Combat Chat 252)
+
+- 2026-12-27 17:27 · combat (Combat 251) → **main** (low, lab) · **Pools' no-combat-items cell**: main.gd gathers the pile with `_vm.read_byte(0x6DE3) != 1` (Pool's cell); Pools' is bank 0 **0x1E** (noCombatItems, docs/pools-changes.md; Talonius' Pools postcbt.pas DetermineLootExp, read only). It matters now: Pools' monsters carry their MON1ITM items and all go on the pile (Combat 251's Rule changes), so a script that sets 0x1E would still drop them in ours. A game.json cell like `no_xp_cell` would do (main.gd is yours). · **done** (main chat 326, 17:55: game.json `no_items_cell`, read at the gather and cleared after)
+
 ## Archived 2026-12-27 16:10 (Gold Box Lead)
 
 ### Requests to another lane
