@@ -634,6 +634,8 @@ func top_level() -> int:
 ## (Curse's three lists of five from 0x12D: cleric, druid, magic-user; class_change spell_slots_at); Silver Blades' 4-7
 ## from its four lists of seven at 0x132, the magic-user's the fourth (game.json spell_slots).
 func slots(spell_class: int, level: int) -> int:
+	if spell_class == 3 and level >= 1:
+		return _druid_slots(level)
 	if spell_class < 0 or spell_class > 1 or level < 1:
 		return 0
 	if _wiz_slots():
@@ -658,6 +660,27 @@ func slots(spell_class: int, level: int) -> int:
 		# Silver Blades: its own lists (game.json spell_slots; Combat 158, NESSA's record in main 257's bundle save).
 		at = String(ss.at).hex_to_int() + int(ss.lists[spell_class]) * int(ss.list_size) + level - 1
 	return g[at] if at < g.size() else 0
+
+
+## The druid's slots (the engine's spell class 3) at `level`: Pools keeps a druid list between the cleric's and the
+## magic-user's (game.json spell_slots "druid", the list's index; Combat 242's request, board 2026-12-26 21:07: the
+## original's KELVAN, a ranger, shows DRUID : 0  0 and lists his druid spells; Talonius' Pools types.pas spellSlots and
+## camp.pas DisplaySpellSlots, read only). Every level from the game record; 0 in a game without the list.
+func _druid_slots(level: int) -> int:
+	var ss: Dictionary = GameData.game().get("spell_slots", {})
+	if not ss.has("druid") or level > top_level():
+		return 0
+	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
+	var at := String(ss.at).hex_to_int() + int(ss.druid) * int(ss.list_size) + level - 1
+	return g[at] if at < g.size() else 0
+
+
+## The spell classes a member can hold slots in: cleric and magic-user, and the druid where the game keeps its list.
+static func slot_classes() -> Array[int]:
+	var out: Array[int] = [0, 1]
+	if (GameData.game().get("spell_slots", {}) as Dictionary).has("druid"):
+		out.append(3)
+	return out
 
 
 ## Death Knights: the slot counts are the .WIZ's (game.json spells_file slots_at) for a member that has the file.
@@ -914,7 +937,7 @@ func learning_spells() -> Array[int]:
 
 ## Free slots for spells of `spell_class` at `level`, counting those being memorized.
 func slots_left(table: SpellTable, spell_class: int, level: int) -> int:
-	if spell_class < 0 or spell_class > 1 or level < 1 or level > top_level():
+	if not spell_class in slot_classes() or level < 1 or level > top_level():
 		return 0
 	var used := 0
 	for s in memorized:
@@ -933,7 +956,7 @@ func slots_left(table: SpellTable, spell_class: int, level: int) -> int:
 
 
 func has_slots() -> bool:
-	for c in 2:
+	for c in slot_classes():
 		for l in range(1, top_level() + 1):
 			if slots(c, l) > 0:
 				return true
