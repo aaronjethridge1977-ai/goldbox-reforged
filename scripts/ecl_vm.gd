@@ -1801,6 +1801,11 @@ func _print_page(before: String) -> void:
 func _hurt(m: PartyMember, damage: int) -> void:
 	if m.status == PartyMember.STATUS_DEAD:
 		return
+	# Pools (rule damage_in_play_only; main chat 321, DOSBox pdlab g321 kD2 k07-k08: Taydome's Keep's cloth, ECL1.22
+	# 0x8D33 DAMAGE 210, 5, 6, 0, 4, HALDOR unconscious at 0 HP: the original lists five hits, ours hit HALDOR too;
+	# second look Talonius' Pools eclmenu.pas EclInflictDamage, read only: only a member in play, i.e. OKAY or ANIMATED).
+	if EclScript.rule("damage_in_play_only") and m.status not in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED]:
+		return
 	_box_line("%s DIES." % m.name if m.hp + 10 < damage else "%s IS HIT FOR %d POINTS OF DAMAGE." % [m.name, damage])
 	# The original's damage routine (START.EXE 0xBA:0x2228, called from GAME.OVR 0x96BF), as in a fight
 	# (combat.gd): HP at or above the damage just drops (to 0: unconscious); short of it, the excess decides:
