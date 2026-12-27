@@ -134,6 +134,26 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   only (Combat's). Below Q's stairs ours met ECL3.96's wandering castle guards ([4C0B] ten steps, then RANDOM 99) and the
   original didn't; at R's arrival (11,13 W) ours met a wandering DRACONIANS APPROACH, FOOLED BY YOUR DISGUISE.: rolls, one run
   each, not a rule. B10, I22, Throtl's door and P's courtyard didn't step into an event (a wall, or the overland).
+- **B, N, P, R: the first events** (main chat 323; lab `data/c323/krynn/klab/tr323`, `walk323.sh <save dir> <slot> <tag>
+  "<keys>" [n Enters]`: the original m, the keys, the Enters, a frame after each, ours the same, `<tag>.cmp`; `NOM=1` no m,
+  `SKIPO=1` ours only; Champions' facing byte 0x1403 is 0/2/4/6 for N/E/S/W; the event grids by `data/g323/evgrid.py`):
+  - **B (ECL1.33, Throtl Temple; the Player's `C_kr357_temple_b11_won_C`, 8,6 E, Right, Up):** B2's cleric at 8,7: YOU HEAR
+    ANGRY MUTTERINGS ..., A CLERIC APPROACHES. COMBAT WAIT FLEE ADVANCE, ADVANCE: HE MOTIONS AND OTHER PEOPLE JOIN HIM.,
+    PARLAY: THE CLERIC DEMANDS TO KNOW WHO YOU ARE. **Three fixes** (each seen twice, `b2s`, `b2l`, `b2m`): **PARLAY takes
+    Enter as its lit word** (MEEK lit: THE CLERIC LETS YOU GO.; Left Left, SLY: THE CLERIC NODS ..., the letter signed by
+    Myrtani; ours ignored Enter; game.json `menus.parlay_enter_takes_lit`, main.gd; Curse and Silver keep Enter off there,
+    Talonius' eclvm.pas EclParlay `enterOk` False, read only); **the moods menu at column 1** (x 9 of 320; `parlay_col`);
+    **PRINT_CLEAR "" then PRINT_RETURN keeps the blank row** (WHAT DO YOU DO? on row 18 over SPEAK TO CLERIC AGAIN LEAVE;
+    `text_keeps_leading_return`, as Silver's). Every frame equal after, to LEAVE; COMBAT's fight Combat's.
+  - **N (ECL3.81's events 17-28; the conclave and the presence were main 275's, under M):** a lab copy of
+    `G_p399_huerzyd_in_G` at 10,12 E ([4C0A] 255, no patrol): Up onto 11,12 (event 22) shows 11,12 E, the next Up 1,14 (the
+    link to 0,14, ECL3.81 0x81F5's tables 0x98E1-0x98ED), as the original; the cave's views equal (place line wrap only).
+  - **P (ECL3.96; the Player's `I_o18_won_dragonback`, saved resting on the gold dragon, [4C0A] 1):** the load's six pages
+    ('I THINK WE'RE GETTING CLOSE ...' to THE MAIN TOWER IS JUST NORTH OF US.) and the courtyard equal; from
+    `H_p_courtyard_landed` Up Up (6,13's north door): P13's YOU BURST INTO THE MAIN TOWER ... equal, the fight Combat's.
+  - **R (ECL3.97; a copy of `C_r_arrive_12_13` with [4CE5] 7, the patrols spent):** Up, Left, Up to 11,14: YOU SPOT A GROUP
+    OF HUMANS ... JOURNAL ENTRY 53., WITH YOUR DISGUISE ... RETREAT TALK ATTACK, TALK: THEY SLIP YOU A MAP ... 81. equal
+    (the mini-map's place-line wrap only, known-differences line 101).
 
 ### Built (main chat 275, 2026-12-21)
 
