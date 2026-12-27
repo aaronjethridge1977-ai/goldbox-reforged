@@ -1757,6 +1757,26 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if not pwb.is_empty() and id == int(pwb.get("id", -1)):
 		power_word_blind(id, targets, dur, lvl, pwb)
 		return
+	if id == int(GameData.game().get("mass_invisibility", -1)):
+		# Pools' Mass Invisibility (Combat 248; Talonius' Pools magic.pas SpellMassInvisibility, charhlp.pas CountTargets,
+		# read only): only the caster's side, and none with an enemy within 1 (in sight), then the spell resolved as any
+		# effect spell (spell_words: IS INVISIBLE (SPELL)). DOSBox (lab combat248 o_r3, the Palace finale, poked into
+		# NESSA's memory, aimed at herself): NESSA, HALDOR, ALWYN, KELVAN IS INVISIBLE (SPELL), in that order.
+		var me_team := int(me.team)
+		var kept: Array[int] = []
+		for j in targets:
+			var e: Dictionary = c.combatants[j]
+			if int(e.team) != me_team:
+				continue
+			var near := false
+			for k in c.combatants.size():
+				var f: Dictionary = c.combatants[k]
+				if not f.down and int(f.team) != int(e.team) and c.range_of(e, f) <= 1 and c.clear_line(e, f).y == 1:
+					near = true
+					break
+			if not near:
+				kept.append(j)
+		targets = kept
 	var dance: Dictionary = GameData.game().get("otto_dance", {})
 	if not dance.is_empty() and id == int(dance.get("id", -1)):
 		otto_dance(i, targets, lvl, dance)
