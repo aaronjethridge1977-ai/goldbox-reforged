@@ -173,6 +173,10 @@
 		"bar_left_end": 278
 	},
 	"party_menu": {
+		"change_class": "KNIGHT CHANGE CLASSES",
+		"change_class_always": true,
+		"knight_order": {"order_byte": "0x5C", "class": 7, "inexperienced": "IS TOO INEXPERIENCED.", "clip_col": 34, "unqualified_exit_only": true, "steps": {"1": {"word": "SWORD", "row": 4, "level": 3, "minimums_at": "0xC7DE", "inexperienced_centre": 19}, "2": {"word": "ROSE", "row": 5, "level": 4, "minimums_at": "0xC7E4", "inexperienced_centre": 20}}},
+		"_knight_order": "KNIGHT CHANGE CLASSES (main chat 319; scripts/ui/knight_order.gd, Death Knights' page with Champions' words). DOSBox, the hall with SIR LOIN's record poked (lab data/c269/krynn/eng/pet, data/c319/krynn/eng/pet/pet319): the Crown to the Sword at knight level 3 and 12,000 XP, the Sword to the Rose at 4 and 27,000 (26,999: TOO INEXPERIENCED, centred on 20 and clipped at column 34, the full stop lost); STR 11 at level 3 with 12,000: DOES NOT QUALIFY (START.EXE's minimums at 0xC7DE / 0xC7E4, after the hit dice); EXIT alone when the member doesn't qualify, CHANGE EXIT when he does; CHANGE at level 4 with 20,000 XP: a Sword knight 3, hit points 28 to 20 (as Death Knights' rule); a Rose: nothing. KNIGHT CHANGE CLASSES stays lit after.",
 		"vertical": {
 			"col": 9,
 			"prompt": "CHOOSE A FUNCTION"
@@ -182,6 +186,7 @@
 			"DROP CHARACTER",
 			"MODIFY CHARACTER",
 			"TRAIN CHARACTER",
+			"KNIGHT CHANGE CLASSES",
 			"VIEW CHARACTER",
 			"REMOVE CHARACTER FROM PARTY"
 		],

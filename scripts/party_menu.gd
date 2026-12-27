@@ -422,7 +422,10 @@ var _knight := {}     # KNIGHT CHANGE ORDER's page (KnightOrder.page)
 
 ## CHANGE EXIT; EXIT alone for a member who doesn't qualify while ORIGINAL'S BUGS is off (the original changes him too).
 func _knight_words() -> Array:
-	return ["CHANGE", "EXIT"] if bool(_knight.get("qualified", false)) or OriginalBugs.on() else ["EXIT"]
+	if bool(_knight.get("qualified", false)):
+		return ["CHANGE", "EXIT"]
+	# Champions offers EXIT alone to one who doesn't qualify (game.json knight_order "unqualified_exit_only").
+	return ["CHANGE", "EXIT"] if OriginalBugs.on() and not bool(KnightOrder.cfg().get("unqualified_exit_only", false)) else ["EXIT"]
 
 
 ## HUMAN CHANGE CLASSES (Curse; ClassChange): the classes the lit member may take, or "<NAME> DOESN'T QUALIFY." (red

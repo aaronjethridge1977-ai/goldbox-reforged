@@ -18,6 +18,10 @@ extends RefCounted
 ##   THAC0, the saves and the highest level worked out for the new level (f/h02: SIR LOIN 7 at 150,000 XP to Sword 6,
 ##   rolled 66 to 58, maximum 94 to 82, THAC0 46 to 45, saves 10 11 12 12 13 to 11 12 13 13 14); the can-level-up byte
 ##   again. EXIT or Esc: nothing.
+## Champions' KNIGHT CHANGE CLASSES (main chat 319; game.json knight_order with START.EXE's minimums at 0xC7DE / 0xC7E4)
+## as this page but "IS TOO INEXPERIENCED." clipped at column 34 (clip_col) and, while the member doesn't qualify, EXIT
+## alone (unqualified_exit_only); DOSBox, lab data/c269/krynn/eng/pet and data/c319/krynn/eng/pet/pet319 (both steps,
+## DOES NOT QUALIFY, CHANGE's level lost and hit points, the Rose's nothing).
 
 static func cfg() -> Dictionary:
 	return GameData.game().get("party_menu", {}).get("knight_order", {})
@@ -52,7 +56,9 @@ static func page(m: PartyMember, game_path: String) -> Dictionary:
 	var need := KrynnTraining.needed(int(st.get("row", 4)), int(st.get("level", 3)), game_path)
 	var qualified := false
 	if level < int(st.get("level", 3)) or m.experience < need:
-		lines.append([int(st.get("inexperienced_centre", 19)) - (name.length() + 21) / 2, 9, name + " IS TOO INEXPERIENCE"])
+		# Champions' line is the whole word and a full stop (game.json knight_order "inexperienced"), placed the same.
+		lines.append([int(st.get("inexperienced_centre", 19)) - (name.length() + 21) / 2, 9,
+				name + " " + String(cfg().get("inexperienced", "IS TOO INEXPERIENCE"))])
 	else:
 		var img := KrynnTraining._img(game_path)
 		var at := String(st.get("minimums_at", "")).hex_to_int()
@@ -70,6 +76,12 @@ static func page(m: PartyMember, game_path: String) -> Dictionary:
 			qualified = true
 			lines.append([19 - (name.length() + 13) / 2, 9, name + " MAY BECOME A"])
 			lines.append([10, 11, word])
+	# Champions clips the line at its window's last column (game.json knight_order "clip_col"; DOSBox, main chat 319:
+	# the Rose's "SIR LOIN IS TOO INEXPERIENCED" from column 6 ends at 34 without its full stop, the Sword's from 5 with it).
+	var clip := int(cfg().get("clip_col", -1))
+	if clip >= 0:
+		for ln in lines:
+			ln[2] = String(ln[2]).left(maxi(clip - int(ln[0]) + 1, 0))
 	return {"lines": lines, "qualified": qualified}
 
 

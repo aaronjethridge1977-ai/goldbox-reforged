@@ -300,7 +300,18 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   12,000 yes, with 11,999 no; level 2 with 40,000 no; level 1 with 40,000 no; level 4 with 2,500 no): the Sword's
   table's level-3 floor. **CHANGE writes the order byte 0x5C 2** and nothing else (level, XP, HP kept). A non-knight
   picked: nothing, straight back. Sword to Rose (likely level 4 and 27,000) and the ability minimums (the books') not
-  tried. Ours shows no such line yet (Requests, main 269 → combat: the page).
+  tried. **Built (main chat 319):** below.
+- **KNIGHT CHANGE CLASSES built** (main chat 319; game.json party_menu `knight_order`, `scripts/ui/knight_order.gd`:
+  Death Knights' petition page with Champions' words). DOSBox, the hall with SIR LOIN's record poked (lab
+  `data/c319/krynn/eng/pet`: `kpet319.sh` the original, `kours319.sh` ours, `pet319/` both frames): the line after TRAIN
+  CHARACTER, then PICK CHARACTER; **Sword to Rose at knight level 4 and 27,000** (26,999: "SIR LOIN IS TOO
+  INEXPERIENCED" centred on 20 and **clipped at column 34**, the full stop lost; the Sword's centred on 19 keeps it);
+  **the ability minimums** in START.EXE's image at 0xC7DE (Sword 12 9 13 9 10 3) and 0xC7E4 (Rose 15 10 13 12 15 3),
+  right after the hit dice: STR 11 at level 3 with 12,000 gives "SIR LOIN DOES NOT QUALIFY." and EXIT alone; **EXIT
+  alone whenever the member doesn't qualify** (Death Knights offers CHANGE too); **CHANGE at level 4 with 20,000 XP**:
+  a Sword knight of level 3, hit points 28 to 20 (Death Knights' rule: the experience short of the Sword's level-4
+  total), KNIGHT CHANGE CLASSES still lit after; a Rose knight: nothing, straight back. Ours equal to the pixel in all
+  seven (the page, the menu after CHANGE, VIEW's sheet after).
 - **The overland** (DOSBox, LEAVE from Throtl's outpost, then YES back in): ECL1.16 turns the 3D view off, loads no map
   (LOAD_AREA_MAP 127) and shows PICTURE 121 from BIGPIC1 across the top (game.json `big_pictures`: 112 and up, as
   Silver Blades'); the party's place is CURSOR.DAX block 1 (an 8x8 white frame, yellow inside) at the cell
