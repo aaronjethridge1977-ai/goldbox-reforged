@@ -1862,3 +1862,9 @@ when only the listed events are passable). Under ten steps a run, so the patrol'
   REFUSE, DEMAND ('I SEE YOU ARE SHREWD ...', 'FOLLOW ME THROUGH THIS DOOR TO THE SOUTH.'); the closing door and the dragons
   taking wing (`fC`, 0,3 S); the noise behind the north door (`fD`, 10,3 E); the peephole, journal 66 (`fF`, 4,7 W):
   **equal**.
+
+**7.27 Dark Phlan's streets (main chat 321; lab only, `GBR_GAME=pools`).** Lab `data/g321`; lab copies of the Player's
+`p231_inn3` (block 64; each run under the wanderers' twenty steps, ECL1.64 0x870B): Gragnak Ulfim's WAIT, his page, journal
+62, 'LEAVE ME. ...' (`dA`, 9,10 N); the woman's screams facing east (`dB`, 4,8 E: neither SOUTH. nor NORTH., as the script's
+facing test gives); the temple's congregation (`dC`, 2,2 N); the guards' DO YOU OBEY? YES, a step back (`dD`, 12,8 W);
+Sasha paraded, PICTURE 130 (`dE`, 7,4 E); the monument's DO YOU STOP THEIR WORK? NO (`dF`, 3,5 E): **equal**.
