@@ -2361,9 +2361,23 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   page, the treasure menu 0 px; two vampires a step off ours in the first boot (one beside GARRET), **all 27 cells equal
   in a second boot** (`out/sa2_*`, read at the first menu and 3 s later). KELVAN's experience on VIEW 376 short of ours:
   the dice of 3,8 (4 giants in that boot, 1504 each, ours' seed 5, 1880).
-Not yet in Vala's cave (block 37's other fights, by the script): the crucible at 11,4 (event 12), the oak roots at 6,14
-(14, by SEARCH), the second breach at 14,1 (16), the ancient walls at 1,0 (18), the chests at 3,14 (20, by SEARCH);
-the digging's ghosts and worms (event 0, dice). The talisman's door at 10,2 (23) has no fight of its own.
+- **North of the rock** (`combat260/cr_keys.txt`, `b2_keys.txt`): THE DOOR TO THE EAST BURSTS OPEN ... at 10,2 (event
+  23: a page, no fight of its own); A JEWELED CRUCIBLE ... THE TYRANT'S FLAME IS OURS! at 11,4 (event 12; 6 fire
+  elementals): **22 of 22 cells equal**, the won page, DO YOU TAKE THE CRUCIBLE? YES and its pages 0 px but the mini-map
+  (the arrival page: the PIC's phase; the first figure the dice); VAASAN WARRIORS STREAM THROUGH A BREAK IN THE WALL.
+  at 14,1 (event 16; 5 Vaasan warriors, 3 mages): **24 of 24 cells equal**, the first frame, the won page, TAKE's list
+  (the warriors' cloaks, chain mail, helms, long swords), the question and NO 0 px but NESSA's HP (52: hit before the
+  first menu in the original's boot).
+- **By SEARCH** (`oak_keys.txt`, `aw_keys.txt`; [0019] is SEARCH, set from the menu, then MOVE): with SEARCH on, the
+  oak roots' code runs from 7,14 too (event 13 falls into it): YOU FIND THE OAKROOT STAFF. DO YOU TAKE THE STAFF? YES,
+  YOU SECURE ..., CONGRATULATIONS ..., SUDDENLY, THE ROCKS AROUND YOU COME ALIVE. (5 earth elementals): **21 of 21
+  cells equal**, the first frame and the won page 0 px. YOU DISTURB A HOST OF MONSTERS WITH YOUR PROBING. at 1,0
+  (event 18; 8 spectres, 26 skeletons, from the south and west): the won page 0 px; **50 of 50 cells equal in a second
+  boot** (`out/aw2_*`, read at the first menu and 3 s later; the first boot's four differing cells were foes moving
+  before the first menu). The cell read now takes 72 entries (shots.py; 40 cut the table). The walk with SEARCH on:
+  ours puts SEARCH on the row above the place line beside its mini-map (known: P78).
+Left in Vala's cave: the digging's ghosts and worms (event 0: after 25 steps a d99 of 5 or less, at most four times;
+not set up), the chests' sack of loot at 3,14 (event 20, SEARCH: a treasure, no fight).
 
 ### 7.50 The Fire Giant Cave's rolled squares, the Steading's shaman, vault and dragons (main 332)
 
