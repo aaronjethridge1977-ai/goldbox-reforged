@@ -907,7 +907,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			and bool(_layout().get("ask_enter", false)):
 		key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
 	if _mode in ["menu", "ask_exit", "take"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT] \
-			or (_mode == "items" and key in [KEY_LEFT, KEY_RIGHT]):
+			or (_mode == "items" and key in [KEY_LEFT, KEY_RIGHT] and not bool(GameData.game().get("list_arrows_move", false))):
+		# Silver Blades and Pools (game.json list_arrows_move, as the camp's lists; Combat 259, DOSBox lab combat259
+		# sb/op br6, br12-br14: level 5's secret compartment): at ITEMS: TAKE EXIT Right lit EXIT, again TAKE, Left EXIT
+		# (wrapping); Pool's stays still.
 		if _mode == "take" and key == KEY_RIGHT:
 			key = KEY_M
 		else:
@@ -1056,12 +1059,17 @@ func _unhandled_input(event: InputEvent) -> void:
 					# EXIT leaves ITEMS lit (TAKE when the list came straight from the menu).
 					_mode = "menu" if _items_only() else "take"
 					_pick = maxi((_menu() if _mode == "menu" else TAKE_MENU).find("TAKE" if _mode == "menu" else "ITEMS"), 0)
-					if _mode == "take" and bool(_layout().get("list_exit_keeps_light", false)):
+					if bool(_layout().get("list_exit_keeps_light", false)):
 						# Death Knights (Combat 234, DOSBox lab combat234 f/dc0-dc1: an item taken, Esc from the list lit
 						# MONEY; Talonius' Pools postcbt.pas LootTakeMenu and menucore.pas, read only: one shared light, which
 						# Esc leaves where the list had it and EXIT puts on its own place; past the menu's end the first).
+						# The same when the list came straight from the treasure menu (no money; both reconstructions'
+						# LootTakeMenu, read only): DOSBox, Silver Blades, Combat 259 (lab combat259 sb/op bq4, br4, br7,
+						# br10: level 5's secret compartment): Esc with TAKE lit came back on VIEW, Esc with EXIT lit and
+						# EXIT on TAKE; ours lit TAKE every time.
 						var at := was_lit if key == KEY_ESCAPE else items.find("EXIT")
-						_pick = at if at >= 0 and at < TAKE_MENU.size() else 0
+						var size := TAKE_MENU.size() if _mode == "take" else _menu().size()
+						_pick = at if at >= 0 and at < size else 0
 					if _mode == "menu":
 						_vault_light()
 					_refresh()
