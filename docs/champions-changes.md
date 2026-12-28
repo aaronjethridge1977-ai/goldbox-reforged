@@ -226,7 +226,10 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     SHARE EXIT, THERE IS STILL TREASURE LEFT ... NO, ALARMS BEGIN TO SOUND THROUGHOUT THE MANOR. (`mp` / `o_mp`) **equal** but
     the fights' own: BAND AIDA's AC 0 after AUTO took up her sling (-1 in the original), the clock (06:06 against 06:07; 06:11
     against 06:18 after the second, where the original's foes cast first and three members fell, so its share went over
-    three: 2565 against 1384, the steel's worth dice too). The Ogre Base's one draconians' room (6,4) was main 328's.
+    three: 2565 against 1384, the steel's worth dice too). TELL ABOUT ASSASSINS without the agreement (`g331/kr_mt0`, [4CDE]
+    0; `mm` / `o_mm`): WHEN YOU FINISH, MOROG YELLS ..., his ogres' fight (300 each), AS YOU FINISH OFF THE OGRES ... DIVIDE
+    INTO TWO SIDES., that fight (180 each), THE ASSASSINS HAVE ARRIVED ... (main 328's path on) **equal** but the fights' own
+    (HP, AC, the clock). The Ogre Base's one draconians' room (6,4) was main 328's.
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
