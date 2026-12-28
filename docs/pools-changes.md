@@ -2432,3 +2432,8 @@ event 17 is ON_GOTO's 18th entry (event e is entry e+1); a mksv copy that faces 
   255, 0, 44 just before NEW_ECL 84; seen in two runs; the next page, 0x9B8B's same START after NEW_ECL 82, shows it in
   both). Not fixed (the rule not found; known-differences). `ka1`'s HALDOR came out of the fight with his DAGGER
   readied in ours (the fight's own dice: `ka2` kept the sword in both). The slave's fight itself is Combat's.
+- **The Aerie's dracoliches** (row 9; ECL1.33 0x8C0B-0x8CF1; the Player's `H_p169za_dracolich_buffed` at 8,2 N, HP 255
+  as `g333/sv/H_dl`; tags `dl1`-`dl3`): MODTHRYTH STANDS BESIDE DRACOLICHES ..., HE POINTS HIS TWISTED STAFF ..., the
+  fight won, the spoils' pile (VIEW TAKE POOL EXIT, THERE IS STILL TREASURE LEFT ... NO), IN THE CORNERS ... THE MANY
+  OFFERINGS MADE TO THE DRACOLICH., its pile (VIEW TAKE POOL SHARE EXIT, VIEW's sheet and items) **equal** (three runs;
+  the fight's own frame only). YOU NOTICE A SHIMMERING LIGHT ... after the second pile not reached (the keys).
