@@ -2111,4 +2111,12 @@ the same).
   k18-k20). **Ours wiped it (fixed):** the camp_rest copied from Death Knights cleared the box when the interrupted
   rest's script ended; Pools' EnterCamp (Talonius, read only) redraws only the map view after it. content/pools/game.json
   `camp_rest.interrupt_end_clears` false (main.gd `_rest_clears`; Death Knights unchanged). After: `o_rs17` k19 DUB!.
-Still not compared: 1.70 0x90A0 (the pincer, [009C]).
+- **Block 70's pincer** (ECL1.70 0x90A0, map 71; the Player's `p199_pincer_door` at 4,9 E: `m Up Up`): the step to 5,9
+  runs nothing (event 27 needs [009C], 0x989F's table by the wall value [0032], not 0: so 0 there), the step to 6,9
+  (event 26: [009C] neither 0 nor 7, which would go to the fight at once) gives AHEAD, YOU HEAR WIZARDS COMING, UNAWARE OF YOU., AND BEHIND YOU, YOU HEAR OTHERS COMING! WHAT DO YOU
+  DO? TAUNT WAIT MOVE; WAIT goes to 0x9083 (`pc6`, `pc7`: `w`, `foes=EVIL/BLACK/BANITE`, `wing7`; five EVIL KNIGHTs, four
+  BLACK MAGEs, a BANITE CLERIC): THE PARTY HAS WON., THE PARTY HAS FOUND NO TREASURE (the cell) **equal**; the whole
+  27000 equal, the share 4500 against ours' 3857 is TOMAS down at the end in the original (`pc7` WINDUMP: status 4,
+  inPlay 0; 27000 over six and over seven): the dice. Then the second fight at once (BEHIND YOU, MORE ENEMIES!, 0x1E back
+  to 0: four F K ASSASSINs, six RED MAGEs, a MASTER THIEF; `foes=F_K/RED/MASTER`) and VIEW TAKE POOL EXIT on its pile (not
+  compared: four of the original's members fell before the poke). The 0x1E cell's five scripts are all compared now.
