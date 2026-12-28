@@ -2297,7 +2297,7 @@ Not yet in Dark Phlan: the escort's, the park's and the mausoleum's fights (no p
   STORM's throw before the lab's poke, as §7.46's HAMMER). Lab notes: the ward's first runs `wd1`/`wd2` reused the
   wedding's tags, so `o_wd1`/`o_wd2` now hold a mix (the wedding's results were read before); `wr2` is the ward's.
 
-**7.48 Vala's cave: the breach's set fight in both (Combat 259, 2026-12-28; lab only, `GBR_GAME=pools`).** The Lead's
+**7.49 Vala's cave: the breach's set fight in both (Combat 259, 2026-12-28; lab only, `GBR_GAME=pools`).** The Lead's
 04:02 queue, item 2 (completion row 5). Lab `combat_lab/combat259/pd` (Combat 258's prun.sh / shots.py on combat252's
 pdlab, :85, plus a `cells` key: DS:0x9EF5; ours.sh over a copy of the lane's worktree with GBR_FIELDLOG, :86; cmpp.py:
 the original's 640x400 against ours at 320x200). From the Player's `pools-route/H_p166r_breach_door_trained_buffed`
