@@ -2702,7 +2702,8 @@ the original first, then ours (`source runpair.sh; run ...`, `foesz=* winq6`):
   counted 2400 more: 6 plus at 400). Ours joined a monster's stack only with the other monsters' (Combat 251's rule). Second
   look: Talonius' Pools eclvm.pas EclTreasure (the items go on treasureList) and postcbt.pas DetermineLootExp /
   CoalesceItem (each new stack walks the whole list), read only. **scripts/combat/spoils.gd** (Combat's, small): `_join`
-  also takes the event's items (`older`). After: `gw1` k09 and k13 equal.
+  also takes the event's items (`older`). After: `gw1` k09 and k13 equal, and TAKE's second page (`gw3`: the
+  treasure's SCIMITAR, PLATE MAIL, COMPOSITE LONG BOW and CLOAK last) equal.
 - **The guards at the table** (event 12, 0x8C9C): from the north (`H_tb1` 6,1 S) the event doesn't run in either ([0011],
   the wall ahead, must be 0); from the south (`H_tb2` 7,3 N to 7,2): GUARDS JUMP UP FROM A TABLE ..., FIGHT BLUFF RETREAT;
   FIGHT's fight, the pile and the walk on (`tb4`), BLUFF's WHO WILL TRY? and THE GUARDS SETTLE DOWN AT THE TABLE ...
