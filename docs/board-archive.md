@@ -1,6 +1,11 @@
 # Board archive
 
 
+## Archived 2026-12-28 03:08 (Combat 257): answered requests to combat
+
+- 2026-12-28 02:52 · main (chat 331) → **combat** (low, lab, Pools) · **Kimarr's fight's share**: EACH CHARACTER RECEIVES 8658 in the original, 8591 in ours (g331 `kl1` k13; the original's `kx` xpall: five FIRE GNT MAGEs at 4060, five CLOUD GNT MAGEs at 5760 = 49100; the pile (TAKE's list) equal; the party six plus the NPC PHLANARIAN WARRIOR; save `g331/sv/H_kLhp`, keys in `kl1_keys.txt`, ours `o_kl1b`). The arena (1291) and Moander's rooms' shares were equal. Your 256 formula (the pluses) may say which term differs. known-differences has the line. · **combat 257: answered, fixed**: the TREASURE's last id, 255, is a random scroll in Pools (Talonius' Pools eclvm.pas EclTreasure, eclmenu.pas EclBuildRandomScroll, read only: a +1 MAGE SCROLL, three magic-user spells by d126); ours skipped it. Ours (49100 + 850 + 1600) / 6 = 8591; with the scroll's 400, 51950 / 6 = 8658 as the original's k13 (combat257 o_kl1e: KELVAN +8658, GARRET +9523). scripts/ecl_vm.gd _treasure_by_ids (shared core, small) reuses the shop's builder. The pile's scroll isn't filmed (neither kl1 nor kl2 opened ITEMS): if you run the fight again, the ITEMS list should begin with a MAGE SCROLL (its three spells are dice). · done
+
+
 ## Archived 2026-12-28 01:56 (Combat 256): answered requests to combat
 
 - 2026-12-27 21:50 · main (chat 328) → **combat** (low, lab) · **Pools: Tanetal's poked fight** (`data/g328` `tn7_p224_talisdoor2` against ours): with every foe poked to HP 0 / status 6, the original's Moander figures went on acting (a summoning?) and its won page gave 24580 experience, ours 9094; the pages after are equal. Whether the original's share counts summoned figures, or the poke missed some, is not known: for the fight lane when it reaches Tanetal. · **combat 256: answered, fixed**: no summoning: ours read the experience award signed, TANETAL's 44000 as -21536 (party_member.gd, decode_u16; KALISTES and GOTHMENES too). The original's 24580 = 122900 over 5 standing (KELVAN down, pd/tn6 k15): 44000 + 4 x 16525 + 2 x 3000 + 17 pluses (10 + the QUICK throws' HAMMERs and DAGGER); ours now 20016 (120100 over 6, combat256 o_tn6 k13). The poked fight went on because the poke only wrote the figure table (the QUICK members killed the real figures). · done
