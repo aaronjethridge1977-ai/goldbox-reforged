@@ -2313,4 +2313,13 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   2129127 -> 2150924 on VIEW in the original (+21797 = 19816 + 1981), ours +19816 (`out/d_*` k18 against `o_d` k18,
   69 px on the number); after the fix 0 px (`o_e`). Second look: Talonius' Pools postcbt.pas AwardExperience (read only),
   the paladin's and ranger's rule as Curse's, the cleric's `> 14`.
-Not yet in Vala's cave: the giants' fights (ECL1.37 has some twenty COMBATs: the approach, the rock, the defences ...).
+- **The giants at the door** (from `H_p166a_vala_entrance`, 0,8 E; MOVE, Up onto 1,8): 'YOU COME TO SEE SILVER LADY?'
+  NO: THE GIANTS BRANDISH THEIR CLUBS. THEY ATTACK! (4 hill giants, 10 great basilisks in reserve): 20 of 20 cells
+  equal, the won page 0 px, no treasure, the walk on (ours' mini-map box apart). **The hill giants at 3,8** (event 2;
+  YES at 1,8, then Up, Up): 'YOU NOT WEAR SILVER LADY'S SIGN ...' BLUFF ATTACK RETREAT PAY OFF; ATTACK (0x9975: RANDOM
+  6 + 3 hill giants, the fight at once): the fight's first frame 0 px; the count is the dice (3, 4, 5, 6, 7 in seven
+  boots), so ours was set by `seed=` (seed 2: 5): **the giants' cells equal for 4, 5 and the first six of 7** (`out/m_*`,
+  `q2_*`, `p1_*` against `o_s2`, `o_k`); the won page EACH CHARACTER RECEIVES 2256 a giant / 6. Left: the reserve
+  basilisks' cells (status 9, off the field until summoned) differ in order (here 29,12 / 31,14 / 29,12 / 31,14 ...;
+  ours 29,12 / 29,12 / 30,12 ...): only seen if they gate in.
+Not yet in Vala's cave: the other giants' fights (the rock, the defences, the junction ...).
