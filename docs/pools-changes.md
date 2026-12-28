@@ -2733,3 +2733,26 @@ where ours and the other two runs had none: the dice. Not reached on the ground 
 neither; block 70 dispatches events from 9 up only when [009C] (0x989F's table at [0032]) isn't 0 (0x847E), not so in
 these copies.
 
+### 7.67 Main 334's three questions: the temple's VIEW, a weapon after QUICK, CONTINUE BATTLE? (Combat 262, 2026-12-28; lab only, `GBR_GAME=pools`)
+
+- **The temple's VIEW at Elminster's camp** (main 334's party of eight `g334/sv/H_g67e`, its keys `lve_keys.txt`): two
+  causes. (a) **SELL and ID:** Pools' temple runs only as a script's healer request, and the item menu adds SELL and ID
+  only in a shop without one (Talonius' Pools viewchar.pas, read only): game.json menus `temple_no_sell_id`
+  (temple_screen.gd sets the sheet's `shop_sells`). (b) **TRADE:** not a temple rule. On the Vessel of Moander ECL1.75
+  0x814F runs `NPC_ADD 116, 100` (Shal); with eight in the party no one joins, but ADD NPC still writes 128 + 100 / 2 =
+  0xB2 into the lit member's NPC byte (+0x147). Seen in pdlab with a `selrec` key (combat259/pd/shots.py, lab): HALDOR's
+  byte 0 on the walk, **0xB2** at the temple's menu and at its VIEW (`combat259/pd/out/c262lve_H_g67e`); a second look in
+  the code: Pools' eclvm.pas EclAddNpc writes after AddCreatureToParty's early exit (Pool v1.3 leaves when the party did
+  not grow). So HALDOR counts as a hired NPC: no TRADE (and no SELL in a shop). **An original's bug** (original-bugs.md
+  PD1): main.gd `_add_npcs`, game.json npc_add `full_marks_selected`, played only with ORIGINAL'S BUGS on. With both:
+  ours' frames k58-k76 of `lve` **0 pixels** from main's original frames (g334/pd/lve_H_g67e; `combat259/pd/o_c262lve`).
+  Curse's and Silver's EclAddNpc read the same in the rebuilds (unchecked in DOSBox: no key set).
+- **A weapon after QUICK** (`al2`, HALDOR's 2 JAVELINS against the original's SCIMITAR): no rule to change. Pools
+  readies nothing after a fight (postcbt.pas); the computer readies its best weapon on each of its turns (combatai.pas
+  EquipWeaponAndArmor). In the original's run the foes were poked dead (`foesz=*`) before HALDOR's turn, so he never
+  chose; ours' run played its turns. The lab's keys, not the game.
+- **CONTINUE BATTLE?** (`m10b`): the original asks it at every round end with the hostile side out of play and the party
+  in (combat.pas EndOfRound), knights or none. Ours ends a fight at once when every foe is dead or gone (the QoL of
+  2026-11-10, combat.gd `outcome`) and asks only when some are down but not dead, or with `playout`; main's ours324.sh
+  sends `foesdead` alone. No change.
+
