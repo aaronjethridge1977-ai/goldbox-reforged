@@ -2159,6 +2159,14 @@ the javelins thrown):
   BLIND ENCHANTER OUT ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!; WITH: THE MAN SIGHS ..., LEAVE ATTACK, ATTACK:
   ALL OF YOUR WEAPONS ..., 'AS YOU HAVE MADE ME BLIND ...', LEAVE: every frame pixel-equal outside ours' place-line
   box (the clock: the original took one step more first). No fight there.
+- **Row 8, levels 2-4's lairs** (4 wyverns, 10 displacer beasts, 9 minotaurs; one chained run in both from the same
+  save): the original 1576, 2535, 2843 each; ours 1812, 3122, 3572. Ours' parts are the original's rule (1315 a wyvern,
+  12 gems, 400 a plus; 9460 / 6 = 1576 had the party stayed whole); the gap is the dice: ours' KELVAN died to the
+  wyverns' poison and the random items drew other pluses. **The share divides among the members still standing in
+  both** (no change): DOSBox, patrol 2 from `p139q` with KELVAN poked dead (HP 0, status 6, in play 0) at the start:
+  the won page EACH CHARACTER RECEIVES 2023 (12,138 / 6, `op/kdw6`), and the saved XP agrees (GARRET, ALWYN, TOMAS,
+  NESSA, VALA +2225 with the prime-stat 10%, DURGIN +1011 as a multi-class, KELVAN +0); ours divides by the paid
+  members in the fight (spoils.gd). The lairs' TALK / WAIT: random answers (dice), not taken.
 - **Row 21, the gem's fight:** its pages were compared by Combat 239 (9/9 equal, `.lab/stuck/silver-vault-pages/`).
 
 Won saves for main's walks after: `.lab/stuck/silver/INDEX.md`.
