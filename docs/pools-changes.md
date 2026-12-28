@@ -2219,8 +2219,8 @@ bytes), given to both games, so the original's party lives through the sorceress
   CALL 2 (a step: 11,2), PICTURE 130: the original's pages show "12,2 W" (`kl1` k29, `kl2` k31; opx.where 11,2), ours showed
   11,2 W. Talonius' Pools ShowPicture and EclMoveForward (read only) draw no place line; content/pools/ecl.json
   `picture_keeps_place` (ecl_vm.gd: a PICTURE other than 255 is no redraw, so main.gd's `_stale_view` keeps the square);
-  after: `o_kl1b` k29 equal. **Open, to Combat: the share** (k13): EACH CHARACTER RECEIVES 8658 in the original, 8591 in
-  ours, the pile (TAKE's list) equal; the party has an NPC (PHLANARIAN WARRIOR) seventh.
+  after: `o_kl1b` k29 equal. The share (k13): EACH CHARACTER RECEIVES 8658 in the original, 8591 in ours then; **equal
+  now** (Combat 260, §7.53).
 - **Mulmaster's arena** (ECL1.26 0x8BFE; main 322's `H_ar3` with HP 255 as `sv/H_arhp`): the rounds are the script's
   RANDOM ([00A6] = 1 + RANDOM 2 + [00A1] bit 0), so the original's [00A6] poked to 1 and ours given `GBR_ROLLS` 0 first
   (ours keeps the low cells apart from `mem=`); `ar5` (NO) and `ar8` (YES): the BLACK DRAGONs' fight, THE PARTY HAS WON.
@@ -2481,3 +2481,25 @@ event 17 is ON_GOTO's 18th entry (event e is entry e+1); a mksv copy that faces 
   fight won, the spoils' pile (VIEW TAKE POOL EXIT, THERE IS STILL TREASURE LEFT ... NO), IN THE CORNERS ... THE MANY
   OFFERINGS MADE TO THE DRACOLICH., its pile (VIEW TAKE POOL SHARE EXIT, VIEW's sheet and items) **equal** (three runs;
   the fight's own frame only). YOU NOTICE A SHIMMERING LIGHT ... after the second pile not reached (the keys).
+
+**7.53 Taydome's Keep: the fights (Combat 260, 2026-12-28; lab only, `GBR_GAME=pools`).** From main 321's lab saves
+(`~/gbr/lab/data/g321/sv`, read only) and main 331's `H_kLhp`; the original in pdlab (`combat260/prun.sh`, the cells table
+DS:0x9EF5 and every figure's xpAward read at the first menu, then `foesz=*` and a QUICK win), ours over a copy of the
+worktree (`combat260/ours.sh`; keys `combat260/t*_keys.txt`, `kl_keys.txt`), the cells compared by `cmpcells.py`:
+- **The hall's giants** (`H_thar`, the stockade's YES, ATTACK at GIANTS SURROUND YOU ...): **29 of 29 cells equal**, the
+  fight's first frame, the won page, THE PARTY HAS FOUND TREASURE and the menu 0 px (main 321's first frame on an OGRE's
+  turn was the dice); the menu pages before it differ only in the mini-map's box.
+- **The drow round the corner** (`H_kM`, 10,3): the foes' cells all equal; HALDOR downed by a spell before the first menu
+  (status 4) lies as a body at 23,11 in both; the won page 0 px, the treasure pages but the HP.
+- **The drow at 7,7** (`H_kG`, GREET): **23 of 23**, every page 0 px.
+- **The giants at the table** (`H_kH`, NO, the page, the fight): 24 of 25 in two boots; the one, ogre 7, steps north
+  before the first menu (29,8 in one boot, 31,8 in the other); ours' ogre 7 walks north and guards as well (seed 1);
+  HALDOR's lying body drawn as the original's.
+- **The dead guard's ogres** (a lab copy of `H_kG` moved to 6,10 W): **21 of 21**, every page 0 px.
+- **Kimarr's appearance** (`H_kK`, 6,4): 19 of 22, different figures moved in each of two boots (the dice).
+- **Kimarr's fight's share** (§7.46's open item; `H_kLhp`, `kl1` keys): **equal now**, 8658 in both (k14 0 px). The
+  original's figures: five FIRE GNT MAGEs (4060) and five CLOUD GNT MAGEs (5760) counted, nine GREAT BASILISKs in
+  reserve (status 9, not counted: Talonius' Pools postcbt.pas DetermineLootExp, read only); ours' pile 49100 + 300
+  platinum x 2 + a gem 250 + five pluses x 400 = 51950 over six. In this boot HALDOR's AC was -5 after the fight (-8
+  before; main 331's boot kept -8, as ours): a foe's turn before the poke, the dice.
+No difference needing a code change.
