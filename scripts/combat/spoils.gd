@@ -78,7 +78,9 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 					c.name = "%d %s" % [c.count, words[1]]
 			theirs.push_front(c)
 			if join and c.count > 0:
-				_join(theirs, c)
+				# The event's TREASURE items are on the same list, older (main 335; DOSBox, Dark Phlan's gown, ECL1.64
+				# 0x8F05, gw1 and gw2 k13: the wizard's 8 ARROWS took the treasure's three stacks of 10 as 38 ARROWS).
+				_join(theirs, c, s.items)
 	# Only the items ahead of the last thrown weapon that landed count (both games keep it as they throw, and the
 	# count stops there): with one thrown, just the defeated figures' items; the thrown ones and the event's TREASURE
 	# don't (Talonius' Pool v1.3 and Curse postcbt.pas DetermineLootExp, cbtacts.pas, read only; DOSBox, check 920:
@@ -116,10 +118,12 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 ## older one goes and its count joins the new one's, up to 255 (past it the new one keeps 255 and the older one the rest,
 ## and takes the join on). DOSBox, Combat 251 (H_p171c_tower_court's gate, every foe down): 6 DARTS where ours piled the
 ## two red mages' 3 DARTS apart, 16 ARROWS (o_tr3 k01); the plus experience counts each joined stack once (11560 each).
-static func _join(pile: Array[GameItem], it: GameItem) -> void:
+## `older`: the event's TREASURE items, after the pile in the original's list (main 335, DOSBox: Dark Phlan's gown, 10066
+## each where ours counted the plus of the treasure's three ARROWS stacks apart, 10466).
+static func _join(pile: Array[GameItem], it: GameItem, older: Array[GameItem] = []) -> void:
 	var target := it
 	var qty := it.count
-	for p in pile.duplicate():
+	for p in pile.duplicate() + older.duplicate():
 		if p == target or p.count <= 0 or p.raw.size() < GameItem.SIZE or p.raw[60] >= 2:
 			continue
 		var same: bool = p.raw[46] == target.raw[46] and p.raw[50] == target.raw[50] and p.raw[51] == target.raw[51] \
@@ -131,6 +135,7 @@ static func _join(pile: Array[GameItem], it: GameItem) -> void:
 		if qty + p.count <= 255:
 			qty += p.count
 			pile.erase(p)
+			older.erase(p)
 		else:
 			_set_count(target, 255)
 			qty = p.count - (255 - qty)

@@ -2680,3 +2680,28 @@ pile, VIEW and the items list), are **equal**, apart from the mini-map (a QoL ad
   dice: the spell's DAMAGE rolled 15 a member in the original and 14 in ours (k05: 240 against 241).
 - **The dragons** (3,3 N to 3,2, the glower, tag `dg`): 20/20.
 Left in block 21: the other COMBATs of the 18 (not reached by these copies; the dagger at 8,3).
+
+### 7.64 Dark Phlan: the pages after the remaining fights, and the pile's join with the event's treasure (main 335)
+
+Lab `data/g335` (334's tools as 335). Lab copies of main 332's `H_rit` (`p231_inn3`, HP 255) placed by mksv, each run in
+the original first, then ours (`source runpair.sh; run ...`, `foesz=* winq6`):
+- **The vampires and the town treasury** (event 9, ECL1.64 0x8AB9; `H_tr1` 9,7 N; `tr2`): VAMPIRES MOVE FROM BEHIND
+  THEIR COFFINS. and the quote, the fight, THE PARTY HAS WON, the pile, THERE IS STILL TREASURE LEFT ... NO, YOU FIND THE
+  TOWN TREASURY., the second pile's THE PARTY HAS FOUND TREASURE (14333 each), VIEW TAKE POOL SHARE EXIT **equal** but
+  the first fight screen (k04: who is up first, the dice).
+- **The mausoleum** (event 11, 0x8C33; `H_ms1` 13,14 W; `ms1`), **the escort** (event 5, 0x88EA, the sneer then the fight;
+  `H_es1` 3,11 W with [01BC] 0; `es2`), **the park** (event 7, 0x8A54; `H_pk1` 2,7 N; `pk1`) and **the minions in
+  training** (event 10, 0x8BBC; `H_mi1` 7,1 E; `mi1`): each page, THEY ATTACK!, the fight, the won page and the walk on
+  **equal** but the first fight screen and the place line's known wrap at 12,14 (no pile: nothing dropped).
+- **The drow and the gown** (event 14, 0x8E2C; `H_gw1` 7,13 S; `gw1` BURN IT, `gw2` TAKE IT): FEMALE DROW LAUGH WICKEDLY
+  ..., THEIR TWISTED GLEE ..., THEY ATTACK!, the fight, the pile, THE GOWN LIES ON THE FLOOR. WHAT DO YOU DO? BURN IT TAKE
+  IT LEAVE IT and YOU TAKE THE GOWN. **equal after a fix, rule (the pile):** the original's share was 10066 each and its
+  pile's second line 38 ARROWS (k09, k13; the same in both runs), ours 10466 and 8 ARROWS. The event's TREASURE
+  (0x8F05: items 160, 143, 80, 80, 135, 122, 160, 80) is on the same list the fight's items join: the wizard's 8 ARROWS took
+  the treasure's three stacks of 10 (item 80), and with them the plus experience of two stacks fewer counted apart (ours
+  counted 2400 more: 6 plus at 400). Ours joined a monster's stack only with the other monsters' (Combat 251's rule). Second
+  look: Talonius' Pools eclvm.pas EclTreasure (the items go on treasureList) and postcbt.pas DetermineLootExp /
+  CoalesceItem (each new stack walks the whole list), read only. **scripts/combat/spoils.gd** (Combat's, small): `_join`
+  also takes the event's items (`older`). After: `gw1` k09 and k13 equal.
+- **The guards at the table** (event 12, 0x8C9C; `H_tb1` 6,1 S): from the north the event doesn't run in either ([0011] 0
+  needed), so FIGHT, BLUFF and RETREAT were not reached (`tb1`, `tb3`).
