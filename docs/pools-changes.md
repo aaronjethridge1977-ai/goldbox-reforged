@@ -2399,3 +2399,20 @@ In every pair the first one or two pages differ only in the animated pictures (t
 waterfall, PIC 133): the original's cycle phase, as the river's. Not walked: Elminster's I WAS HOPING THAT YE WOULD BRING
 THE LASS SHAL (the vessel without Shal) and 'YE ARE BACK ...' (an area outside the list). Lab notes: the Aerie's
 event 17 is ON_GOTO's 18th entry (event e is entry e+1); a mksv copy that faces the event's direction checks [0011].
+
+### 7.52 Limbo: 'YE ARE BACK ...' and the way without Shal (main 333)
+
+- **'YE ARE BACK ...'** (ECL1.18 0x921B: any way in but the eight the init names, here Dark Phlan's dimensional gate,
+  [00E7] 64, with the horn [0152] 255 and the ring [0208] 1 not both held; lab copies of main 315's
+  `H_p230_arrwon`: `g333/sv/H_dpr` ring 0, `H_dph` horn 0, `H_dpb` both; `g333/yab333.sh`, tags `dpr`, `dph`, `dpb`):
+  THE DIMENSIONAL GATE ... YES, TRAVELING BACK THROUGH THE GATE, ..., ELMINSTER NOTICES ..., 'YE ARE BACK...AS I
+  THOUGHT YE MIGHT. YE STILL NEED, I THINK, THE CRYSTAL RING. / THE HORN OF DOOM. / THE CRYSTAL RING AND THE HORN OF
+  DOOM.' I SUGGEST YOU FIND IT / THESE ITEMS BEFORE VENTURING FORWARD., 'HOW MAY I HELP?' and the camp's HEAL **equal**
+  (*seen*, 3 runs; the gate picture's cycle phase only, as §7.11).
+- **'I WAS HOPING THAT YE WOULD BRING THE LASS SHAL WITH YE.'** (0x8E4F, from the vessel's cutscene ECL1.75 when
+  FIND_NPC "SHAL" finds no one): not reachable from the Player's saves. ECL1.75 adds Shal again (NPC_ADD 116 at
+  0x814F) whenever [0250] is 1, and the vessel's event in 1.67 doesn't start without it (`H_g67p`, [0250] 0: THE PARTY
+  MAKES CAMP ... after the flood page, in both); a renamed Shal (`H_g67n`) is replaced by the new one (`lvn`, equal to
+  §7.51's `lv3` but two capture artefacts). The only way is a full party: the NPC add does nothing at 8 members
+  (Talonius' saveload.pas AddCreatureToParty, read only). Not walked (a lab party of eight would need two added
+  records); ours' join refuses at 8 as well (main.gd `_add_npcs`, *code*), so the page would follow the same way.
