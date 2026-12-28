@@ -2554,3 +2554,16 @@ From the Player's `p174_altar_door` and `p174_antidote_door`, HP 255 (`g334/sv/H
   YOU TRY TO TAKE IT? YES, WHO ATTEMPTS TO STEAL THE VIAL? (HALDOR), YOU ARE SEEN! THE ATTENDANTS ATTACK!, the fight
   won (10971 each), the pile, THE VIAL IS YOURS. YOU RETREAT WITH YOUR SPOILS., back at 4,5 W **equal** (`vd2`: 28
   frames, the fight's k12 only). The sure-hand branch (a roll under the thief's skill) not run.
+
+### 7.57 The Descent: the captive's and the legions' fights and the pages after (main 334)
+
+From the Player's `p172s_legion_door2` and `p172s_legion_door`, HP 255 (`g334/sv/H_ld2`, `H_lg`; the first placed by
+mksv at 9,4 N as `H_cap2`); tags `cp1`, `lg1` (`g334`):
+- **The captive** (ECL1.35 0x9241, event 18 at 9,3, [0196] bit 2 clear and [018F] at most 1): the step goes straight
+  into the fight (DROW CAPTAINS TUSSLE WITH A PRISONER! not up long enough for a shot in either), won (8666 each), the
+  pile, THERE IS STILL TREASURE LEFT ... NO, YOU FREE THE CAPTIVE!, YOU MEET TRANED., journal 97, LET THE HALFLING
+  JOIN THE PARTY? YES, TRANED in the list **equal** (18 frames, the fight's k02 only).
+- **The legions** (event 20 at 3,9 from 2,9 E: [022D] 6 and NEW_ECL 41): the fight won (16114 each), the pile, the
+  leave question, back at 3,9 E **equal** (18 frames, the fight's k02 only).
+- The pens' door (`p172s_pens_door`, 11,10 E) didn't open with a step (left; event 14's YOU HEAR FAINT SHUFFLING. not
+  reached).
