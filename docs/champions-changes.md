@@ -219,6 +219,14 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     STEEL first (content/champions/game.json `coin_list_high_first`, read by the treasure screen as for Silver Blades). The
     share and the steel are dice: the original gave 603 with 40 steel and 781 with 60 steel for the same fight (ours 651 with
     60); the draconians 1282 with 60 (ours 1337 with 70).
+    **The meeting room's ATTACK** (main chat 331, klab `tr331`, `g331/kr_mt` on slot A; the original by `kwin.sh`, ours by
+    `playout,foesdead` and DONE / AUTO each member): YOU FALL UPON THEM BEFORE THEY ARE READY., the 27 OGREs' fight won (810
+    each), VIEW POOL EXIT, YOU HAVE SLAUGHTERED THE OGRE LEADERSHIP ... PICK UP MONEY ATTACK FLEE; FLEE back to 8,9 N (`ma` /
+    `o_ma`); PICK UP MONEY: THE ASSASSINS ATTACK AS YOU SCRAMBLE FOR THE MONEY., the draconians' fight won, VIEW TAKE POOL
+    SHARE EXIT, THERE IS STILL TREASURE LEFT ... NO, ALARMS BEGIN TO SOUND THROUGHOUT THE MANOR. (`mp` / `o_mp`) **equal** but
+    the fights' own: BAND AIDA's AC 0 after AUTO took up her sling (-1 in the original), the clock (06:06 against 06:07; 06:11
+    against 06:18 after the second, where the original's foes cast first and three members fell, so its share went over
+    three: 2565 against 1384, the steel's worth dice too). The Ogre Base's one draconians' room (6,4) was main 328's.
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
