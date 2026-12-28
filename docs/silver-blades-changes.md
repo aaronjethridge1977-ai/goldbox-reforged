@@ -2098,3 +2098,42 @@ Player's `H_p137l_mine1_hulks`, ENCAMP, MAGIC, Up to NESSA, CAST, Right, Right: 
 return the arrow unread). Second look: Talonius' Silver Blades menucore.pas MenuHorizontal moves the choice on an
 extended Left / Right (read only). game.json `list_arrows_move` (camp_screen.gd); ours after it pixel-equal on k03-k06
 (`data/g311/s_sbl2`).
+
+## 59. The partly rows' fights, in both games (Combat 259, 2026-12-28)
+
+The Lead's 04:02 item (completion rows 8, 9, 10, 12, 13, 21). Each fight from a kept save of the Player's party A (slot
+H, real flags; `docs/progress/silver-partly-index.md` and `p2start`), the same keys in both: the original on
+combat177/olab (:88), the foes downed by a live edit (HP 0, status 6, DS:0x87CD 0) and QUICK to CONTINUE BATTLE? NO
+(an artefact of the edit: a real win has no such question); ours (`shortcutwin`) with QUICK to the end. Compared: the
+page before, the fight's first screen (foes by kind, the formation), the won page (the XP each, which also checks the
+foes and their HP), the treasure (TAKE ITEMS, MONEY) and the square and clock after. Lab `combat259/sb` (`ofight.sh`,
+`oursfight.sh`; frames `op/<tag>*`, `ours_<tag>/`; side by side `g_<tag>.png`). **All equal but the dice** (the first
+actor, which centres the view; who is wounded before acting, which drops CAST from the menu in both, GAME.OVR 0x9F46;
+the javelins thrown):
+- **Row 8, level 1's lair at 10,2** (ECL2.49, main 282's way from save G): six cockatrices (HP 23 each, the record's),
+  the formation in front of the party, EACH CHARACTER RECEIVES 1313, THE PARTY HAS FOUND TREASURE!, VIEW TAKE POOL
+  SHARE EXIT (its items random: POTION, CLER SCROLL 1 SPELL, GEMS 18 in the original's draw).
+- **Row 8, level 2's barracks: no fight.** Its COMBAT (0x8688) follows CLEAR_MON (0x898F) and TREASURE 0x8677: a
+  treasure screen only, not "the chests' guards" (section 55's 0x4C72 bit 32 marks the chests taken). Its treasure
+  page is main's (0x4C72 bit 32 cleared).
+- **Rows 8/9, the barricade** (ECL2.50 0x89B1, `H_p138m_barricade_door`, the Player's 24-step way to 5,1 W; ours by
+  the same MOVE and arrow keys): THERE IS A BARRICADE HERE ... ATTACK BRIBE LEAVE TALK at 15:01 in both, YOU BASH
+  THROUGH THE BARRICADE!, 8 giant snakes and 20 lizard men around the party's diagonal, 920 XP each, VIEW TAKE POOL
+  EXIT (no money), the javelins' pile (1 or 2 each: those thrown), THERE IS STILL TREASURE LEFT ... YES NO, NO: 26,51
+  W 15:02, the party at 12,7 W (the script's WRITE_MEMs 0x8A4F-0x8A5B), EXIT, then the walking menu.
+- **Row 10, level 10's patrols 2-6** (ECL2.51 0x8EFB, the door saves `p139q`, `p139u`, `p139w`, `p139x`, `p139y`;
+  patrol 1 was Combat 245's): THE MINE AHEAD IS BLOCKED BY A GROUP OF MONSTER GUARDS. ATTACK FLEE WAIT; the table's
+  kind plus 4 medusas and 2 basilisks (12 margoyles; 16 centipedes; 12 giant spiders; 14 phase spiders; 14 medusas
+  with the 4 as one kind); 1734, 1238, 1585, 2592, 2123 XP each; THE PARTY HAS FOUND NO TREASURE!; the clock one
+  minute on; EXIT.
+- **Row 12, the gyno-sphinx** (ECL2.65 event 34, 0x934A; `H_p141s_d3_sphinx` is after it, 0x4C94 = 49, so the step
+  onto 12,0 is silent in both; poked 0x4C94 = 1 in both): A GYNO-SPHINX SITS ... ATTACK FLEE PARLAY, THE GYNO-SPHINX
+  AND ETTINS ATTACK! (a PRESS page), the sphinx and 7 ettins in the same places, 26,538 XP each, JEWELRY 4, GEMS 628,
+  no items.
+- **Row 12, the armory** (event 38, 0x9841; `H_p141x_d3_armory` after it, 0x4C95 = 19; poked 18, MOVE, Down, Up: the
+  bump into the south wall re-runs the square's event in both): the madman's image, 'YOU GROW TIRESOME,' ... GET
+  TREASURE LEAVE, 'ENOUGH,' ..., THE IMAGE DISPERSES ..., 5 umber hulks: 1408 XP, NO TREASURE; EVIL LAUGHTER ECHOES
+  THROUGH THE DUNGEON. (09:28); 6 pyro-hydras: 12,354 XP, LONG SWORD, PLATE MAIL, SHIELD, FLAIL, JEWELRY 6, GEMS 100.
+- **Row 21, the gem's fight:** its pages were compared by Combat 239 (9/9 equal, `.lab/stuck/silver-vault-pages/`).
+
+Won saves for main's walks after: `.lab/stuck/silver/INDEX.md`.
