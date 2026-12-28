@@ -2656,7 +2656,7 @@ the undead priest's band (0x8F03, fought at 0x8D3A).
   both draw plain floor there (frames k131, the same window), and Pools' BuildDungeonArena rebuilt by a lab script
   (`combat261/an/arena.py`, from the reconstruction's routine) gives floor (23) at both, so TryPlaceAt's terrain test
   passes by the code; the first line's length (6 or 11, a lab override) changes nothing in ours. ~~Open~~ **Equal
-  (Combat 262, §7.64): two more original runs give 28 of 28**; the 25 of 28 run is not seen again.
+  (Combat 262, §7.67): two more original runs give 28 of 28**; the 25 of 28 run is not seen again.
 - **The banshee** (block 50, 12,3, PULL ROPES and YES twice, 0x93CC; main's `p167d_tyr_office_rested`, tag `bn`):
   BANSHEE and six MARGOYLEs; **not compared**: the shriek's DAMAGE (a save) killed two members in each original run
   (HALDOR and ALWYN; GARRET and TOMAS) and other pairs in ours (no seed of four matched); the foes stand on the party's
