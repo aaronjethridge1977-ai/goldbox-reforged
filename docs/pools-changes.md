@@ -2127,3 +2127,18 @@ the same).
   original's party falls before any poke (`ab2` WINDUMP: four down). Not compared: THE ABBESS DEFENDS HERSELF! and her
   fight (five DROW CHAMPIONs, a DROW WIZARD, the event's TREASURE; ECL1.35 0x9943), which the original's broken party
   would not survive without help.
+
+**7.45 The abbess's own fight (main chat 330; lab only, `GBR_GAME=pools`).** Lab `data/g330` (329's tools as 330). The
+lab copy `sv/H_abbhp` is main 318's `H_abb` with every member's HP and maximum set to 255 (record +0x1FC, +0xB2, both
+bytes), given to both games, so the original's party lives through the sorceresses' first strike. Keys (`ah4`, `ah5`):
+`m Up Enter sleep4 foes=DROW wing6 sleep2 Enter sleep2 e sleep2 n sleep3 foes=DROW wing6 sleep2 Enter sleep2 t`.
+- **The sorceresses' fight** (ECL1.35 0x98E9) won with the party standing: THE PARTY HAS WON. and its share **equal** (§7.44's
+  53200 against 8866 was the original's fallen members); VIEW TAKE POOL EXIT, then EXIT: THERE IS STILL TREASURE LEFT. DO
+  YOU WANT TO GO BACK AND CLAIM IT? YES NO **equal**.
+- **NO goes straight into THE ABBESS DEFENDS HERSELF!** (0x98F2 -> 0x9943: five DROW CHAMPIONs, a DROW WIZARD, the
+  event's TREASURE 0,0,0,3,216,219,143). The fight's first screen differs only by the dice (who moves first, two figures'
+  squares). Won (`foes=DROW`, `wing6`, the whole party standing in both, WINDUMP): THE PARTY HAS WON. EACH CHARACTER
+  RECEIVES 11333 EXPERIENCE POINTS. THE PARTY HAS FOUND TREASURE **equal** (`ah4` and `ah5` k15); VIEW TAKE POOL EXIT, TAKE's list (CLOAK,
+  8 ARROWS, SHORT BOW, the drow's LONG SWORDs and CHAINs, a COMPOSITE LONG BOW: 18 lines, `ah5` k19) and a member's VIEW **equal**
+  but the party's HP (the damage taken: dice). The fight table still holds an earlier fight's GREAT BASILISKs at status
+  9 (skipped by the share and the figure list).
