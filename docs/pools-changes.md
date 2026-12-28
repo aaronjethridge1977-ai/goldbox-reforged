@@ -2349,7 +2349,18 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   WITH VEINS OF GOLD ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE! and the walk 0 px but the mini-map. NO not walked.
 - (Ours' THE PARTY WINS. is a timed pause: a shot or a key inside it on a busy PC puts ours a page behind; `wing6` in
   ours' keys waits it out.)
-Not yet in Vala's cave (block 37's other fights, by the script): the coffins at 4,12 (event 10), the crucible at 11,4
-(12), the oak roots at 6,14 (14), the second breach at 14,1 (16), the ancient walls at 1,0 (18), the sarcophagus at 1,11
-(19), the chests at 3,14 (20), the mage's elementals at 14,15 (22), the talisman's giants at 10,2 (23); the digging's
-ghosts and worms (event 0, dice).
+- **From 6,8 after the converging giants, south** (`combat260/el_keys.txt`, `co_keys.txt`, `sa_keys.txt`):
+  ELEMENTALS MATERIALIZE IN FRONT OF A MAGE. ... at 14,15 (event 22; 4 fire elementals, 5 basilisks in reserve):
+  **15 of 15 cells equal**, the first frame and the won page 0 px (the arrival page: the PIC's animation phase).
+  COFFINS IN THIS ROOM HAVE BEEN BROKEN INTO ... at 4,12 (event 10, entered facing W: [0011] is the facing): YES, THE
+  PARTY HAS FOUND TREASURE EACH CHARACTER RECEIVES 9600, VIEW TAKE POOL SHARE EXIT, Esc, the question, NO, the
+  LINDENWOOD staff, CONGRATULATIONS ..., THE DEAD RISE AGAINST YOU! (7 wraiths, 17 skeletons, a lich, 10 basilisks in
+  reserve): every page and the won page 0 px but the mini-map; **40 of 40 read cells equal** but one skeleton at 31,15
+  for 34,18, moved before the first menu (HALDOR next to it at 71 of 75; foes first by the dice). A MASSIVE SARCOPHAGUS
+  ... VAMPIRES EMERGE. at 1,11 (event 19; 6 vampires, 3 vampire mages, 2 vampire thieves): the first frame, the won
+  page, the treasure menu 0 px; two vampires a step off ours in the first boot (one beside GARRET), **all 27 cells equal
+  in a second boot** (`out/sa2_*`, read at the first menu and 3 s later). KELVAN's experience on VIEW 376 short of ours:
+  the dice of 3,8 (4 giants in that boot, 1504 each, ours' seed 5, 1880).
+Not yet in Vala's cave (block 37's other fights, by the script): the crucible at 11,4 (event 12), the oak roots at 6,14
+(14, by SEARCH), the second breach at 14,1 (16), the ancient walls at 1,0 (18), the chests at 3,14 (20, by SEARCH);
+the digging's ghosts and worms (event 0, dice). The talisman's door at 10,2 (23) has no fight of its own.
