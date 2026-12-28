@@ -2048,3 +2048,36 @@ earlier fight, and the original counted them (8716 each): name the foes. Not com
 0x95F2, 1.67 0x8826, 1.70 0x90A0, 1.77 0x8388), which take the same cell. Block 70's pincer (map 71, 5,9 / 7,9 event 27, 6,9
 event 26) runs only when [009C] (0x989F's table by the wall value [0032] at the move) is not 0; three approaches to 5,9 from
 a lab copy gave 0 (the copy's wall byte 0x403 not rewritten: mksv writes 0x404 only).
+
+**7.43 The pages after fights, with the new keys (main chat 328; lab only, `GBR_GAME=pools`).** Lab `data/g328` (327's tools
+as 328). New keys in `shots324.py`: `foes=A/B/C` (several name prefixes, `_` for a space), `figs` (the fight's figures, nothing
+poked) and `figsall` (every slot of the figure table); `wingN` / `winqN` in `ours324.sh` press N GUARDs or QUICKs (N = ours'
+members; `wing` alone is six), then N and 1.5 s for THE PARTY WINS. to leave. The GREAT BASILISKs listed after the foes in
+most fights are the area's summoning reserve (Talonius' Pools eclmenu.pas CharFightsAlone, read only: ten copies at status
+9): never poke them. Each won page, pile (TAKE), the script's pages after and the journal compared:
+- **Silk's dice room** (block 71 on map 68, 12,15; `H_dc`: `p172s_71_keys` at 12,14 S; `dc5`: m Up Enter, `foes=DROW`,
+  `wing7`): THE PARTY HAS WON., 13371 each, the pile (DROW LONG SWORDs, RINGs, BRACERS ...), THERE IS STILL TREASURE LEFT ...
+  NO, YOU FIND A LETTER LYING ON A DESK., journal 71: **equal** but the party's HP and the clock (01:28 against 01:27: the
+  drow acted in the original's first round; dice) and ours' mini-map.
+- **The Tower of Marcus' inner court, the guards** (block 70, 13,10, ECL1.70 0x88D0; `H_gd`: `p197_guards_door` at 12,10 E;
+  `gd3`: `foes=SWORDSMAN/EVIL/BANITE/MARGOYLE`, `wing7`): GUARDS FORM A FIGHTING LINE ... to the fight, 8391 each, the pile
+  (SHIELDs, LONG SWORDs, BANDED MAILs), A VOICE CALLS, 'OVER HERE!': **equal** but the place line's known wrap. A control
+  (`gd4`, `winq` for `wing`): 8391 again (QUICK alone adds nothing in an ordinary fight).
+- **Moander's heart, Tanetal** (block 53, 5,12 from the Player's `p224_talisdoor2`, 5,11 S): the cutscene 'WE HAVE HIM!' ...
+  THEY ATTACK. (eight pages, block 55 0x9483-0x979E) **equal**; after the fight (`tn6`, `foes=TANETAL/BIT/MOANDER`, `winq6`):
+  the pile's BANDED MAILs and TRIDENTs (the original's HAMMERs and DAGGER are the QUICK members' throws), THERE IS STILL
+  TREASURE LEFT ... NO, YOU PICK UP THE TALISMAN OF BANE AND REJOICE! **equal**. **Not compared: the experience** (the
+  original 24580 each, ours 9094): with every listed foe poked the original's fight went on (a 2x2 BIT O MOANDER still acting,
+  `tn3`, `tn8`; GUARD never ended it), so the QUICK members fought something the figure table doesn't list (a summoning?).
+  Ours' fight holds the same seven (`tnm`, key `outcome`). Combat's if it matters; see the board.
+- **The Cave of the Beholder** (block 36): Arcam's defenders at 15,7 (`p228_defdoor` at 15,8 E: m Left Up;
+  `foes=BEHOLDER/GREAT_M/ETTIN/MEDUSA`, `winq6`: no GUARD on the members' menus in either game, `df2`): 5840 each, ARCAM HAS
+  GOTTEN AWAY! **equal** (the original's one HAMMER is a QUICK throw; ours found no treasure). Arcam's chamber at 14,15
+  (`p228_chamberdoor` at 14,0 N, `ch1`, `foes=SPECTRE/VAMPIRE/BEHOLDER`, `winq6`): the pile's two SHORT SWORDs and ARCAM'S
+  CHAMBER IS FULL OF ODD ORNAMENTS ... **equal**; 7400 each against ours' 6166 because ALWYN was down at the end in the
+  original (a spectre's turn before the poke): the share divides by the members standing (Talonius' postcbt.pas
+  DetermineLootExp, read only): 37000 over 5 and over 6. Equal, the dice only.
+- **The Descent's captains** (block 35, 9,3; main 318's `H_cap`, `cp1`, `foes=DROW`, `wing6`): THE PARTY HAS WON., the pile
+  (five DROW LONG SWORDs and DROW CHAINs), YOU FREE THE CAPTIVE!, YOU MEET TRANED., journal 97, LET THE HALFLING JOIN THE
+  PARTY? NO: **equal** but HALDOR's HP (dice), the place line's wrap and one HAMMER more on the original's pile (ALWYN's
+  readied weapon was a HAMMER after the fight and a MACE before it, `cp2` / `cp3`: likely his own throw; not followed).
