@@ -2120,3 +2120,10 @@ the same).
   inPlay 0; 27000 over six and over seven): the dice. Then the second fight at once (BEHIND YOU, MORE ENEMIES!, 0x1E back
   to 0: four F K ASSASSINs, six RED MAGEs, a MASTER THIEF; `foes=F_K/RED/MASTER`) and VIEW TAKE POOL EXIT on its pile (not
   compared: four of the original's members fell before the poke). The 0x1E cell's five scripts are all compared now.
+- **The Descent's abbess** (block 35, 10,6; main 318's `H_abb`, `m Up Enter`; ECL1.35 0x98AB): A DROW ABBESS WAITS ..., SHE
+  MAKES A SIGN. THEY ATTACK! (six DROW SORCERESSes; `ab3`, `foes=DROW`, `wing6`): THE PARTY HAS WON., THE PARTY HAS FOUND
+  TREASURE, VIEW TAKE POOL EXIT and the members' VIEW **equal** but the party's HP; the whole 53200 equal (the original
+  53200 each with one member standing, ours 8866 over six): the sorceresses act before the first member's menu, so the
+  original's party falls before any poke (`ab2` WINDUMP: four down). Not compared: THE ABBESS DEFENDS HERSELF! and her
+  fight (five DROW CHAMPIONs, a DROW WIZARD, the event's TREASURE; ECL1.35 0x9943), which the original's broken party
+  would not survive without help.
