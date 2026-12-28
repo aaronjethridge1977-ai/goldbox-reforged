@@ -130,6 +130,8 @@ var _use_asks := false         # Silver Blades: the combat-only question waits f
 var _said_on_items := false    # the result lines show under the item list (an item used with no CAST SPELL ON WHOM)
 var _rng := RandomNumberGenerator.new()
 var in_shop := false     # opened from a shop's VIEW: the item menu offers SELL
+## A shop's item menu offers SELL and ID; Pools' temple not (TempleScreen sets it from menus temple_no_sell_id).
+var shop_sells := true
 ## Platinum a SELL put on the shop's pile (the seller overloaded); the shop takes it when the sheet closes.
 var shop_pile_platinum := 0
 ## The shop's (or the temple's) pile while its VIEW is open: an ID the buyer's purse can't pay comes from it (GAME.OVR
@@ -194,6 +196,7 @@ func _init() -> void:
 func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool = false,
 		pick: int = 0, with_portrait: bool = false) -> void:
 	in_shop = shop
+	shop_sells = true
 	no_use = false
 	shop_pile_platinum = 0
 	shop_pile = PackedInt32Array()
@@ -1046,7 +1049,8 @@ func _item_menu() -> Array:
 	var trade: Array = [] if _npc_barred(m) else ["TRADE"]
 	var sell: Array = [] if _npc_barred(m) else ["SELL"]
 	if in_shop:
-		return ["READY"] + trade + ["DROP"] + (["HALVE"] if room else []) + ["JOIN"] + sell + ["ID", "EXIT"]
+		var sell_id: Array = (sell + ["ID"]) if shop_sells else []
+		return ["READY"] + trade + ["DROP"] + (["HALVE"] if room else []) + ["JOIN"] + sell_id + ["EXIT"]
 	return ["READY"] + use + trade + ["DEPOSIT" if vault_pile != null else "DROP"] + (["HALVE"] if room else []) \
 			+ ["JOIN", "EXIT"]
 

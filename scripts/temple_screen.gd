@@ -1276,6 +1276,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					# temple_back; DOSBox combat227 f/t24c1, t24c2, Vingaard's temple); Pool keeps the shared light.
 					EclVM.menu_first("temple_view")
 					_sheet.open(_party, "PARTY", _who, true)
+					# Pools (game.json menus temple_no_sell_id; Combat 262, *seen*: pdlab, Elminster's camp in Limbo, main
+					# 334's g334 lve k72: READY DROP HALVE JOIN EXIT): its temple runs only as a script's healer request,
+					# and the item menu offers SELL and ID only in a shop without one (Talonius' Pools viewchar.pas, read only).
+					_sheet.shop_sells = not bool(GameData.game().get("menus", {}).get("temple_no_sell_id", false))
 					_sheet.shop_pile = pile     # an ID the purse can't pay comes from the pile
 				"TAKE":
 					_mode = "coins"

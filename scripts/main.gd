@@ -4269,7 +4269,16 @@ func _end_look() -> void:
 func _add_npcs() -> void:
 	for req in _vm.npc_requests:
 		if _party.size() >= 8:
-			break
+			# Pools' original's bug (game.json npc_add full_marks_selected; docs/original-bugs.md PD1; Combat 262, seen at
+			# ECL1.75's Shal): a full party joins no one, but the lit member takes the morale byte and plays as an NPC.
+			if OriginalBugs.on() and bool(GameData.game().get("npc_add", {}).get("full_marks_selected", false)) \
+					and _vm.selected >= 0 and _vm.selected < _party.size():
+				var lit: PartyMember = _party[_vm.selected]
+				lit.npc = 128 + int(req[1]) / 2
+				lit.morale = lit.npc
+				if lit.raw.size() > 0x84:
+					lit.raw[0x84] = lit.npc
+			continue
 		var m := PartyMember.load_monster(_game_path, maxi(_vm_file, 1), int(req[0]))
 		if m == null:
 			continue
