@@ -2167,3 +2167,9 @@ bytes), given to both games, so the original's party lives through the sorceress
   above beside the mini-map; known-differences, the place line's width). Probed, not paired: `p228_medudoor` (four
   MEDUSAs, a BANITE CLERIC and a BEHOLDER at 15,3: a member stoned before the first menu, the dice), `p228_dueldoor`
   (ARCAM'S CHAMBER IS FULL OF ODD ORNAMENTS ..., 13,13), `p229_hallsdoor` and `p227_labdoor` (no event on the square ahead).
+- **The area map's arrows turn the party (fixed; Combat 255's request):** on the area map (ECL1.17) an arrow sets the
+  party's facing as well as the heading cell (Talonius' explore.pas MapMainMenu, read only; Combat 255 seen pd/w1, pd/w2:
+  Left 2 -> 3, Right 2 -> 1), and the outdoor fight places by it (combat254 pd/cells_before). Ours kept the facing it came
+  in with ("7,10 S" after every Left / Right), so its fights placed the party facing S. content/pools/game.json
+  `overland_walk.arrow_turns` (main.gd `_kov_step`); ours from `p225_realm`, `m Left`: 7,10 W (`g330/o_aw1`). Diagonals
+  leave ours' 4-way facing (the original's odd facings not seen in a fight).

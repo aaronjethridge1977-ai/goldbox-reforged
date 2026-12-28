@@ -6513,6 +6513,14 @@ func _kov_step(h: int) -> void:
 	_vm.write_byte(String(c.get("heading", "0")).hex_to_int(), h & 7)
 	if bool(c.get("heading_is_facing", false)) and h % 2 == 0:
 		_facing = (h / 2) as DungeonView.Dir     # the map's arrow turns the party (heading_is_facing)
+	elif bool(c.get("arrow_turns", false)) and h % 2 == 0:
+		# Main chat 330 (Combat 255's request; DOSBox combat255 pd/w1, pd/w2: on Pools' area map Left turned the facing
+		# 2 to 3, Right to 1; Talonius' Pools explore.pas MapMainMenu, read only: each arrow sets mapState.facing). The
+		# heading cell already holds the raw facing (Esc's step reads it); the party's turns too, so the place line and
+		# an outdoor fight's placement follow it. Ours kept the facing the party had come in with. The diagonals' odd
+		# facings have no 4-way equal in ours: they leave it (not yet seen in the original).
+		_facing = (h / 2) as DungeonView.Dir
+		_vm.write_byte(EclVM.PARTY_DIR, h / 2)
 	_vm.write_byte(EclVM.MOVEMENT_BLOCK, 0)
 	_message.text = ""
 	_kov_from = to
