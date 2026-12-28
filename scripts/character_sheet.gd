@@ -2217,7 +2217,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			# Home from no one lights the last member; End from no one is original's bug 19: a member past the
 			# party's end, not lit, and a trade to it loses the item or the coins (main chat 92, DOSBox at 3:0's
 			# camp: TRADE TO? and TRADE WITH WHOM?; Home after it: no one again).
-			if cancel:
+			# Pools: Esc leaves as EXIT (game.json menus whom_esc_exits: its menu returns an extended Esc and the pick
+			# ends with no one; Combat 261, DOSBox: the Temple of Tyr's armory pile, VIEW, T, Esc: back on the sheet with
+			# TRADE lit; Talonius' Pools charhlp.pas SelectChar, read only; Curse's and Silver's return key 0 and stay).
+			if cancel and bool(GameData.game().get("menus", {}).get("whom_esc_exits", false)):
+				_mode = "items" if _pending == "trade" else "view"
+			elif cancel:
 				if _target >= 0:
 					_target_kept = _target
 				_target = -1
