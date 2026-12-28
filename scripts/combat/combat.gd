@@ -134,6 +134,7 @@ var fx_subject := -1
 ## fx_subject for a damage-routine line outside a spell: ROUTINE_SUBJECT - <figure> (the screen's burst on it).
 const ROUTINE_SUBJECT := -10
 var handed_back := -1      # a member whose computer turn Space ended: next_turn gives it back for the menu
+var side_empty_seen := false   # Pools: a side found empty mid-round once this fight (next_turn)
 var paid: Array = []       # the party members a won fight's experience goes to (finish(): still in the fight)
 ## The anti-magic shell (ECL 0x49E5 above 0, the ruined castle's): in a fight the original hides CAST on the menu
 ## (GAME.OVR 0x9F59) and USE in the item list (0x21FD6), and computer-run figures use no items (0xAFF6); their
@@ -534,6 +535,14 @@ func next_turn() -> int:
 		if outcome() == 0 and not combatants[h].down:
 			active = h
 			return h
+	if not side_empty_seen and not order.is_empty() and GameData.game().get("side_empty_ends_round", false) \
+			and (standing(0) == 0 or standing(1) == 0):
+		# Pools (game.json side_empty_ends_round; Talonius' Pools combat.pas CombatMain, read only): the sides are counted
+		# after every action, and the first time one has no figure in play (fallen, dying or gone) the round's other
+		# turns are dropped: the round's end runs at once and asks CONTINUE BATTLE (or the fight is lost). Once a fight;
+		# after YES the rounds play out. Pool, Curse and Silver play the round out (Pool v1.3 and Silver's CombatMain).
+		side_empty_seen = true
+		order.clear()
 	while outcome() == 0:
 		if order.is_empty():
 			# The original's end of round (GAME.OVR 0xA163): with no enemy left in the fight
