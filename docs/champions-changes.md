@@ -277,6 +277,12 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     THE SWORD APPEARS NEXT TO THE MAN ... 'YOU HAVE PASSED THE TEST OF HONOR.' THE SHAPE FADES AWAY., back to the walk;
     five members' VIEW after it (the 3000 experience GOSUB 0x9BE1 gives the members passing its two record tests)
     **equal**. Its NO runs 0x8539, the same fight as 19's NO. The minions' rooms 16-22 are all seen now.
+    **The draconians at the crypt door** (event 7 at 12,15, ECL2.67 0x8798: the second visit, [4C9C] bit 64 set; a lab
+    copy `g330/kr_cd2` at 12,14 S with [4C9C] 65; `cd2`, klab won by `kwin.sh`, ours `playout,foesdead`, six GUARDs, NO):
+    A PARTY OF DRACONIANS BARS YOUR WAY ... 'THANKS TO YOU WE WILL TAKE THE TREASURE.' THEY ATTACK. (four KAPAKs, two
+    BOZAKs), THE PARTY HAS WON. EACH CHARACTER RECEIVES 207 EXPERIENCE POINTS., VIEW TAKE POOL SHARE EXIT and TAKE's STEEL 80
+    (no items) **equal** but the place line's known wrap (line 101) and the party's HP and one AC after the fight (dice).
+    (Event 8 at 13,15 is Sir Dargaard's spirit, main 273's; the ON_GOTO counts events from 0.)
 
 ### Built (main chat 275, 2026-12-21)
 
