@@ -2720,3 +2720,15 @@ LEAVE's OUTSIDE THE CITY OF ZHENTIL KEEP. DO YOU ENTER? (`zg4`); BLUFF's WHO WIL
 ARE TOO DANGEROUS TO THREATEN. (`zg5`; ours with `GBR_ROLLS=0,...`): **equal** but the first fight screen and the
 overland's colour cycle (`zg4` k04). Not run: BLUFF's failure (THE SOLDIERS ARE UNIMPRESSED. PAY OR DIE SCUM!), NOT
 ENOUGH MONEY!, the undead bluffer's page, and the Zhentarim guards ([0208] set).
+
+### 7.66 The Tower of Marcus: the shambling brutes and the cultists (main 335)
+
+Lab `data/g335`; the Player's `p199_12door` with HP 255 (`sv/H_br1`; map 71, 10,4 E; `H_br2` with [009B] 60, no wander
+roll): YOU WALK RIGHT INTO SOME SHAMBLING BRUTES. (event 21, ECL1.70 0x8E51), the fight, THE PARTY HAS WON, then NOW ENRAGED
+CULTISTS ATTACK! straight into the second fight, its won page and pile (`br3` against ours' `o_br2`): **equal** but the two
+first fight screens. In one original run of three (`br2`) the first fight left a pile (a monster's unpriced item, the d10)
+where ours and the other two runs had none: the dice. Not reached on the ground floor (map 70, the Player's
+`p196_portico_door` placed at 3,13 W and 12,3 N): the portico's webs (event 18) and the 14 warriors (event 12) run in
+neither; block 70 dispatches events from 9 up only when [009C] (0x989F's table at [0032]) isn't 0 (0x847E), not so in
+these copies.
+
