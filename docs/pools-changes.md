@@ -2852,3 +2852,25 @@ Main 326's walks (`g326/pd/<tag>/walk.txt`; its keys rebuilt by `g336/recon336.p
   (`winq6`; main 327 saw a javelin do that), not confirmed.
 The frames after each pile in these four runs are stray camp keys from the key list's tail, not compared.
 
+### 7.72 The finale after its fights: the minions, Xoham, Gothmenes' offer, the balor (main 336)
+
+Lab `data/g336`: main 320's `H_ck76` with HP 255 (`sv/H_ckh`), `g320/fn2_keys.txt`'s first 54 keys (to COUNTERMAND NO
+and the minions' fight), then each fight by `foesz=* winq6` (`fz3`; `fz1` the first part alone; `fz2` had one Enter too
+many before Xoham's fight). ECL1.75: the minions' fight won (THE PARTY HAS WON., equal), THE DUEL BETWEEN GOTHMENES AND
+ELMINSTER RAGES ON!, BOTH ARE TIRING ..., 'BEWARE!' ... THE DEADLY ORBS ..., EYES FULL OF HATRED, XOHAM ASSAILS YOU!, his
+fight won, YOU TURN AGAIN ..., EXHAUSTED, THE MAGE STUMBLES ..., IN THE BLINK OF AN EYE ..., WITH A GIBBERING HOWL ...,
+HIS EYE TRAVELS ... 'PERHAPS YOU HAVE EARNED THE USE OF MY GEM.', 'WITH IT YOU CAN RULE THE REALMS! ...' AGREE? NO:
+GOTHMENES LICKS HIS LIPS. 'MINIONS! TO ME!' ..., 'BANE! PROTECT YOUR CHOSEN ONE!' ..., BUT THEN A WEIRD LIGHT ...,
+YOU FEEL YOUR MAGIC POWERS SLIPPING AWAY!, EMBOLDENED, THE BALOR CLOSES ..., the balor's fight (MOVE AIM USE QUICK: no
+CAST under the shell) **equal** but the big pictures' animation phase (PIC 246's orbs, k59-k63 and k73-k77; PIC 139,
+k91-k93), the fights' first screens and two differences, both in known-differences:
+- **The place line after a script's facing write** (*seen* twice: 0x8B53 writes 3 into [0011], the original's k65 S,
+  ours W; 0x8E10 writes 1, the original's k83-k95 W, ours E; the original shows E after the balor's fight, k103): Talonius' Pools
+  eclmenu.pas WriteGbvm (read only) sets the facing and the picture's dirty flag, no place line. Not fixed this run.
+- **The balor's pile** (k101, one original run): the original 18778 each and NO TREASURE; ours 18978 and TREASURE: ours'
+  GOTHMENES carries a vorpal LONG SWORD (10000; `APDBG=1`, `o_fz4/run.log`), whose plus is the 1200 more. Gothmenes was
+  among the original's poked dead (record 7). To Combat (the pile).
+After it (the original): WITH A SHUDDER OF WINGS THE DYING MONSTER SAILS TO THE POOL! and 'BANE! SAVE YOUR FAITHFUL
+SERVANT!' ... THE COLD FLAME IS MERCILESS. (k103, k105); ours had the pile in between, so those weren't compared; the
+original's key sender stopped at k107. The YES branch (the word [the lethal word, kept in .lab]) not run.
+
