@@ -6896,7 +6896,7 @@ func _draw_screen() -> void:
 	elif press24:
 		var prompt := String(_vm.menu[0]) if not _vm.menu.is_empty() else EclVM.PRESS_TO_CONTINUE
 		# GAME.OVR 0x37CD, colour 15; the printer's own PRESS ANY KEY TO CONTINUE is colour 13 (chat 114, DOSBox: 8:13's rocks)
-		if prompt == EclScript.press_text() and EclScript.rule("page_press_own"):
+		if prompt == EclScript.press_text() and EclScript.rule("page_press_own") and not _vm.press_plain:
 			# Pools (main chat 317, *seen*: pdlab data/g317/pd/bd5_H_bd4 k19, tp1_H_tp k30): a DAMAGE's or the printer's page
 			# waits on the game's own prompt, lit as WAIT_KEY's
 			_screen.menu_line(24, [prompt], 0, 0)

@@ -344,6 +344,7 @@ func copy_from(src: EclVM) -> void:
 	row24_lit = src.row24_lit
 	damage_page = src.damage_page
 	killed_page = src.killed_page
+	press_plain = src.press_plain
 	place_blank = src.place_blank.duplicate()
 	place_back_at_rest = src.place_back_at_rest
 	sprite_hidden = src.sprite_hidden
@@ -435,6 +436,7 @@ func clear_output(keep_text := false) -> void:
 		white_from = -1
 		text_colour = -1
 	damage_page = false
+	press_plain = false
 	picture = -1
 	menu = []
 	notes = []
@@ -771,6 +773,7 @@ func choose(index: int) -> State:
 				return state
 			return run()
 		damage_page = false
+		press_plain = false
 		if killed_page:
 			killed_page = false
 			_menu_kind = ""
@@ -1550,6 +1553,7 @@ static func colour_at(runs: Array, at: int) -> int:
 const PARTY_KILLED := "THE ENTIRE PARTY IS KILLED!"
 ## Chat 122: the page on show is the original's whole-party-killed screen (see _damage); its key ends the game.
 var killed_page := false
+var press_plain := false     # the page's prompt drawn white on black, not lit (Pools' hit page; _box_line)
 var damage_page := false
 ## Chat 115 (DOSBox: 4:10's fumes, 5:6's altar): the place line a page with hits blanked stays blank after the
 ## script goes on or stops (PRINT_CLEAR, a YES/NO menu, the walking menu) until something redraws it: a CALL
@@ -1606,8 +1610,14 @@ func _box_start() -> void:
 	_drawn_snap = _party_snap()
 
 
-func _box_page(prompt: String) -> void:
-	_box_pages.append([_box_text(), prompt, _drawn_snap if not _drawn_snap.is_empty() else _party_snap(), _box_white, _box_hits] + _page_lit())
+func _box_page(prompt: String, plain := false) -> void:
+	var page := [_box_text(), prompt, _drawn_snap if not _drawn_snap.is_empty() else _party_snap(), _box_white, _box_hits] + _page_lit()
+	if plain:
+		if page.size() > 5:
+			page[5] = "plain"
+		else:
+			page.append("plain")
+	_box_pages.append(page)
 	_box_rows = PackedStringArray([""])
 	_box_row = 0
 	_box_white = -1
@@ -1634,7 +1644,11 @@ func _box_line(line: String) -> void:
 	# the game's own PRESS BUTTON OR ENTER TO CONTINUE, lit as WAIT_KEY's, whichever way the box filled.
 	var own := EclScript.rule("page_press_own")
 	if _box_row > 5:
-		_box_page(EclScript.press_text() if own else PRESS_TO_CONTINUE)
+		# Pools (rule damage_page_plain; main chat 332, *seen*: pdlab g332 sh1 k04, the Steading's shaman: the hit page
+		# before KELVAN's waits on PRESS BUTTON OR ENTER TO CONTINUE in white, not lit; Talonius' Pools eclmenu.pas
+		# EclInflictDamage, read only: DisplayAndPause(15, 0) when the cursor is past row 22 before a hit, where the
+		# printer's own PauseContinue draws it 0 on 15).
+		_box_page(EclScript.press_text() if own else PRESS_TO_CONTINUE, EclScript.rule("damage_page_plain"))
 		fresh = true      # the box starts clear at its top row
 		if EclScript.rule("damage_page_indent"):
 			# Curse (EclInflictDamage, Talonius' Curse, read only; main chat 221, check 874, DOSBox: the tower's note):
@@ -1686,6 +1700,7 @@ func _page_lit() -> Array:
 
 func _show_page(page: Array) -> void:
 	killed_page = page.size() > 5 and String(page[5]) == "killed"
+	press_plain = page.size() > 5 and String(page[5]) == "plain"
 	if page.size() > 6:
 		list_lit = int(page[6])
 	text = page[0]
