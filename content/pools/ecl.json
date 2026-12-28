@@ -173,7 +173,7 @@
 		"_print_colour": "PRINT and PRINT_CLEAR draw in the colour bank 0's 0x39 holds as they run, 10 when 0 or over 15 (Talonius' Pools eclvm.pas EclPrint, read only; Silver's always 10); ECL1 writes 14 for a speaker's words 778 times and 0 698 times (main chat 304, ecl_vm.gd text_colour).",
 		"byte_bank": true,
 		"_byte_bank": "Pools' bank 0 is bytes: type 0x01 reads and writes one, 0x03 and 0x81 two (little-endian, the high byte at the next address); the destination's type picks a write's width (section 4.2; scripts/ecl_vm.gd _value / _write). Not yet: GET TABLE / SAVE TABLE / FIND NPC's own widths, a type-0x02 destination.",
-		"window_raw": true,
+		"picture_keeps_place": true, "_picture_keeps_place": "Main chat 331 (*seen*: pdlab from main 321's H_kL with HP 255, Kimarr's fight won, DO YOU GO WITH QUIL? YES (g331 kl1 k29) and NO, YES (kl2 k31): ECL1.22 0x97AB writes 12,2 W, CALL 1, CALL 2 steps the party to 11,2, PICTURE 130: CONGRATULATIONS ... under 12,2 W, opx.where 11,2; ours 11,2 W. Talonius' Pools eclvm.pas ShowPicture and eclmenu.pas EclMoveForward, read only: neither draws the place line): a PICTURE other than 255 is no redraw (ecl_vm.gd view_redrawn), so the stale square stays (main.gd _stale_view).", "window_raw": true,
 		"_window_raw": "The window is the member's raw 510-byte record (section 4.2b; scripts/ecl_vm.gd _char_get_raw / _char_set_raw, from RecordMap.from_engine: the live values), read and written a byte at a time with the byte bank's widths; writes reach the memorized spells, coins, current HP and status (Pools' others not yet). Main chat 301."
 	},
 	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE",

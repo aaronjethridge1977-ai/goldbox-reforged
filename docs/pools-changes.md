@@ -2196,7 +2196,7 @@ bytes), given to both games, so the original's party lives through the sorceress
   the share, the loot (BANDED MAIL and TRIDENTs), TAKE, the leave-treasure question and the walking screen at 15:56
   **equal in every frame** (the first fight screen too).
 - **BITS OF MOANDER BREAK AWAY FROM THE WALLS. THEY ATTACK!** (15,2 S; `q152`: as above but `e` at the empty loot's EXIT):
-  equal but the first fight screen (dice) and GARRET's AC after it (§7.45's `foesdead` line, with Combat).
+  equal but the first fight screen (dice) and GARRET's AC after it (the lab's `playout`, below).
 - **The priestess** (2,14 N, ECL1.52 0x9642 SPRITE_START 255, 0, 43 then YES_NO): NO's YOU ABANDON HER. (`qpn`) and YES's
   fight (LOAD_MON 43 x3 and 84 x9; `qpy3`: `m Up sleep2 y sleep4 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e
   sleep2 e sleep2 n sleep3` and Enters): the share, TAKE's list, the leave-treasure question, GIVE_EXP's EXPERIENCE!, THE
@@ -2210,3 +2210,28 @@ bytes), given to both games, so the original's party lives through the sorceress
   eclPicShown as the animate flag (Curse's and Pool's pass False). content/pools/game.json `menus.yes_no_animates`
   (main.gd `_picture_menu_animates` adds `yes_no`); after: ours turns through the same frames (`o_qpb`; the phase by the
   clock, as every animation pair).
+- **Kimarr's fight and after** (ECL1.22; main 321's `H_kL` with HP 255 and HALDOR back in play as `sv/H_kLhp`; `kl1`: `m Up
+  sleep2 Enter sleep2 n sleep2 Enter sleep2 Enter sleep4 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3`
+  and Enters; `kl2` the same with NO, YES at Quil): five FIRE GNT MAGEs and five CLOUD GNT MAGEs (awards 4060, 5760); TAKE's
+  list, the leave-treasure question, A GIANT WHISPERS IN HIS LAST BREATH ..., QUIL APPEARS ... DO YOU GO WITH QUIL? (NO: QUIL
+  LOOKS SURPRISED ... DO YOU FOLLOW?), QUIL TELEPORTS YOU., 'CONGRATULATIONS ...', QUIL TAKES YOU TO THE ENTRANCE ... **equal**
+  but the dice and two: **fixed, display: the place line after Quil's teleport.** ECL1.22 0x97AB writes 12,2 W, CALL 1,
+  CALL 2 (a step: 11,2), PICTURE 130: the original's pages show "12,2 W" (`kl1` k29, `kl2` k31; opx.where 11,2), ours showed
+  11,2 W. Talonius' Pools ShowPicture and EclMoveForward (read only) draw no place line; content/pools/ecl.json
+  `picture_keeps_place` (ecl_vm.gd: a PICTURE other than 255 is no redraw, so main.gd's `_stale_view` keeps the square);
+  after: `o_kl1b` k29 equal. **Open, to Combat: the share** (k13): EACH CHARACTER RECEIVES 8658 in the original, 8591 in
+  ours, the pile (TAKE's list) equal; the party has an NPC (PHLANARIAN WARRIOR) seventh.
+- **Mulmaster's arena** (ECL1.26 0x8BFE; main 322's `H_ar3` with HP 255 as `sv/H_arhp`): the rounds are the script's
+  RANDOM ([00A6] = 1 + RANDOM 2 + [00A1] bit 0), so the original's [00A6] poked to 1 and ours given `GBR_ROLLS` 0 first
+  (ours keeps the low cells apart from `mem=`); `ar5` (NO) and `ar8` (YES): the BLACK DRAGONs' fight, THE PARTY HAS WON.
+  and the share (1291), THE CROWD ROARS ITS APPROVAL! ... WILL YOU COME? (the beholder's frames in phase or not), NO's 'YOU
+  SHALL ANSWER FOR YOUR INSULTING WAYS!', its fight (an ELDER ORB, five SWORDSMEN), the loot, JEERS FROM THE CROWD ...; YES's
+  HE LEADS YOU DOWN INTO THE EARTH. and Arcam's cave at 0,0 E (THE LADDER YOU CAME DOWN IS DRAWN UP ...) **equal**. Lab
+  notes: in three runs of seven the original found a DAGGER after the first round (a QUICK member's throw before the poke:
+  poke at once, `Enter sleep1 foesz=*`); ours with every roll 0 met ECL1.36's wandering SERVANTS OF EVIL at the arrival
+  (`ar8`; with 0 then 99s, `o_ar8b`, equal).
+- **The Beholder's medusas** (ECL1.36, `sv/H_medudoor`; `md2`: `m Up sleep3 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e
+  sleep2 e sleep2 n sleep3` and Enters): four MEDUSAs, a BANITE CLERIC and a BEHOLDER; the share, the loot, the
+  leave-treasure question and the walking screen at 21:02 **equal** but the dice: the original's TOMAS fell to a gaze
+  before the first menu (in an earlier probe a MEDUSA was stoned instead), so its share went over five, 4556 (22780),
+  ours over six, 3797 (22782).

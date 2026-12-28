@@ -2451,7 +2451,12 @@ func _exec(ins: Dictionary) -> void:
 	if op in QUIET:
 		return
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
-		if not (op == "PICTURE" and _value(a[0]) == 255 and not gfx_shown and sprite_id < 0):
+		# Pools (ecl.json picture_keeps_place; main chat 331, *seen*: pdlab, Kimarr's keep after his fight, ECL1.22 0x97AB:
+		# the script writes 12,2 W, CALL 1, CALL 2 steps to 11,2, PICTURE 130: the pages show "12,2 W", g331 kl1 k29 and
+		# kl2 k31; Talonius' Pools eclvm.pas ShowPicture, read only, draws the picture alone): a picture is no redraw of
+		# the place line, so a script's step before it stays unshown.
+		if not (op == "PICTURE" and _value(a[0]) == 255 and not gfx_shown and sprite_id < 0) \
+				and not (op == "PICTURE" and _value(a[0]) != 255 and EclScript.rule("picture_keeps_place")):
 			view_redrawn = true
 			if op == "COMBAT":
 				draws_seen += 1    # the fight's screen ends with the walking screen drawn again (not NEW_ECL's or a picture's)
