@@ -2400,3 +2400,21 @@ worktree (`combat260/ours.sh`; keys `combat260/t*_keys.txt`, `kl_keys.txt`), the
   platinum x 2 + a gem 250 + five pluses x 400 = 51950 over six. In this boot HALDOR's AC was -5 after the fight (-8
   before; main 331's boot kept -8, as ours): a foe's turn before the poke, the dice.
 No difference needing a code change.
+
+**7.51 The Temple of Tyr after the ritual: two fights of block 54 (Combat 260, 2026-12-28; lab only, `GBR_GAME=pools`).**
+From the Player's `H_p167e_tyr_ritual_done` (12,10 N), as §7.50 (`combat260/ea_keys.txt`, `va_keys.txt`; the walks by
+`tools/lab/pathkeys.gd`, which gives main 314's `tya` walk to 10,10 too):
+- **The earth elemental** (10,10, event 18, ECL1.54 0x92F1; one EARTH ELEMENTAL, xpAward 3930): **18 of 18 cells
+  equal** (the reserve's size-0 entries with them); the won page and AS THE ELEMENTAL PIECES FALL ... EARTHEN BOWL.
+  ... 'I HAVE SEEN THIS BOWL BEFORE ...' WHAT DO YOU DO? TAKE BOWL IGNORE, TAKEN. 0 px but the mini-map; the first
+  frame's first actor GARRET in the original, KELVAN in ours (the dice).
+- **The vault's creatures** (11,14, event 15's branch at 0x8A95: SLAVERING CREATURES ... 'FRESH MEAT!' THEY ATTACK!;
+  five NEO OTYUGHs, 988 each): **15 of 15 cells equal**; the won page, A GHOST RISES FROM ITS MUTILATED BODY ...,
+  the treasure's VIEW TAKE POOL EXIT, VIEW and ITEMS (POTION, CLERIC SCROLL 3 SPELLS, SILVER SHIELD) 0 px but the
+  mini-map; the first actor NESSA in the original, KELVAN in ours (the dice).
+In both the original's figure table holds nine GREAT BASILISKs at status 9 (inPlay 0) after the fight's own: a
+reserve left from an earlier load, not placed and not counted (DetermineLootExp skips status 9). Left in block 54:
+the temple plunder (0x853A, a TREASURE and a COMBAT with no monsters), 0x9147 (one of 107 and ten of 54), 0x9491
+(43 by [00C0]), 0x97B4 and 0x9A7D (the patrol by [00BF]-[00C1]); block 50's (0x9045's twelve of 87, three of 81,
+two of 82 and one of 63; 0x93CC's one of 108 and six of 52; 0x9D33; 0x9D3B's five of 126).
+No difference needing a code change.
