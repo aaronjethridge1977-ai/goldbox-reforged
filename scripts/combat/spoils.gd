@@ -50,6 +50,13 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 	var theirs: Array[GameItem] = []
 	var all_items: bool = GameData.game().get("monster_items_all", false)
 	var join: bool = GameData.game().get("loot_join", false)
+	# Pools leaves a defeated figure's items of some kinds off the pile, so their pluses don't count either (game.json
+	# pile_skips_types; Talonius' Pools postcbt.pas DetermineLootExp, read only: kind 73). DOSBox, main 336's finale
+	# (g336 fz3 k101): the balor's fight won with GOTHMENES dead, 18778 each and NO TREASURE; ours put his vorpal Long
+	# Sword (kind 73, +3) on the pile, 18978 (Combat 263).
+	var skips: Array[int] = []
+	for k in GameData.game().get("pile_skips_types", []):
+		skips.append(int(k))
 	for m in defeated:
 		var pm: PartyMember = m
 		s.fought = true
@@ -61,6 +68,8 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 		if OS.has_environment("APDBG"):
 			print("   spoils: %s status %d hp %d items %s" % [pm.name, pm.status, pm.hp, ", ".join(pm.items.map(func(x): return "%s/%d/n%d/r%d" % [x.name, x.price, x.count, 1 if x.readied else 0]))])
 		for it in pm.items:
+			if not skips.is_empty() and it.raw.size() > 46 and skips.has(int(it.raw[46])):
+				continue
 			# Curse puts every one on the pile, no d10 and no cap (game.json monster_items_all; Talonius' Curse postcbt.pas
 			# DetermineLootExp, read only; Combat Chat 93, h5: the original drew nothing after the win, ours two d10s).
 			if it.price == 0 and not all_items and (kept >= 8 or _d10() > 3):
