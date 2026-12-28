@@ -2791,4 +2791,11 @@ these copies.
   WHITE, three GREEN, two BLUE, **16 of 16**; after the win THE DRAGON'S DUEL IS OVER, THE BLACK DRAGON ROARING IN
   TRIUMPH. and the walk **equal** but the mini-map. Won saves `H_c262_aerie_pit_won` (10,4 E), `H_c262_aerie_duel_won`
   (7,6 S).
+- **Zhentil Keep: the wounded man's drow** (row 11; ECL1.19, main 323's `H_zw` at 7,0 S: south onto 7,1, YES, HE SLUMPS IN
+  YOUR ARMS AS DROW BURST INTO THE ROOM.; `combat262/zw_keys.txt`): four DROW PRIESTs, three DROW SORCERORs, **23 of 23**;
+  the XP page, VIEW TAKE POOL EXIT, THERE IS STILL TREASURE LEFT. ... NO and the walk **equal** but the mini-map. Won save
+  `H_c262_zk_drow_won` (7,1 S). **Not a fight's:** the first frame after the load (k00, k01, before the step) the original
+  draws a night sky and green ground at 7,0, ours the corridor's ceiling and floor; from 7,1 both the ceiling (main 323's
+  own `zw1` pair has the same k01, 4246 px). Main's (the walking screen; request on the board): the lab copy's saved
+  backdrop, or 7,0's own.
 
