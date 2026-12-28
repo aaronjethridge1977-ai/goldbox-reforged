@@ -2364,7 +2364,7 @@ Lab copies (`~/gbr/lab/data/g332/sv`, `hp255.py` then `mksv.py`; pdlab against o
   ROARS. THEY ATTACK!, the fight won, no treasure (EXIT only), then camp) **equal** but the first fight screen and the
   camp picture's campfire phase (k15-k19, 8 cells).
 
-### 7.50 Limbo's later arrivals (main 332)
+### 7.51 Limbo's later arrivals (main 332)
 
 ECL1.18's init branches on the area left ([00E7], copied from [0016]) and on Elminster's two report bytes ([00E8],
 [00E9]). A save loaded in Limbo starts at the walk in the original (the init's arrival doesn't run), so each pair walks
