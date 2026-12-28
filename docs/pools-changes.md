@@ -2908,7 +2908,7 @@ Lab `data/g337`: main 336's `H_ckh` and `fz3` keys (the original's `g336/pd/fz3_
 From main's lab saves (`~/gbr/lab/data/g328`-`g334/sv`, read only), the original in pdlab (`combat261/prun.sh`; `cells`
 and `xpall` at the first party menu, then `foesz=*` and a GUARD or QUICK win), ours over the lab project
 (`combat261/ours.sh`, FIELD lines), the cells by `cmpcells.py` and the pages by `cmpp.py`; keys in `combat_lab/combat263`
-(`pair.sh` runs both; `*_keys.txt`). Won saves in `.lab/stuck/pools-route` (INDEX.md, 13 `H_c263_*`).
+(`pair.sh` runs both; `*_keys.txt`). Won saves in `.lab/stuck/pools-route` (INDEX.md, 22 `H_c263_*`).
 - **Manshoon's Tower, level 2** (row 12; `H_am`, `H_ad`): the ambush (four BLACK, four GREEN DRAGONs, a RED) **25 of 25**,
   the adjutant's fight **24 of 24**; the won pages, the pile, the leave question 0 px, the walk but the mini-map.
 - **The Descent** (row 13; `H_cap2`, `H_lg`): the captive's fight **21 of 21**, the legions' **32 of 32**; the pages after
@@ -2946,4 +2946,10 @@ and `xpall` at the first party menu, then `foesz=*` and a GUARD or QUICK win), o
   `pile_drops_types` drop after it). After: k101 **0 px** against main's original (18778 each, THE PARTY HAS FOUND NO
   TREASURE), k103 and k105 (THE DYING MONSTER SAILS TO THE POOL!, 'BANE! SAVE YOUR FAITHFUL SERVANT!') 0 px but the
   mini-map (`o_c263gm3`).
+- **Moander's body** (row 21; main 330's `H_mdoor3`, `H_mdoor4`, `H_mdoor11`, `H_mdoor67`, main 331's `H_mdoor27`,
+  `H_mdoor152`; `m Up Enter` to each fight, won by QUICK): the mages' elementals **28 of 28**, the pit **23 of 23**, the
+  screaming bits **22 of 22**, the cultists' altar **25 of 25**, MUST JOIN WITH MOANDER **28 of 28**, the bits breaking
+  away **20 of 20**; each won page 0 px, the pages after but the mini-map.
+- **The Testing Ground** (row 17; main 332's `H_elf`, `H_dz`, `H_wd`; seven with STORM): the young elf's APPROACH to the
+  driders **27 of 27**, HELP's guards **22 of 22**, Shest at the ward **23 of 23**; the pages after 0 px but the mini-map.
 Two differences needing a code change (the arena's field; kind 73 off the pile).
