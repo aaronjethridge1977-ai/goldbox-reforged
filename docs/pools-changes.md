@@ -2334,3 +2334,32 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   original may keep a figure's left / right facing from the fight before. To study with two fights in a row.
 Not yet in Vala's cave: the giants over the rock (event 4), the converging giants (event 5's other branch), the
 digging's ghosts and worms (event 0, dice).
+
+### 7.50 The Fire Giant Cave's rolled squares, the Steading's shaman, vault and dragons (main 332)
+
+Lab copies (`~/gbr/lab/data/g332/sv`, `hp255.py` then `mksv.py`; pdlab against ours from `data/r306/p`):
+
+- **The skull** (ECL1.32; `sv/H_sk` at 8,15 E; `sk1`: YES, the pick-up, THROW IT AWAY; `sk2`: PUT IT ON): YOU SEE A
+  CRUSHED SKULL ON THE FLOOR ..., DO YOU WANT TO STOP AND COLLECT YOUR THOUGHTS?, the ring in the skull, THE RING BEGINS
+  TO GLOW ... WHAT DO YOU DO? PUT IT ON EXAMINE IT THROW IT AWAY, THROW's BRILLIANT SHARDS OF LIGHT ... THE ENCHANTMENT IS
+  SHATTERED. and PUT IT ON's THE RING SLIPS FROM YOUR HAND ... SHIMMERING HAZE. **equal**.
+- **The coruscating light** (`H_cl` at 15,7; `cl1`): YOU FEEL FAINT AS A CORUSCATING LIGHT FILLS THE AIR., SUDDENLY, YOU
+  FIND YOURSELF IN A DIFFERENT CORRIDOR. and the square it puts the party on **equal**.
+- **The spinning floor** (`H_sp` at 6,2; `sp1`, ours with `GBR_ROLLS=1` then 99s for the original's facing roll): YOU ARE
+  DIZZIED AS THE FLOOR SPINS BENEATH YOU. and the new facing **equal**.
+- **The shaman** (ECL1.21; `H_sham` at 12,1 E; `sh1`: the page, DAMAGE on all six, the fight won by `foesz=* winq6`):
+  THE AIR CRACKLES ... COMPLETES A SPELL., then the six hits. **Two differences, fixed (display):** the third hit doesn't
+  fit the box's last row, so the original's DAMAGE prints PRESS <ENTER>/<RETURN> TO CONTINUE in white (not lit, unlike a
+  page's usual prompt), clears the box and starts the next page at column 1 with the message's two leading spaces
+  (`  KELVAN IS HIT FOR 14 POINTS OF`); ours lit the prompt and dropped the spaces (Talonius' Pools eclmenu.pas
+  EclInflictDamage, read only: the overflow pause and the message's spaces). content/pools/ecl.json rules
+  `damage_page_plain` and `damage_page_indent`; scripts/ecl_vm.gd `press_plain`, `_box_page(plain)`; scripts/main.gd's
+  press24 branch. Lab: `data/r306/dmg332.py` adds `GBR_DMG=<n>` to the lab copy (every DAMAGE die total n) so ours' hits
+  match the original's 14s; with it `sh1` is equal after the fix (k04, k06) and `ht1`'s two DAMAGE pages stay equal.
+- **The shaman's vault** (`H_vlt2` at 11,0 E with [0115] bit 16 cleared; `vl2`): YOU HAVE FOUND THE SHAMANS VAULT., the
+  pile, TAKE: MONEY ITEMS EXIT, the leave question, the TIN BOX's page and journal 52 **equal**.
+- **The dragons** (`H_dg` at 3,3 N; `dg3`: up to 3,2's glower page, the fight won, the pile's VIEW TAKE POOL SHARE EXIT,
+  TAKE, WANT TO GO BACK AND CLAIM IT? NO, the walk on) **equal** but the first fight screen (k04: the dice); the
+  antechamber (`H_ante` at 10,1 E; `an2`: east onto 11,1, DRAGONS REAR UP IN DEFENSE AND THE ANTECHAMBER SHAKES TO THEIR
+  ROARS. THEY ATTACK!, the fight won, no treasure (EXIT only), then camp) **equal** but the first fight screen and the
+  camp picture's campfire phase (k15-k19, 8 cells).
