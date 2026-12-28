@@ -2296,4 +2296,9 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   `q2_*`, `p1_*` against `o_s2`, `o_k`); the won page EACH CHARACTER RECEIVES 2256 a giant / 6. Left: the reserve
   basilisks' cells (status 9, off the field until summoned) differ in order (here 29,12 / 31,14 / 29,12 / 31,14 ...;
   ours 29,12 / 29,12 / 30,12 ...): only seen if they gate in.
-Not yet in Vala's cave: the other giants' fights (the rock, the defences, the junction ...).
+- **On east along row 8, chained in both** (ours `seed=2`): GIANTS BLOCK YOUR WAY. 'YOU NOT BELONG HERE.' at 9,8 (event 6),
+  ATTACK, the same 0x9975 fight; THE ROOM IS A HIVE OF GIANTS ... 'THE VAASANS!' at 11,8 (event 7, 11 hill giants):
+  **27 of 27 cells equal** (the reserve's too), its first frame and the won page 0 px (`out/t_*`, `u_*` against `o_t`,
+  `o_u`).
+Not yet in Vala's cave: the giants over the rock (event 4), the converging giants (event 5's other branch), the
+digging's ghosts and worms (event 0, dice).
