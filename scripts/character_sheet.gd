@@ -1470,8 +1470,8 @@ static func _oops_at_cast() -> bool:
 	return bool(GameData.game().get("item_use", {}).get("oops_at_cast", false))
 
 
-## Pools (game.json item_use oops_in_fight; Talonius' Pools viewchar.pas UseItem, read only; Silver Blades' reads the same,
-## not set there): in a fight the non-reader's OOPS! shows on the fight's screen, and a spell castable in a fight ends the
+## Pools and Silver Blades (game.json item_use oops_in_fight; Talonius' Pools and Silver viewchar.pas UseItem, read only;
+## Silver seen in DOSBox, Combat 253: DURGIN / OOPS! in the Vault fight, the spell gone): in a fight the non-reader's OOPS! shows on the fight's screen, and a spell castable in a fight ends the
 ## turn and is gone from the scroll (EndActions, then RemoveSpellFromScroll); a camp-only one keeps the scroll and the list.
 static func _oops_in_fight() -> bool:
 	return bool(GameData.game().get("item_use", {}).get("oops_in_fight", false))
