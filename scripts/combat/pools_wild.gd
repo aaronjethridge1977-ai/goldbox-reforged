@@ -35,6 +35,14 @@ static func active() -> bool:
 	return not _cfg().is_empty()
 
 
+## The engine address of the river's cell: game.json pools_wild "river_cell" (a script address) when set, else
+## Death Knights' 0x49F3. Pools' is bank 0's 0x33 (Talonius' Pools types.pas placeRiver, read only; ECL1.3, 1.17,
+## 1.25, 1.51 and 1.80 write 1 there: 1.80 0x82DB); read at 0x49F3, ours' Pools field never had its river (Combat 256).
+static func river_cell() -> int:
+	var c := String(_cfg().get("river_cell", ""))
+	return EclScript.to_engine(c.hex_to_int()) if c != "" else 0x49F3
+
+
 static func _load(game_path: String) -> bool:
 	if _for == game_path and not _terrain.is_empty():
 		return true
