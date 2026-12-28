@@ -6138,8 +6138,13 @@ func _pic_cycle_tick() -> bool:
 func _picture_menu_animates() -> bool:
 	# Pools (game.json menus press_animates; main chat 307, Talonius' Pools eclvm.pas EclContinuePrompt and
 	# EclJournalEntry, read only: the PRESS prompt is MenuHorizontalCharacterSelect with the picture's animate flag).
-	var kinds := ["", "encounter", "press"] if bool(GameData.game().get("menus", {}).get("press_animates", false)) \
-			else ["", "encounter"]
+	var menus: Dictionary = GameData.game().get("menus", {})
+	var kinds := ["", "encounter", "press"] if bool(menus.get("press_animates", false)) else ["", "encounter"]
+	# Pools (game.json menus yes_no_animates; main chat 331, *seen*: pdlab, Moander's priestess's DO YOU SAVE HER?,
+	# PIC 43's second frame two seconds in, g331 qpy k02-k03; Talonius' Pools menucore.pas YesNoMenu passes
+	# eclPicShown as the animate flag, read only): a script's YES NO turns the picture's frames too.
+	if bool(menus.get("yes_no_animates", false)):
+		kinds.append("yes_no")
 	return _vm != null and _vm.state == EclVM.State.MENU and not _vm.menu_vertical and _vm._menu_kind in kinds \
 			and not _vm.menu.is_empty() and _pic_drawn
 
