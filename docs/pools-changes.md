@@ -2243,3 +2243,30 @@ bytes), given to both games, so the original's party lives through the sorceress
   TAKE's list, the leave-treasure question, YOUR WEAPONS ARE NOW MAGNETIC. and the walk on to 3,3 W **equal** but the dice
   (the hits, 6-10 a member; the golem's frame at the PRESS pages; KELVAN's AC after the fight in one of ours' two runs,
   -5: the member whose QUICK turn ends the poked fight readies another weapon).
+
+**7.47 Dark Phlan: Cadorna's ritual and planning room, the wedding's fights, the monument (main chat 332; lab only,
+`GBR_GAME=pools`).** Lab `data/g332` (331's tools as 332; ours from `data/r306/p` refreshed). Lab copies of the Player's
+`p231_inn3` with HP 255 (`g332/hp255.py`, then `mksv.py`), each paired frame for frame (`source runpair.sh; run ...`):
+- **Cadorna's ritual** (event 21, ECL1.64 0x9903; `sv/H_rit` at 3,12 S; `rit2`-`rit4`: `m Up sleep2 Enter sleep2 Enter
+  sleep4 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3` then `y` or `n`): CADORNA IS UNDERGOING AN
+  ELABORATE RITUAL ..., 'CURSE YOUR ILLBEGOTTEN SOULS! ...', the Banites' fight, the share (15838), TAKE's list (STAFF
+  SLING, FLAIL, BANDED MAIL), the leave-treasure question, DO YOU PLUNDER THE TEMPLE?, YES's pile (THE PARTY HAS FOUND
+  TREASURE, the coins' 13016 each, TAKE: MONEY ITEMS EXIT, the question again), NO's walk on **equal in every frame** but
+  the first fight screen in one run of three (dice).
+- **Cadorna's planning room** (event 16, 0x8FE9; `sv/H_pln` at 7,9 N; `pl1`, `pl2`): YOU BURST IN ON CADORNA MAKING PLANS
+  ..., the guards' fight, the share **equal** but the first fight screen; then **fixed, menus: Pools leaves REST and FIX
+  out of the camp menu, and REST out of MAGIC's, where every rest is interrupted.** ENCAMP after the fight: the original
+  SAVE VIEW MAGIC ALTER EXIT and MAGIC's CAST MEMORIZE SCRIBE DISPLAY EXIT (`pl1` k17, `pl2` k15-k17: a second look), ours
+  SAVE VIEW MAGIC REST ALTER FIX EXIT. ECL1.64's rest script writes period 1 and 100% off the inn's squares (events 2, 3);
+  Talonius' Pools camp.pas CampMainMenu and CampMagicMenu (read only) skip those words when the chance is 100 and the
+  period 1 (Curse's and Silver's camp menus don't). content/pools/game.json `camp_rest.hide_sure_rest` (camp_screen.gd
+  `_rest_shut`); after: `pl2` equal but the campfire's frame (the picture's phase).
+- **The wedding** (events 17-18; main 322's `H_dG` with HP 255 as `sv/H_wedhp`; `wd2` YES, `wd3` NO): YES's GOTHMENES
+  BELLOWS ..., CADORNA'S BLOODLESS EYES ..., the fight, the share, TAKE's list, the leave-treasure question, GIVE_EXP's
+  CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, SASHA GRIPS YOUR ARM FERVENTLY ..., the purse (its pile, TAKE: ITEMS, the
+  question), 'RETURN TO PHLAN WHEN THIS IS ALL DONE ...' and the walk on; NO's ring of powerlessness, THE CROWD QUICKLY
+  BREAKS UP ..., the fight, the share, TAKE's list and the walk on **equal** but PICTURE 142's phase (§7.31) and the first
+  fight screen.
+- **The monument** (event 6, 0x89D5; `sv/H_mon` at 3,4 E; `mn1`): DO YOU STOP THEIR WORK? YES, the fight, the share,
+  CONGRATULATIONS ... (GIVE_EXP 200) and the walk on **equal** but the first fight screen.
+Not yet in Dark Phlan: the escort's, the park's and the mausoleum's fights (no pages after them but the loot).

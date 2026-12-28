@@ -502,7 +502,22 @@ static func save_fix(on: bool) -> void:
 ## menu, "CAMP:" then the items with no space: 40 columns). Curse's own menu has FIX always (game.json
 ## menus.camp_has_fix; DOSBox lab ck94 a1, Talonius' Curse campMenu, read only: main chat 199).
 func _camp_menu() -> Array:
-	return CAMP_MENU_FIX if _has_fix() else CAMP_MENU
+	var items: Array = CAMP_MENU_FIX if _has_fix() else CAMP_MENU
+	if _rest_shut():
+		items = items.filter(func(w): return w != "REST" and w != "FIX")
+	return items
+
+
+## Pools leaves REST and FIX out of the camp menu, and REST out of MAGIC's, where every rest is interrupted: the area's
+## "on rest" script set a period of 1 and 100% (game.json camp_rest.hide_sure_rest; main chat 332, DOSBox: pdlab, a lab
+## copy of p231_inn3 in Dark Phlan, Cadorna's planning room won, ENCAMP: SAVE VIEW MAGIC ALTER EXIT, g332 pl1 k17; ECL1.64's
+## rest script writes 1 and 100 off the inn's squares; Talonius' Pools camp.pas CampMainMenu and CampMagicMenu, read only).
+func _rest_shut() -> bool:
+	return _period == 1 and _percent >= 100 and bool(GameData.game().get("camp_rest", {}).get("hide_sure_rest", false))
+
+
+func _magic_items() -> Array:
+	return MAGIC_MENU.filter(func(w): return w != "REST") if _rest_shut() else MAGIC_MENU
 
 
 static func _has_fix() -> bool:
@@ -721,7 +736,7 @@ func _draw_walk() -> void:
 			_scr.text(0, 24, "STOP RESTING?", MAGENTA)
 			_scr.menu_line(24, YES_NO, 14, EclVM.menu_lit(YES_NO.size()))
 		"magic":
-			_scr.menu_line(24, MAGIC_MENU, 0, EclVM.menu_lit(MAGIC_MENU.size()))
+			_scr.menu_line(24, _magic_items(), 0, EclVM.menu_lit(_magic_items().size()))
 		"whom", "shown":
 			_labelled("CAST SPELL ON WHOM", _whom_words(), 19)
 		"alter":
@@ -1150,7 +1165,7 @@ func _magic_menu() -> void:
 	# from the list, CAST CURE LIGHT WOUNDS: CAST SPELL ON WHOM lights CEDRIC again; cast straight from the list it
 	# lights DORN, chat 83's case).
 	_last_target = null
-	_to_menu("magic", MAGIC_MENU)
+	_to_menu("magic", _magic_items())
 
 
 func _alter_menu() -> void:
@@ -2035,7 +2050,7 @@ func _items() -> Array:
 		"camp": return _camp_menu()
 		"save": return SAVE_LETTERS
 		"rest": return _rest_table().map(func(it): return it[0])
-		"magic": return MAGIC_MENU
+		"magic": return _magic_items()
 		"list": return _list_menu()
 		"pending": return _pending_menu()
 		"display": return _display_menu()
@@ -2464,7 +2479,7 @@ func _act(choice: String) -> void:
 					Rememorize.refill(_party, spells)
 					_rest_menu("magic")
 				"EXIT":
-					_pick = MAGIC_MENU.size() - 1
+					_pick = _magic_items().size() - 1
 					_last_target = null
 					_show_menu()
 			_refresh()
