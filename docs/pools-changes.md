@@ -2774,4 +2774,10 @@ these copies.
   second at ALWYN's, no foe moved yet: **37 of 37** (`c262fha`). After `foesz=* wing`: THE PARTY HAS WON. EACH CHARACTER
   RECEIVES 21128 EXPERIENCE POINTS. THE PARTY HAS FOUND TREASURE, the pile's VIEW TAKE POOL SHARE EXIT, VIEW and the
   items list: **k20-k30 0 pixels** (`o_c262fh6`).
+- **The Fire Giant Cave: the assassin's guards** (row 8; main 321's `H_fB` at 2,2 S, `fJ`'s keys: YES, REFUSE, 'THE MAGE
+  WARNED ME OF YOUR ARROGANCE. ... GUARDS!', one Return to the fight; `combat262/fj_keys.txt`): the F K ASSASSIN, four FIRE
+  GNT SHAMANs, eight FIRE GIANTs: **29 of 29** cells; the XP page, VIEW TAKE POOL EXIT, THERE IS STILL TREASURE LEFT. ...
+  NO, the walk: **equal** but the mini-map. Won saves in `.lab/stuck/pools-route` (INDEX.md): `H_c262_fg_mage_won` (2,5
+  S; after the mage's fight its pages CONGRATULATIONS THE PARTY GAINS EXPERIENCE! and YOU HEAR SHOUTING FROM THE ROOM TO
+  THE WEST. 'WARN THE DRAGONS! ...' equal too), `H_c262_fg_assassin_won` (2,3 S), each camping, saved in slot H.
 
