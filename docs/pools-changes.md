@@ -2160,3 +2160,10 @@ bytes), given to both games, so the original's party lives through the sorceress
   CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, back on the walking screen at 12:19 in both: **every frame equal** after
   the fight. With `foes=` (`lb6`) the same pages were equal but the clock (12:20 against 12:19), as at DROW WARRIORS. With
   `wing6` (GUARD) the original twice kept the member's menu up without taking the key (`lb4`, `lb5`): `winq6` there.
+- **The skulking beholder** (ECL1.36 0x9070, Arcam's cave; the Player's `p228_skulkdoor` at 13,15 as `sv/H_sk` with HP 255;
+  `sk3`: `m Right Up sleep3 foesz=BEHOLDER winq6 sleep2 Enter`): YOU FLUSH A SKULKING BEHOLDER!, the fight with one
+  BEHOLDER (no pile), THE PARTY HAS WON. and the share, then FAR OFF, ARCAM'S UGLY ORB DRIFTS INTO AN ARCHWAY. (GOSUB
+  0x96BB) **equal** but the place line's known wrap at two-digit squares ("13,14 N 17:12": ours puts the time on the row
+  above beside the mini-map; known-differences, the place line's width). Probed, not paired: `p228_medudoor` (four
+  MEDUSAs, a BANITE CLERIC and a BEHOLDER at 15,3: a member stoned before the first menu, the dice), `p228_dueldoor`
+  (ARCAM'S CHAMBER IS FULL OF ODD ORNAMENTS ..., 13,13), `p229_hallsdoor` and `p227_labdoor` (no event on the square ahead).
