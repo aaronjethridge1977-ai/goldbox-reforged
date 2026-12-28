@@ -2296,3 +2296,21 @@ Not yet in Dark Phlan: the escort's, the park's and the mausoleum's fights (no p
   OF SAFE PASSAGE ...) **equal** but the first fight screens and, in the original's piles, a DAGGER last (the NPC
   STORM's throw before the lab's poke, as §7.46's HAMMER). Lab notes: the ward's first runs `wd1`/`wd2` reused the
   wedding's tags, so `o_wd1`/`o_wd2` now hold a mix (the wedding's results were read before); `wr2` is the ward's.
+
+**7.48 Vala's cave: the breach's set fight in both (Combat 259, 2026-12-28; lab only, `GBR_GAME=pools`).** The Lead's
+04:02 queue, item 2 (completion row 5). Lab `combat_lab/combat259/pd` (Combat 258's prun.sh / shots.py on combat252's
+pdlab, :85, plus a `cells` key: DS:0x9EF5; ours.sh over a copy of the lane's worktree with GBR_FIELDLOG, :86; cmpp.py:
+the original's 640x400 against ours at 320x200). From the Player's `pools-route/H_p166r_breach_door_trained_buffed`
+(13,8 E), the same keys in both: MOVE, Up onto 14,8: VAASAN WARRIORS AND ELEMENTALS HAVE BROKEN THROUGH ..., DO YOU USE
+THE STAVES ...? YES, the staves' and Vala's four pages, THE VAASANS WHO MADE IT THROUGH ATTACK!; the fight (12 Vaasan
+warriors, 7 mages, 8 great basilisks): **all 35 figures' cells equal**; the first figure differs (initiative dice:
+GARRET here, HALDOR in ours). Won by `foesz=*` (ours `foes`): EACH CHARACTER RECEIVES 19816, the treasure menu, TAKE's
+list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EXIT), Esc, THERE IS STILL TREASURE LEFT
+... NO, YOU DOUBT THE VAASANS WILL ATTEMPT ANOTHER INVASION ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, the walk:
+**every frame 0 px** but ours' mini-map box (pages k01-k09, k23-k27).
+- **Fixed: the share's 10% for a paladin and a ranger, and a cleric's at WIS 15** (game.json xp_bonus_paladin_ranger,
+  xp_bonus_cleric_over 14, as Silver's; party_member.gd gain_experience). KELVAN (a ranger, STR, INT, WIS 18) went
+  2129127 -> 2150924 on VIEW in the original (+21797 = 19816 + 1981), ours +19816 (`out/d_*` k18 against `o_d` k18,
+  69 px on the number); after the fix 0 px (`o_e`). Second look: Talonius' Pools postcbt.pas AwardExperience (read only),
+  the paladin's and ranger's rule as Curse's, the cleric's `> 14`.
+Not yet in Vala's cave: the giants' fights (ECL1.37 has some twenty COMBATs: the approach, the rock, the defences ...).
