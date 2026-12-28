@@ -2142,3 +2142,11 @@ bytes), given to both games, so the original's party lives through the sorceress
   8 ARROWS, SHORT BOW, the drow's LONG SWORDs and CHAINs, a COMPOSITE LONG BOW: 18 lines, `ah5` k19) and a member's VIEW **equal**
   but the party's HP (the damage taken: dice). The fight table still holds an earlier fight's GREAT BASILISKs at status
   9 (skipped by the share and the figure list).
+- **DROW WARRIORS!** (ECL1.35 0x996C: event 18 at 9,3 when Traned is in the party or [018F] is over 1, instead of the
+  captains; lab copy `sv/H_capw`, main 318's `H_cap` with [018F] 2 and HP 255; `dw2`: `m Up sleep3 foes=DROW wing6 sleep2
+  Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3 Enter`): five DROW SORCERESSes and a DROW WIZARD; THE PARTY HAS WON.
+  and the share, VIEW TAKE POOL EXIT, TAKE's list, the leave-treasure question **equal** but the HP; back on the walking
+  screen at 9,3 N **the clock differs: the original 19:50, ours 19:49** (the save 19:47, the step a minute). The original
+  adds a minute at each round's end (Talonius' combat.pas EndOfRound, read only), so its fight ran two rounds and ours
+  one: the poke lands at different moments (`foes=` at the first member's menu against ours' playout), as Champions' S6
+  clock. Not settled; known-differences.md.
