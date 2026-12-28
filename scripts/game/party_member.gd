@@ -13,7 +13,7 @@ extends RefCounted
 ##   0xA5/0xA6 dice size   0xA7/0xA8 damage bonus
 ##   0xA9 base AC (60-based: AC = 60 - value)   0xAA 1 = STR bonuses apply (characters and
 ##   humanoids with a strength score; 0 for most monsters)   0xAC experience
-##   0xB1 hit points rolled   0xB8 experience value (s16)   0xBA experience per hit point
+##   0xB1 hit points rolled   0xB8 experience value (u16)   0xBA experience per hit point
 ##   (a monster is worth 0xBA x 0xB1 + 0xB8: an orc 1 x 5 + 10 = 15; checked in the lab)
 ##   0x102 total weight carried (cached)   0x10C status   0x11B current HP
 ##   0x17..0x2B spells in memory (21 spell ids, the first in the last byte)
@@ -359,7 +359,9 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray, item_stri
 	m.size = d[0x6C]
 	m.half_attacks_2 = d[0xA2]
 	m.hp_rolled = d[0xB1]
-	m.xp_value = d.decode_s16(0xB8)
+	# Unsigned in every game (Talonius' Pool, Curse, Silver and Pools types.pas: xpAward a Word, read only): Pools'
+	# TANETAL (MON1CHA 14) is worth 44000; read signed, -21536 (Combat 256; main 328's tn6: 24580 each, ours 9094).
+	m.xp_value = d.decode_u16(0xB8)
 	m.xp_per_hp = d[0xBA]
 	for i in 7:
 		m.money[i] = d.decode_u16(0x88 + i * 2)
