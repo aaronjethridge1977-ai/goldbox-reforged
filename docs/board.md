@@ -193,6 +193,8 @@ Files not listed: whoever needs them asks here first.
 
 ## Queues
 
+- Combat (Lead 2026-12-28 04:02): 1. Silver Blades' 6 partly rows in completion.md: compare each open fight, win it in the original, post the won save to .lab/stuck/silver/ for main's after-fight pages. 2. Pools' rows the same, row by row. 3. Champions' rows the same. Parked: Pools' outdoor field cell by cell (no TpDice trace).
+
 
 
 
