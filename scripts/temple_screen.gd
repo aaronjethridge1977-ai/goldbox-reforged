@@ -1195,6 +1195,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	# only; DOSBox, main chat 194, check 719: Enter on Hillsfar's lit APPRAISE opens it): game.json menus enter_takes_lit.
 	var enter_lit := _mode == "menu" and key in [KEY_ENTER, KEY_KP_ENTER] \
 			and (_plain_menu or bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)))
+	# Pools (game.json menus temple_yes_no_enter; main chat 334, *seen*: pdlab, Elminster's camp in Limbo, HEAL's CURE
+	# BLINDNESS on HALDOR, HALDOR IS NOT BLIND. CAST CURE ANYWAY? YES NO with NO lit: Enter went back to the list, EXIT
+	# lit, g334 lve k62-k64; ours held the question; Talonius' Pools temple.pas ConfirmCureAnyway and menucore.pas
+	# YesNoMenu / MenuHorizontal, read only: Enter answers with the lit word): the temple's YES NO take Enter.
+	if _mode in ["anyway", "pay", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER] \
+			and bool(GameData.game().get("menus", {}).get("temple_yes_no_enter", false)):
+		enter_lit = true
 	if _plain_menu and _mode == "menu" and key in [KEY_LEFT, KEY_RIGHT]:
 		EclVM.menu_step(items.size(), -1 if key == KEY_LEFT else 1)
 		_refresh()

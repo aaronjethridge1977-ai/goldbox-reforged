@@ -2577,3 +2577,24 @@ From the Player's `p171n_L2_before_ambush` (13,10 N) and `p171o_L2_ambush_done` 
 - **The adjutant** (two steps north): MANSHOON'S ADJUTANT RAVES, 'KILL THEM! BUT QUIETLY.' over the beholder's PIC,
   the fight won (5826 each), the pile, THERE IS STILL TREASURE LEFT ... NO, back on the walk **equal** (21 frames, the
   fight's k08 and k10 only).
+
+### 7.59 Limbo: 'I WAS HOPING ... SHAL' with a party of eight, and Elminster's HEAL (main 334)
+
+- **'ELMINSTER LOOKS THE PARTY OVER. 'I WAS HOPING THAT YE WOULD BRING THE LASS SHAL WITH YE.''** (ECL1.18 0x8E4F, by
+  0x83A5 when FIND_NPC "SHAL" finds no one): a lab copy of main 333's `H_g67` (Moander's vessel, ECL1.67 13,9) with
+  eight members and no Shal (`g334/sv/H_g67e`: CHRDATH7 and 8 copies of HALDOR and GARRET renamed HALDOX and GARREX,
+  the PTY's count 8 and their names; Shal's record gone, so 1.75's NPC_ADD finds the party full). By `lv_keys.txt`
+  (tag `lve`): the vessel's cutscene, Shal's pages (THE GUSH WILL END ..., SHE LAPSES INTO SILENCE.), THERE IS NOTHING
+  TO DO BUT WAIT., the flood, REVEALING A POOL OF DARKNESS!, YOU ARRIVE AT ELMINSTER'S CAMP IN LIMBO., ELMINSTER NOTICES
+  ..., I WAS HOPING ..., YOU EXPLAIN WHAT HAPPENED ..., 'WHAT YE STUDY ...', 'WITH MARCUS' TOWER GONE ...', 'HOW MAY I
+  HELP?' **equal** (k01-k62; k42 and k44 the capture's one-pixel line, as main 333's `lvn`).
+- **Elminster's HEAL** (the keys' Enters ran on into it): CURE BLINDNESS on HALDOR, HALDOR IS NOT BLIND. CAST CURE
+  ANYWAY? YES NO (NO lit): **Enter takes NO** and goes back to the list with EXIT lit in the original (k64); ours held
+  the question. Fixed (game.json menus `temple_yes_no_enter`, temple_screen.gd: Combat's file, a small change;
+  Talonius' Pools temple.pas ConfirmCureAnyway and menucore.pas YesNoMenu / MenuHorizontal, read only). Then EXIT,
+  VIEW: **the sheet opens with ITEMS lit** (k70, both runs; ours lit the second word): fixed (menus
+  first_word_on_open `temple_view`; ViewCharMenu's selection 1). **Not fixed (Combat's):** the original's VIEW menu
+  there is ITEMS DROP EXIT and its items menu READY DROP HALVE JOIN EXIT, ours ITEMS TRADE DROP EXIT and READY TRADE
+  DROP HALVE JOIN SELL ID EXIT (k70-k76). SELL and ID: the reconstruction's viewchar.pas adds them only IN_SHOP with
+  healerRequest not 1, and a Pools temple is a healer request (eclvm.pas EclCombat); TRADE: no rule found (it reads as
+  shown for a PC with money; the pile's VIEW shows it, `al2` k19). Request to Combat; known-differences.
