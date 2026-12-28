@@ -2416,3 +2416,19 @@ event 17 is ON_GOTO's 18th entry (event e is entry e+1); a mksv copy that faces 
   §7.51's `lv3` but two capture artefacts). The only way is a full party: the NPC add does nothing at 8 members
   (Talonius' saveload.pas AddCreatureToParty, read only). Not walked (a lab party of eight would need two added
   records); ours' join refuses at 8 as well (main.gd `_add_npcs`, *code*), so the page would follow the same way.
+- **Thorne's lair after the fight** (row 10; ECL1.34 0x9050-0x9577; the Player's `H_p170t_thorne_buffed` at 4,6 S, HP 255
+  as `g333/sv/H_th`; tags `th1`, `th2`; the original won by `foesz=*` and `winq7`): THORNE STANDS AMIDST HIS HORDE ...,
+  'BEGONE! ...' YES, FIRE BELCHES ..., the fight, CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, THORNE LIES SMOLDERING ...,
+  'I AM GAH-ISEN ...', journal 34, 'THE HORN OF DOOM, AS IT IS NOW CALLED ...', NEAR THE BACK WALL ..., RAIZEL MOVES TO
+  THORNE'S HORDE ..., RAIZEL FILLS EVERY POCKET ... (she leaves the party in both), the walk at 4,7 S 23:56 **equal**
+  (*seen*, two runs; the fight's own frame and the ki-rin picture's twinkle only).
+- **Kalistes' Parlor: the egg room, Kalistes' fight and the drow slave** (row 18; ECL1.82 at 2,6 from 3,6 W, then
+  ECL1.84's pages by [0212]; the Player's `H_p190_orderdoor`, HP 255 as `g333/sv/H_od`; tags `ka1`-`ka3`, `ka4` the
+  original alone): OBLONG, GELATINOUS EGGS ... DESTROY, CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, NO EGG REMAINS
+  WHOLE ..., THE COMMOTION BRINGS SOMEONE ... 'HOW DARE YOU?', the fight (Kalistes and her court) won, the pile (VIEW
+  TAKE POOL EXIT, the leave question), YOU HAVE IT! THE RING! ... (ECL1.84, the ring's picture kept across the NEW_ECL),
+  'CONGRATULATIONS.' ... THE SLAVE ..., journal 40, 'GIVE ME THE RING. NOW. ...' and the slave's fight opening **equal**
+  but one frame: **at 'GIVE ME THE RING' the original shows the plain view, ours picture 44** (0x9B78's SPRITE_START
+  255, 0, 44 just before NEW_ECL 84; seen in two runs; the next page, 0x9B8B's same START after NEW_ECL 82, shows it in
+  both). Not fixed (the rule not found; known-differences). `ka1`'s HALDOR came out of the fight with his DAGGER
+  readied in ours (the fight's own dice: `ka2` kept the sword in both). The slave's fight itself is Combat's.
