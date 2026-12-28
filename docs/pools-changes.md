@@ -2535,3 +2535,22 @@ No difference needing a code change.
   the earlier NEW_ECL (k19) still 0. Regression run `qpy` (Moander's priestess, YES NO turns PIC 43): it turns; k02 hit
   another frame of it than 331's run (timing on a loaded PC; ours' frame is 331's `o_qpb` k04). k01's 32 px in both
   `ka3` runs: the lab's stale quick-save note on row 24 (r306/q.cfg, 1.5 s, slow start); k10 the fight's dice.
+
+### 7.56 Kalistes' Temple: the pages after its fights (main 334)
+
+From the Player's `p174_altar_door` and `p174_antidote_door`, HP 255 (`g334/sv/H_al`, `H_adh`), placed by mksv
+(`H_al3` 4,2 W and `H_vd` 4,5 W, [009E] 0 for the first: no guards' roll); tags `al2`, `at3`, `vd2` (`g334`):
+- **The guards' random fight** (ECL1.69 0x9CBE, event 0 once [009E] reaches 15: RANDOM 99 against 7, 13 with [009C]
+  1; `al2`, from 4,2 by Down, Up, Right, Up to 3,3 W): GUARDS ATTACK! over PIC 35, the fight won, THE PARTY HAS WON ...
+  5920, the pile **equal** (ours with the second step's roll at 0: `GBR_ROLLS=99,0,99...`; Down and Right only turn).
+  After ours' QUICK fight HALDOR had his 2 JAVELINS readied, the original his SCIMITAR (VIEW, k19-k23; main 333's
+  `ka1` the same with a DAGGER): the fight's, sent to Combat.
+- **The altar** (0x8B72, 3,2): A DROW CANDIDATE STANDS BEFORE AN ALTAR ..., DO YOU TRY TO SAVE THE SLAVE? YES, the
+  fight won (9582 each), the pile, THERE IS STILL TREASURE LEFT ... NO, YOU SEE TRANED UNTYING THE SLAVE. DO YOU ASK
+  HER TO JOIN YOUR PARTY? YES, 'I DON'T MIND A RETURN ENGAGEMENT. THANKS.' (Traned joins), THE SLAVE THANKS YOU AND
+  LEAVES., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, 'A WORD OF ADVICE,' ... MARCUS' PEOPLE. **equal** (`at3`: 24
+  frames, the fight's k06 only).
+- **The vial** (0x8A4F by NEW_ECL 72 and back, 3,5): the room's page, journal 42, THE ATTENDANT DIPS A NEEDLE ... DO
+  YOU TRY TO TAKE IT? YES, WHO ATTEMPTS TO STEAL THE VIAL? (HALDOR), YOU ARE SEEN! THE ATTENDANTS ATTACK!, the fight
+  won (10971 each), the pile, THE VIAL IS YOURS. YOU RETREAT WITH YOUR SPOILS., back at 4,5 W **equal** (`vd2`: 28
+  frames, the fight's k12 only). The sure-hand branch (a roll under the thief's skill) not run.
