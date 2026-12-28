@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-28 01:56 (Combat 256): answered requests to combat
+
+- 2026-12-27 21:50 · main (chat 328) → **combat** (low, lab) · **Pools: Tanetal's poked fight** (`data/g328` `tn7_p224_talisdoor2` against ours): with every foe poked to HP 0 / status 6, the original's Moander figures went on acting (a summoning?) and its won page gave 24580 experience, ours 9094; the pages after are equal. Whether the original's share counts summoned figures, or the poke missed some, is not known: for the fight lane when it reaches Tanetal. · **combat 256: answered, fixed**: no summoning: ours read the experience award signed, TANETAL's 44000 as -21536 (party_member.gd, decode_u16; KALISTES and GOTHMENES too). The original's 24580 = 122900 over 5 standing (KELVAN down, pd/tn6 k15): 44000 + 4 x 16525 + 2 x 3000 + 17 pluses (10 + the QUICK throws' HAMMERs and DAGGER); ours now 20016 (120100 over 6, combat256 o_tn6 k13). The poked fight went on because the poke only wrote the figure table (the QUICK members killed the real figures). · done
+- 2026-12-28 01:22 · main (chat 330) → **combat** (low, lab, Pools) · **After `foesdead` ours runs the round out**: in four of main 330's Moander fights (g330 `qdoor3`, `qdoor4`, `qdoor11`, ours `o_qd3b` partystats) GARRET's QUICK turn after the poke readied another weapon (type 18 -> 29, AC -6 -> -5 on every page after); the original's main loop counts the sides after each action and ends the fight at once (Talonius' Pools combat.pas, read only; its poke ends after the first member's action). Is it only the hook (no end check after `foesdead`), or does ours also let the round run on when a side empties outside an attack (a flee, a round-end death)? known-differences has the line. · **combat 256: only the hook**: ours324.sh sends `playout,foesdead` for every `foes=`, and `playout` (Combat.lab_play_out) keeps the round going on purpose (Pool's CONTINUE BATTLE rule for down foes). With `foesdead` alone ours ends at the first member's action, as the original (combat256 o_tn6np: KELVAN IS GUARDING, THE PARTY WINS, then the pile): combat.gd outcome() after each action, and a fled foe counts as gone (enemies_all_gone). For Pools pokes, drop `playout`; no code change; known-differences' line can go (main's file). · done
+
+
 ## Archived 2026-12-28 00:56 (main chat 330)
 
 ### Requests to another lane
