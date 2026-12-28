@@ -2270,3 +2270,29 @@ bytes), given to both games, so the original's party lives through the sorceress
 - **The monument** (event 6, 0x89D5; `sv/H_mon` at 3,4 E; `mn1`): DO YOU STOP THEIR WORK? YES, the fight, the share,
   CONGRATULATIONS ... (GIVE_EXP 200) and the walk on **equal** but the first fight screen.
 Not yet in Dark Phlan: the escort's, the park's and the mausoleum's fights (no pages after them but the loot).
+
+**7.48 Kuto's gate after the dragons, the Temple of Tyr's braziers, the Testing Ground's tests (main chat 332; lab only,
+`GBR_GAME=pools`).** Lab `data/g332`; lab copies with HP 255; the original first (`prun324.sh`), ours after
+(`oursonly.sh <tag> <save>`, the same keys):
+- **Kuto's gate** (ECL1.16 0x854C; the Player's `p225_realm` as `sv/H_kuto`; `ku1`: `Enter Up Enter Enter y`, the
+  dragons' fight by `foesz=* winq6`, the loot, then Enters): DRAGONS DESCEND ..., the fight, the share, TAKE's list, the
+  leave-treasure question, YOU MAKE IT THROUGH KUTO'S GATE., A WARRIOR RUSHES UP TO YOU. 'IF YOU PLEASE, SHAL SENDS HER
+  GREETINGS ...' and the walk on at 0,5 E **equal** but the overland's river phase (k01-k07) and the first fight screen.
+- **The braziers** (ECL1.50 0x8981; the Player's `p167g_tyr_freed` with [017D] 13 and [0188] 0-3 as `sv/H_b0`-`H_b3`, one
+  at each brazier, and `H_b4` with 8,7's lit; `b0`-`b4`: `m Up sleep2 Enter sleep2 s sleep2 Enter` and Left): AN UNLIT,
+  IRON BRAZIER ..., WHAT DO YOU DO? LIGHT BRAZIER SEARCH NOTHING, SEARCH's two window texts (the crater from the south
+  pair, Priam's army from the north pair), the four lightings' pages in turn (THE SPIRIT FLAME ..., THE BRAZIER ERUPTS
+  ..., THE THIRD BRAZIER IGNITES., THE FOURTH AND FINAL BRAZIER IS LIT.) and THE LIGHT OF JUSTICE BURNS BRIGHT ...
+  **equal** (b4's SEARCH word above the mini-map is P78's QoL).
+- **The Testing Ground's tests** (ECL1.81; the Player's `p176q_mages_won` as `sv/H_rd` (8,4 W), `H_ht` (4,5 S, [01FA] 31),
+  `H_elf` (4,11 S, 63), `H_tp` (5,14 E, 127); `p176r_test_passed` as `H_dz` (8,10 N); `p177_ward_door` as `H_wd` (8,8 W)):
+  the riddle (`rd3`: two pages, the typed answer, CAT's LAUGHTER FREEZES YOUR BONES. 'THINK HARDER.', the riddle again,
+  BANE's 'WELL DONE ...' and the experience), the wall of heat (`ht1` YES twice: DAMAGE's two pages, the second with
+  PRESS <ENTER>/<RETURN> TO CONTINUE, YOU PRESS ON ..., the experience; `ht2` NO: the party put back and the driders'
+  fight), the young elf (`el1` APPROACH: AS DENNIA EMBRACES HER SON ...; `el2` TALK; the driders' fight), YOU HAVE PASSED
+  THE TEST! (`tp1`: the amulet, the pile, TAKE: MONEY ITEMS EXIT), YOU LOOK ABOUT, DAZED., journal 37, HELP and DON'T HELP
+  (`dz1`, `dz2`: GUARDS APPEAR., the fight, the pile, DENNIA IS REUNITED WITH HER SON ..., THE ROOM IS IN A SHAMBLES.)
+  and the ward (`wr2`: DO YOU PICK IT UP? YES, SHEST HIMSELF HAS COME., the fight, the experience, YOU NOW HOLD THE WARD
+  OF SAFE PASSAGE ...) **equal** but the first fight screens and, in the original's piles, a DAGGER last (the NPC
+  STORM's throw before the lab's poke, as §7.46's HAMMER). Lab notes: the ward's first runs `wd1`/`wd2` reused the
+  wedding's tags, so `o_wd1`/`o_wd2` now hold a mix (the wedding's results were read before); `wr2` is the ward's.
