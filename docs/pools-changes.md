@@ -2666,3 +2666,17 @@ the undead priest's band (0x8F03, fought at 0x8D3A).
   table showed ten at Brimwulf, the banshee and a random band, nine at the earth and fire elementals and the priest
   (xpall): not placed, not counted, not seen. Ours holds ten each time. A lead, not a difference seen.
 Left: the random bands (block 50 0x9D33, block 54 0x9A7D: counts by RANDOM), 3,8's ATTACK (the same band).
+
+### 7.63 The Hill Giant Steading's fights (Combat 261, 2026-12-28; lab only, `GBR_GAME=pools`)
+
+Main's lab copies past the pages it compared (§7.36, §7.50): `~/gbr/lab/data/g323/sv` (H_zr, H_zk) and `g332/sv` (H_sham,
+H_dg); the original on pdlab (combat261 `prun.sh`, frames combat259/pd/out/<tag>_<save>), ours with `SEED=3` (`ours.sh`,
+`o_<tag>`); `cells`, `xpall`, `foesz=*`, `wing`. The first-round cells, and every page after the win (the XP page, the
+pile, VIEW and the items list), are **equal**, apart from the mini-map (a QoL addition) and the first actor (dice):
+- **The rear guard** (3,7 N to 3,6, CHALLENGE, tag `zr`): 16/16 cells.
+- **Kardal's captors** (6,5 N to 6,4, SNEAK PAST, THE MONSTERS NOTICE YOU., tag `zk`; the sneak failed in the original and
+  in ours with seeds 3 and 5): 29/29; EACH CHARACTER RECEIVES 6320, the pile, VIEW, the plate mail's list.
+- **The shaman** (12,1 E to 13,1, tag `sh`): 37/37; CONGRATULATIONS THE PARTY GAINS EXPERIENCE! The HP differ by one,
+  dice: the spell's DAMAGE rolled 15 a member in the original and 14 in ours (k05: 240 against 241).
+- **The dragons** (3,3 N to 3,2, the glower, tag `dg`): 20/20.
+Left in block 21: the other COMBATs of the 18 (not reached by these copies; the dagger at 8,3).
