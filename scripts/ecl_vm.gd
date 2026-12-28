@@ -2290,8 +2290,17 @@ func _treasure_by_ids(a: Array) -> void:
 		var dax := DaxFile.open(GameItem.names_path.path_join("ITEM0.DAX"))
 		if dax != null and dax.blocks.has(1):
 			_item_defs = dax.blocks[1]
+	# Pools: an id of shop_tables' random_id (255) is a random scroll made at once, as the shop's (Talonius' Pools eclvm.pas
+	# EclTreasure, eclmenu.pas EclBuildRandomScroll, read only: a +1 scroll, so its 400 count in the share; main 331's
+	# Kimarr, ECL1.22 0x95F9 TREASURE 300, 1, 0, 4, 50, 126, 231, 255: the original's 8658 each, ours 8591 without it).
+	var shop_cfg: Dictionary = GameData.game().get("shop_tables", {})
 	for i in range(4, a.size()):
 		var id := _value(a[i])
+		if shop_cfg.has("random_scroll") and id == int(shop_cfg.get("random_id", -1)):
+			if _pools_image.is_empty() and GameItem.names_path != "":
+				_pools_image = Exepack.unpack(GameData.read_bytes(GameItem.names_path.path_join(String(shop_cfg.get("exe", "GAME.EXE")))))
+			treasure_items.push_front(GameItem.from_definition(_random_scroll(shop_cfg.random_scroll, _pools_image)))
+			continue
 		var at := (id - 1) * 17
 		if id < 1 or id == 255 or at + 17 > _item_defs.size() or _item_defs[at] == 255:
 			continue
