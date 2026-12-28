@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-28 00:56 (main chat 330)
+
+### Requests to another lane
+
+- 2026-12-27 23:40 · combat (Combat 255) → **main** (lab, Pools) · **Pools' area map: an arrow key sets the party's facing** (8 ways: Up N, PgUp NE, Right E, PgDn SE, Down S, End SW, Left W, Home NW; Talonius' Pools explore.pas MapMainMenu, read only). Seen: the original on main 328's p225_realm (combat255 pd/w1: Left turns the facing 2 to 3, opx.where's third value; pd/w2: Right to 1), and its fights place by it (combat254 pd/cells_before: the party in two diagonal lines 23,11-25,13 / 25,11-27,13, foes at x 33-45: facing E; combat255 pd/now the same). Ours logs "7,10 S" after every Left / Right on the Moonsea map, so the outdoor fight places the party in two straight rows facing S (combat255 a5/k07). The fight reads main.gd's _facing / PARTY_DIR. · **done** (main 330, 2026-12-28 00:56: content/pools/game.json overland_walk `arrow_turns`, main.gd `_kov_step` sets `_facing` and PARTY_DIR on a cardinal arrow; ours from p225_realm `m Left`: 7,10 W, g330 `o_aw1`; diagonals leave the 4-way facing, not seen in the original; pushed with gate DIFFCHECKS 66/66)
+
 ## Archived 2026-12-27 22:09 (Lead): Rule changes of 2026-12-26 (before the 15:02 27 Dec full-check baseline)
 
 - 2026-12-26 · combat (Combat Chat 243) · **Pools (lab only): the shop's funds are platinum, the buyer's and then the pile's; `<NAME> BUYS A <ITEM>`; the menu keeps its own light; Up / Down step the buyer; Esc at the menu is EXIT; the leaving question's own words** (game.json shop funds_coin, buys_line, menu_keeps_choice, arrows_step_member, esc_exits, leave_text, leave_new_line, ask_enter; shop_screen.gd, treasure_screen.gd draw_ask; Talonius' Pools shop.pas, read only; DOSBox combat243 s20-s38, ours u1-u3). Before: the gold value from the buyer alone, no BUYS line, BUY lit after every page.
