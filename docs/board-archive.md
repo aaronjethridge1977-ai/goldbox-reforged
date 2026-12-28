@@ -1,5 +1,19 @@
 # Board archive
 
+## Archived 2026-12-28 07:15 (Combat 259; board size): Rule changes of 2026-12-27 (Combat 244, 245; main 319, 320)
+
+- 2026-12-27 · main (chat 320) · **Doors: KNOCK at a barred door (type 3) only with Knock memorized, but in Pool** (game.json door_knock_any_mage, Pool's only; main.gd _locked_door; Champions in DOSBox klab tr320 o7_o1: LOCKED. BASH EXIT with a mage and no Knock; Talonius' Curse and Silver Blades explore.pas, read only). Before: any party with a magic-user saw KNOCK at type 3 in every game (Curse, Silver, Champions).
+- 2026-12-27 · combat (Combat Chat 245) · **Pools (lab only): TAKE ITEMS lists from row 1 with no LOOT title, ITEMS : TAKE EXIT** (game.json loot title "", first_row 1, rows 22, items_prompt; Talonius' Pools postcbt.pas LootTakeItemSelection, read only; DOSBox combat245 o_ex9, ours u_ex3/u_ex4). Before: Pool's LOOT page from row 4, ITEMS:.
+- 2026-12-27 · combat (Combat Chat 245) · **Pools (lab only): TAKE: MONEY ITEMS EXIT opens with MONEY lit** (menus first_word_on_open loot_take; Talonius' Pools postcbt.pas LootTakeMenu, read only; DOSBox combat245 o_ex8). Before: ITEMS lit.
+- 2026-12-27 · combat (Combat Chat 245) · **Silver: Esc from the treasure's coin list (SELECT TYPE OF COIN) leaves TAKE: on MONEY** (game.json loot list_exit_keeps_light, as Death Knights' and Pools'; Talonius' Silver Blades menucore.pas horizChoice, read only; DOSBox combat245 sb/op w21). Before: ITEMS lit.
+- 2026-12-27 · main (chat 319) · **Champions (lab only): the save count 0x4C3C goes back to 0 at 10** (the copy-protection word's turn in the original; game.json save count_wraps_at; main.gd). Before: it went on counting.
+- 2026-12-27 · main (chat 319) · **Champions (lab only): KNIGHT CHANGE CLASSES in the hall** (game.json party_menu knight_order; knight_order.gd, party_menu.gd). Before: no such line.
+- 2026-12-27 · main (chat 319) · **Pools (lab only): Left / Right move the light at the loot's THERE IS STILL TREASURE LEFT YES NO** (game.json loot ask_arrows; treasure_screen.gd). Before: ignored.
+- 2026-12-27 · combat (Combat Chat 244) · **Pools (lab only): monsters' side breaks only past bank 0's [001B] lost (80)** (ecl.json banks 0x001B to the engine's 0x6DC6; Talonius' Pools combatai.pas CheckMorale, read only; DOSBox combat244 p73/p74, the RAM at the dice room). Before: 0, so a failed morale roll broke at once (five surrenders in the prison post's round 1).
+- 2026-12-27 · combat (Combat Chat 244) · **Pools (lab only): no loot menu after a fight that found no money or items** (game.json loot menu_only_with_treasure; Talonius' Pools postcbt.pas, read only; DOSBox combat244 mh4, ours mh8/mh9). Before: the empty menu.
+- 2026-12-27 · combat (Combat Chat 244) · **Pools (lab only): a treasure's experience counts a platinum as 2** (game.json loot_exp coins; spoils.gd money_worth; main 317's request). Before: by the coin's worth (5).
+- 2026-12-27 · combat (Combat Chat 244) · **Pools (lab only): camp's DRUID row between CLERIC and MAGIC-USER, the druid's spells in the grimoire, the titles SPELLS IN GRIMOIRE / TO MEMORIZE / TO SCRIBE** (camp_screen.gd: PartyMember.slot_classes(); game.json words; Talonius' Pools camp.pas, read only; DOSBox combat244 dr7/dr10). Before: no druid row, class 3 left out.
+
 
 ## Archived 2026-12-28 03:08 (Combat 257): answered requests to combat
 
