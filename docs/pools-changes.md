@@ -2783,4 +2783,12 @@ these copies.
 - **The Fire Giant Cave: the hill giants' ATTACK** (main 321's `H_fA` at 10,13 N, Up to 10,12, ATTACK; `combat262/ha_keys.txt`):
   two HILL GIANTs, **18 of 18** cells; the XP page and YOU FIND AN OLD IRON BAR BENEATH THE GIANTS. (no pile) **equal**
   but the mini-map and the place line's known wrap (§7.26). Won save `H_c262_fg_hillgiants_won` (10,12 N).
+- **The Dragons' Aerie: the pit's dragons** (row 9; ECL1.33, main 323's `H_ap` at 9,4 E: east onto 10,4, BURN THE
+  CORPSES? YES, CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, DRAGONS STORM THROUGH THE OTHER DOOR. THEY ATTACK!;
+  `combat262/ap_keys.txt`): two WHITE, three GREEN, two BLUE DRAGONs, **14 of 14** cells; the XP page and the walk after
+  (no pile) **equal** but the mini-map; the first fight screen's actor (ALWYN / KELVAN) dice. **Modthryth's challenge,
+  ATTACK** (`H_am3` at 7,5 S to 7,6: ATTACK, A FEW OF THE DRAGONS BREAK AWAY TO ENGAGE YOU. ...; `am_keys.txt`): three
+  WHITE, three GREEN, two BLUE, **16 of 16**; after the win THE DRAGON'S DUEL IS OVER, THE BLACK DRAGON ROARING IN
+  TRIUMPH. and the walk **equal** but the mini-map. Won saves `H_c262_aerie_pit_won` (10,4 E), `H_c262_aerie_duel_won`
+  (7,6 S).
 
