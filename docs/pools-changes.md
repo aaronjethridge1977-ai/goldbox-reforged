@@ -3001,3 +3001,7 @@ fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B
   `H_vc`, where SEARCH was already on: a SEARCH key turns it off, `vc1`): SMALL CHESTS AND COFFERS LIE SMASHED ON THE
   FLOOR. YOU FIND A SACK OF LOOT ..., the pile (VIEW TAKE POOL SHARE EXIT, TAKE's MONEY ITEMS and the items' list),
   THERE IS STILL TREASURE LEFT ... NO **equal** (`vc2`, `vc3`) but ours' SEARCH word above the place line (P78, known).
+- **The prison post's fight** (block 71 on map 68; main 316's `H_p172s_71_guards_door` with HP 255 as `H_pg8`, 14,13 E,
+  Left, Up; `gd1`): THERE ARE A GROUP OF DROW GUARDS HERE., SILK WHISPERS ... DO YOU ATTACK THEM? YES, YOU CHARGE THE
+  UNSUSPECTING DROW! (no key), the fight, the won page, the pile, THERE IS STILL TREASURE LEFT ... NO, SEARCHING THE
+  GUARDS, YOU FIND A RING OF KEYS. **equal** but the place line's known wrap (14,12) and the first actor (the dice).
