@@ -2976,3 +2976,14 @@ fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B
   **the hall of the dead** (`H_hd`, 12,12 N, Up; event 6: 'NONE SHALL LIVE IN THE HALL OF THE DEAD!'; `hd2`): the
   won pages and the ambush's pile **equal** (the first actor the dice). Event 7 (YOU SET OFF ...) from 4,13 N: a wall
   (`ua1`), not reached.
+- **Mulmaster's fields, a second look at §7.74's fix** (the Player's `p225_mulgate` as `H_mu`, HP 255): the gate's
+  GUARDS LOOK YOU OVER ... ATTACK (`mg1`: 8 SWORDSMEN, the pile, AN ALARM IS RAISED! ...) and, after the alarm, the
+  FIRST JUSTICAR (5,4 S: A MAN IN BLACK ROBES ... WILL YOU GO? NO, THE MAN BOWS HIS HEAD ..., BEHOLDERS MATERIALIZE
+  AROUND YOU., `mg2`). Before Combat 263's `wild_mode_blocks` ours fought both on the wilderness field and the
+  beholders' won page said 9600 each (four beholders placed; the original's walls fit three: 7200); after it `mg1`
+  k07 (the field's first frame) and `mg2` k39, k42 (the beholders' field, 7200 each) **equal**, every page too (`mg2`
+  k07: the first actor, the dice).
+- **Gothmenes' sword, Combat 263's change checked** (main 336's request): ours from `H_ck76`'s `H_ckh` with main 336's
+  `fz3` keys (`fz3k`): the won page (18778 each, THE PARTY HAS FOUND NO TREASURE., k101) and WITH A SHUDDER ... and
+  'BANE! SAVE ...' (k103, k105) **equal** to the original's `g336/pd/fz3_H_ckh`; the frames before as main 337's (the
+  pictures' phase, the dice).
