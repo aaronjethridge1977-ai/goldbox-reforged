@@ -229,7 +229,10 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     three: 2565 against 1384, the steel's worth dice too). TELL ABOUT ASSASSINS without the agreement (`g331/kr_mt0`, [4CDE]
     0; `mm` / `o_mm`): WHEN YOU FINISH, MOROG YELLS ..., his ogres' fight (300 each), AS YOU FINISH OFF THE OGRES ... DIVIDE
     INTO TWO SIDES., that fight (180 each), THE ASSASSINS HAVE ARRIVED ... (main 328's path on) **equal** but the fights' own
-    (HP, AC, the clock). The Ogre Base's one draconians' room (6,4) was main 328's.
+    (HP, AC, the clock). 'SPIES!' and its second wave (`g324/kr_hS` at 4,8 W: the table ogres' WALK PAST, 'SPIES!' SHOUTS AN
+    OGRE., the fight (180 each), VIEW POOL EXIT, THE OGRES FROM THE PREVIOUS ROOM RESPOND TO THE NOISE., that fight (180
+    each), back on the walking screen at 3,6 W; `sp` / `o_sp`) **equal** but the fights' own (HP, the clock 06:07 against
+    06:11) and the ogre's picture frame. The Ogre Base's one draconians' room (6,4) was main 328's.
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
