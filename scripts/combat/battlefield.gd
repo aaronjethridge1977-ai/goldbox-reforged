@@ -226,6 +226,11 @@ var wild_clear: Array = WILD_CLEAR
 ## Curse's overland field: each picture's terrain cost (the terrain table's first byte; a step costs it x 2, x 3
 ## diagonally). Empty: every ground costs 1 (Pool's fields; main chat 193).
 var wild_cost: Dictionary = {}
+## The picture of the ground a summoned figure gates in on (Pools' Monster Summoning: terrain exactly 23 in a dungeon,
+## 69 outdoors; Talonius' Pools magic.pas SpellMonsterSummoning, read only). Pools' terrain table (GAME.EXE image
+## 0xDD2E) gives picture 37 to 69 alone, and 22 to 23 and 54, which no Pools field builder places, so the picture
+## decides. PoolsWild sets 37; every other field keeps FLOOR (Combat Chat 255).
+var plain_ground := FLOOR
 var _terrain := 0
 var _ecl_4ab3 := 0
 var _slot := 0      # an unset terrain's flags: the stack byte 0xCE75 reads (see _flags)
