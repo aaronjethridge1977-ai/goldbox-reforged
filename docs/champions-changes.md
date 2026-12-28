@@ -266,6 +266,17 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     **equal** (eight frames, only the mini-map's box apart); **21** at 11,3 (from 10,3 E; `r21a`/`or21`): SOMETHING SEEMS
     TO BE WATCHING YOU BUT YOU CAN'T SPOT IT. **equal**. Not seen yet: 19 (13,1, the voice: needs the sword, item 63) and
     22 (9,2, the sword test, needs it too): a save with the sword (the original's SAVE asks the code word every tenth).
+    Main 330 (klab tr330 against ours `o_*`, both from `g330/kr_r20` (13,3 E), the sword taken and the walk on in the same
+    run: klab `enter,w2,up,w4|enter,w3|r,w3|enter,w3|t,w2|t,w3|e,w3`, ours `Enter,Up,Enter,R,Enter,T,T,E`): **19** at 13,1
+    (Left Up Left Up Right Up from 14,3 E; `v19a`, `v19b`): A VOICE WHISPERS, 'YOU MUST TURN BACK. THE SWORD CAN ONLY BE USED
+    TO COMPLETE THE TEST OF HONOR.' DO YOU TURN BACK? YES NO; YES back to 13,2 N; NO: 'YOU ARE BEREFT OF HONOR!' and the
+    fight with ten SPECTRAL MINIONs (0x8539) **equal** (14 and 16 frames) but ours' mini-map, the minion picture's
+    animation frame and the fight's first mover (dice); **22** at 9,2 (Left Left Up Up Up (21's SOMETHING SEEMS TO BE
+    WATCHING YOU ... on the way) Right Up Left Up Up; `v22a`, `v22b`): THE SPECTRAL FORM WAVES HIS HAND ... A MAN IS
+    CORNERED BY A PACK OF DOGS ..., 'THIS MAN WILL DIE WITHOUT A WEAPON ... WILL YOU GIVE HIM THE SWORD WE GAVE YOU?' YES:
+    THE SWORD APPEARS NEXT TO THE MAN ... 'YOU HAVE PASSED THE TEST OF HONOR.' THE SHAPE FADES AWAY., back to the walk;
+    five members' VIEW after it (the 3000 experience GOSUB 0x9BE1 gives the members passing its two record tests)
+    **equal**. Its NO runs 0x8539, the same fight as 19's NO. The minions' rooms 16-22 are all seen now.
 
 ### Built (main chat 275, 2026-12-21)
 
