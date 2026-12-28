@@ -2081,3 +2081,10 @@ most fights are the area's summoning reserve (Talonius' Pools eclmenu.pas CharFi
   (five DROW LONG SWORDs and DROW CHAINs), YOU FREE THE CAPTIVE!, YOU MEET TRANED., journal 97, LET THE HALFLING JOIN THE
   PARTY? NO: **equal** but HALDOR's HP (dice), the place line's wrap and one HAMMER more on the original's pile (ALWYN's
   readied weapon was a HAMMER after the fight and a MACE before it, `cp2` / `cp3`: likely his own throw; not followed).
+- **The no-combat-items cell at the Tower's conclave** (ECL1.67 0x8826, chat 327's open item; block 67, event 6 at 13,11;
+  `H_cv`: the Player's `p204_rapdoor` at 13,10 S): YOU STEP WARILY AMONG EVIL GROUPS ... MOVE ATTACK, ATTACK (THE WORSHIPPERS
+  LEAP TO THEIR FEET!), the fight with 0x1E 1 (`cv3`, `foes=ROGUE/MOANDER/RED/BANITE`, `wing7`): THE PARTY HAS FOUND NO
+  TREASURE, then A CHANCE TO ESCAPE THROUGH THE ARCHES! **equal**; the share 5500 in the original against ours' 4714 is
+  KELVAN down at the end (33000 over six and over seven: the dice). Control (`cv4`, `poke001E=0` in the fight): the
+  original's pile holds the fifteen foes' QUARTER STAFF, BRACERS, BANDED MAILs, TRIDENTs ... Still not compared: 1.53
+  0x95F2 (the heart's rest interruption), 1.70 0x90A0 (the pincer, [009C]) and 1.77 0x8388.
