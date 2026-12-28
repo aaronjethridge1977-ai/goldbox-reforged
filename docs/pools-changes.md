@@ -2874,3 +2874,41 @@ After it (the original): WITH A SHUDDER OF WINGS THE DYING MONSTER SAILS TO THE 
 SERVANT!' ... THE COLD FLAME IS MERCILESS. (k103, k105); ours had the pile in between, so those weren't compared; the
 original's key sender stopped at k107. The YES branch (the word [the lethal word, kept in .lab]) not run.
 
+
+### 7.73 Main 328-334's fights: placements, the pages after, won saves; Mulmaster's arena field (Combat 263, 2026-12-28; lab only, `GBR_GAME=pools`)
+
+From main's lab saves (`~/gbr/lab/data/g328`-`g334/sv`, read only), the original in pdlab (`combat261/prun.sh`; `cells`
+and `xpall` at the first party menu, then `foesz=*` and a GUARD or QUICK win), ours over the lab project
+(`combat261/ours.sh`, FIELD lines), the cells by `cmpcells.py` and the pages by `cmpp.py`; keys in `combat_lab/combat263`
+(`pair.sh` runs both; `*_keys.txt`). Won saves in `.lab/stuck/pools-route` (INDEX.md, 13 `H_c263_*`).
+- **Manshoon's Tower, level 2** (row 12; `H_am`, `H_ad`): the ambush (four BLACK, four GREEN DRAGONs, a RED) **25 of 25**,
+  the adjutant's fight **24 of 24**; the won pages, the pile, the leave question 0 px, the walk but the mini-map.
+- **The Descent** (row 13; `H_cap2`, `H_lg`): the captive's fight **21 of 21**, the legions' **32 of 32**; the pages after
+  0 px but the mini-map.
+- **Kalistes' Temple** (row 15; `H_al3`, `H_vd`): the altar's fight **25 of 25**, the vial's **28 of 28**; the pages after
+  0 px but the mini-map. The guards' random fight (0x9CBE) not run: its RANDOM 99 goes into [00BF] just before the
+  compare, so no poke forces it (7 in 100 a step; main 334's run had the roll).
+- **Kalistes' Parlor** (row 18; `H_od`): Kalistes and her court **37 of 37**; then the ring's pages to 'GIVE ME THE RING'
+  and the drow slave's fight **27 of 27** (the original's table holds ten stale slots past its count, nameless); the
+  pages after both 0 px but the mini-map.
+- **Myth Drannor's knights** (row 19; `H_m10`): 31 of 32 in the first original run, read after a MYTH KNIGHT on the
+  party's side had moved (23,12 to 25,12, beside a medusa); a second run read at the first menu: **32 of 32**. The
+  original's CONTINUE BATTLE? after the poke is §7.67's (no change).
+- **The Cave of the Beholder** (row 24): Arcam's chamber **23 of 23** (ALWYN's HP the dice), the defenders **25 of 25**
+  (the original's pile is a member's QUICK throw: main 328's note), the skulking beholder **17 of 17**, the medusas
+  20 of 22 in a run where foes acted before the read (TOMAS down), **22 of 22** in a second (a third: the beholder moved
+  first). The members' menus there have no GUARD: the win by QUICK (`W=winq`).
+- **Moander's heart** (row 22): the magnetic golems **23 of 23** (the DAMAGE page before: a 38-column hit line skips a
+  row in the original, ours' `_box_line` already does; the rolls differed); Tanetal **13 of 13** (`foesz=*` ends it in
+  the original, unlike main 328's listed pokes; CONTINUE BATTLE? then the won page; no won save: main has the pages).
+- **Mulmaster's arena** (row 23; `H_arhp`, the round count poked to 1): **a difference, fixed.** The original fights on
+  a dungeon field: the arena key reads terrain 23 floor and the map's walls (6, 11, 4, 5, 14), bank 0's inDungeon
+  [0022] 1 (`combat259/pd/out/c263ara`, `c263arb`; the frame `c263ar` k12: a plain brown floor); ours drew the wilderness
+  band field (water and grass) with the back row elsewhere (TOMAS, KELVAN, NESSA: 3 of 18 cells off). The cause: main.gd's
+  `WILD_MODE_BLOCKS` (25, 26, 27) is Pool of Radiance's band blocks and Pools' block 26 is Mulmaster (Talonius' Pools
+  combatst.pas LoadCombatTileSet, read only: the field by inDungeon alone; ours' VIEW_3D was 1 there too). Now
+  game.json `wild_mode_blocks` (Pools: none) for the fight's field (main.gd `_wild_blocks`, shared core, small); the
+  walking screen's three uses keep Pool's list (main's, unchanged). After: the black dragons' round **18 of 18** and the
+  field 0 px but the first actor (the dice); NO's fight (an ELDER ORB, five SWORDSMEN) **22 of 22**, its pages 0 px but
+  the mini-map.
+One difference needing a code change (the arena's field).
