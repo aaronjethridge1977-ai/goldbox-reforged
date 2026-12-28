@@ -2146,7 +2146,17 @@ bytes), given to both games, so the original's party lives through the sorceress
   captains; lab copy `sv/H_capw`, main 318's `H_cap` with [018F] 2 and HP 255; `dw2`: `m Up sleep3 foes=DROW wing6 sleep2
   Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3 Enter`): five DROW SORCERESSes and a DROW WIZARD; THE PARTY HAS WON.
   and the share, VIEW TAKE POOL EXIT, TAKE's list, the leave-treasure question **equal** but the HP; back on the walking
-  screen at 9,3 N **the clock differs: the original 19:50, ours 19:49** (the save 19:47, the step a minute). The original
-  adds a minute at each round's end (Talonius' combat.pas EndOfRound, read only), so its fight ran two rounds and ours
-  one: the poke lands at different moments (`foes=` at the first member's menu against ours' playout), as Champions' S6
-  clock. Not settled; known-differences.md.
+  screen at 9,3 N the original's clock read 19:50, ours 19:49 (the save 19:47, the step a minute): **a lab artefact, not
+  a difference** (settled at the laboratory below). The original adds a minute at each round's end and ends the fight
+  when a side counts none **in play** (Talonius' combat.pas EndOfRound, charhlp.pas CountTeams, read only); `foes=` sets
+  HP 0 and status 6 but leaves inPlay (+0x1EE) 1, so the poked foes stayed counted into a second round. New key
+  `foesz=A/B` (shots324.py; ours324.sh takes it as `foes=`) clears inPlay too.
+- **The alchemist's laboratory** (ECL1.71 0x89A7, event 5 at 14,5 on map 68; the Player's `p172s_lab_door` at 13,5 as
+  `sv/H_lab` with HP 255; `lb7`: `m Left Up sleep2 Enter sleep2 a sleep4 foesz=PET/STONE/DROW winq6 sleep2 Enter sleep2 t
+  sleep2 e sleep2 e sleep2 n sleep3` and Enters): YOU FIND AN ALCHEMIST'S LABORATORY., DROW MAGES FACE A TABLE ... ATTACK
+  WAIT FLEE, ATTACK (three PETs OF KALISTES, two STONE SPIDERs, four DROW SORCERORs; the first screen differs by the dice);
+  won: THE PARTY HAS WON. and the share, VIEW TAKE POOL EXIT, TAKE's list, the leave-treasure question, then YOU FREE THE
+  ZHENT WOMAN. ('I AM LIIL ...'), the essence's four pages, LIIL RUBS HER ARMS ..., SHE GRABS A SWORD ... and GIVE_EXP's
+  CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, back on the walking screen at 12:19 in both: **every frame equal** after
+  the fight. With `foes=` (`lb6`) the same pages were equal but the clock (12:20 against 12:19), as at DROW WARRIORS. With
+  `wing6` (GUARD) the original twice kept the member's menu up without taking the key (`lb4`, `lb5`): `winq6` there.
