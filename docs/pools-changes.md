@@ -2947,3 +2947,32 @@ and `xpall` at the first party menu, then `foesz=*` and a GUARD or QUICK win), o
   TREASURE), k103 and k105 (THE DYING MONSTER SAILS TO THE POOL!, 'BANE! SAVE YOUR FAITHFUL SERVANT!') 0 px but the
   mini-map (`o_c263gm3`).
 Two differences needing a code change (the arena's field; kind 73 off the pile).
+### 7.75 The Cave of the Beholder: the pages after six more fights (main 338)
+
+pdlab against ours (`~/gbr/lab/data/g338`, `runpair.sh` / `oursonly.sh`; lab copies of the Player's saves with HP 255;
+fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B7 (event n is its entry n).
+- **The great chamber** (`g334/sv/H_hg`, 4,5 E: 5,5's MUSTERING page, then 5,6 S): YOU WITNESS A SPECTACLE., journal
+  39, THE CHANCELLOR ... WE HAVE A TASK FOR YOU.' HE SCANS HIS DESK. (block 42's [019E] = 31 path: 'YOUR TASK IS TO
+  DIE!' flashes) to the mercenaries' fight (0x8996). Its band is three RANDOMs (0x8915's 0-5, then 0x96E4's two) times
+  [01A3] (2 here, the four good-side marks of [019E] all set), capped at 14; the original's foes load as LOAD_MON 90
+  ROGUE, 89 DARK WARRIOR, 93 MASTER THIEF, 92 DARK LORD (peeks `gc3`, `gc4`: [00BF] [00C0] [00C1] at the fight). With
+  the original's band given to ours (`GBR_ROLLS`), the won page (42716 each, THE PARTY HAS FOUND TREASURE), the pile and
+  THERE IS STILL TREASURE LEFT ... **equal**; then 0x89A3's RANDOM 1: **1** AS YOUR FOES REGROUP, YOU MAY MANEUVER.
+  (`gc2`; seen twice, `gc4`) **equal**; **0** THE CHANCELLOR COVERS ARCAM'S RETREAT!, his fight (6 MARGOYLEs, 5 GREAT
+  MARGOYLEs, 2 IRON GOLEMs, a LICH; 0x8A05's TREASURE), its won page, pile and ARCAM HAS FLED TO THE SOUTH! (`gc5`)
+  **equal**. Only NESSA's HP differs (250 in the original: a foe's hit before the poke, the dice).
+- **Arcam's duel** (the Player's `p228_dueldoor` as `H_dd`, 13,13 N; `dd1`: Left, Up to 12,13): ARCAM MEETS YOU IN A
+  DUEL TO THE DEATH!, the fight (DEATH TYRANT, ELDER ORB), the won page (no pile), back at 13,13 W, THE TYRANT'S GREAT
+  EYE GAZES ON HIS OWN RUIN. **equal** but the picture's phase and the place line's known wrap at two-digit squares.
+  On from there (`cv1`): 12,13 and 11,13, then the passage to 7,13 **equal**.
+- **The dying captive** (`H_cp`, 9,13 E, `cp1`, `cp2`): A CAPTIVE IS DYING ..., journal 18, 'DO NOT REST UNTIL ARCAM IS
+  DEAD!' ..., her treasure (0x9245: the pile's items under TAKE) **equal**.
+- **The envoy** (`H_ev`, 11,11 N, Up to 11,10; event 4): AN ENVOY MEETS YOU. 'LORD ARCAM WISHES TO PARLEY.' AGREE
+  REFUSE FIGHT; FIGHT (`ev1`): 'PERFIDY!' ... FIRE ELEMENTALS!, the fight (5 FIRE ELEMENTALs, a RED MAGE), the won page
+  and pile **equal** (the elemental's picture animates in the original between two shots: its phase); AGREE, AGREE, NO
+  at OPEN IT? (`ev2`): 'IF YOU LEAVE, YOU GET THESE GEMS.' ..., HE DROPS THE BAG ..., HE BOWS AND LEAVES. **equal**;
+  REFUSE, YES (`ev3`): 'WILL YOU RETIRE?' and the step back to 11,11 **equal**.
+- **The undead ambush** (`H_uf`, 9,10 N, Up; event 8: YOU FOIL AN UNDEAD AMBUSH!, no key before the fight; `uf2`) and
+  **the hall of the dead** (`H_hd`, 12,12 N, Up; event 6: 'NONE SHALL LIVE IN THE HALL OF THE DEAD!'; `hd2`): the
+  won pages and the ambush's pile **equal** (the first actor the dice). Event 7 (YOU SET OFF ...) from 4,13 N: a wall
+  (`ua1`), not reached.
