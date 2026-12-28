@@ -2616,3 +2616,51 @@ then the won page), ours went to the won page at once (`o_m10b` k15-k19).
   MERCENARIES IN THE GREAT CHAMBER! at 5,5 E and again at 6,5 E **equal** (the great chamber's fight not reached).
 - **The palace's dragons** (`p232_dragbuff`, as `H_dgb`, 5,6 S; tag `dg0`): DRAGONS CROUCH IN A CIRCLE ABOUT YOU.,
   THEY WAIT TO SEE WHAT YOU WILL DO. and the walking menu **equal**.
+
+### 7.62 The Temple of Tyr: the other fights of blocks 50 and 54 (Combat 261, 2026-12-28; lab only, `GBR_GAME=pools`)
+pdlab against ours (`combat260/prun.sh`, `ours.sh`, `cmpcells.py`, lab `combat_lab/combat261`, frames in
+`combat259/pd/out/<tag>_<save>` and `o_<tag>`). Block 50 and block 54 share GEO1 50; block 50's stairs are 6,5 E (wall
+type 7, a step into it asks) to block 54's 7,13 S, and block 54's 0,8 S goes down to 8,9 (the coffin's side).
+§7.54's list corrected: 0x9045 is the library's empty treasure (main 322 compared it); the twelve of 87 ... one of 63 are
+the undead priest's band (0x8F03, fought at 0x8D3A).
+- **The fire elemental** (block 54, 12,8, event 19, 0x9491; from `H_p167e_tyr_ritual_done` after the earth elemental,
+  tag `fe`): **17 of 17 cells equal**; the arrival page (the picture's frame phase apart), the won page, THE DYING FLAME
+  ... BOWL YOU CARRY. and PRIAM's 'SO, THIS IS THE SPIRIT FLAME.' 0 px but the mini-map; the first actor by the dice.
+- **The lamp and the armory** (14,10 then 14,9, event 20; tag `lm`): the lamp's page, Brimwulf's two pages (his fight was
+  already won in that save), DO YOU TAKE THE LAMP?, TAKEN.; the armory's racks and Priam, the TREASURE (0x979F) and its
+  COMBAT: THE PARTY HAS FOUND TREASURE / EACH CHARACTER RECEIVES 1028 EXPERIENCE POINTS., VIEW TAKE POOL EXIT, VIEW
+  and the item list 0 px but the mini-map, **after a fix**: Esc at TRADE TO? (VIEW, T, Esc) goes back to the sheet with
+  TRADE lit (k131-k133); ours stayed on TRADE TO? and unlit the member (Pool's rule). Talonius' Pools SelectChar and
+  MenuHorizontal (read only): Esc comes back extended and the pick ends with no one; Curse's and Silver's return key 0
+  and stay. game.json `menus.whom_esc_exits` (TRADE TO? and TRADE WITH WHOM?; the item trade's Esc back to the items
+  list with TRADE lit seen in `pr` k24-k28).
+- **The undead priest and his band** (block 50, 11,1, 0x8D3A; from the door save `H_p167c_tyr_door_buffed`: 3,5's
+  PURSUE takes the chase up the stairs and to the fight with surprise, no menu; tags `pr`, `pv`): twelve SWORDSMEN,
+  three BANITE CLERICs, two BLACK MAGEs, the VAMPIRE CLERIC and PRIAM's five RED PLUME WARriors on the party's side
+  (0x9D3B): **39 of 39 cells equal**; the won pile (VIEW TAKE POOL EXIT, VIEW, ITEMS), YOU FIND MORE VALUABLES ON THE
+  VAMPIRE'S BODY., its treasure (0x8D87: VIEW TAKE POOL SHARE EXIT, TAKE: MONEY ITEMS EXIT, ITEMS : TAKE EXIT), THE
+  PAPER WRAPPING THE ARROWS ... and JOURNAL ENTRY 11 0 px but the mini-map; the first actor by the dice.
+- **The temple plunder** (block 54, 3,11 S, event 11, 0x853A; tag `pl`): IGNORE at 3,5, the stairs down, the
+  walk, TEMPLE PLUNDER IS BUNDLED ... YES, SILENCE DROPS LIKE A CURTAIN ..., THE PARTY HAS FOUND TREASURE, VIEW TAKE POOL
+  SHARE EXIT and the rest 0 px but the mini-map, **after a fix**: block 54's init writes 7,13 S and CALLs the refresh;
+  the original's step script then reads the wall ahead as 7,13 S (4) and asks nothing (k25: EXIT); ours kept the
+  stairs' 7 from 6,5 E and asked A STAIRCASE LEADS UPWARD. WILL YOU CLIMB IT?. Talonius' Pools eclmenu.pas (read only):
+  a script's write to X, Y or facing sets the view dirty and CALL 1 (UpdateEclDisplay) then reads the wall ahead.
+  ecl.json rule `refresh_reads_wall_ahead`, as Curse's.
+- **Brimwulf** (block 54, 13,13 N, event 16, 0x9147; the door save, the stairs, 3,8's marauders LET THEM PASS, 0,8 S
+  down, the coffin: OPEN COFFIN (a vertical menu: Enter), BRACE FOR ATTACK; tag `bw`, ours seed 3: two other seeds rolled
+  block 54's 2% random band on the way, as one original run did at 3,14): BRIMWULF and ten WRAITHs: **25 of 28 cells
+  equal, three differ**: the original puts wraiths 7-9 at 25,10, 24,9, 25,9, ours at 24,11, 25,10, 24,10. On the foes'
+  slot grid (cell = slot + 22,10) the original refused slots (2,1) and (2,0) at TryPlaceAt and took two from another
+  ring (24,9 and 25,9 are off its grid); the slot bands are equal, so arena cells 24,11 and 24,10 are blocked in its
+  arena and walkable in ours, though both draw plain floor there (frames k131, the same window). **Open** (known-
+  differences): the original's arena cells there are not read yet (the lab has no arena dump).
+- **The banshee** (block 50, 12,3, PULL ROPES and YES twice, 0x93CC; main's `p167d_tyr_office_rested`, tag `bn`):
+  BANSHEE and six MARGOYLEs; **not compared**: the shriek's DAMAGE (a save) killed two members in each original run
+  (HALDOR and ALWYN; GARRET and TOMAS) and other pairs in ours (no seed of four matched); the foes stand on the party's
+  square, so the survivors' cells move them. After the win both return to the bell tower's menu (THE BELLS RING ONLY
+  ONCE ...) equal but the dead, HP and the clock (16:10 / 16:09).
+- **The reserve**: Pools' summoning reserve (CharFightsAlone, read only) is ten copies by the code; the original's
+  table showed ten at Brimwulf, the banshee and a random band, nine at the earth and fire elementals and the priest
+  (xpall): not placed, not counted, not seen. Ours holds ten each time. A lead, not a difference seen.
+Left: the random bands (block 50 0x9D33, block 54 0x9A7D: counts by RANDOM), 3,8's ATTACK (the same band).
