@@ -328,6 +328,8 @@ func copy_from(src: EclVM) -> void:
 	menu_question = src.menu_question
 	_menu_kind = src._menu_kind
 	_press_queue = src._press_queue.duplicate(true)
+	_page_runs = src._page_runs.duplicate(true)
+	_box_runs = src._box_runs.duplicate(true)
 	_print_rest = src._print_rest.duplicate(true)
 	_blank_name = src._blank_name
 	picture_up = src.picture_up
@@ -1496,6 +1498,12 @@ const PRESS_ANY_KEY := "PRESS ANY KEY TO CONTINUE"
 var _box_rows := PackedStringArray()
 var _box_row := 0
 var _box_pages: Array = []
+## Pools (main chat 337, *seen*: pdlab g337/pd/fy1_H_ckh k106, the finale's YES branch: ECL1.75 0x90B9's yellow 'FOOLS,
+## YOU HAVE OPENED THE CRYSTAL! ...' stays yellow above DAMAGE 224's HALDOR DIES.; ours drew it green): the colour runs
+## of the text a DAMAGE's box began under ([starts of its rows, runs]; [] none), kept for the box's first page, and the
+## runs of each page text made from it (_show_page sets them).
+var _box_runs: Array = []
+var _page_runs := {}
 var _box_white := -1      # the page's first row a hit line went to (-1: none yet)
 ## Chat 122 (DOSBox, 7:23's lizard men: two DAMAGEs, the second one's member saves): the box as the last DAMAGE left
 ## it and its first white row; a DAMAGE that prints nothing on it shows it as it stood, the hit lines still white.
@@ -1604,6 +1612,11 @@ func _box_start() -> void:
 	_who_prev = ""
 	_box_pages = []
 	_box_white = -1
+	_page_runs = {}
+	_box_runs = []
+	var src_runs := colour_runs_of(src) if not blank and src != "" else []
+	if not src_runs.is_empty():
+		_box_runs = [_row_starts(src, _box_rows), src_runs]
 	if _damage_left.size() == 2 and text == _damage_left[0]:
 		_box_white = int(_damage_left[1])
 	_box_hits = 0
@@ -1611,6 +1624,7 @@ func _box_start() -> void:
 
 
 func _box_page(prompt: String, plain := false) -> void:
+	_keep_box_runs()
 	var page := [_box_text(), prompt, _drawn_snap if not _drawn_snap.is_empty() else _party_snap(), _box_white, _box_hits] + _page_lit()
 	if plain:
 		if page.size() > 5:
@@ -1621,6 +1635,24 @@ func _box_page(prompt: String, plain := false) -> void:
 	_box_rows = PackedStringArray([""])
 	_box_row = 0
 	_box_white = -1
+	_box_runs = []      # a new page starts clear
+
+
+## The box text's colour runs while its rows begin with the text it began under (see _box_runs).
+func _keep_box_runs() -> void:
+	if _box_runs.is_empty():
+		return
+	var starts: Array = _box_runs[0]
+	var n := mini(starts.size(), _box_rows.size())
+	var seams := PackedInt32Array()
+	var at := 0
+	for i in _box_rows.size():
+		if i > 0:
+			if _box_rows[i - 1].length() < 38:
+				at += 1
+			seams.append(at)
+		at += _box_rows[i].length()
+	_page_runs[_box_text()] = _rows_runs(_box_rows.slice(0, n), starts.slice(0, n), seams.slice(0, maxi(n - 1, 0)), _box_runs[1])
 
 
 ## The box's rows as one text for the printer (PrintWrap): a row that fills its 38 columns has already moved the
@@ -1686,7 +1718,8 @@ func _box_line(line: String) -> void:
 func _party_snap() -> Array:
 	var s := []
 	for m in party:
-		s.append([(m as PartyMember).hp, (m as PartyMember).status, (m as PartyMember).ac])
+		var r: PackedByteArray = (m as PartyMember).raw
+		s.append([(m as PartyMember).hp, (m as PartyMember).status, (m as PartyMember).ac, r[0x10D] if r.size() > 0x10D else -1])
 	return s
 
 
@@ -1705,6 +1738,8 @@ func _show_page(page: Array) -> void:
 		list_lit = int(page[6])
 	text = page[0]
 	text_changed = true
+	if _page_runs.has(text):
+		_set_runs(text, _page_runs[text])
 	white_from = int(page[3]) if page.size() > 3 else -1
 	damage_page = white_from >= 0 and (page.size() < 5 or int(page[4]) > 0)
 	if damage_page:
@@ -1724,6 +1759,11 @@ func _show_page(page: Array) -> void:
 			(party[i] as PartyMember).status = page[2][i][1]
 			if (page[2][i] as Array).size() > 2:
 				(party[i] as PartyMember).ac = page[2][i][2]
+			# Main chat 337 (*seen*: pdlab g337/pd/fy1_H_ckh k106, DAMAGE 224 on all six: page one's list shows only
+			# HALDOR and ALWYN, its two hits, in red): the list's name colour (game_screen name_color, record +0x10D) as
+			# the page's hits left it too; ours drew every member hit later in red already.
+			if (page[2][i] as Array).size() > 3 and int(page[2][i][3]) >= 0 and (party[i] as PartyMember).raw.size() > 0x10D:
+				(party[i] as PartyMember).raw[0x10D] = int(page[2][i][3])
 
 
 ## Main chat 238 (DOSBox, check 1150: ECL2.3's ceiling climb, AECB-AF7E, five PRINTs over seven rows): a PRINT whose
@@ -1971,6 +2011,7 @@ func _damage(a: Array) -> void:
 	for m in party:
 		if m.status == PartyMember.STATUS_OKAY:
 			standing = true
+	_keep_box_runs()
 	text = _box_text()
 	text_changed = true
 	if not standing and not party.is_empty():

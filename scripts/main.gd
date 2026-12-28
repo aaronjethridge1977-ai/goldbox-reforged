@@ -6879,11 +6879,15 @@ func _draw_screen() -> void:
 	if note24 or _battle_begins:
 		menu = []
 	var lit := clampi(_vm.selected, 0, maxi(_party.size() - 1, 0))
-	if _vm.list_lit >= 0 and ((_vm.typing_wait and _vm.state == EclVM.State.WAIT) or _vm.state == EclVM.State.MENU):
+	if _vm.list_lit >= 0 and ((_vm.typing_wait and _vm.state == EclVM.State.WAIT) or _vm.state == EclVM.State.MENU \
+			or (_vm.state == EclVM.State.INPUT and EclScript.rule("input_keeps_list"))):
 		# Chat 114: the list as last drawn. Chat 128 (DOSBox, 3:0's tavern on a step whose MAD MAN check runs its
 		# LOAD_CHAR loop over the party, seed 11111122): at the script's own menus too (PRESS <RETURN>, IGNORE GRAB) the
 		# original keeps THRENDER GRONE lit while the script has PHINEAS picked (End there lights THRENDER GRONE: the
 		# pick wrapped round); ours lit PHINEAS.
+		# Pools (rule input_keeps_list; main chat 337, *seen*: pdlab g337/pd/fy1_H_ckh k89-k99, the finale's INPUT_STRING
+		# for the word after 0x8D99's LOAD_CHAR loop: HALDOR stays lit; ours lit NESSA, the loop's last; Talonius' Pools
+		# eclvm.pas EclInputString, read only: ReadString only, no DisplayParty): the typed answer's list as last drawn.
 		lit = clampi(_vm.list_lit, 0, maxi(_party.size() - 1, 0))
 	elif _vm.after_lit >= 0 and _vm.after_lit < _party.size() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
 		lit = _vm.after_lit    # Curse: the list as the script left it, until a redraw (rule exit_keeps_list, main chat 222)
