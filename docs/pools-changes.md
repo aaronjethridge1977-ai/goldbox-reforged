@@ -2866,7 +2866,7 @@ CAST under the shell) **equal** but the big pictures' animation phase (PIC 246's
 k91-k93), the fights' first screens and two differences, both in known-differences:
 - **The place line after a script's facing write** (*seen* twice: 0x8B53 writes 3 into [0011], the original's k65 S,
   ours W; 0x8E10 writes 1, the original's k83-k95 W, ours E; the original shows E after the balor's fight, k103): Talonius' Pools
-  eclmenu.pas WriteGbvm (read only) sets the facing and the picture's dirty flag, no place line. Not fixed this run.
+  eclmenu.pas WriteGbvm (read only) sets the facing and the picture's dirty flag, no place line. Ours: the finale runs in block 75's init, and main.gd `_adopt_position_from_vm` takes a move or turn during an init (`running_entry == 4`) as drawn (lab prints, `o_fz5`). Not fixed this run.
 - **The balor's pile** (k101, one original run): the original 18778 each and NO TREASURE; ours 18978 and TREASURE: ours'
   GOTHMENES carries a vorpal LONG SWORD (10000; `APDBG=1`, `o_fz4/run.log`), whose plus is the 1200 more. Gothmenes was
   among the original's poked dead (record 7). To Combat (the pile).
