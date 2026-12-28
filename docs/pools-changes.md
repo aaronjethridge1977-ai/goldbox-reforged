@@ -2092,3 +2092,23 @@ most fights are the area's summoning reserve (Talonius' Pools eclmenu.pas CharFi
   fight, THE PARTY HAS WON., the share and THE PARTY HAS FOUND NO TREASURE **equal**, then NOW HIDDEN FOES BURST FORTH! and
   the second fight at 1,14 N (the MINIONS OF BANE ...; its first screen differs by placement, dice). Still not compared:
   1.53 0x95F2 (the heart's rest interruption) and 1.70 0x90A0 (the pincer, [009C]).
+
+**7.44 The heart's interrupted rest (main chat 329; lab only, `GBR_GAME=pools`).** Lab `data/g329` (328's tools as 329;
+new keys in `shots324.py`: `xpall` lists each figure slot's record with its experience award (+0x198), status, inPlay
+(+0x1EE) and side, offsets counted from Talonius' Pools record, read only; `WINDUMP=1` prints the same for every slot at
+CONTINUE BATTLE?, before NO). From the Player's `p224_talisdoor2` (block 53, 5,11 S): ENCAMP, REST, DAYS, ADD, ADD, REST
+(6:45 alone was never interrupted in the original); HOWLING, AGENTS OF TANETAL CHARGE INTO VIEW. (on rest interrupted
+0x82D0 -> 0x95CD, the 0x1E cell at 0x95F2). The fight's monsters are the script's dice (0x960C RANDOM 5 picks a row of
+0x9D06-0x9D36: IRON GOLEM and five BIT O MOANDER, or six FIRE ELEMENTALs, two LG IRON GOLEMs and a MOANDER CULTIST ...),
+so name them all in `foes=` (`IRON/BIT/LG/MOANDER/FIRE`): a foe not named goes on fighting (chat 328's Tanetal note may be
+the same).
+- **Won** (`rs7`, the original; `o_rs11`, ours; both IRON GOLEM and five BIT O MOANDER, MON1CHA 47 and 3, awards 14550 and
+  12090): THE PARTY HAS WON., THE PARTY HAS FOUND NO TREASURE **equal**; the whole 75000 equal, the share 15000 against
+  ours' 12500 is 75000 over five and over six: a member down at the end in the original (seen in `rs14`, another row of
+  monsters, WINDUMP: GARRET status 5, inPlay 0, though every foe was poked at the first member's menu; the share leaves
+  out inPlay 0, Talonius' postcbt.pas nonAnimCount, read only): the dice, as at Arcam's chamber.
+- **After the fight: DUB!** (0x9620 -> 0x9639, GOSUB 0x9A66) on the walking screen, kept there (`rs7` k20-k21, `rs16`
+  k18-k20). **Ours wiped it (fixed):** the camp_rest copied from Death Knights cleared the box when the interrupted
+  rest's script ended; Pools' EnterCamp (Talonius, read only) redraws only the map view after it. content/pools/game.json
+  `camp_rest.interrupt_end_clears` false (main.gd `_rest_clears`; Death Knights unchanged). After: `o_rs17` k19 DUB!.
+Still not compared: 1.70 0x90A0 (the pincer, [009C]).
