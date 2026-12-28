@@ -2798,4 +2798,11 @@ these copies.
   draws a night sky and green ground at 7,0, ours the corridor's ceiling and floor; from 7,1 both the ceiling (main 323's
   own `zw1` pair has the same k01, 4246 px). Main's (the walking screen; request on the board): the lab copy's saved
   backdrop, or 7,0's own.
+- **The Web Dimension's village: the trapdoors' SPIDERS** (row 16; ECL1.83 0x9BDB, main 326's `H_v0` at 3,8 S;
+  `combat262/tv_keys.txt`): RANDOM 1 into [00BF] picks the band; the block's tables give three kinds and their counts
+  (giant, enormous and phase spiders; the counts per band and [009B], 0 here). Band 0 (original twice, `c262tv`, `c262tvs`;
+  ours at the default seed): two GIANT, one ENORMOUS (3 cells at 28,14), three PHASE, **13 of 13**; band 1 (original
+  `c262tvp`, peek [00BF]=1; ours with the lab's GBR_ROLLS): eight GIANT, **15 of 15**. The loads beyond the arena's room are not placed, in both (band 0 loads six enormous,
+  band 1 one enormous and two phase after the eight). Ours' COPY_MEM and LOAD_MON read the same kinds and counts (lab print, removed). The pages after the win not
+  compared. Won save `H_c262_web_village_spiders_won` (3,8 S, band 0).
 
