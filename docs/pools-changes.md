@@ -2363,3 +2363,39 @@ Lab copies (`~/gbr/lab/data/g332/sv`, `hp255.py` then `mksv.py`; pdlab against o
   antechamber (`H_ante` at 10,1 E; `an2`: east onto 11,1, DRAGONS REAR UP IN DEFENSE AND THE ANTECHAMBER SHAKES TO THEIR
   ROARS. THEY ATTACK!, the fight won, no treasure (EXIT only), then camp) **equal** but the first fight screen and the
   camp picture's campfire phase (k15-k19, 8 cells).
+
+### 7.50 Limbo's later arrivals (main 332)
+
+ECL1.18's init branches on the area left ([00E7], copied from [0016]) and on Elminster's two report bytes ([00E8],
+[00E9]). A save loaded in Limbo starts at the walk in the original (the init's arrival doesn't run), so each pair walks
+through the way out of an area, from the Player's saves (`hp255.py`, `mksv.py`; `~/gbr/lab/data/g332/sv`):
+
+- **The Aerie's gateway** (ECL1.33 event 17 at 7,0, entered west; `H_g33x` from `p169zc_before_gate` at 8,0 W; `lp1`):
+  A GATEWAY OF SHIMMERING LIGHT ... DO YOU STEP THROUGH?, YOU STEP FROM THE POOL ONTO SOLID GROUND ... A SMALL ISLAND OF
+  MATTER IN LIMBO., the boulder, 'WHILE YE WERE GONE ...' HE TELLS YOU., journal 3, Elminster's magic, the pile (VIEW
+  TAKE POOL EXIT, the leave question), DRACOLICHES! and 'HOW MAY I HELP?' **equal**.
+- **Thorne's gate** (ECL1.34 event 30 at 0,13 W; `H_g34` from `p170w_gate`; `lt2`): DO YOU GO THROUGH THE GATE?,
+  TRAVELING BACK THROUGH THE GATE, YOU ARRIVE AT ..., the HORN OF DOOM pages and journal 47 **equal**; again with the
+  horn reported (`H_g34r`, [00E9] 1; `lt3`): 'WELCOME BACK TO LIMBO!' **equal**.
+- **Kalistes' portal** (ECL1.69 event 24 at 8,4 N; `H_g69` from `p174s_end`; `lk3`): THE PORTAL TO KALISTES REALM
+  BECKONS ..., YOU ARRIVE AT ... (no TRAVELING BACK: 69 isn't one of the four gates), the drow's RATTLING, journal 17,
+  the drow items' warning **equal**.
+- **The Web Dimension's Black Pool** (ECL1.83 at 8,4 N; `H_g83` from `p193_site0`; `lw4`): YOU STAND BEFORE THE BLACK
+  POOL ..., THE CRYSTAL RING!, journal 82 **equal**; without the ring (`H_g83n`, [0208] 0; `lw5`): A GOOD ATTEMPT!
+  **equal**.
+- **Moander's gate** (ECL1.52 event 10 at 7,10 S; `H_g52` from `p225_dep`; `lm2`): DO YOU STEP THROUGH THE GATE?, THE
+  TALISMAN OF BANE!, journal 41 **equal**.
+- **Moander's vessel** (ECL1.67 event 7 at 13,9 N; `H_g67` from `p207_marcus`; `lv3`, 79 frames): SICK AWE, journal 4,
+  the vile flood, the vessel's reel, Shal's JUMP WAIT (JUMP), ECL1.75's cutscene (the cup, the tower's ruin, Shal's
+  account of Moander and Tanetal, the ichor's ebb, the Pool of Darkness), then Limbo: Shal and Elminster's exchange,
+  FAREWELL, 'PLEASE ACCEPT THIS.' and the pile **equal** (WITH A FLOURISH and the rope's page after the pile not reached:
+  the keys ran out in the pile's VIEW).
+- **The Pool of Darkness after the Beholder** (ECL1.38; `H_g38` from `p229_pooldoor`; `lb2`): A POOL OF DARKNESS IS
+  REVEALED ..., I CHOSE WELL ... THE FINAL ENGAGEMENT! **equal**; with the ring missing (`H_g38r`; `lb3`): WELL DONE
+  AGAINST THE ORBS ... THE CRYSTAL RING. I SUGGEST YOU FIND IT ...; both missing (`H_g38b`; `lb4`): ... THE CRYSTAL RING
+  AND THE HORN OF DOOM.' ... THESE ITEMS ... **equal**.
+
+In every pair the first one or two pages differ only in the animated pictures (the gateway's swirl, PIC 139; Limbo's
+waterfall, PIC 133): the original's cycle phase, as the river's. Not walked: Elminster's I WAS HOPING THAT YE WOULD BRING
+THE LASS SHAL (the vessel without Shal) and 'YE ARE BACK ...' (an area outside the list). Lab notes: the Aerie's
+event 17 is ON_GOTO's 18th entry (event e is entry e+1); a mksv copy that faces the event's direction checks [0011].
