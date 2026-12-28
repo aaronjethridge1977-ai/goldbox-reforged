@@ -2300,5 +2300,11 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   ATTACK, the same 0x9975 fight; THE ROOM IS A HIVE OF GIANTS ... 'THE VAASANS!' at 11,8 (event 7, 11 hill giants):
   **27 of 27 cells equal** (the reserve's too), its first frame and the won page 0 px (`out/t_*`, `u_*` against `o_t`,
   `o_u`).
+- **VAASANS AND DROW ARE LAYING PLANS FOR AN ALLIANCE. THEY ATTACK!** at 6,5 (event 11, after 3,8's fight; north from
+  6,8): 5 Vaasan warriors, 3 drow wizards (the basilisks in reserve): **24 of 24 cells equal**, the won page, VIEW TAKE
+  POOL EXIT, TAKE's list (HELM, LONG SWORD, CLOAK, CHAIN MAIL twice), Esc, the question, NO, the walk: 0 px but the
+  mini-map (`out/w_*`, `o_w`). **Open (not fixed):** in the fight's first frame (k29) the party's archer faces right in
+  the original and left in ours (the rest 0 px); in a run's first fight (k10 of `out/k_*`) every figure matched, so the
+  original may keep a figure's left / right facing from the fight before. To study with two fights in a row.
 Not yet in Vala's cave: the giants over the rock (event 4), the converging giants (event 5's other branch), the
 digging's ghosts and worms (event 0, dice).
