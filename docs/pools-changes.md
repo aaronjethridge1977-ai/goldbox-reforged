@@ -2655,8 +2655,8 @@ the undead priest's band (0x8F03, fought at 0x8D3A).
   ring (24,9 and 25,9 are off its grid), and its tenth wraith goes back to ring 0 (26,10). The slot bands are equal;
   both draw plain floor there (frames k131, the same window), and Pools' BuildDungeonArena rebuilt by a lab script
   (`combat261/an/arena.py`, from the reconstruction's routine) gives floor (23) at both, so TryPlaceAt's terrain test
-  passes by the code; the first line's length (6 or 11, a lab override) changes nothing in ours. **Open**
-  (known-differences): the refusal's cause; next, read the original's arena and occupancy at the first menu.
+  passes by the code; the first line's length (6 or 11, a lab override) changes nothing in ours. ~~Open~~ **Equal
+  (Combat 262, §7.64): two more original runs give 28 of 28**; the 25 of 28 run is not seen again.
 - **The banshee** (block 50, 12,3, PULL ROPES and YES twice, 0x93CC; main's `p167d_tyr_office_rested`, tag `bn`):
   BANSHEE and six MARGOYLEs; **not compared**: the shriek's DAMAGE (a save) killed two members in each original run
   (HALDOR and ALWYN; GARRET and TOMAS) and other pairs in ours (no seed of four matched); the foes stand on the party's
@@ -2703,4 +2703,13 @@ Left in block 21: the other COMBATs of the 18 (not reached by these copies; the 
   in (combat.pas EndOfRound), knights or none. Ours ends a fight at once when every foe is dead or gone (the QoL of
   2026-11-10, combat.gd `outcome`) and asks only when some are down but not dead, or with `playout`; main's ours324.sh
   sends `foesdead` alone. No change.
+- **Brimwulf again** (§7.62's open item; the `bw` keys to BRACE FOR ATTACK, then `cells`, `arena`, `xpall`): four more
+  original runs. Two (`c262bw`, `c262bwd` in combat259/pd/out) put every figure on ours' cells: **28 of 28** against
+  `o_bw3` (the wraiths on 24,11 / 25,10 / 24,10, as ours); two rolled block 54's random band on the way (`c262bwb` at
+  3,14, `c262bwc` at 7,14; SWORDSMEN, BANITE CLERICs, BLACK MAGE). The new `arena` key (combat259/pd/shots.py, lab) reads
+  the arena's terrain (far [DS:0xA6E0] + 7) and the slot on each cell (arenaCellSlot, DS:0xA0A5: the rebuild's GDVars
+  order after arenaSlots 0x9EF5, ending at the figure table 0xA587); both files equal byte for byte in the two runs, and
+  24,11 and 24,10 are floor (23). FindPlacement and TryPlaceAt, read through (combatst.pas), roll no dice for a dungeon
+  arena. Combat 261's run (25 of 28) is not reproduced; its walk.txt clock steps back five times (WSL), and nothing in
+  the code explains it. Ours unchanged; known-differences' line marked not a difference.
 
