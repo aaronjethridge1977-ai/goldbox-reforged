@@ -2057,6 +2057,13 @@ var _stale_view_done := false
 ## to 33 and the event's script moved the party to 13,12 with no redraw: the page keeps "43,34 N"; ours showed the
 ## live 43,33). [] in the other games (see _status_shown_now).
 var _stale_status := []
+## Pools (rule init_turn_keeps_line; main chat 336, *seen* twice in one run: pdlab g336/pd/fz3_H_ckh, the finale in
+## block 75's init: ECL1.75 0x8B53 writes 3 into [0011], k65 still "S"; 0x8E10 writes 1, k83-k95 still "W"; each
+## shows the new facing only after the next fight, k103; Talonius' Pools eclmenu.pas WriteGbvm, read only: the facing
+## and the picture's dirty flag, no place line): a turn written by an area's init leaves the place line's facing as
+## it was until the view is redrawn, a fight, or the init's end. The view itself follows the init (an init's move or
+## turn is drawn, see _adopt_position_from_vm). [facing shown, [square, facing, map] it holds for]; [] when none.
+var _init_line_facing := []
 ## Chat 119 (DOSBox, 4:2 4,0 N north through the map's edge into Podol Plaza at 4,15 N, and back south): a step through
 ## the edge draws the new area's view but not the place line, which keeps the square left and the time as they stood
 ## ("4,0 N 10:56") through the arrival's on-move menu (THE PLAZA AHEAD ..., after the choice too) until a step, a turn
@@ -3573,6 +3580,9 @@ func _script_square_info(x: int, y: int) -> int:
 func _adopt_position_from_vm() -> void:
 	var now := Vector3i(_vm.read_byte(EclVM.PARTY_X), _vm.read_byte(EclVM.PARTY_Y), _vm.read_byte(EclVM.PARTY_DIR))
 	var redrawn := _vm.view_redrawn or _vm.running_entry == 4   # an area's init: the area is drawn after it
+	var script_drew := _vm.view_redrawn
+	if script_drew:
+		_init_line_facing = []
 	_vm.view_redrawn = false
 	if redrawn:
 		_stale_view = []
@@ -3580,6 +3590,12 @@ func _adopt_position_from_vm() -> void:
 		return   # (redraw_pending: the move shows when CALL 0x2C90 runs, after its text has typed; main chat 109)
 	var moved := now.x != _synced.x or now.y != _synced.y
 	var turned := now.z != _synced.z and now.z < 4
+	if turned and not moved and not script_drew and _vm.running_entry == 4 and _mode == Mode.WALK \
+			and _vm_map == _map_index and not _vm.on_overland and EclScript.rule("init_turn_keeps_line") \
+			and now.x < GeoMap.SIZE and now.y < GeoMap.SIZE:
+		var shown: int = int(_init_line_facing[0]) if not _init_line_facing.is_empty() \
+				and _init_line_facing[1] == [_pos, _facing, _map_index] else int(_facing)
+		_init_line_facing = [shown, [_pos, now.z as DungeonView.Dir, _map_index]]
 	_synced = now
 	if moved and not _vm.on_overland:
 		_square_kept = true
@@ -4886,6 +4902,7 @@ func _record_teams() -> Array[int]:
 ## Runs the fight an event script asked for, then lets the script carry on. A COMBAT with
 ## treasure but no monsters is a treasure find: straight to the treasure.
 func _start_event_fight() -> void:
+	_init_line_facing = []    # the fight's end redraws the place line (see _init_line_facing)
 	_fight_treasure = _vm.treasure.duplicate()
 	_fight_made = _vm.treasure_items.duplicate()
 	# CALL 0x8000 (the arena): the opponent is a copy of the duelist, as GAME.OVR builds it
@@ -7405,6 +7422,13 @@ func _place_line() -> String:
 				else "%s %s %s" % [_shown_square(sp), _shown_facing(sf), GameClock.text(_vm)]
 		_status_held = []
 		return stale_line
+	if not _init_line_facing.is_empty():
+		if _init_line_facing[1] == [_pos, _facing, _map_index] and _vm.running_entry == 4 \
+				and _vm.state not in [EclVM.State.IDLE, EclVM.State.DONE]:
+			var held := int(_init_line_facing[0])
+			return "%s %s" % [_shown_facing(held), GameClock.text(_vm)] if hide \
+					else "%s %s %s" % [_shown_square(_pos), _shown_facing(held), GameClock.text(_vm)]
+		_init_line_facing = []
 	if not _place_left.is_empty():
 		# The line as it stood when the step left the last area's map (see _place_left).
 		if _place_left[1] == [_pos, _facing, _map_index] and _vm.place_drawn.is_empty():
