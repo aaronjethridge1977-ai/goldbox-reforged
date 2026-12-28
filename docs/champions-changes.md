@@ -208,7 +208,17 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     CONTINUE BATTLE NO; ours `o_h6b` with `playout,foesdead`): SIX OGRES ARE GUARDING THIS ROOM ..., THE PARTY HAS WON.,
     180 each, VIEW POOL EXIT, then A SEARCH OF THE ROOM TURNS UP AN AGREEMENT BETWEEN AN OGRE NAMED MOROG ... and EXIT
     **equal** but the fight's own (BAND AIDA hit for 9 in the original; in ours her AC 0 after AUTO took up her staff sling,
-    -1 in the original; the clock 06:06 against 06:07). Not seen: the draconians' rooms (fights).
+    -1 in the original; the clock 06:06 against 06:07). **The meeting room and the draconians** (main chat 328, klab `tr328`;
+    lab copies `g328/kr_mt` (`kr_h6` at 8,9 N with [4CDE] 1, the six ogres' agreement) and `kr_dr` (7,4 W); the original by
+    `foest.py 0` and AUTO (`kwin.sh`), ours by `foesdead` with DONE / AUTO, again after AURAK GOES MAD!): YOU HAVE ENTERED A
+    LARGE MEETING ROOM ..., GREET (I AM GRAVNAK ...), TELL ABOUT ASSASSINS (WHEN YOU REVEAL THE EVIDENCE ...), the melee won
+    (300 each), VIEW POOL EXIT, THE ASSASSINS HAVE ARRIVED ..., their fight won, THERE IS STILL TREASURE LEFT ... NO, GRAVNAK
+    CLEANS THE BLOOD ... YES, GRAVNAK IS STANDING HERE ... YES, journal 32 and the Ogre Base's map **equal** (`mt1` / `o_omt1`);
+    the draconians' room at 6,4 (DRACONIANS ARE WAITING HERE ..., the fight, the treasure; `dr1` / `o_odr3`) **equal** after a
+    **fix**: the coin list puts GEMS before STEEL in the original (three looks: `mt1_r_t`, `mt2_coins`, `dr1_p2`); ours listed
+    STEEL first (content/champions/game.json `coin_list_high_first`, read by the treasure screen as for Silver Blades). The
+    share and the steel are dice: the original gave 603 with 40 steel and 781 with 60 steel for the same fight (ours 651 with
+    60); the draconians 1282 with 60 (ours 1337 with 70).
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
