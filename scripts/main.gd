@@ -99,6 +99,13 @@ var _no_map := false
 ## block number 0x84DC); every other block, 6:19's cave among them, is mode 1 (3D) though ours shows
 ## some of them over the band.
 const WILD_MODE_BLOCKS := [25, 26, 27]
+## The fight's wilderness band field by Pool's band blocks above; another game's in game.json "wild_mode_blocks" (the
+## walking screen's uses keep Pool's list; combat lane, Combat 263: Pools has none,
+## its block 26 is Mulmaster, whose arena the original builds as a dungeon field: DOSBox pdlab c263ara, the arena's
+## terrain 23 floor with the map's walls, bank 0's inDungeon [0022] 1; Talonius' Pools combatst.pas LoadCombatTileSet,
+## read only: the field by inDungeon alone; ours drew Pool's wilderness band field there).
+func _wild_blocks() -> Array:
+	return GameData.game().get("wild_mode_blocks", WILD_MODE_BLOCKS)
 var _sprite_cache := {}             # "file:id" -> frames
 var _jump_next := false             # the next script move is a placement, not a walk
 
@@ -4960,7 +4967,7 @@ func _start_event_fight() -> void:
 	# The wilderness field (combat lane, Combat Chat 30): in the bands' blocks (the view DS:0x49FA
 	# 2-4) the band, the party's band square (ECL 0x49C3 / 0x49C4) and ECL 0x4AB3.
 	_combat.wild = [_vm_block - 25, _vm.read_var(0x49C3), _vm.read_var(0x49C4), _vm.read_var(0x4AB3)] \
-			if _vm_block in WILD_MODE_BLOCKS else []
+			if _vm_block in _wild_blocks() else []
 	_combat.open_two = _vm.read_var(0x49E6) == 0   # COMBAT's distance is 2 (GAME.OVR 0x253D, 0x7955)
 	_combat.hostile_dirs = _vm.hostile_dirs   # Death Knights: SPRITE_START's ways for the foes (Combat 225)
 	_combat.wild_river = _vm.read_var(PoolsWild.river_cell()) != 0   # the wilderness field's river (combat lane, Combat Chats 211, 256)
