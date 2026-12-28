@@ -2598,3 +2598,13 @@ From the Player's `p171n_L2_before_ambush` (13,10 N) and `p171o_L2_ambush_done` 
   DROP HALVE JOIN SELL ID EXIT (k70-k76). SELL and ID: the reconstruction's viewchar.pas adds them only IN_SHOP with
   healerRequest not 1, and a Pools temple is a healer request (eclvm.pas EclCombat); TRADE: no rule found (it reads as
   shown for a PC with money; the pile's VIEW shows it, `al2` k19). Request to Combat; known-differences.
+
+### 7.60 Myth Drannor: the narrow passage's ambush and the knights (main 334)
+
+From the Player's `p195_j_md10_door` (13,14 E), HP 255 (`g334/sv/H_m10`); tag `m10b` (`g334`; ours with `GBR_DMG=8`):
+THE PASSAGE AHEAD APPEARS NARROW AND UNSTEADY ... CONTINUE? YES, YOU DISLODGE A FEW ROCKS ... STRIKING NACACIA.,
+NACACIA IS HIT FOR 8 POINTS OF DAMAGE., MONSTERS ARE WAITING IN AMBUSH. THEY ATTACK!, KNIGHTS RESPOND TO YOUR CALLS.,
+the fight, THE PARTY HAS WON. ... 1570 ... NO TREASURE, the walk at 14,14 E **equal** but the place line's time (ours
+lifts it above the coordinates beside the mini-map: known, the place line's width) and the fight. The fight's end
+(Combat's): after `foesz=*` the original asked CONTINUE BATTLE? YES NO (the knights still up on the party's side; NO
+then the won page), ours went to the won page at once (`o_m10b` k15-k19).
