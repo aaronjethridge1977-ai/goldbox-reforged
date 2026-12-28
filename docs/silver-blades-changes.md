@@ -2167,6 +2167,22 @@ the javelins thrown):
   the won page EACH CHARACTER RECEIVES 2023 (12,138 / 6, `op/kdw6`), and the saved XP agrees (GARRET, ALWYN, TOMAS,
   NESSA, VALA +2225 with the prime-stat 10%, DURGIN +1011 as a multi-class, KELVAN +0); ours divides by the paid
   members in the fight (spoils.gd). The lairs' TALK / WAIT: random answers (dice), not taken.
+- **Row 9, level 5's secret compartment** (ECL2.50 0x849D, 14,12 facing S, bump; `p138j_mine5_box` with 0x4C77 = 0,
+  0x4C84 = 15 poked once the menu is up, the box already taken in the save): THIS ROOM IS FILLED WITH STORAGE BOXES.
+  SEARCH IGNORE; SEARCH: YOU FIND SOME ITEMS IN A SECRET COMPARTMENT., TREASURE 53: MAGE SCROLL, MAGE SCROLL, CLER
+  SCROLL 3 SPELLS, STONE; three taken, the stone left (every frame 0 px, `ours_bx`), THERE IS STILL TREASURE LEFT ...
+  NO, the piece's page. Without 0x4C85 YOU FIND NOTHING USEFUL IN THE BOXES. Two fixes on the way (*seen*, code
+  change; a second boot for each, `op/bq*`, `op/br*` against `ours_br`, 14 frames 0 px after):
+  - **Esc from ITEMS: TAKE EXIT** (the list straight from the menu, no money) comes back on the shared light: TAKE lit
+    -> VIEW, EXIT lit -> TAKE; EXIT -> TAKE. Ours lit TAKE every time (Pool's rule). treasure_screen.gd, under loot
+    `list_exit_keeps_light` (Silver, Death Knights, Pools: the reconstructions' LootTakeMenu go to the list the same
+    way, read only).
+  - **Left / Right at ITEMS: TAKE EXIT move the light, wrapping** (Pool's stays still): under `list_arrows_move`
+    (Silver, Pools), as main 322's camp lists.
+- **Row 9's other fights** (Combat 245, `combat245/README.md`, olab and ours): level 7's dead mage and the umber hulks,
+  the malfunctioning teleporter's drop among the hulks, Vala's freeing after the Lizard King's fight: equal but the
+  dice (HP, javelins, damage pages) and ours' mini-map. With §51 / §55 (the pieces, the tomb chest) and the barricade
+  above, row 9 is checked.
 - **Row 21, the gem's fight:** its pages were compared by Combat 239 (9/9 equal, `.lab/stuck/silver-vault-pages/`).
 
 Won saves for main's walks after: `.lab/stuck/silver/INDEX.md`.
