@@ -21,6 +21,7 @@ signal ally_attacked
 
 const VIEW_CELLS := 7
 const CELL := 24
+const AIM_FLIGHT_SPEED := 1440.0     # px a second: the aim box's flight (pace 0; Pool's about 0.1 s for 4 squares)
 ## RANDCOM's pictures 0x26 (ground 0x1E) and 0x27 (ground 0x1F, a fallen party member), P40; Silver Blades' are
 ## DUNGCOM's (game.json arena_pictures, P225): CombatSpells.CLOUD_GROUND and Battlefield.picture("body").
 const SCALE := 3
@@ -168,6 +169,7 @@ var _panel_for := -1
 var _turn_cleared := false   # Curse: a figure's turn began and no line has come since (the panel cleared)
 var _message_count := 0   # every message so far (_messages keeps only the last six)
 var _flying := false
+var _aim_flying := false     # AIM's box flying from the last figure to the new one (fight_menu aim_box_flight)
 var _flight := {}          # {img: Image, at: Vector2i} while a missile is drawn
 var _fly_queue: Array = []    # Silver Blades' gaze flights waiting for their FLY_MARK: [from, to, ms]
 var _spell_flight := {}
@@ -2421,6 +2423,20 @@ func _show_aim(from := -1) -> void:
 	_selected = _aim_list[_aim_index]
 	_aim_cell = _combatants[_selected].cell
 	_spell_cell = _aim_cell
+	# fight_menu aim_box_flight (Pool, Silver Blades): NEXT / PREV fly a one-square box from the last figure's square
+	# to the new one's (AdvanceAimTarget's CombatAnimateMovingIcon with pace 0: the box at each square, no delay, with
+	# the flight's view rule, _fly's), then the box covers the new figure. Talonius' Pool v1.3 and Silver cbtacts.pas,
+	# read only; DOSBox, Combat 254 (lab combat254): Pool's 2:20 ogres and trolls, pool/pf1_03, pf2_02, pf3_02 (the
+	# box between the two, about 0.1 s); Silver's Vault fight op/fl3_02, fl4_02 (the view moved first, the box on its
+	# way to the IRON GOLEM). Ours before: the box jumped. Curse's view (curse_facing) keeps its own rule below.
+	if GameData.game().get("fight_menu", {}).get("aim_box_flight", false) and not _combat.curse_view() \
+			and from >= 0 and from < _combatants.size() and _combatants[from].cell != _aim_cell:
+		_aim_flying = true
+		_refresh()
+		await _fly(_combatants[from].cell, _aim_cell, ["box"], AIM_FLIGHT_SPEED)
+		_aim_flying = false
+		if not is_inside_tree() or _cmode != "aim":
+			return
 	if _combat.curse_view() and _combat.map_visible:
 		var flight: bool = GameData.game().get("fight_menu", {}).get("aim_flight", false)
 		if flight and from >= 0 and from < _combatants.size():
@@ -2660,6 +2676,8 @@ func _say(text: String, then: Callable = Callable(), hold := -1.0) -> void:
 
 
 func _aim_input(event: InputEvent, key: Key) -> void:
+	while _aim_flying:     # a key during the aim box's flight waits for it to land
+		await flight_done
 	var items := _bottom_menu()
 	var choice := _menu_choice(event, key, items)
 	if event.is_action("ui_cancel"):
@@ -3089,9 +3107,15 @@ func _fly(a: Vector2i, b: Vector2i, frames: Array, speed: float, sound := 0) -> 
 		elif stepping and gone >= length and not _on_screen(b):
 			_ensure_view(b, 3)
 			at = w - Vector2(_view * CELL)
-		var img: Image = _arrow(a, b, 17 if frames[0] == "flame" else 0) if frames[0] is String \
-				else _art.sprite(frames[int(t * 15.0) % frames.size()])
-		_flight = {"img": img, "at": Vector2i(int(at.x) / 8 * 8, int(at.y) / 8 * 8)}
+		if frames[0] is String and frames[0] == "box":
+			# the aim box, drawn on whole squares (pace 0 draws only where the path's thirds meet a square)
+			var bi := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
+			_bevel(bi, Vector2i.ZERO)
+			_flight = {"img": bi, "at": Vector2i(roundi(at.x / CELL) * CELL, roundi(at.y / CELL) * CELL)}
+		else:
+			var img: Image = _arrow(a, b, 17 if frames[0] == "flame" else 0) if frames[0] is String \
+					else _art.sprite(frames[int(t * 15.0) % frames.size()])
+			_flight = {"img": img, "at": Vector2i(int(at.x) / 8 * 8, int(at.y) / 8 * 8)}
 		if (frames == [5, 133] or frames == ["flame"]) and _posed >= 0 and _combatants[_posed].cell == a and gone >= CELL:
 			# A spell's spark that has left the caster's square: the field drawn under it again shows the caster
 			# standing (DOSBox, Combat Chat 65: sc_orc1 and sl_kob1 at speed 6, BAKSHI's cast pose for the
@@ -3957,7 +3981,7 @@ func _refresh() -> void:
 		var at: Vector2i = (e.cell - _view) * CELL
 		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
 				and not (_cmode == "move" and _move_stepped) \
-				and not _asking_flame and not _asking_flame_abort and not _asking_blast:
+				and not _asking_flame and not _asking_flame_abort and not _asking_blast and not _aim_flying:
 			if box_footprint:
 				# DisplayMapViewCentered sets the cursor's size to the figure's, and DrawCursorCell draws the cursor on
 				# each square of the footprint (Talonius' Pools cbtmap.pas, read only). DOSBox, Combat 226 (combat224
