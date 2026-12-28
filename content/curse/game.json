@@ -49,6 +49,7 @@
 	"curse_stink": true,
 	"curse_caster_level": true,
 	"curse_lost_spell": true,
+	"fight_menu": {"box_footprint": true, "aim_box_flight": true, "_aim_box_flight": "Combat 255 (DOSBox lab combat255 cu/: a fight walked into from combat176 olab's save A, CHOP MCHACK's AIM: n7391_03 the grey box on both squares of a two-wide beast; n16578_02, n7962_02, n1397_02 NEXT flies a one-square box over the squares between, then the figure is boxed; Talonius' Curse cbtacts.pas AdvanceAimTarget (CombatAnimateMovingIcon pace 0), cbtmap.pas DrawCursorCell (focusSize), read only). Before: one box, and it jumped."},
 	"curse_facing": true,
 	"curse_effect_check": true,
 	"curse_dir": true,
