@@ -2235,3 +2235,11 @@ bytes), given to both games, so the original's party lives through the sorceress
   leave-treasure question and the walking screen at 21:02 **equal** but the dice: the original's TOMAS fell to a gaze
   before the first menu (in an earlier probe a MEDUSA was stoned instead), so its share went over five, 4556 (22780),
   ours over six, 3797 (22782).
+- **Moander's heart: the magnetic golems** (ECL1.53 0x85FF via ECL1.55's menu; the Player's `p222_magdoor` at 8,3 N with HP 255
+  as `sv/H_mag`; `mg4`: `m Right Up sleep3`, Enters through the tuning fork's YES, `Enter sleep1 foesz=* winq6`, the loot
+  and the leave-treasure question): IRON GOLEMS SPRING FROM THE WALLS ..., DO YOU USE THE TUNING FORK? YES, the ping (YOUR
+  EARS RING. or ANOTHER PING COMES FROM THE DISTANCE.: the script's dice, one each in two runs), YOU RUSH FORWARD TO
+  RETRIEVE YOUR WEAPONS. and DAMAGE's pages, YOU PRY THEM LOOSE ..., six IRON GOLEMs and four LG IRON GOLEMs, the share,
+  TAKE's list, the leave-treasure question, YOUR WEAPONS ARE NOW MAGNETIC. and the walk on to 3,3 W **equal** but the dice
+  (the hits, 6-10 a member; the golem's frame at the PRESS pages; KELVAN's AC after the fight in one of ours' two runs,
+  -5: the member whose QUICK turn ends the poked fight readies another weapon).
