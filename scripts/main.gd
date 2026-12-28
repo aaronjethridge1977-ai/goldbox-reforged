@@ -4172,6 +4172,13 @@ func _after_vm() -> void:
 			return
 		EclVM.State.NEW_ECL:
 			_end_look()
+			if EclScript.rule("new_ecl_stops_picture_turn"):
+				# Main chat 334 (Pools, *seen*: pdlab g333 ka3 / ka4 k25-k27, Kalistes' Parlor: ECL1.82 0x9B78 SPRITE_START
+				# 255, 0, 44, then NEW_ECL 84's 'GIVE ME THE RING ...' at PRESS BUTTON: the original holds PIC 44's first
+				# frame (the empty floor), and after NEW_ECL 82's same START and WAIT_KEY the creature rises; ours turned the
+				# frames both times; Talonius' Pools eclmenu.pas EclInit, read only: a new block clears eclPicShown, the
+				# PRESS prompt's animate flag): the picture on screen stays on its frame until one is drawn again.
+				_pic_drawn = false
 			# 0x6E12 names the data set (ECLn/GEOn...) the next block lives in.
 			var set_no := _vm.read_byte(EclVM.FILE_SET)
 			if _rest_script:
@@ -5898,6 +5905,8 @@ func _event_picture(head: int, id: int) -> Image:
 	var p := _find_picture("PIC", id)
 	if p == null:
 		return img
+	if EclScript.rule("new_ecl_stops_picture_turn"):
+		_pic_drawn = true     # Pools: ShowPicture and DisplayMonster set the menus' animate flag (see State.NEW_ECL)
 	_start_picture_animation(id)
 	return _anim_frames[0] if _anim_frames.size() > 1 or not _pic_preset.is_empty() else p
 

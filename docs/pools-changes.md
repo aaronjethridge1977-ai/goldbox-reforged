@@ -2521,3 +2521,17 @@ the temple plunder (0x853A, a TREASURE and a COMBAT with no monsters), 0x9147 (o
 (43 by [00C0]), 0x97B4 and 0x9A7D (the patrol by [00BF]-[00C1]); block 50's (0x9045's twelve of 87, three of 81,
 two of 82 and one of 63; 0x93CC's one of 108 and six of 52; 0x9D33; 0x9D3B's five of 126).
 No difference needing a code change.
+
+### 7.55 A picture across a NEW_ECL holds its frame (main 334)
+
+- **Kalistes' Parlor's 'GIVE ME THE RING ...'** (row 18; ECL1.82 0x9B78 SPRITE_START 255, 0, 44 right after journal
+  40, then NEW_ECL 84, whose init prints the page and waits at PRESS BUTTON): the original shows PIC 44's **first
+  frame**, the parlor's empty floor (main 333's "plain view": `g333/pd/ka3_H_od` and `ka4_H_od` k25-k26); after the
+  Enter, NEW_ECL 82's same START at 0x9B8B and its WAIT_KEY turn the frames and the creature rises (k27). Ours turned
+  them at both prompts. The rule (Talonius' Pools eclmenu.pas EclInit, read only): every NEW_ECL clears eclPicShown,
+  the flag the PRESS and YES NO prompts animate by (ShowPicture and DisplayMonster set it), and frees the animation:
+  the picture on screen stays on its frame. **Fixed** (ecl.json `new_ecl_stops_picture_turn`; main.gd `_pic_drawn`
+  cleared at a NEW_ECL, set when a PIC is drawn): `g334 ka3` k25 0 px (was 108), k27 0, the ring's PICTURE 138 across
+  the earlier NEW_ECL (k19) still 0. Regression run `qpy` (Moander's priestess, YES NO turns PIC 43): it turns; k02 hit
+  another frame of it than 331's run (timing on a loaded PC; ours' frame is 331's `o_qpb` k04). k01's 32 px in both
+  `ka3` runs: the lab's stale quick-save note on row 24 (r306/q.cfg, 1.5 s, slow start); k10 the fight's dice.
