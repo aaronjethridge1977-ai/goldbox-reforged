@@ -2806,3 +2806,49 @@ these copies.
   band 1 one enormous and two phase after the eight). Ours' COPY_MEM and LOAD_MON read the same kinds and counts (lab print, removed). The pages after the win not
   compared. Won save `H_c262_web_village_spiders_won` (3,8 S, band 0).
 
+### 7.68 Zhentil Keep: BLUFF's failure and the Zhentarim guards (main 336)
+
+Lab `data/g336` (335's tools as 336). BLUFF (ECL1.19 0x89CB) succeeds when the bluffer's [041B] is over 15 + RANDOM 2:
+[041B] is the window's record byte 0x1B, Charisma (record.json CHA; 18 for the whole party). `sv/H_zb1` is `H_zg1` with
+HALDOR's Charisma (record 0x1A, 0x1B) 10, so the bluff fails in both: THE SOLDIERS ARE UNIMPRESSED. 'PAY OR DIE SCUM!' WHAT DO
+YOU DO? PAY GROVEL ATTACK LEAVE, then LEAVE (`zb1`), GROVEL (`zb2`) and PAY's WHO WILL PAY? to THEY THANK YOU AND LET YOU
+PASS. (`zb3`) **equal** (every frame; ours' mini-map apart). ATTACK with [0208] set (`H_zh1`, 3,5 N, [0208] 1: LOAD_MON 79,
+10 instead of 35, 8; `zh1`): the fight, the pile and AN ALARM IS RAISED! **equal** but the first fight screen (placement and
+who is up first; the original showed 5 of the guards in its first view, ours 10: the fights are Combat's). Not run: NOT
+ENOUGH MONEY!, the undead bluffer's page ([05EE]).
+
+### 7.69 The Tower of Marcus' ground floor: the portico's webs and the 14 warriors (main 336)
+
+Block 70 runs events 9 and up only when [009C] isn't 0 (0x847E); entry 1 (0x81E9, skipped while [0097] isn't 0) sets
+[009C] from 0x989F's table at [0032], and [0032] is **the wall ahead** (content/pools ecl.json; Talonius' Pools eclmenu.pas
+reads bank 0's 0x31 as mapState.wallAhead, read only; the 7.64-7.65 notes' "[0011], the wall ahead" is the facing). The
+table is the wall id itself except ids 0, 4, 5 and 10 (0). Why main 335's plain steps (3,13 W to 2,13; 12,3 N to 12,2) gave 0
+in both games is not found; the copies here set [0097] 1 and [009C] 1 (`mksv.py ... 0097=1 009C=1`): entry 1 keeps the
+save's [009C] and entry 2 clears [0097] and dispatches. **The portico** (`sv/H_pw1`, from `H_pt1`, 3,13 W, event 18,
+0x8DA0; `pw1`): IN THE MAIN GATE PORTICO, WEBS DROP UPON YOU!, the fight, the won page and the walk on **equal** but the
+first fight screen. **The 14 warriors** (`sv/H_wa1`, from `H_wr1`, 12,3 N to 12,2, event 12, 0x8AF5): 14 ENEMY WARRIORS WAIT
+HERE. ATTACK LEAVE: ATTACK's fight and pile (`wa1`) equal but the first fight screen; LEAVE (0x8B62, RANDOM 8 against the
+level [017A]): the original heard them in `wa2` (YET SOMEHOW THEY HEAR YOU!, the fight: ours with `GBR_ROLLS=0,...`) and left
+quietly in `wa3` (YOU LEAVE QUIETLY., back to 12,3): **equal** both ways.
+
+### 7.70 Dark Phlan: the guards' BLUFF failure (main 336)
+
+`H_tb2` (7,3 N to 7,2), BLUFF, WHO WILL TRY? HALDOR (`tb7`; the original's d100 not under 20 this run, ours the default 99):
+THE GUARDS DON'T BELIEVE YOU! THEY ATTACK!, the fight, the pile and the walk on **equal** (9/9 frames).
+
+### 7.71 The Web's sites: the pages after four fights (main 336)
+
+Main 326's walks (`g326/pd/<tag>/walk.txt`; its keys rebuilt by `g336/recon336.py`: a missing step number was a
+`poke009C=0`) on HP 255 copies of its saves (`H_s0h`, `H_r0h`, `H_x0h`, `H_v0h`), then `foesz=* winq6` and the pile:
+- **The ramparts' spiders** (`wr4`) and **the spiderlike structure's chase** (`wx2`): the won page, the pile and the walk on
+  **equal** but the first fight screen and the area map's colour cycle (k02).
+- **The stockade's SING** (`ws2`): the band is block 83's RANDOM 5 at 0x9C98 (bands of three monsters from 0x9D6E / 0x9D74 /
+  0x9D7A, counts from 0x9D80). The original rolled band 2 (6 PETS OF KALISTES, 2 IRON GOLEMS, 4 GIANT SPIDERS: 16402 each,
+  NO TREASURE); ours' forced 99 took the drow band (11257 each and their gear). With `GBR_ROLLS=2,...` (ours takes that one
+  roll only, `LABROLL` in a lab-only print): THE PARTY HAS WON., 16402 each, NO TREASURE and the walk on **equal**: the dice.
+- **The village's trapdoors** (`wv1`, SPIDERS!, 0x8D6D to 0x9BDB's RANDOM 1): the original rolled band 0 (2 GIANT, 1
+  ENORMOUS, 3 PHASE SPIDERS); ours with `GBR_ROLLS=99,0,...` the same monsters and **796 each, equal**. The original's pile
+  held one DAGGER (k47) where ours found none (ours' spiders carry no items): likely a member's dagger thrown under QUICK
+  (`winq6`; main 327 saw a javelin do that), not confirmed.
+The frames after each pile in these four runs are stray camp keys from the key list's tail, not compared.
+
