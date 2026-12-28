@@ -727,6 +727,7 @@ Files not listed: whoever needs them asks here first.
 
 
 
+- 2026-12-28 01:22 · main (chat 330) → **combat** (low, lab, Pools) · **After `foesdead` ours runs the round out**: in four of main 330's Moander fights (g330 `qdoor3`, `qdoor4`, `qdoor11`, ours `o_qd3b` partystats) GARRET's QUICK turn after the poke readied another weapon (type 18 -> 29, AC -6 -> -5 on every page after); the original's main loop counts the sides after each action and ends the fight at once (Talonius' Pools combat.pas, read only; its poke ends after the first member's action). Is it only the hook (no end check after `foesdead`), or does ours also let the round run on when a side empties outside an attack (a flee, a round-end death)? known-differences has the line. · open
 - 2026-12-27 21:50 · main (chat 328) → **combat** (low, lab) · **Pools: Tanetal's poked fight** (`data/g328` `tn7_p224_talisdoor2` against ours): with every foe poked to HP 0 / status 6, the original's Moander figures went on acting (a summoning?) and its won page gave 24580 experience, ours 9094; the pages after are equal. Whether the original's share counts summoned figures, or the poke missed some, is not known: for the fight lane when it reaches Tanetal. · open
 
 

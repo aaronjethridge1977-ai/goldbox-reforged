@@ -2173,3 +2173,17 @@ bytes), given to both games, so the original's party lives through the sorceress
   in with ("7,10 S" after every Left / Right), so its fights placed the party facing S. content/pools/game.json
   `overland_walk.arrow_turns` (main.gd `_kov_step`); ours from `p225_realm`, `m Left`: 7,10 W (`g330/o_aw1`). Diagonals
   leave ours' 4-way facing (the original's odd facings not seen in a fight).
+- **Moander's body, four rooms to their fights and after** (ECL1.52; the Player's door saves as `sv/H_m*` at HP 255; keys
+  `m Up sleep2 Enter sleep4 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3 Enter sleep2 Enter`; new
+  `foesz=*`: every foe but the status-9 reserve): `qdoor67` (p214_door67, 6,7 E: CULTISTS ARE CHANTING BEFORE AN ALTAR
+  ... 'DEFILERS!' THEY ATTACK!, nine MOANDER CULTISTs), `qdoor3` (p218_door3, 6,11 W: MAGES ARE USING ELEMENTALS ..., eight
+  RED MAGEs, four EARTH ELEMENTALs), `qdoor4` (p218_door4, 10,15 E: ELEMENTALS ARE EXCAVATING A PIT., three EARTH
+  ELEMENTALs, four MINIONs OF BANE), `qdoor11` (p218_door11, 11,10 N: SCREAMS FILL THE ROOM AS BITS OF MOANDER ..., six
+  BITs O MOANDER): the page, THE PARTY HAS WON. and the share, the loot menu, TAKE, the leave-treasure question, GIVE_EXP's
+  CONGRATULATIONS THE PARTY GAINS EXPERIENCE! and the walking screen **equal** (the clock too) but the dice (the first
+  fight screen; TOMAS hit before the poke in `qdoor4`) and **GARRET's AC in three** (ours -5 after the fight, the original
+  -6, both -6 before): in ours GARRET's QUICK turn after `foesdead` readied another weapon (type 18 -> 29, damage 1d8 ->
+  2d4; `o_qd3b` partystats, a lab print in r306/p). The original's fight never reaches his turn: its main loop counts the
+  sides after every action and ends at once (Talonius' combat.pas, read only), ours ran the round out after the poke.
+  Likely the lab hook's (`foesdead` sets no end); asked of Combat on the board. Not paired: `p214_door27` (2,7 E: 'YOU
+  MUST JOIN WITH MOANDER ...'), `p216_door152` (bits), `p220_door` (the priestess's DO YOU SAVE HER?).
