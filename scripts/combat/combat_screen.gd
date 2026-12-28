@@ -2430,18 +2430,29 @@ func _show_aim(from := -1) -> void:
 	# the flight's view rule, _fly's), then the box covers the new figure. Talonius' Pool v1.3 and Silver cbtacts.pas,
 	# read only; DOSBox, Combat 254 (lab combat254): Pool's 2:20 ogres and trolls, pool/pf1_03, pf2_02, pf3_02 (the
 	# box between the two, about 0.1 s); Silver's Vault fight op/fl3_02, fl4_02 (the view moved first, the box on its
-	# way to the IRON GOLEM). Ours before: the box jumped. Curse's view (curse_facing) keeps its own rule below.
-	if GameData.game().get("fight_menu", {}).get("aim_box_flight", false) and not _combat.curse_view() \
+	# way to the IRON GOLEM). Ours before: the box jumped. Pools (curse_facing; Combat 255, lab combat255 pd/fl n2_02,
+	# n5_02, n6_02: the one-square box on its way, n4_02 the view moving; Talonius' Pools cbtacts.pas AdvanceAimTarget,
+	# charhlp.pas CombatAnimateMovingIcon, the same rule): the flight starts from the model's view and leaves it there,
+	# then the aim comes within 3 below (_land_box_flight keeps the two alike).
+	var boxed := false
+	if GameData.game().get("fight_menu", {}).get("aim_box_flight", false) \
+			and (not _combat.curse_view() or _combat.map_visible) \
 			and from >= 0 and from < _combatants.size() and _combatants[from].cell != _aim_cell:
+		if _combat.curse_view():
+			_view = _combat.view
 		if not await _box_flight(_combatants[from].cell, _aim_cell):
 			return     # a key landed it (_land_box_flight) and went on
+		boxed = true
 	if _combat.curse_view() and _combat.map_visible:
 		var flight: bool = GameData.game().get("fight_menu", {}).get("aim_flight", false)
 		if flight and from >= 0 and from < _combatants.size():
 			_combat.view_flight(_combatants[from].cell, _aim_cell)
 		_combat.view_scroll(_aim_cell, 3)     # Curse's aim menu centres on its figure (cbtacts.pas, Combat Chat 104)
-		if flight:
-			_view = _combat.view     # the model's view is the screen's (else the stale one re-centres below)
+		if flight or boxed or (_combat.view_on and not _on_screen(_aim_cell)):
+			# The model's view is the screen's (else the stale one re-centres below). An aim off the screen takes the
+			# model's too: ScrollView keeps the centre within 3..46, 3..21 (Talonius' Pools cbtmap.pas, read only); ours
+			# centred past the field's edge (Combat 255, lab combat255 e5b/k11: a VAMPIRE CLERIC at 35,23, two grey rows).
+			_view = _combat.view
 	if OS.has_environment("AIMDBG"):     # lab: each aim step's figure, cell, range and TARGET (Combat Chat 64)
 		print("AIMSTEP %d %s %s range %d target %s tl %d near %d" % [_aim_index, _combatants[_selected].who.name,
 			_aim_cell, _combat.range_of(_combatants[_combat.active], _combatants[_selected]), _can_target(),
@@ -2556,6 +2567,11 @@ func _land_box_flight() -> void:
 	_aim_flying = false
 	_flight = {}
 	_view = _box_flight_end
+	if _combat != null and _combat.curse_view():
+		# The model's view is the flight's end; the aim then comes within 3 (DisplayMapViewCentered).
+		_combat.view = _view
+		_combat.view_scroll(_aim_cell, 3)
+		_view = _combat.view
 	if _view != _box_flight_start:
 		print("   view %d,%d" % [_view.x, _view.y])     # lab: as _ensure_view's
 
