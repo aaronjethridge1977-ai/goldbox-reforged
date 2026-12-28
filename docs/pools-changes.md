@@ -2608,3 +2608,11 @@ the fight, THE PARTY HAS WON. ... 1570 ... NO TREASURE, the walk at 14,14 E **eq
 lifts it above the coordinates beside the mini-map: known, the place line's width) and the fight. The fight's end
 (Combat's): after `foesz=*` the original asked CONTINUE BATTLE? YES NO (the knights still up on the party's side; NO
 then the won page), ours went to the won page at once (`o_m10b` k15-k19).
+
+### 7.61 Two walks without a fight: the Beholder's hall gate and the palace's dragons (main 334)
+
+- **The Cave of the Beholder's hall gate** (the Player's `p227_hallgate`, HP 255 as `g334/sv/H_hg`, 4,5 E; tag `hg1`):
+  YOU HEAR MANY TROOPS MUSTERING BEYOND THE ARCHES., ALONG WITH A PERSONAL GUARD OF MARGOYLES, THERE ARE 2 TEAMS OF
+  MERCENARIES IN THE GREAT CHAMBER! at 5,5 E and again at 6,5 E **equal** (the great chamber's fight not reached).
+- **The palace's dragons** (`p232_dragbuff`, as `H_dgb`, 5,6 S; tag `dg0`): DRAGONS CROUCH IN A CIRCLE ABOUT YOU.,
+  THEY WAIT TO SEE WHAT YOU WILL DO. and the walking menu **equal**.
