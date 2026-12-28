@@ -2086,5 +2086,9 @@ most fights are the area's summoning reserve (Talonius' Pools eclmenu.pas CharFi
   LEAP TO THEIR FEET!), the fight with 0x1E 1 (`cv3`, `foes=ROGUE/MOANDER/RED/BANITE`, `wing7`): THE PARTY HAS FOUND NO
   TREASURE, then A CHANCE TO ESCAPE THROUGH THE ARCHES! **equal**; the share 5500 in the original against ours' 4714 is
   KELVAN down at the end (33000 over six and over seven: the dice). Control (`cv4`, `poke001E=0` in the fight): the
-  original's pile holds the fifteen foes' QUARTER STAFF, BRACERS, BANDED MAILs, TRIDENTs ... Still not compared: 1.53
-  0x95F2 (the heart's rest interruption), 1.70 0x90A0 (the pincer, [009C]) and 1.77 0x8388.
+  original's pile holds the fifteen foes' QUARTER STAFF, BRACERS, BANDED MAILs, TRIDENTs ...
+- **The same cell at Marcus' audience** (ECL1.77 0x8388; block 67's event 3 with [0251] 255 sends [022D] 3 to block 77: the
+  Player's `p207_mdoor`, 2,13 W, Up to 1,13; `mr3`, `foes=SPECTRE/BANSHEE`, `wing7`): A SPECTRAL SERVANT APPEARS ... to the
+  fight, THE PARTY HAS WON., the share and THE PARTY HAS FOUND NO TREASURE **equal**, then NOW HIDDEN FOES BURST FORTH! and
+  the second fight at 1,14 N (the MINIONS OF BANE ...; its first screen differs by placement, dice). Still not compared:
+  1.53 0x95F2 (the heart's rest interruption) and 1.70 0x90A0 (the pincer, [009C]).
