@@ -15,7 +15,7 @@ as its own line is its own row). Each area is:
 
 | Port | Areas | Checked | Partly | Not checked | % |
 |---|---|---|---|---|---|
-| Secret of the Silver Blades | 21 | 19 | 2 | 0 | **95.2%** |
+| Secret of the Silver Blades | 21 | 20 | 1 | 0 | **97.6%** |
 | Champions of Krynn | 20 | 2 | 18 | 0 | **55.0%** |
 | Death Knights of Krynn | 16 | 16 | 0 | 0 | **100%** |
 | Pools of Darkness | 26 | 0 | 26 | 0 | **50.0%** (lab only) |
@@ -36,7 +36,7 @@ the route in `docs/strategy/silver-blades.md` section 2. ECL1.3 (the title's dem
 | 5 | Black Circle Headquarters | ECL1.34 | checked | §19.2 the papers; §20.5 pool; §21.2, §22.3 doors both ways; §26 LOCKED; §28 west wing equal; §31.1-2 every room "same pixels" |
 | 6 | The Mines: wheel lift, Temple Level | ECL2.48, 2.51 | checked | §32.1-2 lift arrival, minotaurs, doors, dead ends equal after fixes; §32.4 the hole; §32.8 lift menu |
 | 7 | The Temple of Tyr | ECL2.52 | checked | §32.3 arrival; §32.7 36 step events incl. Derf and the Ring of Tyr, "every frame the same pixels" (acolytes' rooms 17-19 not reached: minor) |
-| 8 | The Mines: Levels 1-4 | ECL2.49 | partly | §33.1 events equal (118 frames); §33 "Not taken": treasures, random answers, barricade; the staff pieces: §51 level 1's piece and the last piece's page (main 301), §55 levels 2-4's pieces (the barracks, the wyvern lair, the pouch) equal (main 304); Combat 259 (§59): level 1's lair (10,2) and the barricade equal but the dice; the barracks has no fight (a treasure screen); not taken: levels 2-4's lairs, the lairs' TALK / WAIT |
+| 8 | The Mines: Levels 1-4 | ECL2.49 | checked | §33.1 events equal (118 frames); §33 "Not taken": treasures, random answers, barricade; the staff pieces: §51 level 1's piece and the last piece's page (main 301), §55 levels 2-4's pieces (the barracks, the wyvern lair, the pouch) equal (main 304); Combat 259 (§59): level 1's lair (10,2) and the barricade equal but the dice; the barracks has no fight (a treasure screen); levels 2-4's lairs equal but the dice (the share divides among the standing members in both, DOSBox); the lairs' TALK / WAIT random answers (dice) |
 | 9 | The Mines: Levels 5-8 | ECL2.50 | partly | §33.1 storage boxes, lizard king, teleporter LEAVE, tomb entrance, Oswulf's tomb's first page only; §51 level 5's storage-box piece equal (main 301); §55 level 7's dead mage and level 8's tomb chest pieces equal (main 304); Vala's freeing (level 6) and the malfunctioning teleporter's drop not named; treasures not taken |
 | 10 | The Mines: Levels 9-10 | ECL2.51 (by 0x4C05) | checked | §34.4 arrivals and dig spots; §51 level 9's canary, STAY, RUN and the tainted air (equal but the dice; STAY's place line fixed); §53 level 9's barrier guards (event 2: TALK / ADVANCE / FLEE), the guards' block, a gem stockpile, the umber hulks to the fight; level 10's lair (FLEE), gem stockpile and the cavern to its fight (main 302), TELL TRUTH and LIE to the fight (main 302); §54 the minotaurs at the temple entrance (LEAVE, ATTACK to the fight; main 303); Combat 245 (olab and ours): the pages after the barrier item's, the cavern's and level 10's first lair's fights equal but the dice; level 10's other lairs (patrols 2-6) equal but the dice, Combat 259 (§59) |
 | 11 | The Dungeon: the hole's level | ECL2.64 | checked | §32.4 first page; §33.4 screams, rack, riddles, stairs to 65 and 68 equal; §34.1 stairs back up; §51 the brass key (main 301) |
@@ -51,7 +51,7 @@ the route in `docs/strategy/silver-blades.md` section 2. ECL1.3 (the title's dem
 | 20 | The Castle's Upper Level | ECL3.98 | checked | §38.1 72 frames: the three doors and keys, lich, magic mouth; §38.2 fixed |
 | 21 | The Dreadlord's Sanctum | ECL3.99 | checked | §39.1 arrival and the Dreadlord's pages; §40.1 gateway to the Well; the pages after the gem's fight (the won page, the four gem pages, EXIT) 9/9 equal, Combat 239 (`.lab/stuck/silver-vault-pages/`) |
 
-**Silver Blades: 19 checked, 2 partly, 0 not checked of 21: (19 + 1) / 21 = 95.2%.**
+**Silver Blades: 20 checked, 1 partly, 0 not checked of 21: (20 + 0.5) / 21 = 97.6%.**
 
 ---
 
