@@ -2762,6 +2762,16 @@ these copies.
   the arena's terrain (far [DS:0xA6E0] + 7) and the slot on each cell (arenaCellSlot, DS:0xA0A5: the rebuild's GDVars
   order after arenaSlots 0x9EF5, ending at the figure table 0xA587); both files equal byte for byte in the two runs, and
   24,11 and 24,10 are floor (23). FindPlacement and TryPlaceAt, read through (combatst.pas), roll no dice for a dungeon
-  arena. Combat 261's run (25 of 28) is not reproduced; its walk.txt clock steps back five times (WSL), and nothing in
-  the code explains it. Ours unchanged; known-differences' line marked not a difference.
+  arena. **The cause of Combat 261's 25 of 28: the lab's reading, not the placement.** `cells` reads the table at the
+  first party menu, and the figures who won the initiative have moved by then: 261's read came at ALWYN's menu, this
+  run's at KELVAN's (k131 of each; KELVAN already hit, the wraiths not yet moved). A second case below (the mage's guards)
+  shows it twice from one save. Ours unchanged; known-differences' line marked not a difference. **Lab rule:** a cells
+  pair is a placement check only for the figures that haven't acted before the read (cmpcells compares ours' first turn).
+- **The Fire Giant Cave: the mage's guards** (row 8; ECL1.32, main 322's `p168j_ungleow_door` at 2,4 S, `fH`'s keys then
+  NO and two Returns to the fight, `combat262/fh_keys.txt`; ours `SEED=3` with `wing6`): six FIRE GNT SHAMANs, the FIRE GNT
+  MAGE, eight FIRE GIANTs (size 2), seven F K ASSASSINs, ten reserve basilisks (status 9). The first original run read
+  the cells at NESSA's menu, after the mage (24,13 to 24,12) and a giant (26,15 to 24,14) had moved: 35 of 37; the
+  second at ALWYN's, no foe moved yet: **37 of 37** (`c262fha`). After `foesz=* wing`: THE PARTY HAS WON. EACH CHARACTER
+  RECEIVES 21128 EXPERIENCE POINTS. THE PARTY HAS FOUND TREASURE, the pile's VIEW TAKE POOL SHARE EXIT, VIEW and the
+  items list: **k20-k30 0 pixels** (`o_c262fh6`).
 
