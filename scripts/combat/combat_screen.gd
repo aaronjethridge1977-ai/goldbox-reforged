@@ -172,6 +172,7 @@ var _aim_flying := false     # AIM's box flying from the last figure to the new 
 var _box_flight_id := 0
 var _box_flight_end := Vector2i.ZERO     # the view the box's flight ends with
 var _box_flight_start := Vector2i.ZERO
+var _box_flight_from := Vector2i.ZERO     # the square the box's flight left
 var _flight := {}          # {img: Image, at: Vector2i} while a missile is drawn
 var _fly_queue: Array = []    # Silver Blades' gaze flights waiting for their FLY_MARK: [from, to, ms]
 var _spell_flight := {}
@@ -2547,6 +2548,7 @@ func _box_flight(a: Vector2i, b: Vector2i) -> bool:
 	var me := _box_flight_id
 	_box_flight_end = plan[-1][0]
 	_box_flight_start = _view
+	_box_flight_from = a
 	_aim_flying = true
 	var box := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
 	_bevel(box, Vector2i.ZERO)
@@ -2568,8 +2570,11 @@ func _land_box_flight() -> void:
 	_flight = {}
 	_view = _box_flight_end
 	if _combat != null and _combat.curse_view():
-		# The model's view is the flight's end; the aim then comes within 3 (DisplayMapViewCentered).
-		_combat.view = _view
+		# The model's view: the flight's rule from the view it started with (combat.gd view_flight: a long flight ends
+		# centred on its end, Pools charhlp.pas CombatAnimateMovingIcon jumping the view there), then the aim within 3
+		# (DisplayMapViewCentered).
+		_combat.view = _box_flight_start
+		_combat.view_flight(_box_flight_from, _aim_cell)
 		_combat.view_scroll(_aim_cell, 3)
 		_view = _combat.view
 	if _view != _box_flight_start:
