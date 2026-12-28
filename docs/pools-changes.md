@@ -2874,3 +2874,31 @@ After it (the original): WITH A SHUDDER OF WINGS THE DYING MONSTER SAILS TO THE 
 SERVANT!' ... THE COLD FLAME IS MERCILESS. (k103, k105); ours had the pile in between, so those weren't compared; the
 original's key sender stopped at k107. The YES branch (the word [the lethal word, kept in .lab]) not run.
 
+
+### 7.73 The finale's answers to Gothmenes and the pages after the balor (main 337)
+
+Lab `data/g337`: main 336's `H_ckh` and `fz3` keys (the original's `g336/pd/fz3_H_ckh`), ours from `data/r306/p`.
+- **The place line after the init's facing writes** (main 336's difference): ECL1.75 runs in block 75's init; 0x8B53 and
+  0x8E10 write the facing with no redraw, and the original's line keeps the old one (k65 S, k83-k95 W) until the next
+  fight. **Fixed** (ecl.json rule `init_turn_keeps_line`, main.gd `_init_line_facing`): a turn an init writes keeps the
+  line's facing until a redraw, a fight or the init's end; the view as before. `o_fz3` row 15 equal at k65 and k83-k95;
+  the Limbo arrival (main 314's `lmb`) unchanged.
+- **AGREE? YES, [the lethal word, kept in .lab]** (`fy1`, 117 keys; AGREE at key 87): I WILL SPEAK THIS WORD ..., the word's pages with
+  their DELAYs, the typed answer, AS YOU SPEAK THE WORD ... 'NO!', IT TAKES A LONG MOMENT ..., A WEIRD LIGHT ...
+  'FOOLS, YOU HAVE OPENED THE CRYSTAL! ...', DAMAGE 224, 10, 10, 255 (every member dies, HP 255 or not), THE ENTIRE
+  PARTY IS KILLED!: **equal** (k89-k108 0 cells) after three fixes: (1) the typed answer keeps the list as last drawn
+  (HALDOR lit; ours lit NESSA, 0x8D99's LOAD_CHAR loop's last; Talonius' Pools eclvm.pas EclInputString, read only:
+  no DisplayParty; rule `input_keeps_list`); (2) the DAMAGE box keeps the yellow 'FOOLS ...' above HALDOR DIES. (ours
+  drew it green: the box's text lost its PRINT colours; ecl_vm.gd `_box_runs`); (3) page one's list shows only its own
+  two dead in red (ours all five hit: the name colour reads record +0x10D, now kept with each page's snapshot). After
+  the last page the original shows its start menu (CREATE NEW CHARACTER ...), ours its own front menu.
+- **A wrong word** (`fy2`, XYZ: 'WRONG! BUT MY BLACK HEART LEAPS ...', 'VERY WELL. MINIONS! TO ME!' ..., POWER
+  EMANATES ..., YOU FEEL YOUR MAGIC POWERS SLIPPING AWAY!, the balor's fight) and **no word** (`fy3`, Return: YOU SAY
+  NOTHING ...): **equal** to the fight (the pool picture's phase, the first actor the dice).
+- **After the balor's pile** (ours `fz6`: `fz3`'s keys to the fight, then `e n` at ours' pile): WITH A SHUDDER OF WINGS
+  ... and 'BANE! SAVE YOUR FAITHFUL SERVANT!' ... **equal** (the original's k103 and k105 against ours' k107 and k109,
+  0 cells). Ours' pile is Combat's (Gothmenes' sword, board 2026-12-28 14:26).
+- **The Web's trapdoor DAGGER** (§7.71; main 336's `wv1` k47): a second original run (`wv2`, the same keys, then VIEW
+  NESSA's ITEMS; NESSA holds the party's only DAGGER, CHRDATH6.THG) found NO TREASURE and the DAGGER still hers, not
+  readied: the pile varies by run. Whether `wv1`'s was hers (readied and thrown under QUICK) or a foe's is not settled
+  (no item in `wv1`'s members seen after it); ours' spiders carry none. Open, not a ruling.
