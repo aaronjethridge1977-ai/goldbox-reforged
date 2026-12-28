@@ -2329,9 +2329,13 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
 - **VAASANS AND DROW ARE LAYING PLANS FOR AN ALLIANCE. THEY ATTACK!** at 6,5 (event 11, after 3,8's fight; north from
   6,8): 5 Vaasan warriors, 3 drow wizards (the basilisks in reserve): **24 of 24 cells equal**, the won page, VIEW TAKE
   POOL EXIT, TAKE's list (HELM, LONG SWORD, CLOAK, CHAIN MAIL twice), Esc, the question, NO, the walk: 0 px but the
-  mini-map (`out/w_*`, `o_w`). **Open (not fixed):** in the fight's first frame (k29) the party's archer faces right in
-  the original and left in ours (the rest 0 px); in a run's first fight (k10 of `out/k_*`) every figure matched, so the
-  original may keep a figure's left / right facing from the fight before. To study with two fights in a row.
+  mini-map (`out/w_*`, `o_w`). In the fight's first frame (k29) three figures are drawn mirrored against ours (KELVAN
+  at 27,13, the Vaasans at 27,12 and 26,12; each cell 0 px against ours mirrored): **the dice, not a kept facing**
+  (Combat 260, lab `combat259/pd`): the same walk three times more (`out/x1_*`, `x2_*`, `x3_*`, a burst from the fight's
+  first key): x1's first menu 0 px against ours (HALDOR first, no foe before him); x2's first menu NESSA's; in x3 a
+  drow wizard casts Ice Storm before the first party menu (b29_05-b29_14) and HALDOR's menu shows 51 of 75. So foes on
+  an earlier initiative act before the first menu, and an attack turns both figures (Talonius' Pools cbtacts.pas
+  MakeAttack, read only; ours combat.gd's turn to the target): no change.
 Not yet in Vala's cave: the giants over the rock (event 4), the converging giants (event 5's other branch), the
 digging's ghosts and worms (event 0, dice).
 
