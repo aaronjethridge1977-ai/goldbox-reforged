@@ -5053,8 +5053,10 @@ func _lebaum_gates(i: int) -> void:
 ## (THG item 5: type 39, spells 126)): two MINIONs OF BANE at 26,13 (HALDOR's S) and 28,14 (ALWYN's SE; his E and the
 ## SE before it held), then at her next cast 24,13 and 23,13 (TOMAS's S and SW; size-2 footprints tested: HALDOR's W
 ## 25,12 refused for KELVAN at 25,13). The second look: Talonius' Pools magic.pas SpellMonsterSummoning, fxengine.pas
-## ReviveDeadCreature, read only. Not seen: outdoors (the original wants ground 69 there; ours takes plain floor), and a
-## square off the field (the original's loop doesn't count the direction on there and would hang; ours goes on).
+## ReviveDeadCreature, read only. Outdoors the square's ground must be the open ground (terrain 69: field.plain_ground,
+## PoolsWild's), seen in Combat 254 (combat254 sv/realm_sum, Pools' Moonsea: two GREAT BASILISKs at HALDOR's NE and E,
+## his N a tree's lower square passed over). Not seen: a square off the field (the original's loop doesn't count the
+## direction on there and would hang; ours goes on).
 func summon_reserve(i: int) -> void:
 	var caster: Dictionary = combatants[i]
 	var gate := -1
@@ -5079,7 +5081,7 @@ func summon_reserve(i: int) -> void:
 			var at: Vector2i = combatants[anchor].cell + DIRS[k]
 			k += 1
 			if at.x < 0 or at.x > 49 or at.y < 0 or at.y > 24 or occupant(at) >= 0 \
-					or field.tile(at.x, at.y) != Battlefield.FLOOR or _body_at(at) or not fits(gate, at)[0]:
+					or field.tile(at.x, at.y) != field.plain_ground or _body_at(at) or not fits(gate, at)[0]:
 				continue
 			var g: Dictionary = combatants[gate]
 			var gm: PartyMember = g.who

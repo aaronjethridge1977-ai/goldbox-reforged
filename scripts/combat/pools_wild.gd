@@ -95,6 +95,7 @@ static func build(field: Battlefield, game_path: String, river: bool, roll: Call
 	field.wild_walk = walk
 	field.wild_clear = clear
 	field.wild_cost = cost
+	field.plain_ground = picture(FILL)
 	for i in t.size():
 		field.cells[i] = picture(t[i])
 	return true
