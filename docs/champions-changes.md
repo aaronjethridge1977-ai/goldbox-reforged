@@ -256,7 +256,16 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     crypt door. Main 328 (klab tr328 `mn1` against ours `o_omn1`, a lab copy at 9,5 N with 4C9E=0): the minions' rooms
     16-18 (A SPECTRAL SHAPE's TEST OF HONOR, ANOTHER MINION's MONEY ITEMS LIFE ALL THREE NOTHING, 'THE GIFT IS
     SUFFICIENT.' YOUR MONEY DISAPPEARS., SOMETHING POKES ITS HEAD INTO THE ROOM) equal: the text rows equal in all six
-    frames; the view differs only in the spectral picture's animation frame and ours' mini-map.
+    frames; the view differs only in the spectral picture's animation frame and ours' mini-map. Main 329 (klab tr329 against ours
+    `o_*`, lab copies of `g328/kr_m16` by `krsv.py`, GEO 2:67; the squares' events from GEO2 67's plane 2, ECL2.67's
+    ON_GOTO 0x817A indexed by the event number): **the creatures' question** (33 at 3,15, from 4,15 W; `c33b`/`oc33`):
+    'CREATURES WITH NO INTELLIGENCE ARE NOT EVIL ...' ATTACK FLEE, FLEE back to 4,15 W **equal** but the creature's
+    animation frame and ours' mini-map; **the swords** (20 at 14,3, from 13,3 E; `r20c`/`or20`, `r20d`/`or20d`): BEFORE YOU
+    IS A SPECTRAL MINION FLANKED BY TWO SWORDS ..., LEFT RIGHT BOTH NEITHER, RIGHT: THE PARTY HAS FOUND TREASURE! ... 0
+    EXPERIENCE POINTS., VIEW TAKE POOL EXIT, THERE IS STILL TREASURE LEFT ... NO, or TAKE the LONG SWORD +5 and EXIT
+    **equal** (eight frames, only the mini-map's box apart); **21** at 11,3 (from 10,3 E; `r21a`/`or21`): SOMETHING SEEMS
+    TO BE WATCHING YOU BUT YOU CAN'T SPOT IT. **equal**. Not seen yet: 19 (13,1, the voice: needs the sword, item 63) and
+    22 (9,2, the sword test, needs it too): a save with the sword (the original's SAVE asks the code word every tenth).
 
 ### Built (main chat 275, 2026-12-21)
 
