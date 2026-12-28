@@ -2703,5 +2703,20 @@ the original first, then ours (`source runpair.sh; run ...`, `foesz=* winq6`):
   look: Talonius' Pools eclvm.pas EclTreasure (the items go on treasureList) and postcbt.pas DetermineLootExp /
   CoalesceItem (each new stack walks the whole list), read only. **scripts/combat/spoils.gd** (Combat's, small): `_join`
   also takes the event's items (`older`). After: `gw1` k09 and k13 equal.
-- **The guards at the table** (event 12, 0x8C9C; `H_tb1` 6,1 S): from the north the event doesn't run in either ([0011] 0
-  needed), so FIGHT, BLUFF and RETREAT were not reached (`tb1`, `tb3`).
+- **The guards at the table** (event 12, 0x8C9C): from the north (`H_tb1` 6,1 S) the event doesn't run in either ([0011],
+  the wall ahead, must be 0); from the south (`H_tb2` 7,3 N to 7,2): GUARDS JUMP UP FROM A TABLE ..., FIGHT BLUFF RETREAT;
+  FIGHT's fight, the pile and the walk on (`tb4`), BLUFF's WHO WILL TRY? and THE GUARDS SETTLE DOWN AT THE TABLE ...
+  (`tb5`: the original's d100 under 20; ours `GBR_ROLLS=10,...`) and RETREAT (`tb6`) **equal** but the first fight screen.
+  THE GUARDS DON'T BELIEVE YOU! not run (the original's roll).
+
+### 7.65 Zhentil Keep's gate toll (main 335)
+
+Lab `data/g335`; the Player's `p171a_zk_inside` with HP 255 (`sv/H_zkhp`), placed at 3,5 N ([00A9] 0: no street roll) to
+step onto 3,4 (event 1, ECL1.19 0x8873; from inside at 8,14 S the event doesn't run: [0011], the wall ahead, isn't 0).
+DROW GUARD THE GATE TO ZHENTIL KEEP. ... 'THERE IS A 50 PLATINUM TAX IF YOU WANT TO ENTER.' PAY BLUFF ATTACK GROVEL LEAVE:
+ATTACK's fight, the pile (TAKE's list), THERE IS STILL TREASURE LEFT ... NO, AN ALARM IS RAISED! MORE SOLDIERS WILL BE HERE
+SOON! (`zg1`); PAY's WHO WILL PAY? and THEY THANK YOU AND LET YOU PASS. (`zg2`); GROVEL's THE SOLDIERS LAUGH ... (`zg3`);
+LEAVE's OUTSIDE THE CITY OF ZHENTIL KEEP. DO YOU ENTER? (`zg4`); BLUFF's WHO WILL BLUFF? and THEY QUICKLY DECIDE THAT YOU
+ARE TOO DANGEROUS TO THREATEN. (`zg5`; ours with `GBR_ROLLS=0,...`): **equal** but the first fight screen and the
+overland's colour cycle (`zg4` k04). Not run: BLUFF's failure (THE SOLDIERS ARE UNIMPRESSED. PAY OR DIE SCUM!), NOT
+ENOUGH MONEY!, the undead bluffer's page, and the Zhentarim guards ([0208] set).
