@@ -2336,8 +2336,23 @@ list (the mages' QUARTER STAFF, ROBE, BRACERS, CLOAK twice; ITEMS : TAKE NEXT EX
   drow wizard casts Ice Storm before the first party menu (b29_05-b29_14) and HALDOR's menu shows 51 of 75. So foes on
   an earlier initiative act before the first menu, and an attack turns both figures (Talonius' Pools cbtacts.pas
   MakeAttack, read only; ours combat.gd's turn to the target): no change.
-Not yet in Vala's cave: the giants over the rock (event 4), the converging giants (event 5's other branch), the
-digging's ghosts and worms (event 0, dice).
+- **The converging giants at 6,8** (event 5, Combat 260; lab `combat259/pd`, `out/cv*`, `o_cv*`; keys in
+  `combat260/cv_keys.txt`): after 3,8's fight the first step onto 6,8 only counts [01AF] down; off and back on: GIANTS
+  CONVERGE ON YOU FROM ALL SIDES. 'THE SILVER LADY WANTS THE VAASANS KILLED!' THEY ATTACK! (8 hill giants from four
+  ways, the basilisks in reserve): **24 of 24 cells equal**, the first frame (k28) and the won page (EACH CHARACTER
+  RECEIVES 3008, k33) 0 px; ONE OF THE GIANTS IS STILL BARELY ALIVE. KILL IT (YOU QUIETLY DISPATCH THE GIANT.), MAKE IT
+  TALK (the four magical items) and LEAVE: 0 px but ours' mini-map. Two other boots' first frames differ by the dice
+  (KELVAN first; a giant moved before the first menu).
+- **The giants over the rock at 9,0** (event 4; w's walk on from 6,5, `out/rk_*`, `o_rk`, `combat260/rk_keys.txt`):
+  GIANTS ARE FIGHTING OVER A ROCK ... DO YOU TRY TO TAKE THE ROCK? YES, 'NO! OURS!' THEY ATTACK!: 3 hill giants and a
+  basilisk in reserve, **4 of 4 cells equal**, the first frame (k71) and the won page (k76) 0 px, THE ROCK IS LACED
+  WITH VEINS OF GOLD ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE! and the walk 0 px but the mini-map. NO not walked.
+- (Ours' THE PARTY WINS. is a timed pause: a shot or a key inside it on a busy PC puts ours a page behind; `wing6` in
+  ours' keys waits it out.)
+Not yet in Vala's cave (block 37's other fights, by the script): the coffins at 4,12 (event 10), the crucible at 11,4
+(12), the oak roots at 6,14 (14), the second breach at 14,1 (16), the ancient walls at 1,0 (18), the sarcophagus at 1,11
+(19), the chests at 3,14 (20), the mage's elementals at 14,15 (22), the talisman's giants at 10,2 (23); the digging's
+ghosts and worms (event 0, dice).
 
 ### 7.50 The Fire Giant Cave's rolled squares, the Steading's shaman, vault and dragons (main 332)
 
