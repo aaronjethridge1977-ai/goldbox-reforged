@@ -2911,4 +2911,11 @@ and `xpall` at the first party menu, then `foesz=*` and a GUARD or QUICK win), o
   walking screen's three uses keep Pool's list (main's, unchanged). After: the black dragons' round **18 of 18** and the
   field 0 px but the first actor (the dice); NO's fight (an ELDER ORB, five SWORDSMEN) **22 of 22**, its pages 0 px but
   the mini-map.
-One difference needing a code change (the arena's field).
+- **Main 336's request: Gothmenes' sword on the balor's pile** (§7.72; `g336/sv/H_ckh`, `fz3_keys.txt`): Pools'
+  DetermineLootExp (Talonius' postcbt.pas, read only) puts a dead foe's items on the pile all but those of kind 73, and
+  only the pile's pluses count; ours' GOTHMENES carries a vorpal Long Sword of kind 73 (record byte 46; lab print,
+  `combat259/pd/o_c263gm`). game.json `pile_skips_types` [73] (spoils.gd `gather`, before the count; Silver's
+  `pile_drops_types` drop after it). After: k101 **0 px** against main's original (18778 each, THE PARTY HAS FOUND NO
+  TREASURE), k103 and k105 (THE DYING MONSTER SAILS TO THE POOL!, 'BANE! SAVE YOUR FAITHFUL SERVANT!') 0 px but the
+  mini-map (`o_c263gm3`).
+Two differences needing a code change (the arena's field; kind 73 off the pile).
