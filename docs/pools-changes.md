@@ -2987,3 +2987,11 @@ fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B
   `fz3` keys (`fz3k`): the won page (18778 each, THE PARTY HAS FOUND NO TREASURE., k101) and WITH A SHUDDER ... and
   'BANE! SAVE ...' (k103, k105) **equal** to the original's `g336/pd/fz3_H_ckh`; the frames before as main 337's (the
   pictures' phase, the dice).
+- **Mulmaster's barracks** (`H_mu`: the gate's MOVE ON, then 1,3 and 1,4 S; event 15): THE BARRACKS IS FULL OF
+  SOLDIERS. ONE YELLS, 'GET OUT OF HERE!' DO YOU LEAVE? NO (`bk1`): THE SOLDIERS ATTEMPT TO EJECT YOU., the fight (7
+  SWORDSMEN, 3 BANITE CLERICs, 2 EVIL KNIGHTs), the won page, the pile, AN ALARM IS RAISED! ... **equal** (the first
+  actor the dice); YES (`bk2`): back to 1,3 S **equal**.
+- **Vala's cave, the chests' sack of loot** (3,14, event 20, SEARCH on; Combat 260's `sv_aw` placed at 4,14 W as
+  `H_vc`, where SEARCH was already on: a SEARCH key turns it off, `vc1`): SMALL CHESTS AND COFFERS LIE SMASHED ON THE
+  FLOOR. YOU FIND A SACK OF LOOT ..., the pile (VIEW TAKE POOL SHARE EXIT, TAKE's MONEY ITEMS and the items' list),
+  THERE IS STILL TREASURE LEFT ... NO **equal** (`vc2`, `vc3`) but ours' SEARCH word above the place line (P78, known).
