@@ -2187,3 +2187,26 @@ bytes), given to both games, so the original's party lives through the sorceress
   sides after every action and ends at once (Talonius' combat.pas, read only), ours ran the round out after the poke.
   Likely the lab hook's (`foesdead` sets no end); asked of Combat on the board. Not paired: `p214_door27` (2,7 E: 'YOU
   MUST JOIN WITH MOANDER ...'), `p216_door152` (bits), `p220_door` (the priestess's DO YOU SAVE HER?).
+
+**7.46 Moander's last three doors and the priestess's YES NO (main chat 331; lab only, `GBR_GAME=pools`).** Lab `data/g331`
+(330's tools as 331; ours from `data/r306/p` refreshed). The three door saves §7.45 left unpaired (`sv/H_mdoor27`,
+`H_mdoor152`, `H_mdoor`, HP 255):
+- **'YOU MUST JOIN WITH MOANDER. WE WILL TEACH YOU THE WAY!'** (2,7 E; `q27b`: `m Up sleep2 Enter sleep4 foesz=* winq6
+  sleep2 Enter sleep2 t sleep2 e sleep2 e sleep2 n sleep3 Enter sleep2 Enter`): the page, the fight, THE PARTY HAS WON. and
+  the share, the loot (BANDED MAIL and TRIDENTs), TAKE, the leave-treasure question and the walking screen at 15:56
+  **equal in every frame** (the first fight screen too).
+- **BITS OF MOANDER BREAK AWAY FROM THE WALLS. THEY ATTACK!** (15,2 S; `q152`: as above but `e` at the empty loot's EXIT):
+  equal but the first fight screen (dice) and GARRET's AC after it (§7.45's `foesdead` line, with Combat).
+- **The priestess** (2,14 N, ECL1.52 0x9642 SPRITE_START 255, 0, 43 then YES_NO): NO's YOU ABANDON HER. (`qpn`) and YES's
+  fight (LOAD_MON 43 x3 and 84 x9; `qpy3`: `m Up sleep2 y sleep4 foesz=* winq6 sleep2 Enter sleep2 t sleep2 e
+  sleep2 e sleep2 n sleep3` and Enters): the share, TAKE's list, the leave-treasure question, GIVE_EXP's EXPERIENCE!, THE
+  PRIESTESS THANKS YOU GRACIOUSLY. and its three pages (the odd man's potion, the amphora) **equal** but the dice (the first
+  fight screen; a HAMMER the original's HALDOR threw before the poke, last in its pile) and the `foesdead` round (ours'
+  HALDOR readied his HAMMER, GARRET's and KELVAN's AC: -5 against -6 and -8).
+- **Fixed, display: the picture turns at YES NO.** PIC 43 has several frames; at DO YOU SAVE HER? the original turned them
+  (`qpy` k02 the first, k03 the next two seconds on; `qpd`, a shot every ~1.8 s: eight frame changes in ten shots; `qpn`
+  a second look), and stood after the answer. Ours kept the first frame (`o_qpa` k02-k10): its picture menus turned only at
+  the encounter, plain and PRESS menus. Talonius' Pools menucore.pas YesNoMenu (read only) runs MenuHorizontal with
+  eclPicShown as the animate flag (Curse's and Pool's pass False). content/pools/game.json `menus.yes_no_animates`
+  (main.gd `_picture_menu_animates` adds `yes_no`); after: ours turns through the same frames (`o_qpb`; the phase by the
+  clock, as every animation pair).
