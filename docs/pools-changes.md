@@ -2780,4 +2780,7 @@ these copies.
   NO, the walk: **equal** but the mini-map. Won saves in `.lab/stuck/pools-route` (INDEX.md): `H_c262_fg_mage_won` (2,5
   S; after the mage's fight its pages CONGRATULATIONS THE PARTY GAINS EXPERIENCE! and YOU HEAR SHOUTING FROM THE ROOM TO
   THE WEST. 'WARN THE DRAGONS! ...' equal too), `H_c262_fg_assassin_won` (2,3 S), each camping, saved in slot H.
+- **The Fire Giant Cave: the hill giants' ATTACK** (main 321's `H_fA` at 10,13 N, Up to 10,12, ATTACK; `combat262/ha_keys.txt`):
+  two HILL GIANTs, **18 of 18** cells; the XP page and YOU FIND AN OLD IRON BAR BENEATH THE GIANTS. (no pile) **equal**
+  but the mini-map and the place line's known wrap (§7.26). Won save `H_c262_fg_hillgiants_won` (10,12 N).
 
