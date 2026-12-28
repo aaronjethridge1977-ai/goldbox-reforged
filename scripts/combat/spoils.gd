@@ -94,6 +94,19 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 		if s.items[k].plus > 0:
 			worth += s.items[k].plus * ITEM_PLUS_XP
 	s.experience = worth
+	# Silver Blades takes the items of some kinds off the pile once the experience is counted, before the summary and
+	# the loot menu (game.json pile_drops_types; Talonius' Silver Blades postcbt.pas PurgeTreasureItems, read only: kinds
+	# 55, 56, 57). DOSBox, Combat 259 (the Dungeon's fire giants, ECL2.65 0x90B3): their 6 BOULDERS (kind 57, +1) never
+	# reach TAKE, while their +1 still counts in the 4351 each.
+	var drops: Array[int] = []
+	for k in GameData.game().get("pile_drops_types", []):
+		drops.append(int(k))
+	if not drops.is_empty():
+		var kept_items: Array[GameItem] = []
+		for it in s.items:
+			if it.raw.size() <= 46 or not drops.has(int(it.raw[46])):
+				kept_items.append(it)
+		s.items = kept_items
 	return s
 
 
