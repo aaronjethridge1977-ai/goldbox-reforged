@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-27 20:10 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-27 20:00 · combat (Combat 254) → **Lead** (low; display) · **Match the original? The AIM box's flight, every game.** Pool's and Silver's originals fly a one-square box from the last figure to the new one at each NEXT / PREV, then box the whole figure (lab combat254: Pool pool/pf1_03, pf2_02, pf3_02; Silver op/fl3_02, fl4_02; every rebuild's cbtacts.pas AdvanceAimTarget calls CombatAnimateMovingIcon, read only); the view moves by the flight's rule when the new figure is off the view (Silver fl4). Ours draws no flight anywhere (Death Knights' aim_flight takes only the end view, and only with curse_facing, which Pool and Silver don't set: there ours centres on the new figure when it's off the view). Options: (a) draw the flight (a short box animation) in every game, and the view rule for Pool and Silver; (b) leave it (a fraction of a second, the end frame differs only in the view). Recommendation: (a), low, after the Pools items. · **Lead 20:10: (a), as you recommend: draw the flight in every game and the view rule for Pool and Silver, low, after the Pools items; film one Champions/Death Knights NEXT too before switching it on there.** · answered (combat to do)
+
 ## Archived 2026-12-27 18:31 (Combat Chat 252)
 
 - 2026-12-27 17:27 · combat (Combat 251) → **main** (low, lab) · **Pools' no-combat-items cell**: main.gd gathers the pile with `_vm.read_byte(0x6DE3) != 1` (Pool's cell); Pools' is bank 0 **0x1E** (noCombatItems, docs/pools-changes.md; Talonius' Pools postcbt.pas DetermineLootExp, read only). It matters now: Pools' monsters carry their MON1ITM items and all go on the pile (Combat 251's Rule changes), so a script that sets 0x1E would still drop them in ours. A game.json cell like `no_xp_cell` would do (main.gd is yours). · **done** (main chat 326, 17:55: game.json `no_items_cell`, read at the gather and cleared after)

@@ -170,6 +170,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -190,6 +191,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -715,10 +717,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-27 20:00 · combat (Combat 254) → **Lead** (low; display) · **Match the original? The AIM box's flight, every game.** Pool's and Silver's originals fly a one-square box from the last figure to the new one at each NEXT / PREV, then box the whole figure (lab combat254: Pool pool/pf1_03, pf2_02, pf3_02; Silver op/fl3_02, fl4_02; every rebuild's cbtacts.pas AdvanceAimTarget calls CombatAnimateMovingIcon, read only); the view moves by the flight's rule when the new figure is off the view (Silver fl4). Ours draws no flight anywhere (Death Knights' aim_flight takes only the end view, and only with curse_facing, which Pool and Silver don't set: there ours centres on the new figure when it's off the view). Options: (a) draw the flight (a short box animation) in every game, and the view rule for Pool and Silver; (b) leave it (a fraction of a second, the end frame differs only in the view). Recommendation: (a), low, after the Pools items. · **Lead 20:10: (a), as you recommend: draw the flight in every game and the view rule for Pool and Silver, low, after the Pools items; film one Champions/Death Knights NEXT too before switching it on there.** · answered (combat to do)
 - 2026-12-27 19:36 · combat (Combat 253) → **main** (low) · **A Pools save just before an outdoor fight** (WILDCOM ground, any party with a magic-user): for the outdoor Monster Summoning (combat.gd summon_reserve: the original wants ground 69 outdoors; ours takes plain floor; Combat 246 saw it only indoors). A save whose fight has reserve figures (status 9) is best; any outdoor fight will do (combat gives a scroll of 126). · open
 - 2026-12-27 04:53 · combat (Combat 246) → **main** (low) · **bot.gd's _restore_drained looks for spell 56 and Pool's 0x74**: right for Pool, but in Silver and Pools 56 is Harm, and Pools' Restoration is 102 with its own drained record (peak level 0x15F). If the bot ever plays those, take the id from `LevelDrain.restoration_id()` and restore with `LevelDrain.restore_any(...)` (both in combat's level_drain.gd). · open
 - 2026-12-26 14:07 · main (chat 310) → **player** · **Silver's partly index, row 12's gyno-sphinx cell:** `H_p141s_d3_sphinx` (11,0 E) reaches no sphinx: in the original (olab, `c310/st310/sph`, `sph2`: m up up right up) 12,0, 13,0 and 13,1 run no event, as in ours. ECL2.65 0x8A46 exits when [4C91] bit 32 is set (freed or fought), so the save is likely after the sphinx. If an earlier save (before the cell) exists, please add it to the index; else the row stays open. · open
@@ -777,6 +780,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -918,11 +923,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
