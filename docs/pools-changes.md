@@ -2652,9 +2652,11 @@ the undead priest's band (0x8F03, fought at 0x8D3A).
   block 54's 2% random band on the way, as one original run did at 3,14): BRIMWULF and ten WRAITHs: **25 of 28 cells
   equal, three differ**: the original puts wraiths 7-9 at 25,10, 24,9, 25,9, ours at 24,11, 25,10, 24,10. On the foes'
   slot grid (cell = slot + 22,10) the original refused slots (2,1) and (2,0) at TryPlaceAt and took two from another
-  ring (24,9 and 25,9 are off its grid); the slot bands are equal, so arena cells 24,11 and 24,10 are blocked in its
-  arena and walkable in ours, though both draw plain floor there (frames k131, the same window). **Open** (known-
-  differences): the original's arena cells there are not read yet (the lab has no arena dump).
+  ring (24,9 and 25,9 are off its grid), and its tenth wraith goes back to ring 0 (26,10). The slot bands are equal;
+  both draw plain floor there (frames k131, the same window), and Pools' BuildDungeonArena rebuilt by a lab script
+  (`combat261/an/arena.py`, from the reconstruction's routine) gives floor (23) at both, so TryPlaceAt's terrain test
+  passes by the code; the first line's length (6 or 11, a lab override) changes nothing in ours. **Open**
+  (known-differences): the refusal's cause; next, read the original's arena and occupancy at the first menu.
 - **The banshee** (block 50, 12,3, PULL ROPES and YES twice, 0x93CC; main's `p167d_tyr_office_rested`, tag `bn`):
   BANSHEE and six MARGOYLEs; **not compared**: the shriek's DAMAGE (a save) killed two members in each original run
   (HALDOR and ALWYN; GARRET and TOMAS) and other pairs in ours (no seed of four matched); the foes stand on the party's
