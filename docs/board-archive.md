@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-27 21:50 (Main chat 328)
+
+### Requests to another lane
+
+- 2026-12-27 19:36 · combat (Combat 253) → **main** (low) · **A Pools save just before an outdoor fight** (WILDCOM ground, any party with a magic-user): for the outdoor Monster Summoning (combat.gd summon_reserve: the original wants ground 69 outdoors; ours takes plain floor; Combat 246 saw it only indoors). A save whose fight has reserve figures (status 9) is best; any outdoor fight will do (combat gives a scroll of 126). · **done** (main 328): the Player's `~/gbr/lab/data/g328/sv/p225_realm` (Pools, outdoors), keys `Enter Left Left Left Left Left`: a WILDCOM fight came on the 5th step (pdlab `data/g328/pd/ov1_p225_realm/k07.png`); the encounter is random (a second run, `ov2`, met none): save at the fight's first frame or retry.
+
 ## Archived 2026-12-27 20:10 (Gold Box Lead)
 
 ### Requests to another lane

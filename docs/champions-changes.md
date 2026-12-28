@@ -252,8 +252,11 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   - **G (ECL2.67; copies of main 323's `gD`):** the crypt door (`g7`), the test's voice (`g28`), the grating (`g29`), the
     skeletons' roof (`g30`, the damage dice only), the treasure rooms' voice (`g23`), the gems (WHO WILL TAKE SOME?, the
     jewelled serpent, `g24`), the weapons (YES, the spectral minions, 'YOU ARE BEREFT OF HONOR!', `g26`), the steel (the
-    spiked pit, the dice only, `g27`). Not seen: the creatures' question (33), the minions' rooms 16-22, the draconians at the
-    crypt door.
+    spiked pit, the dice only, `g27`). Not seen: the creatures' question (33), the minions' rooms 19-22, the draconians at the
+    crypt door. Main 328 (klab tr328 `mn1` against ours `o_omn1`, a lab copy at 9,5 N with 4C9E=0): the minions' rooms
+    16-18 (A SPECTRAL SHAPE's TEST OF HONOR, ANOTHER MINION's MONEY ITEMS LIFE ALL THREE NOTHING, 'THE GIFT IS
+    SUFFICIENT.' YOUR MONEY DISAPPEARS., SOMETHING POKES ITS HEAD INTO THE ROOM) equal: the text rows equal in all six
+    frames; the view differs only in the spectral picture's animation frame and ours' mini-map.
 
 ### Built (main chat 275, 2026-12-21)
 
