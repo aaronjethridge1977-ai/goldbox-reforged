@@ -4194,11 +4194,12 @@ func _after_vm() -> void:
 		EclVM.State.ERROR:
 			_message.text += "\n[script error: %s]" % _vm.error
 	if _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.ERROR]:
-		if _rest_script and _rest_redraw:
+		if _rest_script and _rest_clears:
 			_vm.text = ""
 			_vm.white_from = -1
 			_message.text = ""
 		_rest_redraw = false
+		_rest_clears = false
 		_rest_script = false
 		if _deferred_then_arrive:
 			# A LOOK with the arrival pending: the square's event, then the arrival (GAME.OVR 0x4156-0x4161),
@@ -4781,6 +4782,11 @@ func _on_rest_interrupted() -> void:
 		# redraws the non-combat interface before entry 4 and the map view after it). Ours kept the merchant and the
 		# journal's line.
 		_rest_redraw = bool(GameData.game().get("camp_rest", {}).get("interrupt_redraws", false))
+		# Pools keeps the box when the script ends (camp_rest interrupt_end_clears false; main chat 329, DOSBox lab
+		# g329 rs7 k20-k21 and rs16 k18-k20: the heart's interrupted rest, ECL1.53 0x95CD, its fight won, then DUB!
+		# stays on the walking screen; Talonius' Pools eclvm.pas EnterCamp, read only, redraws only the map view after
+		# the script). Ours wiped it.
+		_rest_clears = _rest_redraw and bool(GameData.game().get("camp_rest", {}).get("interrupt_end_clears", true))
 		if _rest_redraw:
 			_event_image = null
 			_vm.sprite_id = -1
@@ -5066,7 +5072,8 @@ var _look_flag_after := -1     # a LOOK's script is running: 0x6DCA's value for 
 ## Q26 (Jeremy, (a)): a NEW_ECL from the rest-interrupted script loads the block and stops; the arrival
 ## (init, on-move, event) waits for the next step or LOOK (GAME.OVR 0x3B19 returns without testing 0x442F).
 var _rest_script := false        # the running script started from an interrupted rest
-var _rest_redraw := false        # ... and its end clears the box (camp_rest interrupt_redraws)
+var _rest_redraw := false        # ... and it drops the picture first (camp_rest interrupt_redraws)
+var _rest_clears := false        # ... and its end clears the box (interrupt_redraws, unless interrupt_end_clears is false)
 var _deferred_arrival := false   # 0x442F still set: the loaded block's arrival hasn't run
 var _deferred_prev_block := -1   # the block left (its menu mode is 0x49F9's at the arrival)
 var _deferred_then_arrive := false   # a LOOK's event is running: the arrival follows it
