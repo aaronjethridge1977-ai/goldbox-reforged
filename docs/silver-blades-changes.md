@@ -2186,3 +2186,24 @@ the javelins thrown):
 - **Row 21, the gem's fight:** its pages were compared by Combat 239 (9/9 equal, `.lab/stuck/silver-vault-pages/`).
 
 Won saves for main's walks after: `.lab/stuck/silver/INDEX.md`.
+
+## 60. The barracks' chest and the lairs' TALK / WAIT (main chat 333, 2026-12-28)
+
+Combat 259's request (the pages left after §59). Lab `data/g333/slair/` (the original on olab from save G to level 1
+by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`cw1.txt`; frames `op/`) and
+`data/g333/sbar/` (ours from the same save by the same keys and pokes; `ours_bar2/`, `ours_bae2/`, `ours_lair/`;
+`../cmpdir.sh`).
+- **Level 2's barracks with the chests not taken** (ECL2.49 0x8640, 10,2 from 10,3 N; 0x4C72 = 0, 0x4C85 = 0):
+  SEARCH, THE CHESTS ARE TRAPPED. DO YOU DISARM THEM? YES, WHO WILL DISARM THE TRAP? (Down to DURGIN, the thief; ours'
+  roll 0), the chest's treasure without a fight: EACH CHARACTER RECEIVES 2808 EXPERIENCE POINTS. / THE PARTY HAS
+  FOUND TREASURE! in both, VIEW TAKE POOL SHARE EXIT, VIEW's sheet (ITEMS EXIT), back, EXIT's THERE IS STILL TREASURE
+  LEFT ... NO, the walk. GARRET (no thief) in ours: IT EXPLODES DESTROYING EVERYTHING OF VALUE. and the DAMAGE pages
+  (the members hit are dice), no YOU FIND NOTHING. (0x4C09 set). **Equal after a fix** (*seen*, two runs): back from
+  VIEW's sheet by **Esc** the original lights VIEW (`op/bar7`), by **E** it lights TAKE (`op/bae7`): Esc leaves the
+  shared light where the sheet's menu had it (ITEMS, the first word), as every reconstruction's MenuHorizontal
+  returns Esc as key 0 without moving it (Talonius' menucore.pas, read only). Ours lit EXIT's place (TAKE) on Esc
+  too: **scripts/character_sheet.gd** (the VIEW page's Esc keeps the light). 20 frames equal after.
+- **Level 1's lairs at 10,2 and 13,2** (0x9556; 0x7F82 0 in both: THEY DON'T SEEM TO UNDERSTAND YOU.): TALK, WHO
+  SPEAKS?, Enter: ... THEY ATTACK!; WAIT: YOU WAIT AND THEY DECIDE TO ATTACK YOU. (the original's draw both times;
+  ours by roll 0) **equal** (10 frames). The other answer (a roll over 85: THEY LET YOU GO. / ... TO LET YOU GO.) seen
+  in ours only (`ours_lair_go/`, roll 99): the script's text, no fight.

@@ -1939,7 +1939,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh()
 		return
 	var choice := "EXIT" if cancel and _mode in ["view", "items", "spells"] else _chosen(event, key, items)
-	if choice != "":
+	# Esc leaves the VIEW page's menu with the shared light where it was: the menu routine returns key 0 and moves no
+	# highlight (Talonius' Silver menucore.pas MenuHorizontal, read only; main chat 333, DOSBox: Silver's barracks
+	# treasure, VIEW then Esc lit VIEW again, VIEW then E lit TAKE; ours lit TAKE both times).
+	if choice != "" and not (cancel and _mode == "view"):
 		_pick = items.find(choice)
 	var m := _who()
 	match _mode:
