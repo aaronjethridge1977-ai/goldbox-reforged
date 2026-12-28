@@ -216,8 +216,16 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     CHARACTER: **ours' PICK RACE empty**, `rT2`, known-differences: creation unbuilt). **The gate taken** (main chat 326,
     `g326/kr_g6`: `rG` with [4CEB] 6, A VERY DIFFICULT FIGHT NOW., ATTACK, one fight; klab `tr326` `g6_*` poked as H's; ours
     `o_g6b`): THE PARTY HAS WON., 712 each, VIEW TAKE POOL SHARE EXIT, THERE IS STILL TREASURE LEFT ... NO, THE GATE TO
-    MYRTANI'S BASE IS SECURED. at 7,8 W 03:33 and EXIT **equal** but the fight's own HP. Not seen: the waves ([4CEB] under 3),
-    YOUR HOSTAGES ESCAPE.
+    MYRTANI'S BASE IS SECURED. at 7,8 W 03:33 and EXIT **equal** but the fight's own HP. **The waves** (main chat 327,
+    `g327/kr_rw` = `kr_g6` with [4CEB] 0; klab `tr327` `rw_*`, ours `o_rw`): THERE ARE TOO MANY ENEMY TO DEFEAT. ..., ATTACK
+    (a sivak, six red dragons, twelve bozaks), THE PARTY HAS WON. 3929 each, the treasure's EXIT, THERE IS STILL A HUGE FORCE
+    HERE. DO YOU FLEE? NO, ANOTHER WAVE OF ENEMY ATTACK. (12 sivaks, 12 bozaks, 6 red dragons), 5326 each, FLEE? NO, THE LAST
+    STRAGGLERS TRY DESPERATELY TO STOP YOU. (12 sivaks, 8 bozaks), 1906 each, THE GATE TO MYRTANI'S BASE IS SECURED. and EXIT
+    **equal** but the fights' own HP and clock. **The hostages** (`g327/kr_rh`: 7,6 S with [4CE4] 0, [4CD1] 0, Up to 7,7,
+    event 1): YOUR HOSTAGES ESCAPE., four red dragons, 2152 each, the treasure's EXIT, THE HEART OF KERNEN IS IN DISARRAY AS
+    RUBBLE FALLS FROM THE SKY. **equal**. Lab note: here `foest.py 0` loses (a RED DRAGON poked to HP 0 and status 6 still
+    breathes: HITPOINTS 0, BREATHES FIRE, `rw_a2`); `tr327/kwin2.sh` keeps the foes at HP 1 and the party at 250 until CONTINUE
+    BATTLE; its statuses vary (a first run gave wave 2 4788, a dragon short; the second 5326, ours').
   - **P (ECL3.96; copies of `H_p_courtyard_landed`):** the gate towers (`p2`), the swarm (`p4`), the bursting door (`p7`), the
     tower's top (TAS, MONSTERS LEAP DOWN FROM THE LADDER., `p13`), the uniformed humans (`p23`), the citadels over Kernen and
     the dragons' ride (`p24`), the dispirited guards (`p25`). **The treasure cache (`p26`): 1358 each in the original, 1225 in
