@@ -2134,6 +2134,31 @@ the javelins thrown):
   bump into the south wall re-runs the square's event in both): the madman's image, 'YOU GROW TIRESOME,' ... GET
   TREASURE LEAVE, 'ENOUGH,' ..., THE IMAGE DISPERSES ..., 5 umber hulks: 1408 XP, NO TREASURE; EVIL LAUGHTER ECHOES
   THROUGH THE DUNGEON. (09:28); 6 pyro-hydras: 12,354 XP, LONG SWORD, PLATE MAIL, SHIELD, FLAIL, JEWELRY 6, GEMS 100.
+- **Row 12, the rest of block 65's fights** (each from the Player's save on its level, its flag cleared in both, the
+  party placed on the square facing a wall and bumped): the umber hulks at 0,13 (event 5; 845 XP; in both they stand
+  by the party at once, VALA moving first in the original's hkb02), the medusae at 6,11 (event 9, 0x4C07 = 0x4C08 = 0;
+  380), the medusae and ettins at 14,12 (event 15, COMBAT on the encounter menu; the same placement in both; 2299, GEMS
+  16), the driders and ettins at 8,10 (event 18; 3651 here, 3708 in ours: TREASURE 130 is two random items and
+  Silver's XP counts 400 a plus of every pile item, postcbt.pas DetermineLootExp, read only: ours drew a +1), the
+  fire giants and hell hounds at 1,3 (event 24; 4351, PLATINUM 4000) and behind the noise at 14,3 (event 35; COMBAT
+  WAIT FLEE ADVANCE; 6346), the mages and medusae at 12,5 (event 37; the madman's two pages; the figures' items in the
+  same order, then TREASURE 132's four random items; 12,573 / 12,402 by their pluses), the held gyno-sphinx at 14,14
+  (event 14): FREE HER (her map, JOURNAL ENTRY 32, THE GYNO-SPHINX LEAVES.) pixel-equal but ours' place-line box, and
+  ATTACK (the won page and coins 0 px). The trap at 10,2 (event 32: the madman's 'MY, MY,' ..., GARRET YELLS ...,
+  REMAIN FLEE DISARM, REMAIN: A PIT OPENS UP ..., the party to 15,12, the treasure): equal but who the pit hits and
+  the three random items; the coins 0 px. Not taken: the wanderers (event 0, dice).
+- **Fixed: the pile drops the giants' boulders** (game.json `pile_drops_types` [55, 56, 57], spoils.gd; Talonius'
+  Silver Blades postcbt.pas PurgeTreasureItems, read only: after DetermineLootExp, before the summary and the loot
+  menu). Both giant fights: the original's TAKE went straight to the coins; the giants' records (+0x160: 1 item, at
+  +0x161 "6 Boulders", kind 57 at item byte 46, +1, 6 and 5 left) carry them, so the purge is what takes them; ours
+  listed 6 BOULDERS twice. After it, the won page, the treasure menu and TAKE 0 px (`ours_fg4`, `ours_fn`). Their +1
+  still counts in the XP in both (4351).
+- **Row 13, the blind mage's cells** (event 10, 0x8875, from `H_p141ab_d2_hulks`; the cells open by locked doors, so
+  the party is placed inside at 7,6 and bumps the north wall in both): A BLIND MAN IS STANDING ... WITH AGAINST;
+  AGAINST (the proof, 0x4C53 = 255): his story (JOURNAL ENTRY 13), the map (52), 'SAY 'NACACIA' ...', YOU LEAD THE
+  BLIND ENCHANTER OUT ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!; WITH: THE MAN SIGHS ..., LEAVE ATTACK, ATTACK:
+  ALL OF YOUR WEAPONS ..., 'AS YOU HAVE MADE ME BLIND ...', LEAVE: every frame pixel-equal outside ours' place-line
+  box (the clock: the original took one step more first). No fight there.
 - **Row 21, the gem's fight:** its pages were compared by Combat 239 (9/9 equal, `.lab/stuck/silver-vault-pages/`).
 
 Won saves for main's walks after: `.lab/stuck/silver/INDEX.md`.
