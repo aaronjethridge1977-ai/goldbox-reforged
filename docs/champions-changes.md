@@ -233,6 +233,15 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
     OGRE., the fight (180 each), VIEW POOL EXIT, THE OGRES FROM THE PREVIOUS ROOM RESPOND TO THE NOISE., that fight (180
     each), back on the walking screen at 3,6 W; `sp` / `o_sp`) **equal** but the fights' own (HP, the clock 06:07 against
     06:11) and the ogre's picture frame. The Ogre Base's one draconians' room (6,4) was main 328's.
+    **The random patrol** (main chat 333; ECL3.99 0x81F2: a square with no event and its byte under 128, the outer ring;
+    [4CD7] up to 7; a roll of 99 at most 15 (45 under the alarm [4CD5]) and, unless SEARCH is on ([7ECA]), at most 5; the
+    count is that roll + 6. Lab copy `g333/kr_pat` (`kr_mt` at 14,10 N, [4CD7] 0, [4CD6] 1); the original by
+    `g333/kpat/hunt.sh` (MOVE, up and down column 14 until the page: steps 23, 3, 2), ours by `kpat/ourspat.sh` from
+    `data/r306/p` with GBR_ROLLS 99, 99, 0 (14,7 N in both)): A PATROL APPROACHES. WHAT DO YOU DO? ATTACK GREET FLEE;
+    GREET with the sign: THEY LOOK YOU OVER SUSPICIOUSLY, BUT LET YOU PASS ON. and the PRESS, back on 14,7; FLEE: back on
+    14,8 N (the square before, [4BF0] / [4BF1]) with no page; ATTACK: the ogres' fight opens **equal** (7 frames) but the
+    clock, the ogre picture's frame (two of the original's own runs differ there too) and the fight's own (the first
+    actor; the count is dice).
   - **R (ECL3.97; copies of main 323's `rR`):** the crown in the garbage (YES: TAS PICKS UP THE CROWN., `rC`), the old dragon
     (GREET, journal 57, `rD`), the ogres' greeting (`rO`), the draconian barracks (TALK, the ale, YES: the lantern, `rX`), the
     humans' plot (ENCOURAGE THE PLOT, `rH2`), the gate's menu (MOVE AWAY, `rG3`; with [4CE2] 1 GIVE THEM THE CROWN: THE GUARDS
