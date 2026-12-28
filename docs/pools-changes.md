@@ -2567,3 +2567,13 @@ mksv at 9,4 N as `H_cap2`); tags `cp1`, `lg1` (`g334`):
   leave question, back at 3,9 E **equal** (18 frames, the fight's k02 only).
 - The pens' door (`p172s_pens_door`, 11,10 E) didn't open with a step (left; event 14's YOU HEAR FAINT SHUFFLING. not
   reached).
+
+### 7.58 Manshoon's Tower, level 2: the ambush and the adjutant (main 334)
+
+From the Player's `p171n_L2_before_ambush` (13,10 N) and `p171o_L2_ambush_done` (13,9 N), HP 255 (`g334/sv/H_am`,
+`H_ad`); tags `am1`, `ad1` (`g334`):
+- **The ambush** (one step north): the fight won (7248 each), THE PARTY HAS FOUND NO TREASURE (no pile), the walk
+  on with the place line's time alone (N 12:13) **equal** (18 frames, the fight's k02 only).
+- **The adjutant** (two steps north): MANSHOON'S ADJUTANT RAVES, 'KILL THEM! BUT QUIETLY.' over the beholder's PIC,
+  the fight won (5826 each), the pile, THERE IS STILL TREASURE LEFT ... NO, back on the walk **equal** (21 frames, the
+  fight's k08 and k10 only).
