@@ -3163,7 +3163,23 @@ remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the 
   before the first menu (a placement check only for figures that haven't acted: `sn1` checks them). The won page, the
   pile (VIEW TAKE POOL SHARE EXIT, TAKE: MONEY ITEMS EXIT, the ITEMS list) and THERE IS STILL TREASURE LEFT ... 0 px
   (in `sy2` the party list's HP, from the hits). Won saves `H_c266_palace_sasha_yes_won`, `H_c266_palace_sasha_no_won`.
-- Not run: the beholders and the remains, the pests (a rest in the room first).
+- **The beholders** (Combat 266, from Sasha's NO save; 10,1 by 5,4 ... 8,4 ... 10,2, the seed `dsw7DD8=8d8a0ad7` at
+  8,4 so its RANDOM 5 drew 1, ours `GBR_ROLLS=1`; ours' [009F] set with `mem=D09E:9` as the original's poke): BEHOLDERS
+  DEFEND THEIR LAIR! (11 GREAT MARGOYLE, 6 SALAMANDER, 4 BEHOLDER): **37 of 37 cells**; the page and the walk after 0 px
+  but the mini-map, the won page 0 px, the first menu the first actor (dice); no pile. Won save
+  `H_c266_palace_beholders_won`.
+- **The remains** (from the beholders' save, 9,0; tags `rm1`, `rm2`): YOU STEP AMONG REMAINS OF PRIOR VICTIMS., THE
+  PARTY HAS FOUND TREASURE / EACH CHARACTER RECEIVES 2665 (two original runs), the pile (VIEW TAKE POOL SHARE EXIT,
+  TAKE: MONEY ITEMS EXIT, the ITEMS list), THERE IS STILL TREASURE LEFT ...: **every page 0 px** but the mini-map.
+  `H_c266_palace_remains_taken`.
+- **The pests** (event 8, the room at 0-2,8-10; a lab copy of the remains' save moved to 2,10 W in the .PTY's
+  0x400-0x402, whose third byte is the raw facing 0-7): AN EMPTY CHAMBER. (1,10), YOU HEAR FAINT RUSTLING. (1,9); camp
+  and REST there (the block's rest script sets [00A0] 1 on an event-8 square; no fight in camp), EXIT, the step to
+  1,8: WHILE YOU RESTED, CREATURES CREPT INTO THE CHAMBER! (8 ELECTRIC SPIDER, 4 SALAMANDER, 3 PYRO SNAKE of the
+  script's 8, 6, 5 and 3): **21 of 21 cells**, the won page 0 px; then 2,8: MORE PESTS CREEP FORTH! (7 CRYO SNAKE, 2
+  ELECTRIC SPIDER, 2 SALAMANDER): **17 of 17**, the won page 0 px; no piles. The camp's rest pages but the campfire's
+  frame (ours' lab keys wait 40 frames for its rest: `pair2.sh`, `sleep4.0`). Won saves `H_c266_palace_pests_won`,
+  `H_c266_palace_more_pests_won`. **Block 65's fights are all compared.**
 
 ### 7.79 The Realms' overland: the other sites and Melvaunt's army (main 340)
 
