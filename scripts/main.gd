@@ -1635,9 +1635,20 @@ func _unhandled_input(event: InputEvent) -> void:
 				# check 619); End lights the first (ours' choice, see below). With no one lit SELECT / Enter do nothing here: the original leaves with no member
 				# and reads a nil record (its bug #28, docs/original-bugs.md, not reproduced), and its End from none
 				# follows the same nil record. Ours did nothing on Escape.
+				# Pools (ecl.json who_esc_takes_lit, who_up_down_only; main chat 341, *seen* twice: pdlab
+				# g341/pd/ar1_H_ta341 k08-k09 and ar3_H_ta341 k05-k12, the palace's objects of power (ECL1.73, SEARCH on) and
+				# REDISTRIBUTE: Esc at WHO WILL HOLD BANE'S TALISMAN? gave it to the lit HALDOR and asked the ring's WHO; End
+				# left HALDOR lit; Talonius' Pools charhlp.pas SelectChar, read only: Esc ends the pick, cleared only when
+				# EXIT is offered, and only Up / Down step the member): Esc takes the lit member, Home / End do nothing.
 				var none := _list_sel < 0
-				if key == KEY_ESCAPE:
+				var esc_takes := EclScript.rule("who_esc_takes_lit")
+				if key == KEY_ESCAPE and esc_takes:
+					if not none:
+						choice = clampi(_list_sel, 0, _vm.menu.size() - 1)
+				elif key == KEY_ESCAPE:
 					_list_sel = -1
+				elif EclScript.rule("who_up_down_only") and key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1]:
+					pass
 				elif key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1, KEY_UP, KEY_DOWN]:
 					var fwd := key in [KEY_END, KEY_KP_1, KEY_1, KEY_DOWN]
 					if none:
