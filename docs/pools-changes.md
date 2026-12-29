@@ -3042,8 +3042,8 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   chamber's step count: BANE MINIONS! WHAT DO YOU DO? FOLLOW: YOU HEAR A CHANT!, journal 46, the march to 12,8 N, THE
   MINIONS TRAMP IN THE GATEWAY. (`mn1`); ATTACK: the fight and 7333 each (`mn2`-`mn5`)) **equal** but the pile: the
   original's THE PARTY HAS FOUND TREASURE in one of four runs (`mn2` k07-k09; `mn3`-`mn5` NO TREASURE), ours never
-  (the MINIONs carry no items in ours, `APDBG`): a die in the original, as the Web trapdoors' DAGGER (§7.71; Combat's
-  spoils).
+  (the MINIONs carry no items in ours, `APDBG`): Combat 264's answer: most likely a member's weapon
+  thrown under the lab's QUICK, not a die (§7.77 `ts3c`; not yet confirmed).
 - **The labyrinth's guards** (a lab copy of main 338's `H_hg` with [0250] 0, Marcus not yet dealt with: the Player's
   party had all three of Thorne, Manshoon and Marcus dead and [019E] 31, so only 'YOUR TASK IS TO DIE!' comes; `gw1`,
   `gw2`): 'AH, OUR HEROES OF THE ARENA. WE HAVE A TASK FOR YOU.' ..., 'ONE OF OUR ALLIES IS GROWING MUCH TOO STRONG.
