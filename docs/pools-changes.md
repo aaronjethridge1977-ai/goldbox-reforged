@@ -3100,3 +3100,13 @@ Ours: `GBR_ROLLS` (each script roll in turn; `GBR_ROLLPRINT=1` prints them, `LAB
   band, `ts3b`, NO TREASURE and the dagger kept). The foes are poked dead at the first party menu and QUICK still
   lets a member throw at one (Combat 262's answer to main 334); in play the throw is the fight's own. This is main
   336's and 337's trapdoor DAGGER too (one run with it, one without, NESSA's dagger kept): row 16's open item.
+- **The palace's three fights** (row 26; ECL1.73 on map 65): the bell's defenders (`rc1`, from `H_p236_rc73` to 6,3 W:
+  DEFENDERS SUMMONED BY THE BELL!, 0x8AC1's RANDOM 5: two original runs rolled 0, 5 and 3 MINIONS OF BANE, and 2,
+  5 MINIONS and 2 DRACOLICHes; ours given each) **19 of 19** and **23 of 23**, the won page 0 px; the walk after the
+  second differs in HALDOR's line only (83 HP, AC -2 in the original: a dracolich struck before the first menu and his
+  QUICK turn readied other gear; the dice and the lab's QUICK). The clerics' box ATTACK (`cl4`, main 318's `H_cl`:
+  THE CLERICS OPEN THE BOX, RELEASING BANSHEES!, 12 BANSHEEs and 6 BANITE CLERICs) **34 of 34**; the vampires' ATTACK
+  (`vp2`, `H_vp`: VAMPIRES BARE THEIR FANGS. 'BE OFF!') **29 of 29**; each won page, pile and leave question 0 px, the
+  walk but the mini-map, the first menu but the first actor (NESSA in every pdlab run here: the boot's seed). Not run:
+  the clock's fights (STOP needs a stone in the party, 0x9D4E, then a roll of 0 at 0x9280, then up to four waves; no
+  save has a stone), ASHES AND RUIN (0x977D) and AHA! WEAPONS! (0x9943), block 65's fights.
