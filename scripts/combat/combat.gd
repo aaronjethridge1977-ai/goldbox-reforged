@@ -293,8 +293,26 @@ func outcome() -> int:
 		for c in combatants:
 			if c.team == 0 and c.get("fled", false):
 				return 3
+		if not charmed_members_up().is_empty():
+			return 3
 		return 2
 	return 0
+
+
+## Champions (game.json charmed_count_as_fled): the party's members charmed onto the foes' side and still up when
+## nobody is up on the party's: the fight then ends as fled (THE PARTY HAS FLED., 0 experience), they stay in the party
+## uncharmed and the rest are left (fled_removes_fallen). DOSBox combat267 c2o3 (C2's fighters on AUTO: SIR LOIN and
+## AXEL charmed, the four others down) and c2p1 (AXEL charmed, the others poked to 1 HP): THE PARTY HAS FLED., the
+## roster AXEL GREASE alone, STATUS: OKAY, his effect list empty. Other games: empty (the party destroyed, combat.gd above).
+func charmed_members_up() -> Array:
+	var out := []
+	if not GameData.game().get("charmed_count_as_fled", false):
+		return out
+	for c in combatants:
+		var w: PartyMember = c.who
+		if c.team != 0 and not c.down and not w.is_monster and w.has_affect(CombatSpells.EFFECT_CHARM):
+			out.append(w)
+	return out
 
 
 ## The field log (Guide 11's request, Jeremy approved 2026-11-21 19:20; Combat Chat 42): in play (not a lab --keys
