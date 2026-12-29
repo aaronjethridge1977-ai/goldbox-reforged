@@ -3145,3 +3145,26 @@ remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the 
   extra keys went into the fight): **not compared**, to redo with the bump only (`m Right Right Up sleep3 Return`).
 - Not run: the stewards (two RANDOMs: set the seed, DS:0x7DD8), Sasha's rakshasas, the beholders and the remains, the
   pests (a rest in the room first).
+
+### 7.79 The Realms' overland: the other sites and Melvaunt's army (main 340)
+
+Lab copies of the Player's `p225_realm` by `g340/ovsv.py` (the map square [0025],[0026]; block 17's site table at
+0x99B0: 38 columns by 15 rows, the column is [0025] itself, the row [0026]; values 11-29 are sites 1-19, 30-37 the
+farm and hut encounters by [00DB]'s bits; row 0 is 0x9BEA's when [0134] has bit 1, with the mountain cave at 6,0).
+One step onto the site, then N and Enter, as §7.76; each against pdlab.
+- **Equal but the cycled rivers** (15-16 cells a frame, the original's river phase): CRATER OF VERDIGRIS. (8,1 Up,
+  `vd1`), A NARROW CAVE SURMOUNTED BY A SYMBOL OF THE SILVER BLADES. DO YOU ENTER? (27,3 Up, `sb1`), OUTSIDE THE CITY
+  OF ZHENTIL KEEP. DO YOU ENTER? (2,4 Left, `zk1`), CRATER OF PHLAN. (8,4 Right, `ph1`), CRATER OF SULASSPRYN. (29,5
+  Right, `su1`), CRATER OF HULBURG. (26,5 Down, `hu1`), CRATER OF ELVENTREE. (11,12 Right, `et1`), YOU LOCATE A
+  TUNNEL LEADING FAR UNDERGROUND. ([019C] 1; 34,11 Right, `tn1`), STAIRS LEAD DEEP INTO THE EARTH. ([019D] 1; 32,13
+  Left, `st1`), THERE IS A CAVE IN THE MOUNTAINSIDE. ([00DD] 3 and 1; 7,0 Left, `mc1`, `mc2`) and A DRAGON FLIES INTO
+  AN OPENING IN THE MOUNTAINS AHEAD EXPOSING A CAVE. ([00DD] 2, `mc3`), each with NO or EXIT and back to MOVE ENCAMP.
+- **Melvaunt's army** ([003B] 1, [00E0] 0; 20,4 Down): THE ARMY CAMPED NEAR THE CRATER, the horsemen, then ECL1.17
+  0x84DD's GOSUB 0x9653 (the map pane [0024] 0, the 3D view [0022] 1, CLEAR_BOX) and PICTURE 113: the original draws
+  the walking screen's frame, the party list, the place line and Priam in the view, the pages below (pdlab `ma1`
+  k06-k14). **Ours drew nothing from there** (main.gd's walk draw returned on "no wall graphics": no map is loaded on
+  the area map) and kept the horsemen's page on the map until PICTURE 240. **Fixed** (main.gd `_walls_bare_3d`: with
+  the 3D view on and no wall set in a game with the map of the lands, the walking screen with the script's picture,
+  else a black view): `ma1` k06-k14 0 cells, NO's FAREWELL and the map after equal but the river; the second look, YES
+  (`ma2`: 'I WILL BRING A GROUP OF WARRIORS ...', NEW_ECL 50, THIS IS THE ENTRANCE HALL TO THE TEMPLE OF TYR.) 0 cells
+  k06-k22.

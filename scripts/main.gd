@@ -6383,9 +6383,17 @@ func _show() -> void:
 					_deco = ids
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
-	if (_walls == null or _walls.walls.is_empty()) and _off_3d() and _screen.visible:
+	var kov_3d_bare := _walls_bare_3d()
+	if (_walls == null or _walls.walls.is_empty()) and (_off_3d() or kov_3d_bare) and _screen.visible:
 		# Pools' area map (main chat 306): no wall set loaded there (the save's 0), the screen is the area picture.
-		if _view_img == null:
+		# Main chat 340 (*seen*: pdlab, g340 ma1 k06-k14 against ours' o_ma1, Melvaunt's army from p225_realm at 20,5,
+		# [003B] 1 and [00E0] 0): ECL1.17 0x9653 turns the map pane off and the 3D view on with no map loaded (0x84DD,
+		# before PICTURE 113, Priam): the original draws the walking screen's frame, the party list and Priam in the view,
+		# the pages typing below; ours drew nothing ("no wall graphics") until the map came back. The view is the
+		# script's picture, else black.
+		if kov_3d_bare and _event_image != null:
+			_view_img = _event_image
+		elif _view_img == null or kov_3d_bare:
 			_view_img = Image.create(DungeonView.SIZE, DungeonView.SIZE, false, Image.FORMAT_RGB8)
 		_draw_screen()
 		return
@@ -7031,6 +7039,12 @@ func _wrap_body(shown: String, seams: PackedInt32Array, body: String) -> PackedS
 
 func _off_3d() -> bool:
 	return CurseOverland.active() and (_vm.view_held if _vm.view_held >= 0 else _vm.mem[EclVM.VIEW_3D]) == 0
+
+
+## Pools (main chat 340): the 3D view on (VIEW_3D 1) while the map of the lands' block still runs, no map loaded and no
+## wall set (ECL1.17's 0x9653 before Priam's pages): the walking screen with an empty view.
+func _walls_bare_3d() -> bool:
+	return not _kov_cfg().is_empty() and not _off_3d() and _vm.mem[EclVM.VIEW_3D] != 0
 
 
 func _overland_up() -> bool:
