@@ -3168,3 +3168,11 @@ One step onto the site, then N and Enter, as §7.76; each against pdlab.
   else a black view): `ma1` k06-k14 0 cells, NO's FAREWELL and the map after equal but the river; the second look, YES
   (`ma2`: 'I WILL BRING A GROUP OF WARRIORS ...', NEW_ECL 50, THIS IS THE ENTRANCE HALL TO THE TEMPLE OF TYR.) 0 cells
   k06-k22.
+- **The temple's laughter** ([003B] 1, [00E0] 1, [0181] 1, [00DD] 1; 20,4 Down, `ml1`): YOU LEAVE THE TEMPLE TO HEAR
+  JOYOUS LAUGHTER ..., 'WELL DONE, WARRIORS. ...', then THE CRATER OF MELVAUNT ... DO YOU ENTER? NO: equal but the river.
+- **Sites 30-37** (0x81F2: each once, by [00DB]'s bit; [00DB] 0 in the copy): YOU SPOT A SMALL FARMYARD. (9,3 from
+  8,3 Right, `f30`), A SMALL GROUP OF HUTS LIE IN A VALLEY. (3,9 Down, `f31`), YOU SEE A SMALL PLUME OF SMOKE RISE FROM
+  A KEEP. (1,2 Up, `f32`), A RUN DOWN WAYHOUSE ... (23,12 Right, `f33`), A LARGE FARMHOUSE ... (20,2 Up, `f34`), A
+  SMALL STOCKADE SURMOUNTS A HILL. (14,2 Up, `f35`), YOU COME UPON A SMALL VILLAGE. (30,12 Up, `f36`), A CROSSROADS
+  AHEAD HAS BEEN FORTIFIED. (12,3 Up, `f37`), each DO YOU ENTER? NO and back: equal but the river. Left in block 17:
+  the road's random bands (site 0, 0x9498, YOU HAVE RUN INTO A ...: a RANDOM; the seed at DS:0x7DD8, §7.77).
