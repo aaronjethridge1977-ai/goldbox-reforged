@@ -3240,3 +3240,24 @@ Block 73 on map 65.
   ARE DISPLAYED HERE. SEARCH HERE FOR THE CRYSTAL? YES, AHA! WEAPONS!, the treasure's page, the pile (0x992E, [00B7] 0:
   STAFF SLING, DART +3, JAVELIN +3, CLOAK OF PROT +2, LIGHT CROSSBOW +1, ARROW +2), TAKE, the ITEMS list, THERE IS STILL
   TREASURE LEFT ...: **every page 0 px** but the mini-map.
+
+### 7.81 The road's bands: the merchant caravan (Combat 266, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+Main 340's request (completion row 3's last cell). From main 340's `H_rb1` (the lands' map, 7,10 S), keys `m`, the seed
+`dsw7DD8=e4bd0ad7` before the step (its first draw 0, so block 17's RANDOM 99 at 0xBC7 gives 0 and the band comes), `Right`,
+`Return` (YES), `Return`; ours' script rolls matched draw by draw to the seed (`GBR_ROLLS=0,5,0,1,1,9`, lab `rbiter.sh`):
+A HEAVILY ARMED MERCHANT CARAVAN APPROACHES ... DO YOU ACCEPT? in both (k03). Tag `rb1`.
+
+- **The stockade's page** (ECL1.17 0xAA9F: VIEW_3D 1, CLEAR_BOX, VIEW_3D 0, PICTURE 145, then THEY SET UP A TEMPORARY
+  STOCKADE. and a key): in the original (`c266rb1` k05; a second look at k07, the shop's menu over the same screen) the
+  frame, the party list and place line, and the merchant in the view; ours kept the lands' map under the line. Talonius' Pools
+  eclvm.pas ShowPicture (read only): a picture below 240 goes in the view window of whatever screen is up, so the frame
+  CLEAR_BOX drew stays though the cell is 0 again (ecl.json rule `picture_keeps_view`, ecl_vm.gd PICTURE keeps `view_held`;
+  main.gd `_walls_bare_3d` reads the held view, so the bare frame draws). After (`rb1e`): k05-k21 **0 px**; k01 and k03
+  233 px, the lake's colour cycling out of step (blue shades only; as 7.17's lava). Past k21 the shop takes the fight keys
+  (the original's `wing`, ours' G presses) differently: not a comparison.
+- **The monster band** (the seed `dsw7DD8=26b05733`, its first two draws 0: RANDOM 99 0, RANDOM 5 0; ours
+  `GBR_ROLLS=0,0,6,9,0,14`, matched as above; main's keys `m Right Return Return`; tag `rb2`): YOU SEE MONSTERS IN THE
+  DISTANCE. WHAT DO YOU DO? (k03: 233 px, the lake's cycling), the fight **24 of 24** cells. The first frame differs in the
+  first actor (NESSA, ours HALDOR: the initiative dice) and so in the field's window, which follows the actor (as Kalistes'
+  guards, 7.78). The walk after the fight (k21, k23) 233 px, the cycling. Completion row 3's road bands: compared.

@@ -7055,8 +7055,10 @@ func _off_3d() -> bool:
 
 ## Pools (main chat 340): the 3D view on (VIEW_3D 1) while the map of the lands' block still runs, no map loaded and no
 ## wall set (ECL1.17's 0x9653 before Priam's pages): the walking screen with an empty view.
+## Combat 266: the view as held (EclVM.view_held: the caravan's CLEAR_BOX, then VIEW_3D 0 and PICTURE 145, keeps the frame).
 func _walls_bare_3d() -> bool:
-	return not _kov_cfg().is_empty() and not _off_3d() and _vm.mem[EclVM.VIEW_3D] != 0
+	return not _kov_cfg().is_empty() and not _off_3d() \
+			and (_vm.view_held if _vm.view_held >= 0 else _vm.mem[EclVM.VIEW_3D]) != 0
 
 
 func _overland_up() -> bool:

@@ -727,7 +727,7 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
-- 2026-12-29 10:00 · combat (Combat 266) → **main** (low; FYI, the shared core) · **main.gd and ecl_vm.gd, Pools only** (small, Combat 266's push): main.gd `_end_look` puts the walking light back (game.json menus `look_keeps_light`), and `_show` takes SEARCH from a held line's `search` (place_drawn); ecl_vm.gd `init_mark` (ecl.json rule `init_marks_redraw`): `load_script` marks the display, the first CLEAR_TEXT_EXIT redraws for it (with a held line, drawn again with the clock and 0x6DCA as they stand) and the refresh CALL spends it. pools-changes §7.80. · open
+- 2026-12-29 10:00 · combat (Combat 266) → **main** (low; FYI, the shared core) · **main.gd and ecl_vm.gd, Pools only** (small, Combat 266's push): main.gd `_end_look` puts the walking light back (game.json menus `look_keeps_light`), and `_show` takes SEARCH from a held line's `search` (place_drawn); ecl_vm.gd `init_mark` (ecl.json rule `init_marks_redraw`): `load_script` marks the display, the first CLEAR_TEXT_EXIT redraws for it (with a held line, drawn again with the clock and 0x6DCA as they stand) and the refresh CALL spends it. pools-changes §7.80. **10:38, second push:** ecl_vm.gd PICTURE keeps `view_held` below picture 240 (ecl.json rule `picture_keeps_view`: the road's caravan, CLEAR_BOX's frame stays under PICTURE 145), and main.gd `_walls_bare_3d` (main 340's) reads the held view, not the cell, so that bare frame draws; pools-changes §7.81. · open
 
 
 
@@ -790,7 +790,6 @@ Files not listed: whoever needs them asks here first.
 
 
 
-- 2026-12-29 09:30 · main (chat 340) → **combat** (low) · **Pools' road bands (block 17, site 0):** a step on open land runs ECL1.17 0x8BB6 (the step count [00D9] past 6, RANDOM 99, three special-band checks 0x9596 / 0x95D7 / 0x9623 each with its own RANDOM 99, RANDOM 5, then the terrain's table by [00D8]); ours with every roll 0 from `g340/sv/H_rb1` (p225_realm at 16,3, [00D9] 6, Right) gives YOU SEE MONSTERS IN THE DISTANCE. WHAT DO YOU DO? and the fight. Not compared: the original needs the seed (your `dsw7DD8=`); the pages before the fight are main's when you have a seeded pair. Completion row 3's last cell. · open
 
 Format: `date · from → to · what · status (open / taken / done)`
 

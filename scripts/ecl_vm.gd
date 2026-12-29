@@ -3373,7 +3373,14 @@ func _exec(ins: Dictionary) -> void:
 			delay_chars = print_chars
 			print_chars = 0
 		"PICTURE":
-			view_held = -1
+			# Pools (ecl.json rule picture_keeps_view; Combat 266, *seen*: pdlab from main 340's H_rb1, the road's
+			# caravan, ECL1.17 0xAA9F: VIEW_3D 1, CLEAR_BOX, VIEW_3D 0, PICTURE 145; c266rb1 k05: the framed screen with
+			# the party list and the merchant under THEY SET UP A TEMPORARY STOCKADE., k07 the same with the shop's
+			# menu; Talonius' Pools eclvm.pas ShowPicture, read only: below 240 the picture goes in the view window of
+			# the screen that is up): such a picture keeps the screen CLEAR_BOX drew. Ours went back to the overland.
+			var pic_op := _value(a[0])
+			if not (EclScript.rule("picture_keeps_view") and pic_op < 240):
+				view_held = -1
 			if print_chars > 0 and running_entry != 2 and text.strip_edges() != "":
 				# Chat 113 (DOSBox, 2:20's patrol, PAY: THEY PAW THROUGH YOUR COINS AND LEAVE. types over the kobold,
 				# then PICTURE 255 brings the view back with the text up): the old picture stays while the text types.
