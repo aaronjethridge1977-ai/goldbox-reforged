@@ -3142,6 +3142,10 @@ remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the 
   cells**, the won page 0 px, the walk after but the mini-map; no pile. Won save `H_c265_palace_dragons_won`.
 - **The minions** (from the dragons' won save, tag `mn1`): A LEGION OF BANE'S MINIONS STAND READY BEFORE YOU. and THEY
   WAIT ... at 7,5 E; a turn west and a bump re-run it (the fight began on the bump, not after a step off, so the run's
-  extra keys went into the fight): **not compared**, to redo with the bump only (`m Right Right Up sleep3 Return`).
+  extra keys went into the fight). **Combat 266** (tag `mn2`, `combat_lab/combat266`; keys to the bump
+  `m Right Right Up sleep3`, no page before the first menu): **39 of 39 cells** (5 PET OF KALISTES, 29 MINION OF BANE;
+  31-40 out of play at their four repeated cells in both; Combat 265's `mn1` cells, a second original run, 39 of 39 too);
+  the won page 0 px, the walk after (the walking menu in MOVE: EXIT) but the mini-map; no pile. Won save
+  `H_c266_palace_minions_won` (pools-route INDEX.md).
 - Not run: the stewards (two RANDOMs: set the seed, DS:0x7DD8), Sasha's rakshasas, the beholders and the remains, the
   pests (a rest in the room first).
