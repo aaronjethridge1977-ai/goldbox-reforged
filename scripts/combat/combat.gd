@@ -293,7 +293,11 @@ func outcome() -> int:
 		for c in combatants:
 			if c.team == 0 and c.get("fled", false):
 				return 3
-		if not charmed_members_up().is_empty():
+		var up := charmed_members_up()
+		if not up.is_empty():
+			for c in combatants:
+				if up.has(c.who):
+					c["charm_fled"] = true     # main.gd's fled path keeps them
 			return 3
 		return 2
 	return 0

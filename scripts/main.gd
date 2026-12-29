@@ -5296,12 +5296,10 @@ func _on_event_fight_finished(result: int) -> void:
 			# ALIAS and DRAGONBAIT left down; the fight again after THE MONSTERS CATCH YOU had TOMAS, GARRET, DURGIN and
 			# FAELAR only (the Player's log line 1535, and 16 who-acts-next d100s at draws 7869-7884, not 20).
 			var ran := {}
-			var charm_flees := bool(GameData.game().get("charmed_count_as_fled", false))
 			for c in _combat._combatants:
 				if c.team == 0 and c.get("fled", false):
 					ran[c.who] = true
-				elif charm_flees and c.team != 0 and not c.down and not c.who.is_monster \
-						and c.who.has_affect(CombatSpells.EFFECT_CHARM):
+				elif c.get("charm_fled", false):
 					# Champions (Combat 267, combat.gd charmed_members_up): a charmed member still up counts as one who
 					# ran, and comes back uncharmed (DOSBox c2p1: AXEL GREASE alone, STATUS: OKAY, no effects).
 					ran[c.who] = true
