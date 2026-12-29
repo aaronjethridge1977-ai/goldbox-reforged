@@ -3064,6 +3064,15 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   15,14 W; `ab1`): the band's RANDOM 7 peeked 1, given to ours; the page, the won page (11216 each, THE PARTY HAS
   FOUND TREASURE), the pile and TAKE's list **equal** but the first actor (ours' foes struck NESSA: 250 HP on the
   pages after) and the place line's known width.
+- **The Realms' overland sites** (block 17's site table at 0x99B0: 38 columns by 15 rows, the column [0025] + 2; lab
+  copies of the Player's `p225_realm` with the map square [0025],[0026] set by `g339/ovsv.py`; one step onto the site,
+  then N and Enter; `os3`-`os9`): the steading (from 7,2 Right: A STOCKADE ... DO YOU ENTER? NO), THE CRATER OF
+  MELVAUNT. A SMALL TEMPLE SURVIVES. DO YOU ENTER? ([003B] 0; from 20,4 Down), CRATER OF HILLSFAR. (7,11 Right), THE
+  BLACK CITY OF MULMASTER. DO YOU ENTER? (31,12 Up), CRATER OF THENTIA. (25,7 Left), CRATER OF ELMWOOD. (24,12 Right)
+  and RUINS OF MYTH DRANNOR. DO YOU ENTER? (2,13 Left), each with its EXIT or YES NO and back to MOVE ENCAMP **equal**
+  but the cycled river's phase (15-16 cells a frame, two frames of each page). Not yet run: Verdigris, the Sunken
+  Barrel's cave, Zhentil Keep, Phlan, Sulasspryn, Hulburg, Elventree, the tunnel and stairs, the mountain cave; and
+  Melvaunt's army (Priam's WILL YOU AID US?, [003B] not 0 and [00E0] 0).
 
 ### 7.77 The Temple of Tyr's random bands, Kalistes' guards, seven Web fights, three in the palace; the original's seed (Combat 264, 2026-12-29; lab only, `GBR_GAME=pools`)
 
