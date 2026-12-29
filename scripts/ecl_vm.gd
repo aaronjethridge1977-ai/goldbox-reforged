@@ -2806,6 +2806,22 @@ func _exec(ins: Dictionary) -> void:
 				m.items = kept
 				(m as PartyMember).refresh_load_word()
 			party_changed = true
+		"TAKE_ITEMS":
+			# Pools' 0x40 (content/pools/ecl.json): every member loses the items of type (arg & 0x7F); with bit 0x80
+			# only those with a plus (Talonius' Pools eclvm.pas EclDestroyItems, read only). Block 17's move script
+			# takes drow chain and swords (62, 63) on the surface; block 18's passages take magic items. Ours had no
+			# case: a note under the page ('YOU NOTE THE CAVE LOCATION.', main 339 `gw2` k27) and no item taken.
+			var arg := _value(a[0])
+			var kind := arg & 0x7F
+			var magic_only := (arg & 0x80) != 0
+			for m in party:
+				var kept: Array[GameItem] = []
+				for it in (m as PartyMember).items:
+					if it.type != kind or (magic_only and it.plus == 0):
+						kept.append(it)
+				m.items = kept
+				(m as PartyMember).refresh_load_word()
+			party_changed = true
 		"HAS_EFFECT":
 			var m := selected_member()
 			compare = 0 if m != null and m.has_affect(_value(a[0])) else 1

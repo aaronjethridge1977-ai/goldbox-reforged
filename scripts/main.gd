@@ -1425,6 +1425,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			as_word.pressed = true
 			event = as_word
 			key = lit
+		if event is InputEventKey and key in [KEY_A, KEY_C, KEY_V, KEY_S, KEY_L] and not _move_mode and _kov() \
+				and _door_options == "" and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
+			# Main chat 339 (DOSBox pdlab, Pools' overland after the cave's guards, YES: MOVE ENCAMP, V did nothing,
+			# `g339/pd/gx1_H_gx9` k31; Talonius' Pools explore.pas MapMainMenu, read only: the area map's menu holds only
+			# the MOVE and ENCAMP slots): the other walking words' letters do nothing there. Ours opened VIEW on V.
+			get_viewport().set_input_as_handled()
+			return
 		if not _vm.place_blank.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and (key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END] or event.is_action("ui_up") \
 				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")) \
