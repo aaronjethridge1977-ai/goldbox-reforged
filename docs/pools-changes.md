@@ -3261,3 +3261,31 @@ A HEAVILY ARMED MERCHANT CARAVAN APPROACHES ... DO YOU ACCEPT? in both (k03). Ta
   DISTANCE. WHAT DO YOU DO? (k03: 233 px, the lake's cycling), the fight **24 of 24** cells. The first frame differs in the
   first actor (NESSA, ours HALDOR: the initiative dice) and so in the field's window, which follows the actor (as Kalistes'
   guards, 7.78). The walk after the fight (k21, k23) 233 px, the cycling. Completion row 3's road bands: compared.
+### 7.82 The exhibits' other SEARCH YES pages and the WHO's Esc (main 341, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+pdlab against ours (`data/g341`: 340's tools as 341, `runpair.sh`, `oursonly.sh`; frames `g341/pd/<tag>_<save>`, `o_<tag>`).
+Lab copies of main 318's `g318/sv`: `H_ex341` (`H_ex` with [00B7] 1), `H_ex341b` ([00B7] 0), `H_ex341c` ([00B7] 2), all at
+5,12 W, and `H_ta341` (`H_ta` at 9,11 S with [0099] 8, the tapestries burnt). New pdlab key in g341's `shots324.py`:
+`dsw<addr>=<hex>` (Combat 264's seed poke, §7.77); ours324.sh skips it. RANDOM 5 is Random(6) here (0-5, as Combat 266
+found for the stewards).
+- **The garments' SEARCH YES, all six outcomes** (2,14, event 41, by 4,12, 4,13, 4,14, 3,14; the seed poked before the last
+  step, ours given the roll): AHA! WEAPONS! with [00B7] 1 and a roll of 0 (0x9915: 10 DARTS, 10 BOLTS twice, TRIDENT, 10
+  ARROWS, STAFF SLING; `ah3`, `ah4e`) and with [00B7] 0 (0x992E, VIEW TAKE POOL SHARE EXIT: `ah5`), the found page, TAKE,
+  the ITEMS list, Esc back to TAKE (or to the menu with no money), Esc to THERE IS STILL TREASURE LEFT ..., NO: **every
+  frame 0 cells**. YOU GET NOTHING. with each of its five endings: roll 2 THEY EXPLODE! (`ah1`, the boot's own seed), roll 5
+  THE ITEMS FALL ALL TO PIECES. (`ah2`), roll 1 ALL OF THEM FALL TO RUIN. (`cr1`), roll 3 THE PRICELESS OBJECTS TURN TO
+  DUST ... (`cr3`), roll 0 with [00B7] 2 THE TREASURES CRUMBLE ... (`cr0`): **0 cells** (`cr*`'s extra keys after went
+  into ENCAMP: the fire's frame, and ours' save screen, a QoL screen).
+- **ASHES AND RUIN without SEARCH** (`ar2`, from `H_ta341`: the step to 9,12): the page and the walk after **0 cells**. With
+  SEARCH on the objects of power come first (as §7.80).
+- **Fixed: Esc and End at a script's WHO** (`ar1`, `ar3`: SEARCH on, the objects' REDISTRIBUTE). The original's Esc at WHO
+  WILL HOLD BANE'S TALISMAN? SELECT took the lit member (HALDOR) and asked the ring's WHO (`ar1` k08); at the ring's, End
+  End left HALDOR lit and Esc asked WILL HALDOR PUT ON THE CRYSTAL RING? (`ar3` k08-k10; the party list in k05, k06, k09:
+  HALDOR white throughout); Esc at the horn's took him too (k12: HALDOR HOLDS THE TALISMAN; HALDOR CARRIES THE HORN ...).
+  Second look: Talonius' Pools charhlp.pas SelectChar (read only): the loop ends on Esc, the pick cleared only when EXIT is
+  offered (a script's WHO offers none), and only Up / Down (scan codes 0x48 / 0x50) step the member. Ours kept Pool's
+  rule (Esc = no one, the question stays; Home / End step the member). Now Pools' ecl.json `who_esc_takes_lit` and
+  `who_up_down_only` (main.gd's WHO keys): `ar1`, `ar3` **every frame equal** but the SEARCH word beside the mini-map
+  (known, P78). Silver's and Curse's SelectChar read the same (not seen; their rules unset).
+- **Lab note: ours324.sh's `Esc` sent no key** (main.gd's lab key names are lower case: `esc`); it now sends `esc`. Any
+  earlier g-folder run whose keys say `Esc` pressed nothing at that step in ours.
