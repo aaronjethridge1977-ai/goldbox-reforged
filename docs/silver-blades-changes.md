@@ -2207,3 +2207,16 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   SPEAKS?, Enter: ... THEY ATTACK!; WAIT: YOU WAIT AND THEY DECIDE TO ATTACK YOU. (the original's draw both times;
   ours by roll 0) **equal** (10 frames). The other answer (a roll over 85: THEY LET YOU GO. / ... TO LET YOU GO.) seen
   in ours only (`ours_lair_go/`, roll 99): the script's text, no fight.
+
+## 61. A script's WHO: Esc and Home / End do nothing (main chat 342, 2026-12-29)
+
+- **The trap illusion's WHO WILL DISARM THE TRAP?** (ECL2.65 0x9CFD; the Player's `H_p141ad_d2_cache` by
+  `g311/trap_keys.txt`, DISARM TRAP): **fixed** (*seen* twice, olab `c340/st310/whoesc3` k34-k37 and `whoesc4`
+  k34-k41; second look Talonius' Silver menucore.pas MenuHorizontal and charhlp.pas SelectChar, read only: Escape comes
+  back as no key and a WHO with no EXIT goes on asking; only Up / Down step). End End then Esc: GARRET still lit, the
+  question still up; Down lit DURGIN, Esc kept him and the question, Down KELVAN, Up DURGIN, Home nothing, Enter took
+  DURGIN (CONGRATULATIONS DURGIN GAINS EXPERIENCE!). Ours did Pool's: Esc un-lit the member, End stepped it. ecl.json
+  `who_esc_ignored`, `who_up_down_only` (main.gd's WHO keys); ours after the fix (`g311/s_whoesc4`, the same keys
+  plus End and Esc at DURGIN) lights the same member at every step and gives the same page. Main 341's note that
+  Silver's SelectChar read as Pools' missed MenuHorizontal's Esc (Pools' returns Escape; Silver's and Curse's no key).
+  Curse's reads as Silver's on Esc (its steps are Home / End): not seen, its rule unset.

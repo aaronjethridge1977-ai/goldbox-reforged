@@ -1640,11 +1640,18 @@ func _unhandled_input(event: InputEvent) -> void:
 				# REDISTRIBUTE: Esc at WHO WILL HOLD BANE'S TALISMAN? gave it to the lit HALDOR and asked the ring's WHO; End
 				# left HALDOR lit; Talonius' Pools charhlp.pas SelectChar, read only: Esc ends the pick, cleared only when
 				# EXIT is offered, and only Up / Down step the member): Esc takes the lit member, Home / End do nothing.
+				# Silver Blades (ecl.json who_esc_ignored, who_up_down_only; main chat 342, *seen* twice: olab
+				# c340/st310/whoesc3 k34-k37 and whoesc4 k34-k41, ECL2.65 0x9CFD WHO WILL DISARM THE TRAP?: End End and
+				# Esc left GARRET lit and the question up; Down lit DURGIN, Esc kept him, Up / Home as seen, Enter took
+				# DURGIN; Talonius' Silver menucore.pas MenuHorizontal, read only: Escape comes back as no key, so
+				# SelectChar with no EXIT goes on asking): Esc does nothing, Home / End do nothing.
 				var none := _list_sel < 0
 				var esc_takes := EclScript.rule("who_esc_takes_lit")
 				if key == KEY_ESCAPE and esc_takes:
 					if not none:
 						choice = clampi(_list_sel, 0, _vm.menu.size() - 1)
+				elif key == KEY_ESCAPE and EclScript.rule("who_esc_ignored"):
+					pass
 				elif key == KEY_ESCAPE:
 					_list_sel = -1
 				elif EclScript.rule("who_up_down_only") and key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1]:

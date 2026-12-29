@@ -39,6 +39,9 @@
 	},
 	"divide_remainder": "0x7F3F",
 	"rules": {
+		"who_esc_ignored": true,
+		"who_up_down_only": true,
+		"_who_esc_ignored": "Main chat 342 (*seen* twice: olab c340/st310/whoesc3 k34-k37 and whoesc4 k34-k41, from the Player's H_p141ad_d2_cache by g311/trap_keys.txt, the trap illusion at ECL2.65 0x9CFD WHO WILL DISARM THE TRAP?: End End then Esc left GARRET lit and the question up; Down lit DURGIN, Esc kept him and the question, Down KELVAN, Up DURGIN, Home nothing, Enter took DURGIN, CONGRATULATIONS DURGIN GAINS EXPERIENCE!; second look Talonius' Silver menucore.pas MenuHorizontal and charhlp.pas SelectChar, read only: Escape comes back as no key, and a WHO with no EXIT goes on asking; only Up / Down step the member): Esc does nothing at a script's WHO (Pool's un-lights, Pools' takes the lit member) and Home / End don't move the light. main.gd's WHO keys.",
 		"refresh_reads_wall_ahead": true,
 		"figure_same_head_not_redrawn": true,
 		"refresh_clears_picture": true,
