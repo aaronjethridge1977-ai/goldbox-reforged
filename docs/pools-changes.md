@@ -3087,3 +3087,16 @@ Ours: `GBR_ROLLS` (each script roll in turn; `GBR_ROLLPRINT=1` prints them, `LAB
   PETS OF KALISTES, 2 IRON GOLEMS, 4 GIANT SPIDERS) **29 of 29** against two original runs; each won page (16402 each
   at the stockade, NO TREASURE), pile and walk equal but the mini-map. (Started by Combat 262's run before the outage;
   its three won saves `H_c264_web_*` checked whole against their sources.)
+- **Four more Web fights** (row 16; from main 326's walks, `g326/sv`, their keys rebuilt from each walk.txt by
+  `combat264/keysof.py`): the forest village's wall (`fv2`, 3,4 N: SPIDERS RUSTLE OVERHEAD. DROW LAUGH ATOP THE WALL ...,
+  drow champions, wizards and spiders) **28 of 28**, every frame 0 px to the walk but the mini-map; the ramparts' HELP
+  HER? NO, YOU FIGHT! (`tr3`, 1,4 E) **28 of 28**, the won page 0 px, Dennia's four pages, DO YOU HELP HER? YES and
+  SHE BOWS BEFORE YOU ... equal but the mini-map (`tr3b`; a key other than Return waits on her page in both); the
+  stockade's 'THOSE ARE DWARF CLOTHES!', YOU ATTACK! (`ts3`, 1,9 W, 0x9C98's band) **28 of 28**; the cocoons' SPIDERS
+  ATTACK! (`ts4b`, 3,8 S) **13 of 13**, no pile, the walk equal but the mini-map.
+- **Not a difference: the lab's QUICK win throws a member's dagger onto the pile.** `ts3`'s first original run said
+  THE PARTY HAS FOUND TREASURE where ours had none; a seeded run (`ts3c`, band 0 as ours) listed one DAGGER, and
+  NESSA's item file lost its Dagger (CHRDATH6.THG 252 to 189 bytes, the 63-byte record "Dagger" gone; a run with another
+  band, `ts3b`, NO TREASURE and the dagger kept). The foes are poked dead at the first party menu and QUICK still
+  lets a member throw at one (Combat 262's answer to main 334); in play the throw is the fight's own. This is main
+  336's and 337's trapdoor DAGGER too (one run with it, one without, NESSA's dagger kept): row 16's open item.
