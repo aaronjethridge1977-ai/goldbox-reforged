@@ -3296,3 +3296,15 @@ found for the stewards).
   (the copy's stale square byte, pre-main-323). Not run: a stone jamming the gears (RANDOM 0) and the waves after (fights).
 - **Lab note: ours324.sh's `Esc` sent no key** (main.gd's lab key names are lower case: `esc`); it now sends `esc`. Any
   earlier g-folder run whose keys say `Esc` pressed nothing at that step in ours.
+
+### 7.83 The clock's stone and its four waves' pages (main 342, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+- **STOP with the stone jamming the gears** (ECL1.73 0x9223-0x9348; main 318's `H_ck`, 11,10 N to 11,9, the story's pages;
+  the seed poked to `00000000` at the menu, ours' first roll 0): ONLY A STONE COULD JAM THE MASSIVE GEARS., WHO WILL TRY
+  TO PLACE ONE? (HALDOR), RANDOM 30 drew 0 ([00BF] 0): THE STONE JAMS THE GEARS! THE CLOCK STOPS!; Enter goes into the
+  first wave (RAVENOUS CREATURES SWARM UP THE CHAIN! has no WAIT_KEY before its COMBAT; MORE FIENDS TEEM OUT OF THE PIT!
+  the same between waves). Four waves won by `foesz=*` / `winq6` ([0257] 1 to 4): each THE PARTY HAS WON. EACH CHARACTER
+  RECEIVES 2794 EXPERIENCE POINTS. / THE PARTY HAS FOUND NO TREASURE page, then after the fourth the script's EXIT and the
+  walking menu ([01CE] 2, [01CD] 77). `g342/pd/sj1_H_ck` (to the first fight), `sj2_H_ck` (one wave), `sj3_H_ck` (all
+  four), ours `o_sj1`-`o_sj3`: **every page 0 cells** (the four won pages 0 px; the rest but the mini-map), the waves'
+  fields not compared (39-92 cells at each start: Combat's).
