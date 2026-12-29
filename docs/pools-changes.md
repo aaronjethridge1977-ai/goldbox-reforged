@@ -3288,5 +3288,11 @@ found for the stewards).
   rule (Esc = no one, the question stays; Home / End step the member). Now Pools' ecl.json `who_esc_takes_lit` and
   `who_up_down_only` (main.gd's WHO keys): `ar1`, `ar3` **every frame equal** but the SEARCH word beside the mini-map
   (known, P78). Silver's and Curse's SelectChar read the same (not seen; their rules unset).
+- **The clock's STOP and WIND** (main 318's `H_ck`, 11,10 N to 11,9, the story's pages, then STOP WIND DESTROY LEAVE; a seed
+  poked at the menu). STOP (`st1`): ONLY A STONE COULD JAM THE MASSIVE GEARS., WHO WILL TRY TO PLACE ONE?, HALDOR (no
+  stone): RANDOM 30 drew non-zero, THE STONE POPS OUT! THERE ARE ONLY ABOUT 74 STRIKES LEFT!, and again (73), LEAVE; WIND
+  (`wd1`, seed 0: the member roll 0, HALDOR, then RANDOM 5's 4): ALL TUG ON THE HUGE SPRING. YOU REWIND THE CLOCK 4 TICKS.
+  (78 strikes), then Enter at the menu takes STOP (the lit word): **every frame 0 cells** but the first view after the load
+  (the copy's stale square byte, pre-main-323). Not run: a stone jamming the gears (RANDOM 0) and the waves after (fights).
 - **Lab note: ours324.sh's `Esc` sent no key** (main.gd's lab key names are lower case: `esc`); it now sends `esc`. Any
   earlier g-folder run whose keys say `Esc` pressed nothing at that step in ours.
