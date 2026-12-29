@@ -3261,6 +3261,7 @@ A HEAVILY ARMED MERCHANT CARAVAN APPROACHES ... DO YOU ACCEPT? in both (k03). Ta
   DISTANCE. WHAT DO YOU DO? (k03: 233 px, the lake's cycling), the fight **24 of 24** cells. The first frame differs in the
   first actor (NESSA, ours HALDOR: the initiative dice) and so in the field's window, which follows the actor (as Kalistes'
   guards, 7.78). The walk after the fight (k21, k23) 233 px, the cycling. Completion row 3's road bands: compared.
+
 ### 7.82 The exhibits' other SEARCH YES pages and the WHO's Esc (main 341, 2026-12-29; lab only, `GBR_GAME=pools`)
 
 pdlab against ours (`data/g341`: 340's tools as 341, `runpair.sh`, `oursonly.sh`; frames `g341/pd/<tag>_<save>`, `o_<tag>`).
