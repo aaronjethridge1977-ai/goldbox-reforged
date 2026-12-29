@@ -56,6 +56,40 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11
+
+Lab `~/gbr/combat_lab/combat267` (archive combat267_lab.tgz): the original by `klab/k267.py` (DOSBox on :85, the
+Player's `.lab/stuck/champions-route` save on its own slot letter; the cells DS:0x623F + 4n and the records' side 0x18A,
+status 0x188, HP 0x197, THAC0 0x18C, AC 0x18D at the first fight menu; every member on AUTO; env HP1 / CHARMPOKE /
+CHARMWIN pokes, AFTER keys for the treasure pages), ours by `ours267.sh` (Xvfb :86, `cells`, `quickall`, `fightend`;
+`cmpcells.py`). Each fight run to its end in both, ours over several seeds.
+- **C2** (`E_kr361_c2_door_E`, up, Enter; seven warriors, two black robe mages): placement **15/15**; the to-hit needs
+  equal to the records' THAC0 and AC (BAND AIDA 16, SIR LOIN 12, AXEL 11, the warriors 21 on AXEL). Won pages: 194, 291
+  and 388 each by the members standing (6, 4, 3) in both, 1164 in all.
+  **Difference, fixed (main path):** a fight that leaves nobody up on the party's side but a member charmed onto the
+  foes' ends as **THE PARTY HAS FLED.**, 0 experience, and the party keeps only the charmed member(s), uncharmed; the
+  others are left. Seen three times: `c2o3` (SIR LOIN and AXEL charmed, the four others down: the roster SIR LOIN, AXEL
+  GREASE), `c2p1` (AXEL charmed, the others poked to 1 HP: AXEL GREASE alone, STATUS: OKAY, his effect list 0xE5-0xE6
+  empty), `c2cw1` (SIR LOIN and MOONSHINE charmed, the foes poked to 1 HP: SIR LOIN alone). Ours ended the game (THE PARTY
+  HAS FALLEN) in 3 of 5 seeds. game.json `charmed_count_as_fled`, `fled_removes_fallen`; combat.gd `charmed_members_up`
+  (the flag `charm_fled`); main.gd's fled path.
+  **Built from the code:** the fight's end takes eleven effects off every member (game.json `after_fight_removed`):
+  GAME.OVR 0x6A0E-0x6A32 walks the party (DS:0x609A) and calls the remove-by-type routine 0x34194 with DS:[0x38F + k],
+  k = 1..11; DS:0x390 = 03 0B 15 17 1B 23 28 33 34 35 1F (Silver Blades' list, 31 last). Ours had none, so a charm and
+  its NPC control outlived a fight.
+- **K, the Prison Lord** (`J_k_lord_door`, up, Enter): placement **18/18**. The original won on AUTO three times: 2100,
+  2520, 6301 each by those standing, **12602 in all every time**. Ours 13802 with seed 22: the monsters 5052 and the money
+  5550 equal, the event's TREASURE after the fight random (main 325): ours' seed 22 a Red MU Scroll +1 and Bracers
+  (8 pluses in all), seeds 31 and 32 Plate Mail +1 and a Ring +1, a Spear +1 and a White MU Scroll +1 (5 pluses, 12602).
+  Dice, not a rule. The foes FLEE IN PANIC with nine of twelve down (the original), ten (ours).
+- **I11, the commandant's fight** (`J_so_i11_door`, up, Enter x3; the sivak, six kapaks, two enchanters, two curates):
+  placement **17/17**. On AUTO the original lost (THE MONSTERS REJOICE: HOLD PERSON, LIGHTNING BOLT, CONFUSION); ours
+  won seed 41 in 22 rounds. With every foe poked to 1 HP the original won: STEEL 60, GEMS 1 in the pile (ours the same),
+  1286 each to three, **3858 in all = ours' 3488 + 370** with every foe defeated.
+- **Open (not seen):** a member who ran away from a confusion (ours' Curse fear 142, control 0xB3) keeps the NPC byte
+  after a won fight in ours ("SIR LOIN TAKES AND HIDES HIS SHARE.", o_i11w); Champions' list above has no fear id, and no
+  original run has shown that case. P13 and Q9 not run yet.
+
 ### Built (main chat 325, 2026-12-27): random treasure
 
 A TREASURE whose item list is 128 + n now makes n items by Champions' own rules (`scripts/game/treasure_maker.gd`,

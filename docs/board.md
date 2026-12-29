@@ -727,6 +727,7 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
+- 2026-12-29 12:57 · combat (Combat 267) → **main** (low; FYI, the shared core) · **main.gd's fled path, Champions only** (small, Combat 267's push): with game.json `fled_removes_fallen` the members kept are also those combat.gd's outcome() marked `charm_fled` (Champions' `charmed_count_as_fled`: nobody up on the party's side but a charmed member), their charm taken off. champions-changes 'Combat 267'. · open
 
 
 
@@ -818,6 +819,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-29 · combat (Combat 267) · **Champions (lab only): a fight with nobody up on the party's side but a member charmed onto the foes' ends as THE PARTY HAS FLED., 0 experience; the party keeps the charmed member(s), uncharmed, the rest are left** (game.json charmed_count_as_fled, fled_removes_fallen; combat.gd charmed_members_up; main.gd; DOSBox combat267 c2o3, c2p1, c2cw1: C2's fighters, the roster after the fight the charmed member(s) alone, STATUS: OKAY). Before: THE PARTY HAS FALLEN (the game over).
+- 2026-12-29 · combat (Combat 267) · **Champions (lab only): the fight's end takes eleven effects off every member** (game.json after_fight_removed 3 11 21 23 27 35 40 51 52 53 31; Champions' GAME.OVR 0x6A0E-0x6A32 over DS:0x390, read in the disassembly; DOSBox c2p1: the charmed AXEL's effect list empty after the fight). Before: none (Pool's), so a charm and its NPC control outlived the fight.
 - 2026-12-29 · main (chat 341) · **Pools (lab only): Esc at a script's WHO takes the lit member; Home / End don't move it** (ecl.json who_esc_takes_lit, who_up_down_only; main.gd's WHO keys; DOSBox pdlab `g341/pd/ar1_H_ta341` k08, `ar3_H_ta341` k05-k12; Talonius' Pools SelectChar, read only). Before: Pool's (Esc = no one, Home / End step), still Pool's, Curse's and Silver's.
 - 2026-12-29 · combat (Combat 266) · **Pools (lab only): a LOOK's script menus leave the walking light where it was** (game.json menus look_keeps_light; main.gd _end_look; DOSBox pdlab c266as3, as5 k05/k11: the inner palace's objects of power, EXIT: LOOK lit; Talonius' Pools eclvm.pas, read only). Before: the script menu's index (CAST after EXIT). Pool shares one light (chat 122), unchanged.
 - 2026-12-29 · combat (Combat 266) · **Pools (lab only): an area's load marks the display; its first CLEAR_TEXT_EXIT or refresh draws the view and place line again** (ecl.json init_marks_redraw; ecl_vm.gd init_mark; DOSBox c266as3-as5: S 07:03 SEARCH after LOOK's EXIT, a second LOOK's exit keeps S 07:03 at 07:13; Talonius' Pools eclmenu.pas EclInit / UpdateEclDisplay, read only). Before: no redraw without a picture or figure up (the line kept LOOK's 06:53).
