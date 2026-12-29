@@ -3361,8 +3361,14 @@ func _own_turn_undead(i: int) -> void:
 			continue
 		any = true
 		if v > 0:
+			# 0x16162 calls the take-out routine 0x352E7 with status 3: record 0x189 0 (out of play), status 3, the HP
+			# kept, its square emptied. So a turned undead leaves the field at once, as one that got away: no
+			# experience, and the round's end asks CONTINUE BATTLE without it (DOSBox, Combat 268's O16 arena,
+			# combat268/o16o, o16o2: each IS TURNED takes the figure off the field; 66 each = the destroyed alone).
 			e.turned_undead = true
-			e.fleeing = true
+			e.down = true
+			e.fled = true
+			(e.who as PartyMember).status = PartyMember.STATUS_RUNNING
 			message.emit("%s IS TURNED" % e.who.name)
 		else:
 			e.down = true
