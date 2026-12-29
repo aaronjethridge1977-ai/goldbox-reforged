@@ -3180,3 +3180,32 @@ remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the 
   ELECTRIC SPIDER, 2 SALAMANDER): **17 of 17**, the won page 0 px; no piles. The camp's rest pages but the campfire's
   frame (ours' lab keys wait 40 frames for its rest: `pair2.sh`, `sleep4.0`). Won saves `H_c266_palace_pests_won`,
   `H_c266_palace_more_pests_won`. **Block 65's fights are all compared.**
+
+### 7.79 The inner palace's TORCH, ASHES AND RUIN and AHA! WEAPONS!; LOOK's light and the area's first redraw (Combat 266, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+pdlab against ours from main 318's `g318/sv` (`combat_lab/combat266`, frames `combat259/pd/out/c266<tag>_<save>`, `o_c266<tag>`).
+Block 73 on map 65.
+- **The tapestries' TORCH** (`H_ta`, 9,11 S, a step to 9,12, event 19; tag `tc1`): THIS CHAMBER ALCOVE IS A MAZE ..., A CLOSER
+  LOOK ..., YOU HEAR FOOTFALLS ..., MINIONS, CLUTCHING SOMETHING ... TORCH SLASH MOVE, TORCH: THE WEAVINGS ARE INSTANTLY
+  ABLAZE., the inferno, OUT OF THE TAPESTRIES SPRING FIERY MINIONS! (0x9655: monsters 43, 10, 103, 43): **31 of 31 cells**;
+  every page 0 px but the mini-map, the last one's picture 43 but its frame (it animates: the original's k14 and k15 differ,
+  ours shows a third frame); the won page, the pile (0x976C: SLING +4, SCALE MAIL +4, LEATHER ARMOR +4, a potion), THERE IS
+  STILL TREASURE LEFT ... and YOU DON'T FIND THE CRYSTAL. 0 px. Won save `H_c266_palace_torch_won`.
+- **ASHES AND RUIN** (0x9740, bit 8 of [0099] after TORCH): its pile needs [0019] = 1 in the square's script, but in this block
+  [0019] = 1 sends the step script (0x866A) to the objects of power (YOU HOLD 3 OBJECTS OF POWER ..., REDISTRIBUTE USE
+  EXIT) before the square's event, for SEARCH on and for LOOK alike (`as1`, `as2`: a SEARCH-on step to 9,13 gives the objects'
+  page and nothing after EXIT; `as3`: LOOK the same): with the objects held the pile is out of reach in the original; ours
+  the same (`as2`, `as3` pages equal but what follows).
+- **LOOK there, two differences fixed** (`as3`, `as4`, `as5`; ours `o_c266as5b` after): (1) after the objects' EXIT the
+  original's walking menu has LOOK lit, ours CAST (EXIT's place in the script's menu): Pools' walking loop puts its own
+  choice back (game.json menus `look_keeps_light`, main.gd `_end_look`). (2) The first exit after the area's load draws the
+  place line again: "S 07:03 SEARCH" (the clock after LOOK's ten minutes, the travel flag still 1), in `as3`, `as4` and
+  `as5`; a second LOOK's exit keeps "S 07:03" while the clock reads 07:13 (the turn after shows "W 07:13"): Talonius' Pools
+  EclInit marks the display at each script load and UpdateEclDisplay redraws once for it (ecl.json rule `init_marks_redraw`,
+  ecl_vm.gd `init_mark`; the held line keeps the flag's SEARCH, main.gd). After: `as5b` k01-k17 0 px but the mini-map (SEARCH
+  on the row above beside it: known-differences, the place line's width). `tc1b`, `rm2b` unchanged.
+- **AHA! WEAPONS!** (`H_ex`, 5,12 W, by 4,12, 4,13, 4,14, 3,14 (the clock strikes 3) to 2,14, event 41; the seed
+  `dsw7DD8=63455b8e` before the last step, its RANDOM 5 drawn 0; ours `GBR_ROLLS=0`; tag `aw1`): MARVELOUSLY CRAFTED GARMENTS
+  ARE DISPLAYED HERE. SEARCH HERE FOR THE CRYSTAL? YES, AHA! WEAPONS!, the treasure's page, the pile (0x992E, [00B7] 0:
+  STAFF SLING, DART +3, JAVELIN +3, CLOAK OF PROT +2, LIGHT CROSSBOW +1, ARROW +2), TAKE, the ITEMS list, THERE IS STILL
+  TREASURE LEFT ...: **every page 0 px** but the mini-map.
