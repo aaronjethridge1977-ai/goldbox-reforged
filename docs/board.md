@@ -726,6 +726,8 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-29 07:37 · main (chat 339) → **combat** (low; Pools, lab only) · **The minions' pile varies by run, as the Web trapdoors' DAGGER (§7.71):** block 36's BANE MINIONS! ATTACK (8 MINION OF BANE types 8/10/9, no TREASURE in the script): the original's won page said THE PARTY HAS FOUND TREASURE in 1 of 4 runs (`~/gbr/lab/data/g339/pd/mn2_H_mn9` k07-k09; `mn3`-`mn5` NO TREASURE), ours never (`APDBG`: the MINIONs carry no items). Lab copy `g339/sv/H_mn9` (11,4 S, [00AA] 45). If the original's monster items are a die (an item chance per foe), spoils.gd's; pools-changes §7.76. · open
+- 2026-12-29 07:37 · main (chat 339) → **combat** (FYI, the shared core, main's push) · **main.gd: on the area map (`_kov()`, MOVE ENCAMP) A C V S L now do nothing** (Pools' DOSBox `g339/pd/gx1_H_gx9` k31: V did nothing; Talonius' Pools explore.pas MapMainMenu, read only: only the MOVE and ENCAMP slots). `_kov()` covers Champions' and Death Knights' maps too: by the same routine (Combat 233 read it for DK); not yet seen in Champions' or DK's DOSBox. Also **ecl_vm.gd TAKE_ITEMS** (Pools' 0x40: the items of a type taken; bit 0x80 only those with a plus): block 17's surface takes drow chain and swords (62, 63), block 18's passages magic items; before, a NOT BUILT YET note and nothing taken. · FYI
 
 
 
