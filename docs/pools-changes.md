@@ -3031,3 +3031,29 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   `gs2`): the fight (no key before it: the original's RANDOM 2 peeked 2, ours' 99 clamps to 2), THE PARTY HAS WON., 12348
   each, THE PARTY HAS FOUND TREASURE, the pile and TAKE's list (DROW CHAIN ... RING), THERE IS STILL TREASURE LEFT ...
   NO, back on 2,13 W **equal** (two original runs).
+- **The Cave of the Beholder's leftovers** (block 36; lab copies of the Player's `p228_arcamdead` with HP 255 as `H_ad9`,
+  placed by `mksv.py`; block 36's square ids: 10 the minions, 31 Arcam's undead, 32 the spectres, 38 the trove, 9,14
+  the prison): **the trove** (12,14 W, `tv1`, `tv2`): ARCAM'S TREASURE TROVE!, 2433 each, the pile and TAKE's list
+  (POTION, EYES OF CHARMING, SCIMITAR, CLOAK), THERE IS STILL TREASURE LEFT ... NO **equal** but the place line's known
+  width (11,14 W 17:19 on two rows in ours, known-differences line 101); **the spectres** (7,1 S, `sp1`: MANIACAL
+  SPECTRES PUSH YOU BACK!, the fight, 4354 each, NO TREASURE, back on 7,1 S) and **Arcam's undead** (8,1 S, `un1`: the
+  band's two RANDOMs peeked, 1 and 1, given to ours: the same five foes in the same places, 2894 each) **equal** but
+  the first actor; **the prison** (9,13 S, `pr1`: A PRISON.) **equal**; **the minions** (11,4 S with [00AA] 45, the
+  chamber's step count: BANE MINIONS! WHAT DO YOU DO? FOLLOW: YOU HEAR A CHANT!, journal 46, the march to 12,8 N, THE
+  MINIONS TRAMP IN THE GATEWAY. (`mn1`); ATTACK: the fight and 7333 each (`mn2`-`mn5`)) **equal** but the pile: the
+  original's THE PARTY HAS FOUND TREASURE in one of four runs (`mn2` k07-k09; `mn3`-`mn5` NO TREASURE), ours never
+  (the MINIONs carry no items in ours, `APDBG`): a die in the original, as the Web trapdoors' DAGGER (§7.71; Combat's
+  spoils).
+- **The labyrinth's guards** (a lab copy of main 338's `H_hg` with [0250] 0, Marcus not yet dealt with: the Player's
+  party had all three of Thorne, Manshoon and Marcus dead and [019E] 31, so only 'YOUR TASK IS TO DIE!' comes; `gw1`,
+  `gw2`): 'AH, OUR HEROES OF THE ARENA. WE HAVE A TASK FOR YOU.' ..., 'ONE OF OUR ALLIES IS GROWING MUCH TOO STRONG.
+  MARCUS IN THE ELVEN COURT NEEDS TO BE PUT IN HIS PLACE. WILL YOU DO IT?' YES, 'EXCELLENT! GUARDS! TAKE THEM TO THE
+  EXIT!' A MOB OF MARGOYLES LEAP UP. (block 42 0x85E5, [022D] 4), the march to 0,3 W, THE GUARDS URGE YOU TO ENTER. DO
+  IT?, NO, THEY INSIST. GO?, NO: the fight, 8136 each, the pile **equal** (the first actor the dice); YES: the overland
+  and YOU NOTE THE CAVE LOCATION. **equal after two fixes**: (1) **Pools' TAKE_ITEMS (0x40)** had no case in ours
+  (a NOT BUILT YET note under the page, nothing taken): block 17's move script takes drow chain and swords (62, 63)
+  whenever [003B] is 0, block 18's passages magic items (bit 0x80: only those with a plus; Talonius' Pools eclvm.pas
+  EclDestroyItems, read only); with a lab item given type 63 (`H_gx9`) the original took it at the arrival and ours
+  now does (`gx2` k35: HALDOR's ITEMS equal); (2) **the area map's menu** (MOVE ENCAMP): V opened VIEW in ours, the
+  original does nothing (`gx1` k31; explore.pas MapMainMenu: only the MOVE and ENCAMP slots): A C V S L do nothing
+  there now (main.gd).
