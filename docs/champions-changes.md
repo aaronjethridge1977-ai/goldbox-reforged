@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11
+### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11, Q9, P13
 
 Lab `~/gbr/combat_lab/combat267` (archive combat267_lab.tgz): the original by `klab/k267.py` (DOSBox on :85, the
 Player's `.lab/stuck/champions-route` save on its own slot letter; the cells DS:0x623F + 4n and the records' side 0x18A,
@@ -86,9 +86,16 @@ CHARMWIN pokes, AFTER keys for the treasure pages), ours by `ours267.sh` (Xvfb :
   placement **17/17**. On AUTO the original lost (THE MONSTERS REJOICE: HOLD PERSON, LIGHTNING BOLT, CONFUSION); ours
   won seed 41 in 22 rounds. With every foe poked to 1 HP the original won: STEEL 60, GEMS 1 in the pile (ours the same),
   1286 each to three, **3858 in all = ours' 3488 + 370** with every foe defeated.
+- **Q9, the uniformed humans** (`F_q9_door_2_7`, up, Enter: YES; five evil champions, two enchanters): placement
+  **13/13**. Both won on AUTO: the original 764 each to six (every foe's worth but one EVIL CHAMPION's, 795, still up off
+  the field at CONTINUE BATTLE), ours 779 (but one ENCHANTER's, 702, fled): a foe who got away isn't counted in both;
+  VIEW TAKE POOL EXIT (no money) in both. BAND AIDA readies her STAFF SLING and puts the shield away with no foe beside
+  her in ours (AC -4 to -2), as the original's C2 run (AC 0 to 1, the sling readied at the end).
+- **P13, the main tower** (`H_p_courtyard_landed`, up, up, Enter; the sivak, five baaz): placement **12/12**; the
+  original's 262 each to six with STEEL 25, GEMS 1 in the pile, ours 1277 + 300 = 1577, 262 each, the same money.
 - **Open (not seen):** a member who ran away from a confusion (ours' Curse fear 142, control 0xB3) keeps the NPC byte
   after a won fight in ours ("SIR LOIN TAKES AND HIDES HIS SHARE.", o_i11w); Champions' list above has no fear id, and no
-  original run has shown that case. P13 and Q9 not run yet.
+  original run has shown that case.
 
 ### Built (main chat 325, 2026-12-27): random treasure
 
