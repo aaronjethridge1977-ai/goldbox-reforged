@@ -3057,6 +3057,13 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   now does (`gx2` k35: HALDOR's ITEMS equal); (2) **the area map's menu** (MOVE ENCAMP): V opened VIEW in ours, the
   original does nothing (`gx1` k31; explore.pas MapMainMenu: only the MOVE and ENCAMP slots): A C V S L do nothing
   there now (main.gd).
+- **The escaped prisoner** (block 36's 5,10, event 26, [022D] 6 into block 42; `H_ad9` placed 5,9 S; `ps1`-`ps3`): AN
+  ESCAPED PRISONER RUNS TOWARD YOU! WHAT DO YOU DO? STOP ('I MUST WARN YOU!', 'ARCAM PLANS AN ASSASSINATION! LET'S
+  LEAVE!' YES), FOLLOW and IGNORE, each to THE PRISONER DARTS INTO THE PASSAGE AND DISAPPEARS. on 0,3 W **equal**.
+- **ARCAM ENGINEERS AN AMBUSH!** (event 15 at 14,14, Arcam alive: the Player's `p228_band` with HP 255 as `H_bd9`,
+  15,14 W; `ab1`): the band's RANDOM 7 peeked 1, given to ours; the page, the won page (11216 each, THE PARTY HAS
+  FOUND TREASURE), the pile and TAKE's list **equal** but the first actor (ours' foes struck NESSA: 250 HP on the
+  pages after) and the place line's known width.
 
 ### 7.77 The Temple of Tyr's random bands, Kalistes' guards, seven Web fights, three in the palace; the original's seed (Combat 264, 2026-12-29; lab only, `GBR_GAME=pools`)
 
