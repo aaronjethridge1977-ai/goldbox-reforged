@@ -3058,7 +3058,7 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   original does nothing (`gx1` k31; explore.pas MapMainMenu: only the MOVE and ENCAMP slots): A C V S L do nothing
   there now (main.gd).
 
-### 7.76 The Temple of Tyr's random bands, Kalistes' guards, three Web fights; the original's seed (Combat 264, 2026-12-29; lab only, `GBR_GAME=pools`)
+### 7.77 The Temple of Tyr's random bands, Kalistes' guards, seven Web fights, three in the palace; the original's seed (Combat 264, 2026-12-29; lab only, `GBR_GAME=pools`)
 
 **The original's dice can be set (lab).** Pools draws its random numbers from Turbo Pascal's generator as Pool does
 (TpDice: seed = seed x 134775813 + 1, Random(n) = (seed >> 16) mod n), its seed the dword at **DS:0x7DD8** (found by
