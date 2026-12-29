@@ -362,14 +362,3 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T14:26:49-05:00	player_627	darkqueen	edit	palace-final	the last fight (23 dragons): try 1 lost (BOO killed round 2), live edit; 17,805 XP each	18
 2026-12-25T14:26:50-05:00	player_627	darkqueen	done	darkqueen	THE END reached; slot J tof627_theend	18
 2026-12-25T14:33:23-05:00	player_628	darkqueen	game-done	darkqueen	THE END (Player 626, 14:26); summary docs/progress/darkqueen.md	18
-2026-12-25T06:49:29-05:00	player_612	darkqueen	start	tower of flame L2	Player 611: heal after T21, then T22-T24	13
-2026-12-25T06:53:36-05:00	player_612	darkqueen	edit	tower of flame L2	ELIXIR OF YOUTH (id 248) given to BAND by dqitem (TAKE did nothing in 611; card 20), slot J tof612_elixir	13
-2026-12-25T06:56:17-05:00	player_612	darkqueen	start	T22 steel gate	L2 14,0 dropshaft, SEARCH on	13
-2026-12-25T06:56:50-05:00	player_612	darkqueen	reload	T22 steel gate	search failed (nobody spots the lever: no thief), roar of wings = fight 46; reload F	13
-2026-12-25T07:05:21-05:00	player_612	darkqueen	stop	T22 steel gate	set aside: 8 searches, nobody spots the lever (no thief; each fail = fight 46); flags only read on L2, 10 XP	13
-2026-12-25T07:05:21-05:00	player_612	darkqueen	stop	T23 fire rune	set aside: needs effect 24 (sees invisible); both mages White, the Detect Invisibility scroll is red; 200 XP, flag only read on L2	13
-2026-12-25T07:05:21-05:00	player_612	darkqueen	stop	tower of flame L2	slot G tof612_t24ready at 14,1, rested, full	13
-2026-12-25T07:08:21-05:00	player_613	darkqueen	start	T24	Dahmia, L2 1,2	13
-2026-12-25T07:14:23-05:00	player_613	darkqueen	done	T24	Dahmia freed, ELEA, up the bed shaft to L3 16,1; slot A tof613_l3	13
-2026-12-25T07:14:23-05:00	player_613	darkqueen	start	L3	Tower of Flame level 3	13
-2026-12-25T07:18:50-05:00	player_613	darkqueen	stop	L3	run end at 16,1, slot A; no fight	13
