@@ -3026,3 +3026,8 @@ party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair b
   11,3 E; `vk1`-`vk3`; a copy entering 14,3 from 13,3 runs the junction's other branch in both, no page): BITS OF
   MOANDER RECOIL ... DO YOU TAKE IT? YES: IT'S THE UNGUENT THE WATCHER NEEDS!, YOU ALSO FIND A WEAPON., 266 each, the
   pile (TAKE: DAGGER), and NO **equal**.
+- **Silk's guard station's fight** (block 68's event 7 at 2,13, 0x88F8-0x8958; the Player's `p172s_silk` with HP 255 as
+  `H_sk9`, chat 313's `sk3` keys: NO, 'I MUST LEAVE YOU.' ([025E] 2), back on 3,13, then the step west again; `gs1`,
+  `gs2`): the fight (no key before it: the original's RANDOM 2 peeked 2, ours' 99 clamps to 2), THE PARTY HAS WON., 12348
+  each, THE PARTY HAS FOUND TREASURE, the pile and TAKE's list (DROW CHAIN ... RING), THERE IS STILL TREASURE LEFT ...
+  NO, back on 2,13 W **equal** (two original runs).
