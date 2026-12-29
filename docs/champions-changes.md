@@ -56,6 +56,27 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses)
+
+Lab `~/gbr/combat_lab/combat268` (archive combat268_lab.tgz; tools in combat267: `klab/k268.py` = k267.py with env FRAMES,
+a shot at every panel change). The original's walking menu wants Enter (MOVE) before the arrows.
+- **O16, the arena's corpses** (`G_o16_door`, 2,3 N: Enter, up; two ghasts, four zombies, four skeletal knights, three
+  ghouls): placement **18/18** (the 19th figure, the third GHOUL, past k267's 18 cells: ours 23,11). On AUTO the original
+  won twice the same way (`o16o`, `o16o2`): BAND AIDA's TURN, SKELETAL KNIGHT and GHAST IS TURNED, the ghouls and (BOO
+  BEGONE's TURN) the zombies IS DESTROYED, CONTINUE BATTLE at the first round's end, NO: **66 each** to six = 401 / 6, the
+  four zombies (38) and three ghouls (83) alone; VIEW POOL EXIT (no treasure).
+  **Difference, fixed (main path): a turned undead leaves the field at once.** GAME.OVR 0x16162 calls the take-out
+  routine 0x352E7 (target, status 3): record 0x189 (in play) 0, status 3, the HP kept unless the status isn't 3, its cell
+  DS:0x6242 + 4n cleared. Seen: `o16o2` m002-m003, each IS TURNED takes the figure off the field; the end frames with no
+  foe left. Ours kept the turned on the field, fleeing, and the party killed them over 9-10 rounds (590 each, seeds 11,
+  12); now down and gone as one that got away (combat.gd `_own_turn_undead`; Champions only, `turn_own`): seeds 11 and
+  12 ask CONTINUE BATTLE at round 1's end, 401, 66 each.
+  **Difference, fixed (display):** at CONTINUE BATTLE the panel keeps the last figure (ZOMBIE, AXEL GREASE; also
+  Combat 267's `q9o`, `klo` ends) with no line; ours added Pool's CONTINUE BATTLE: YES NO there (game.json fight_menu
+  `continue_prompt`, as Death Knights').
+  The load at 2,3 N, Enter, up goes straight into the fight in both (`o16z` s00 1.5 s after the key; ours 2,2 UNDEAD
+  ATTACK!); the YOU SEE PILES OF BODIES page is the step into 2,3 (main 321).
+
 ### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11, Q9, P13, Jadefang
 
 Lab `~/gbr/combat_lab/combat267` (archive combat267_lab.tgz): the original by `klab/k267.py` (DOSBox on :85, the
