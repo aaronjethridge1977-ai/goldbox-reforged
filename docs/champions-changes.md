@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11, Q9, P13
+### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11, Q9, P13, Jadefang
 
 Lab `~/gbr/combat_lab/combat267` (archive combat267_lab.tgz): the original by `klab/k267.py` (DOSBox on :85, the
 Player's `.lab/stuck/champions-route` save on its own slot letter; the cells DS:0x623F + 4n and the records' side 0x18A,
@@ -93,6 +93,10 @@ CHARMWIN pokes, AFTER keys for the treasure pages), ours by `ours267.sh` (Xvfb :
   her in ours (AC -4 to -2), as the original's C2 run (AC 0 to 1, the sling readied at the end).
 - **P13, the main tower** (`H_p_courtyard_landed`, up, up, Enter; the sivak, five baaz): placement **12/12**; the
   original's 262 each to six with STEEL 25, GEMS 1 in the pile, ours 1277 + 300 = 1577, 262 each, the same money.
+- **I, Jadefang** (`J_p395_jade_door2`, up, Enter for BASH, Enter, Enter; the green dragon and her guards): placement
+  **16/16**. On AUTO both lost to her poison breath (three breaths: 36 HP, 18 on a save). With every foe poked to 1 HP
+  the original's won page gave 5537 each (`jdh`, B00), ours 5537 with `autowin` (`o_jda/a01.png`); the pile STEEL 500,
+  GEMS 23, JEWELRY 8 in both (`jdh` B03-B04).
 - **Open (not seen):** a member who ran away from a confusion (ours' Curse fear 142, control 0xB3) keeps the NPC byte
   after a won fight in ours ("SIR LOIN TAKES AND HIDES HIS SHARE.", o_i11w); Champions' list above has no fear id, and no
   original run has shown that case.
@@ -168,7 +172,7 @@ Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside o
   **Differs (to Combat): the treasure's items after Skyla's fight** (`o10_o22` against `o_o10/k22`): the original lists
   PLATE MAIL, SHIELD, FLAIL, FLAIL, SHIELD, PLATE MAIL, DAGGER, 4 DARTS, 4 DARTS, DAGGER, PLATE MAIL, SHIELD, LONG SWORD, ...
   over more than a page (TAKE NEXT EXIT); ours 13 (PLATE MAIL x6, LONG SWORD x5, a SHIELD; no flail, dagger or darts:
-  the priests' and enchanters' gear missing), TAKE EXIT.
+  the priests' and enchanters' gear missing), TAKE EXIT. (Built by Combat 248: `monster_items_all`.)
 - **Duerghast's arena (O16) and the dragons' swoop (O18) compared** (main chat 321; lab `data/c321/krynn/klab/tr321`, `runk.sh`
   original-only with `ONLYO=1`, ours `ours321.sh`): from `pAR` (3,10 N) the first step met a wandering fight again once
   (`ar4`, at 3,7) and not once (`ar3`: 3,9, then 3,8's YOU SEE DEAD BODIES BEING TAKEN INTO AN ARENA TO THE NORTH.: **equal**,
