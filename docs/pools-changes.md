@@ -3005,3 +3005,24 @@ fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B
   Left, Up; `gd1`): THERE ARE A GROUP OF DROW GUARDS HERE., SILK WHISPERS ... DO YOU ATTACK THEM? YES, YOU CHARGE THE
   UNSUSPECTING DROW! (no key), the fight, the won page, the pile, THERE IS STILL TREASURE LEFT ... NO, SEARCHING THE
   GUARDS, YOU FIND A RING OF KEYS. **equal** but the place line's known wrap (14,12) and the first actor (the dice).
+
+### 7.76 Moander's heart's three unseen pages, and more (main 339)
+
+Lab copies of the Player's `p221_heart` (block 53, map 53; `g339/sv`, made by `mksv.py`): the heart's step script reads
+the square's event id ([002D] & 63) and hands rooms to block 55 by [0240]; the arteries' junctions (id 24) move the
+party 1 or 3 squares by the flow [0011] and the remembered x [0017]. Each pair below is the original (pdlab) against ours
+(`r306/p`), every frame 0 cells but where named.
+- **The wounded soldier** (id 1 at 8,13; from 8,12 S: (9,13) has a wall on its west; `ws1`, `ws2`): YOU FIND A WOUNDED
+  SOLDIER ..., 'TANETAL WILL IGNORE YOU ...', 'HERE, PUT THIS TO GOOD USE.' (55 0x91B2), the treasure's 266 each, the
+  pile, THERE IS STILL TREASURE LEFT ... NO, 'ALSO, I'VE MADE A SKETCH ...', JOURNAL ENTRY 45, YOU PROMISE TO RESCUE
+  HIM LATER. **equal** (two runs).
+- **FASHION A WEAPON** (id 5 at 4,5; from 4,4 S with the tools taken, [024A] bit 128): block 55's A MONSTROUS ARROW ...
+  and YOU SENSE A RESIDUAL MAGIC ..., back in 53 at 0x86FB DO YOU USE YOUR TOOLS ...? YES with slimy hands ([0241] 0,
+  `fa1`): THE TOOLS KEEP SLIPPING. **equal**; with [0241] 1 (`fb1`-`fb3`): the weapon's treasure (200 each), the pile
+  (TAKE: the original's RANDOM 19 peeked, 15 then 11 in two runs: STAFF SLING, 10 BOLTS; ours given 15 by `GBR_ROLLS`:
+  STAFF SLING), the question again, NO: MOANDER'S HEART HAS QUICKENED. YOU WONDER WHY. **equal** (the second run's
+  item the die).
+- **The vial** (53 0x8B3E: the junction at 12,3 with the flow east ([0011] 1) carries the party to 15,3; [0242] 3; from
+  11,3 E; `vk1`-`vk3`; a copy entering 14,3 from 13,3 runs the junction's other branch in both, no page): BITS OF
+  MOANDER RECOIL ... DO YOU TAKE IT? YES: IT'S THE UNGUENT THE WATCHER NEEDS!, YOU ALSO FIND A WEAPON., 266 each, the
+  pile (TAKE: DAGGER), and NO **equal**.
