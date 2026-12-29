@@ -1951,6 +1951,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				# texts too, and goes back to SEARCH's bit when it ends (chat 63: 4:21's elf skeleton
 				# tests it after a PRESS RETURN: the pouch's scroll; ours put it back at the first stop).
 				_look_flag_after = 1 if _searching else 0
+				if bool(GameData.game().get("menus", {}).get("look_keeps_light", false)):
+					# Pools (Combat 266, *seen*: pdlab c266as3 and as5 k05, k11, the palace's LOOK, the objects of power's
+					# REDISTRIBUTE USE EXIT, EXIT: LOOK stays lit; ours lit CAST, EXIT's place; Talonius' Pools eclvm.pas,
+					# read only: the walking loop puts its own choice back before the menu): the walking light as it was.
+					_look_light = EclVM.menu_hl
 				_deferred_then_arrive = _deferred_arrival
 				_vm.walk_menu_next = true   # chat 117 (DOSBox, 2:9's bugbears after LOOK): the walking menu stays on row 24
 				_vm.start(1)
@@ -4292,6 +4297,9 @@ func _end_look() -> void:
 	if _look_flag_after >= 0:
 		_vm.write_byte(SEARCH_FLAG, _look_flag_after)
 		_look_flag_after = -1
+	if _look_light >= 0:
+		EclVM.menu_hl = _look_light
+		_look_light = -1
 
 
 ## NPC_ADD: the monster record joins the party as an NPC (the computer runs them in
@@ -5115,6 +5123,7 @@ var _duelist: PartyMember = null
 var _arena := false
 var _fled := false   # the party ran from the fight: the treasure menu's EXIT ends it with 0x6DC7 = 129
 var _mirror_lost := false   # Curse: lost with ECL 0x6DE6 set (the party stands up): EXIT ends it with 0x6DC7 = 0x80
+var _look_light := -1     # Pools (game.json menus look_keeps_light): the walking light when a LOOK began
 var _look_flag_after := -1     # a LOOK's script is running: 0x6DCA's value for when it ends
 ## Q26 (Jeremy, (a)): a NEW_ECL from the rest-interrupted script loads the block and stops; the arrival
 ## (init, on-move, event) waits for the next step or LOOK (GAME.OVR 0x3B19 returns without testing 0x442F).
@@ -6840,7 +6849,10 @@ func _draw_screen() -> void:
 	var wild := _vm.on_overland and _event_image == null and not _area_view
 	if _vm.on_overland:
 		menu.erase("AREA")
-	if _searching:
+	var search_shown := _searching
+	if _vm.place_drawn.has("search") and _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing]:
+		search_shown = bool(_vm.place_drawn["search"])     # Pools: the line as an exit drew it (EclVM.init_mark)
+	if search_shown:
 		place += " SEARCH"
 	if _vm.damage_page and press24:
 		place = ""      # chat 114: the original's party redraw after a hit blanks the place line (DOSBox: 8:13's rocks)

@@ -403,6 +403,7 @@ func load_script(block: PackedByteArray, key: String = "") -> void:
 	for i in ecl.code.size():
 		if EclScript.BASE + i < mem.size():
 			mem[EclScript.BASE + i] = ecl.code[i]
+	init_mark = EclScript.rule("init_marks_redraw")     # Pools: see init_mark
 	state = State.IDLE
 
 
@@ -552,6 +553,12 @@ var _keep_runes := false     # resume() from a typing wait: run() leaves the run
 ## The place line CALL 0x2C90 drew: {"hide": 0x49FB then, "at": [x, y, facing]} (main's _place_line keeps it until the
 ## party is elsewhere); {} for the live cell.
 var place_drawn := {}
+## Pools (rule init_marks_redraw; Combat 266, *seen*: pdlab c266as3-as5 from the palace's TORCH won save, ECL1.73 at
+## 9,12, LOOK, the objects of power's EXIT, 0x8050 CLEAR_TEXT_EXIT: the line drawn anew as "S 07:03 SEARCH", the clock
+## after the ten minutes and the travel flag still 1; a second LOOK's exit keeps "S 07:03" while the clock reads 07:13;
+## Talonius' Pools eclmenu.pas EclInit and UpdateEclDisplay, read only): loading an area's script marks the display
+## (eclPicState.width), so the first exit or refresh after it draws the view and the place line again, then clears it.
+var init_mark := false
 ## Main chat 206 (DOSBox, Curse 4.34: after the elf's pouch, 0x889C clears 0x4BFB, then PICTURE 255 and CALL 0x2E10: the
 ## line stays "W 17:31", "13,1 S" only at the next turn; Talonius' Curse eclvm.pas EclCall, read only): the refresh CALL
 ## redraws only with a redraw pending (a picture, a figure, the party moved or turned, the sky or colours, a DAMAGE
@@ -2616,9 +2623,15 @@ func _exec(ins: Dictionary) -> void:
 			# the old square into C04B / C04C, 0x8BC8 CLEAR_TEXT_EXIT: 9,11 W drawn with the room's door ahead; ours kept
 			# 8,11's room): a script's move marks the view dirty (Talonius' Pools eclmenu.pas WriteGbvm, read only), so
 			# the exit draws it with no picture up (rule exit_redraws_moved).
-			if gfx_shown or picture_up or sprite_id >= 0 or (pos_dirty and EclScript.rule("exit_redraws_moved")):
+			if gfx_shown or picture_up or sprite_id >= 0 or (pos_dirty and EclScript.rule("exit_redraws_moved")) or init_mark:
 				view_redrawn = true
 				pos_dirty = false
+				if init_mark and not place_drawn.is_empty():
+					# Pools (init_mark, Combat 266): the line held since a LOOK drawn again as it stands now, the clock and
+					# the travel flag's SEARCH (1 for the whole of a LOOK's script) too, until the party turns or steps.
+					place_drawn = {"hide": read_byte(0x49FB), "at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15,
+						read_byte(PARTY_DIR) & 3], "time": GameClock.text(self), "search": read_byte(0x6DCA) != 0}    # 0x6DCA: main's SEARCH_FLAG
+				init_mark = false
 				# Pools (rule exit_redraws_moved): the redraw clears the picture and figure flags (UpdateEclDisplay: eclPicShown,
 				# monSpriteShown; Talonius' Pools eclmenu.pas, read only), so a later script's exit doesn't draw again for an old
 				# figure. Main chat 321 (*seen*, pdlab g321 fA k37-k40: the Fire Giant Cave, the hill giants' figure at 10,12,
@@ -2972,6 +2985,7 @@ func _exec(ins: Dictionary) -> void:
 					# Cave's cave-in, ECL1.32 0x8C7D-0x8C99 moves the party with refreshes, then DAMAGE and 0x8D2A
 					# CLEAR_TEXT_EXIT: the place line stays blank; ours drew it at the exit).
 					pos_dirty = false
+					init_mark = false     # Pools: the refresh's UpdateEclDisplay spends the area's mark too (see init_mark)
 					if EclScript.rule("exit_redraws_moved"):
 						gfx_shown = false
 					dirty_from_damage = false
