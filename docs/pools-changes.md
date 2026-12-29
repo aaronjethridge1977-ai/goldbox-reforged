@@ -3126,3 +3126,22 @@ Ours: `GBR_ROLLS` (each script roll in turn; `GBR_ROLLPRINT=1` prints them, `LAB
   walk but the mini-map, the first menu but the first actor (NESSA in every pdlab run here: the boot's seed). Not run:
   the clock's fights (STOP needs a stone in the party, 0x9D4E, then a roll of 0 at 0x9280, then up to four waves; no
   save has a stone), ASHES AND RUIN (0x977D) and AHA! WEAPONS! (0x9943), block 65's fights.
+
+### 7.78 The palace antechamber's fights: Mahasvad and the dragons (Combat 265, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+pdlab against ours (`combat_lab/combat265/pair.sh`, `cmpcells.py`, `cmpp.py`; frames in `combat259/pd/out/c265<tag>_<save>`
+and `o_c265<tag>`). Block 65's fights by the square's event (GEO1 65, flags & 63; the step script's ON_GOTO at 0x8836):
+0 Sasha's rakshasas (0x8861, 4,4), 2 the stewards' wander count (0x8B34), 4 the dragons (0x8F6E, 5,7), 5 the minions
+(0x9049, 7,5), 6 the stewards on a RANDOM 5 of 0 (0x9122, 8-10,4 and 3,8, 4,9, 3,10), 7 the beholders' lair and the
+remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the room at 0-2,8-10), 10 Mahasvad (0x9348, 5,0).
+- **Mahasvad** (`H_p234_mahdoor`, 6,0 W; tag `mh2`): DECLINE, YES, two pages to the fight: **17 of 17 cells**; the won
+  page and block 74's pages after (THE DULCET WICKEDNESS OF GOTHMENES' VOICE ..., 'THE CLEVER TURNIPS ...') 0 px but the
+  mini-map; the first menu but the first actor (dice). No camp save (block 74's pages come first; main's §7.24 has them).
+- **The dragons** (main 334's `H_dgb`, 5,6 S, seven in the party; tag `dg1`): DRAGONS CROUCH ... THEY WAIT ...; then
+  `m`, a turn and a bump north (5,7's north wall) re-run the square: THE DRAGONS FLY FORWARD! and the fight: **32 of 32
+  cells**, the won page 0 px, the walk after but the mini-map; no pile. Won save `H_c265_palace_dragons_won`.
+- **The minions** (from the dragons' won save, tag `mn1`): A LEGION OF BANE'S MINIONS STAND READY BEFORE YOU. and THEY
+  WAIT ... at 7,5 E; a turn west and a bump re-run it (the fight began on the bump, not after a step off, so the run's
+  extra keys went into the fight): **not compared**, to redo with the bump only (`m Right Right Up sleep3 Return`).
+- Not run: the stewards (two RANDOMs: set the seed, DS:0x7DD8), Sasha's rakshasas, the beholders and the remains, the
+  pests (a rest in the room first).
