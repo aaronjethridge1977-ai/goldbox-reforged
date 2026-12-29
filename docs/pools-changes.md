@@ -3005,3 +3005,33 @@ fights won with `foesz=* winq6`). Block 36's event table is the ON_GOTO at 0x83B
   Left, Up; `gd1`): THERE ARE A GROUP OF DROW GUARDS HERE., SILK WHISPERS ... DO YOU ATTACK THEM? YES, YOU CHARGE THE
   UNSUSPECTING DROW! (no key), the fight, the won page, the pile, THERE IS STILL TREASURE LEFT ... NO, SEARCHING THE
   GUARDS, YOU FIND A RING OF KEYS. **equal** but the place line's known wrap (14,12) and the first actor (the dice).
+
+### 7.76 The Temple of Tyr's random bands, Kalistes' guards, three Web fights; the original's seed (Combat 264, 2026-12-29; lab only, `GBR_GAME=pools`)
+
+**The original's dice can be set (lab).** Pools draws its random numbers from Turbo Pascal's generator as Pool does
+(TpDice: seed = seed x 134775813 + 1, Random(n) = (seed >> 16) mod n), its seed the dword at **DS:0x7DD8** (found by
+two `dsdump`s around one step in the Temple of Tyr, `c264sd`: the one dword moved by exactly one draw, the band's
+RANDOM 99; confirmed by a poke, `c264sd2`: 0x1000002F, whose next draw is 0 by `mod` and 78 by a multiply, fired the
+band). A new pdlab key `dsw<addr>=<hex dword>` writes it (combat259/pd/shots.py); `combat_lab/combat264/tpseq.py`
+lists the draws a seed gives. So a script RANDOM that writes the variable it compares (no poke can force it) is set by
+the seed poked before the step: every band below was the one the seed predicted. After the poke the original's other
+dice repeat too (both Kalistes runs had NESSA first), so two such runs are not two looks at a dice rule.
+Ours: `GBR_ROLLS` (each script roll in turn; `GBR_ROLLPRINT=1` prints them, `LABROLL at <offset>`). Cells by
+`cmpcells.py`, pages by `cmpp.py`; keys in `combat_lab/combat264`. Won saves in `.lab/stuck/pools-route` (INDEX.md).
+- **The Temple of Tyr's bands** (row 6; `H_p167c_tyr_door_buffed`): the band on every step of blocks 50 (0x9C39) and
+  54 (0x998C): d100 under 2, then 3 + Random(8) SWORDSMEN, 1 + Random(3) BANITE CLERICs, 1 + Random(3) BLACK MAGEs, one
+  of three texts (block 50 adds 5 RED PLUME WARRIORs on the party's side when 0x9DB4 holds). Combat 262's chance bands:
+  `c262bwc` (block 50, 6,5 E: 3, 2, 2 and the five) **19 of 19**, `c262bwb` (block 54, 4,8 N: 9, 2, 3) **31 of 31**
+  (k65 0 px). Seeded and won: `b50a` (block 50, 5,5 E: 5, 2, 1 and the five) **30 of 30**, `b54a` (block 54, 4,8 N:
+  10, 3, 3, the most) **33 of 33**; the won page, the pile and THERE IS STILL TREASURE LEFT ... NO 0 px, the walk but
+  the mini-map; the first party menu differs only in the first actor (the initiative dice).
+- **Kalistes' Temple's guards** (row 15; main 334's `g334/sv/H_al`, Down, Up, Right, Up to 3,3 W; 0x9CBE: RANDOM 99
+  under 13 with [009C] 1): the seed 0x30000533 (the first step's draw 50, the second's 3): GUARDS ATTACK!, **27 of 27**
+  in two original runs (`kg1`, `kg3`); the won page and the pile 0 px. The first frame differs in the first actor
+  (NESSA, ours TOMAS) and so in the field's window, which follows the actor.
+- **The Web's three fights** (row 16; main 336's `g336/sv` `H_r0h`, `H_x0h`, `H_s0h`): the ramparts' spiders **13 of
+  13** (the won page 0 px; a second ours run with its band unforced gave 15 foes, but its pile pages 0 px), the
+  spiderlike structure's chase (0x919E's RANDOM 1 at 0) **13 of 13**, the stockade's SING (0x9C98's RANDOM 5 at 2: 6
+  PETS OF KALISTES, 2 IRON GOLEMS, 4 GIANT SPIDERS) **29 of 29** against two original runs; each won page (16402 each
+  at the stockade, NO TREASURE), pile and walk equal but the mini-map. (Started by Combat 262's run before the outage;
+  its three won saves `H_c264_web_*` checked whole against their sources.)
