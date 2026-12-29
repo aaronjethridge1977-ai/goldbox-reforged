@@ -3147,8 +3147,23 @@ remains' TREASURE (0x913F, 9,0 and 10,1), 8 the pests after a rest (0x91ED, the 
   31-40 out of play at their four repeated cells in both; Combat 265's `mn1` cells, a second original run, 39 of 39 too);
   the won page 0 px, the walk after (the walking menu in MOVE: EXIT) but the mini-map; no pile. Won save
   `H_c266_palace_minions_won` (pools-route INDEX.md).
-- Not run: the stewards (two RANDOMs: set the seed, DS:0x7DD8), Sasha's rakshasas, the beholders and the remains, the
-  pests (a rest in the room first).
+- **The stewards** (Combat 266, from the minions' won save; tag `st3`): 7,4 (event 2, `poke009F=9`), then the seed
+  `dsw7DD8=c0cffbc4` and the step to 8,4 (event 6, 0x9122): RANDOM 5 is Random(6), drawn 0; then 0x8B65's band, RANDOM 7
+  (Random(8)) drawn 2, refused (its bit already in [00A9]) and drawn again, 3 (the seed's third draw, as `tpseq.py`
+  predicts; ours `GBR_ROLLS=0,2,3` rolled 0, 2, 3 at the same offsets). STEWARDS OF THE EVIL ONE! (19 MINION OF BANE, 10
+  of them out of play): **25 of 25 cells** in two original runs (`st1`, `st3`); the won page 0 px, the walk after but
+  the mini-map, no pile. The first menu 0 px when ours' first actor was the original's (`st1`/`st2`, NESSA), else the
+  actor (initiative dice). Won save `H_c266_palace_stewards_won`.
+- **Sasha's rakshasas** (Combat 266, from the stewards' won save; 4,4 by 8,5, 7,5, 6,5, 6,4, 5,4): her flag ([01D2] bit 1)
+  was already set in this party's save ([01D2] 7, [01CD] 77; ours' bank 0 holds [A] at 0xD000 + A - 1, so `mem=D1D1:6`
+  in ours, `poke01D2=6` in the original). SUDDENLY YOU HEAR FOOTSTEPS!, PICTURE 130, SASHA APPROACHES ..., her three
+  pages, TELL HER? and **YES** (`sy2`: YOU TELL HER OF ELMINSTER'S REFUGE IN LIMBO., [01CD] 66) or **NO, NO** (`sn1`: HER
+  EYES FLASH ..., [01CD] 77); the pages 0 px but the mini-map. RAKSHASA ARE REVEALED! (2 RAKSHASA MAH, 7 RAKSHASA
+  RAJAH): **25 of 25 cells** in `sn1`; 21 of 25 in `sy2`, where four had already walked up to the party and hit it
+  before the first menu (a placement check only for figures that haven't acted: `sn1` checks them). The won page, the
+  pile (VIEW TAKE POOL SHARE EXIT, TAKE: MONEY ITEMS EXIT, the ITEMS list) and THERE IS STILL TREASURE LEFT ... 0 px
+  (in `sy2` the party list's HP, from the hits). Won saves `H_c266_palace_sasha_yes_won`, `H_c266_palace_sasha_no_won`.
+- Not run: the beholders and the remains, the pests (a rest in the room first).
 
 ### 7.79 The Realms' overland: the other sites and Melvaunt's army (main 340)
 
