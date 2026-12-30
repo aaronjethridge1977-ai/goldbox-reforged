@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -75,7 +75,19 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   127): WHERE DO YOU WISH TO GO? HUERZYD DUERGHAST, DUERGHAST ([4CF3] 0, [4CCC] bit 128 clear): A BRIDGE OVER A RIVER OF
   LAVA IS GUARDED BY DRACONIANS., ATTACK GUARDS, DRACONIANS RUN TO THE FAR END ... (five kapaks, four sivaks):
   placement **15/15** (`c274br`), **647 each** in both. The keystone's page after the pile not looked at.
-- Not fought: Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
+- **F, Jelek (ECL2.50)**, from main 272's `f13` (slot F, 10,13 S, Skyla along) and the Player's p379
+  `safehouse_rested2` (slot H, MYSELLIA in the party: seven share): **F7's horde** (event 15 at 10,14, 0x967C: the
+  escort's lines, A HORDE OF EVIL CHARACTERS ATTACK. A SMALL FIGURE JOINS THE BATTLE ON YOUR SIDE.: MYSELLIA, six of 36,
+  four of 46, three of 52) placement **20/20** (`c274f7`), **740 each** in both; **the silver rose** (event 13 at 2,2,
+  0x94C6, from 3,2 W; [4C7B] 0: BLACK SHAPES SWIRL DOWN UPON YOU., three black dragons) placement **10/10**
+  (`c274ro`; ours' first `cells` came after MYSELLIA's first turn, 28,16: read before it, `o_c274ro2`, 31,14 as the
+  original's), **670 each** in both; **F14's bodies** (event 14 at
+  2,1, 0x95AA, from 2,2 N with [4C7B] 255; FIGHT: five zombies, two ghasts, two ghouls, TREASURE 12 gems, 5 jewellery,
+  ITEM block 51) placement **16/16** (`c274f14`); the share is TURN's dice: the original **2622** twice (`c274f14`,
+  `c274f14b`: both ghasts IS TURNED, status 3, gone) and **2582** (`c274f14c`: seven turned), ours **2697** with every
+  foe defeated (`autowin`): 18880 / 7, less the two ghasts' 525 = 2622, less the ghouls' and three zombies' 280 more
+  = 2582: equal by Combat 268's rule (a turned undead gives nothing).
+- Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll); Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
   Sanction's random bands: no seed hook in Champions' original lab.
 
 ### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild; Q's second wave
