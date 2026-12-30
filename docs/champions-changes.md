@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -87,8 +87,19 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   `c274f14b`: both ghasts IS TURNED, status 3, gone) and **2582** (`c274f14c`: seven turned), ours **2697** with every
   foe defeated (`autowin`): 18880 / 7, less the two ghasts' 525 = 2622, less the ghouls' and three zombies' 280 more
   = 2582: equal by Combat 268's rule (a turned undead gives nothing).
+- **D, Gargath's seven patrols** (ECL2.48 0x84C4 on an event-0 square: RANDOM 99 under 9, then MONSTERS ATTACK! with the
+  band by [4C0A] from the tables at 0x9C64, [4C0A] + 1 after each): from the Player's p367 `kr367_d1won_I` (slot I) at
+  9,13 E onto 10,13, [4C0A] poked 0-6. **The original's roll forced by its seed** (new: Champions' RandSeed is Turbo
+  Pascal's at **DS:0x43AE**, found by two DS dumps around one step of Huerzyd's (one draw: 0xEF8C5DC4 to 0x1C36E4D5);
+  k274.py's key `seed=0` makes the step's draw 0); ours by GBR_ROLLS=0. Every placement equal: patrol 0 (four zombies,
+  an elvish curate, nine giant rats) **20/20**, 1 **14/14**, 2 **13/13**, 3 **14/14**, 4 **15/15**, 5 **14/14** (`c274p5b`;
+  the first run's watch missed the start), 6 **16/16** (`c274p0`-`c274p6`). Won pages: 1 **403**, 2 **376**, 4 **386**, 6
+  **385** in both; 5: the original **263** with AXEL GREASE down (1316 / 5), ours 219 with six standing (1316 / 6); 0 and
+  3: the original's cleric TURNED undead, which give nothing (Combat 268): 0 the original **83** = (578 - two zombies at
+  38) / 6, ours 96 with all killed; 3 the original **82** = (746 - three ghouls at 83) / 6, ours 124 (each figure's worth
+  by a lab print in combat267's proj, `o_c274p3x`). Equal by the rules.
 - Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll); Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
-  Sanction's random bands: no seed hook in Champions' original lab.
+  Sanction's random bands (now open to the seed poke above).
 
 ### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild; Q's second wave
 
