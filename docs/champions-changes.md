@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians and the assassins
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room; R's gate (6)
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
 foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
@@ -97,6 +97,15 @@ No difference.
 - **H, the assassins after MOROG's pair** (THE ASSASSINS HAVE ARRIVED AND FALL UPON THE DISORGANIZED OGRES.): four sivaks,
   three bozaks and the eight ogres on the party's side, placement **21/21**, the sides equal (`mm3`; ours `o_mm3`); **651
   each** in both (2789 and 1120 in coins, over six).
+- **H, TELL ABOUT ASSASSINS with the agreement** (`g328/kr_mt`, slot A, 8,9 N: Enter, up, GREET, TELL, WHEN YOU REVEAL THE
+  EVIDENCE ... A MELEE ENSUES.): ten ogres against the party and fourteen on its side, placement **30/30**, the sides equal
+  (`ma1`; ours `o_ma1`), **300 each**; then the assassins as on the other path, **21/21** (eight ogres with the party),
+  **651 each** (`ma2`; ours `o_ma2`, `o_ma3`).
+- **H, the draconians' room** (`g328/kr_dr`, slot A, 7,4 W: Enter, up, DRACONIANS ARE WAITING HERE ...): an aurak, five
+  sivaks, two bozaks, six baaz, placement **20/20** (`dr`; ours `o_dr`); the original's **1228 each** with four baaz fled,
+  ours 8022 all killed, less the four (153 and 5 steel each) 7370 / 6 = 1228: equal by ours' rule.
+- **R, the gate with [4CEB] 6** (`g326/kr_g6`, slot C, 7,9 N: Enter, up, THERE ARE FEWER GUARDS NOW ..., ATTACK): a sivak,
+  a red dragon, a bozak, placement **9/9** (`g6`; ours `o_g6`), 712 each (main 326's page).
 No difference.
 
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
