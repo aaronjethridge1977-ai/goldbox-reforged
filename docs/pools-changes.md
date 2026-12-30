@@ -3317,9 +3317,9 @@ found for the stewards).
   wave 4 keeps wave 3's slots 40-62 past its end (size 0, a stale tail: the 0 ending the list is after them). The won pages
   were main 342's (2794 each). **Equal**; row 26 has no fight left.
 
-### 7.84 The Tower of Marcus: the portico's webs', the 14 warriors', the brutes' and the cultists' fields (Combat 270, 2026-12-30; lab only, `GBR_GAME=pools`)
+### 7.84 The Tower of Marcus: six set fights' fields (Combat 270, 2026-12-30; lab only, `GBR_GAME=pools`)
 
-Main 336's 7.69 and main 335's 7.66 compared these fights' pages and piles "equal but the first fight screen(s)". Lab `combat259/pd`, the original by
+Main 328's 7.43, 329's 7.44, 335's 7.66 and 336's 7.69 compared these fights' pages and piles "equal but the first fight screen(s)". Lab `combat259/pd`, the original by
 `prun.sh` from main 336's copies (`P=g336/sv`, `H_pw1`, `H_wa1`) with main 336's keys to the fight and a `cells` read at the
 first party menu (`out/c270pw_H_pw1`, `out/c270wa_H_wa1`); ours by `ours.sh` (game folders `g_H_pw1`, `g_H_wa1` from the same
 copies; GBR_FIELDLOG), `combat269/tools/cmpfield.py`.
@@ -3332,4 +3332,12 @@ copies; GBR_FIELDLOG), `combat269/tools/cmpfield.py`.
   each fight's first party menu; `out/c270br_H_br2`, ours `o_c270br`): the brutes (three bits o' Moander) **10/10 in play**,
   then five fled great basilisks in ours and six in the original past them (size 0, off the field: the stale tail of 7.83,
   no figure in play); the cultists **27/27**.
-**Equal**; with 7.66 and 7.69 these four fights are compared from the page to the pile.
+- **The inner court's guards** (7.43, main 328's `g328/sv/H_gd`, 12,10 E, `m Up`; `out/c270gd_H_gd`, ours `o_c270gd`):
+  eight swordsmen, two evil knights, a Banite cleric, four margoyles: **21/21 in play**, then one fled great basilisk in ours and two in
+  the original (the stale tail again).
+- **The pincer** (7.44, main 329's `g329/sv/p199_pincer_door` and its keys; `out/c270pc_p199_pincer_door`, ours `o_c270pc`):
+  the first wave (five evil knights, four black mages, a Banite cleric) **27/27**, the second (six red mages, four F K
+  assassins, a master thief) **28/28** (each with the same ten fled great basilisks).
+**Equal**; with 7.43, 7.44, 7.66 and 7.69 the court's and ground floor's six set fights are compared from the page to the
+pile; the stale tail of fled records past the figures in play is one longer in the original in two of six (never a figure
+in play).
