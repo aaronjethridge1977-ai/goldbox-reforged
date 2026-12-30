@@ -3653,3 +3653,15 @@ the known key offset; the stale tails one longer in the original in two (not in 
 station (0x8958, its RANDOM 2), the pets and spiders of block 68 (0x95A7, 0x9613), the golem (0x97A8), the patrols.
 
 **Equal**: three fights (main path); no code change.
+
+### 7.94 Dark Phlan's fights, cell by cell (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch N), main 335's copies (`g335/sv`, HP 255) and keys to each fight: the treasury's vampires (`H_tr1`,
+0x8AB9) 19/19; the mausoleum (`H_ms1`, 0x8C33) 12/12; the escort (`H_es1`, 0x88EA) 17/17; the park (`H_pk1`, 0x8A54)
+10/10; the minions in training (`H_mi1`, 0x8BBC) 14/14; the drow and the gown (`H_gw1`, 0x8E2C) 13/13; the guards at the
+table, FIGHT (`H_tb2`, 0x8C9C) 17/17. Won pages 0 px but ours' mini-map, the place line's known wrap and the key offset;
+the gown's pages not reached in ours: its first member up, NESSA with darts, has no GUARD (ranged and not both thrown and
+Strength-adjusted, flags 0x14: ours' can_guard as Talonius' Pools combat.pas CombatMenu, read only), so the lab's
+GUARD macro stopped (main 335 compared those pages with QUICK).
+
+**Equal**: seven fights (main path); no code change.
