@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights; J's eleven
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights, J's eleven, Q's random draconians
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -113,8 +113,17 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   15,9 **17/17, 313**; 14 at 12,15 **12/12, 237**; 15 at 14,15 (eleven of monster 5) **18/18, 58**; 16 at 13,3 **13/13,
   207**; 19 at 5,9 **14/14, 252**; 22 at 6,12 (a jewel: 2200) **8/8, 775** (`c274j4`-`c274j22`). Not fought: J7's (only
   without MAYA) and the patrols on event-0 squares ([4C07] to 10).
-- Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll); Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
-  Sanction's random bands (now open to the seed poke above).
+- **Q, MORE DRACONIANS ARRIVE TO BLOCK YOUR WAY.** (ECL3.96 0x9489 on events 3, 5, 8-12: RANDOM 99 under 20 while
+  [4C09] is under 8, then 1 + RANDOM 2 baaz and 2 + RANDOM 2 bozaks), from Combat 273's `F_qw2` (slot F) at 9,8 S onto
+  9,9: `seed=0` gave the original the draws 0, 1, 2 (two baaz, four bozaks), as `tpseq.py 0 100 3 3` predicts (the
+  seed's second look); ours GBR_ROLLS=0,1,2: placement **12/12** (`c274qr`), **245 each** in both.
+- **M and N, Huerzyd's random bands** (ECL3.81 0x83B4 on an event-0 square: RANDOM 99 under 6; [4C0A] poked 0, the save's
+  255 having ended them): from main 323's `nT` at 10,12 S onto 10,13 with `seed=0` / GBR_ROLLS. YOU ENCOUNTER A PATROL. (the
+  five in turn by [4C09], tables at 0x98A7): placement **14/14, 13/13, 12/12, 12/12, 13/13**, won **639, 251, 306, 362, 571**
+  each in both (`c274hp0`-`c274hp4`); MOBATS SWOOP DOWN IN RAVENOUS FURY! ([4CB7] 128; 2 + RANDOM 6 mobats: the seed's
+  second draw 5, seven, ours GBR_ROLLS=0,5) **13/13, 332** (`c274hmb`).
+- Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll; the seed would serve, but a
+  rest's interruption wants its own setup).
 
 ### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild; Q's second wave
 
