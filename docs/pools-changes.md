@@ -3532,3 +3532,35 @@ dragons at 24,12 ... beside the party (seeds 1-3 the same). With the distance fo
 the original's cells; after the fix the same with no force. Every game (the map switch after the init is ours alone).
 
 **Equal**: 20 fights' placements (row 9, main path); one difference fixed (the arrival's distance, a code change).
+
+### 7.88 Thorne's Cave's and Zhentil Keep's fights; Load3DMap's map id in [00C6] (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` as §7.87 (`tools/pre2.py blk sx sy sf tx ty [facing]`: the square before a square of any block).
+**Thorne's Cave** (row 10, block 34; ECL1.34 0x81D1's ON_GOTO by the square's code; copies of main 323's
+`H_p170b_arrival_won`, 1,13 S): DRAGONS RUSH THROUGH THE DOOR (6,9, 0x8C6A) 9/9; 'TO THE GATE! IT IS TIME!' (13,1,
+0x8CE6) 10/10; the dragons gathered for the final blast (5,1, 0x8F1C) 10/10; 'COMMON THIEVES' (9,0 S to 9,1, 0x8FC9) 9/9;
+ALERTED TO YOUR INTENTIONS (2,5, 0x9020) 9/9; Thorne (4,7: YES, 0x9234) 14/14; the purple worms (13,10, 0x95FB) 9/9; the
+dragon stuffing its hole, ATTACK (15,12, 0x96DB) 7/7; the dragons wing to wing, NO ([0150] 17, the second blast; 7,14,
+0x981A: six of the sixteen placed in both) 14/14; the umber hulks (1,12, 0x9C80) 11/11; the wanderers (0x8265: [009E] 25
+steps, [009F] 0 the rogues on RANDOM 99 under 6 by the seed poke, 0x82D0) 14/14 and ([009F] 1, no roll) the two
+dragons 8/8. Won pages 0 px but ours' mini-map and the known key offset (Thorne's pages, the hole's and the rogues'
+piles: the same pages one key apart). Not compared: the arrival from Limbo (0x80EF, an init's SPRITE_START as the
+Aerie's, §7.87; the Limbo save's boot in the lab stopped on an item list), the vault's and the old man's piles.
+
+**Zhentil Keep** (row 11, block 19; copies of the Player's `H_p171a_zk_inside`, 8,15 N): the gate toll's ATTACK at 3,4
+with [0208] 0 (eight drow priests, 0x8ACF) 14/14 and 1 (ten Zhentil warriors) 16/16; the barracks at 11,6, NO ([0208] 0,
+0x976A) 14/14, and [0208] 1 (ZHENTARIM GRAB THEIR WEAPONS., 0x97E4) 18/18; the street's first random scene by the seed
+poke ([00A9] 11, RANDOM 99 under 10: DROW ARE SHOVING AN OLD MAN ..., ATTACK, 0x86FA) 12/12; the wagon's SNEAK AWAY? YES
+(7,8, [0190] 1, RANDOM 99 under 15: SOME DROW SPOT YOU ..., 0x8E00) 17/17; GUARDS RESPOND TO THE ALARM ([00F9] 1, [00A7] 1,
+0x82D6 LOAD_MON 79, [00C6]): **differed and is fixed** (below), after the fix 28/28 (`c273zal2`). Won pages 0 px but the
+mini-map. Combat 262 had the wounded man's drow (23/23).
+
+**Fixed: each read of a 3D map writes the map's id into [00C6]** (content/pools ecl.json rule loaded_map_cell;
+scripts/ecl_vm.gd mark_loaded_map, LOAD_FILES; scripts/main.gd the saved game's load; both the shared core, small;
+Talonius' Pools view3d.pas Load3DMap: areaState.loadedMapId, types.pas TAreaState at bank offset 0xC5, saveload.pas
+LoadGame, read only). ECL1.19 uses [00C6] for the alarm's guards (5 from its init, 3 more each alarm). From a load of
+`H_p171a_zk_inside` the original's [00C6] is 19 (peek after the load, `c273zalp`; with the save's byte changed from 5
+to 7, still 19, `c273zalq`): 22 ZHENTIL WARRIORs (`c273zal`, `c273zal2`); ours read the save's 5: 8. The first entry
+keeps 5 (the init writes it after its LOAD_FILES); entering from the tower (0x8040 skips that write) gives 19 too.
+
+**Equal**: Thorne's Cave 12 fights, Zhentil Keep 7 (main path); one difference fixed (the alarm's count, a code change).
