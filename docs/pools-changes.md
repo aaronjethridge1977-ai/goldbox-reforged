@@ -3614,12 +3614,14 @@ rakshasa 8/8 (`c273dal2`). Not compared: the alcove's YES path with Detect Magic
 
 ### 7.91 The Tower of Marcus' other fights (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
 
-Lab `combat273` (batch H): ALL AROUND, VICIOUS TREES (the garden, block 70, from main 328's `H_gd` at 5,9 W, RANDOM 5
-0 by the seed poke, 0x86B8) 12/12; DROW! ODDLY, THE DARK ELVES DO NOT STRIKE., ATTACK (5,5, main 336's `H_wa1`, 0x969D)
-14/14. On the upper levels (block 71, copies of main 329's `p199_pincer_door`) the steps onto the otyughs' squares
-(9,7 W), the woman's (3,11 S), the berserkers' (10,13 E), the visage's (6,12 S) and the otyugh army's (10,10 E) ran no
-fight in either game: the on-move's table gives [009C] 0 there (peeked, `c273pk`), and the otyughs' YOU HEAR THE
-OTYUGHS TAKE A STEP, THEN STOP. is the same page. Not compared: those five fights (0x8862, 0x8D49, 0x8F34, 0x9440,
-0x9585: the squares' approach that sets [009C] is still to find) and the wanderers.
+Lab `combat273` (batches H and J): ALL AROUND, VICIOUS TREES (the garden, block 70, from main 328's `H_gd` at 5,9 W,
+RANDOM 5 0 by the seed poke, 0x86B8) 12/12; DROW! ODDLY, THE DARK ELVES DO NOT STRIKE., ATTACK (5,5, main 336's `H_wa1`,
+0x969D) 14/14. The upper levels (block 71, copies of main 329's `p199_pincer_door`): the rooms' events (codes 9 and up)
+run only when the on-move's table (0x989F by [0032], the wall ahead before the step) gives [009C] 1, so through a door;
+the copies set the save's wall byte 0x403 too (mksv `0404=1`; the first runs, with the byte left, ran nothing in either
+game, `c273pk` peeked [009C] 0): YOU CATCH THE OTYUGHS! (12,5 S, [00A1] 1, [016F] 3, 0x8862) 15/15; EVIL MAGES LEAP UP!
+(the woman, 3,12 N, 0x8D49) 23/23; MORE MOANDER BERSERKERS! (11,13 W, 0x8F34) 14/14; the icy visage's ENTHRALLED (5,12 E,
+0x9440) 20/20; THE OTYUGH ARMY! (11,10 W, 0x9585) 29/29. Won pages 0 px but ours' mini-map and the known key offset.
+Not compared: the wanderers (0x85D9, 0x864B).
 
-**Equal**: two fights and five steps (main path); no code change.
+**Equal**: seven fights (main path); no code change.
