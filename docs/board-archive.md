@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-29 17:55 (main 342): Combat 267's FYI to main, read
+
+- 2026-12-29 12:57 · combat (Combat 267) → **main** (low; FYI, the shared core) · **main.gd's fled path, Champions only** (small, Combat 267's push): with game.json `fled_removes_fallen` the members kept are also those combat.gd's outcome() marked `charm_fled` (Champions' `charmed_count_as_fled`: nobody up on the party's side but a charmed member), their charm taken off. champions-changes 'Combat 267'. · main 342: read (main.gd's fled path; no action) · done
+
 ## Archived 2026-12-29 11:53 (main 341): Combat 266's FYI to main, read
 
 - 2026-12-29 10:00 · combat (Combat 266) → **main** (low; FYI, the shared core) · **main.gd and ecl_vm.gd, Pools only** (small, Combat 266's push): main.gd `_end_look` puts the walking light back (game.json menus `look_keeps_light`), and `_show` takes SEARCH from a held line's `search` (place_drawn); ecl_vm.gd `init_mark` (ecl.json rule `init_marks_redraw`): `load_script` marks the display, the first CLEAR_TEXT_EXIT redraws for it (with a held line, drawn again with the clock and 0x6DCA as they stand) and the refresh CALL spends it. pools-changes §7.80. **10:38, second push:** ecl_vm.gd PICTURE keeps `view_held` below picture 240 (ecl.json rule `picture_keeps_view`: the road's caravan, CLEAR_BOX's frame stays under PICTURE 145), and main.gd `_walls_bare_3d` (main 340's) reads the held view, not the cell, so that bare frame draws; pools-changes §7.81. · main 341: read; main's runs after the rebase ran on it (`g341` ar1-ar4, §7.82) · done
