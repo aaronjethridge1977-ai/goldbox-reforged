@@ -56,6 +56,24 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3
+
+Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
+foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
+HP1 alone the original lost wave 1 to the bozaks' death blasts and a breath (`w1`), and the weakened party lost wave 2
+(`w2`)). The chain from `C_rw` (`g327/kr_rw`): 7,9 N, Enter, up, the page, ATTACK; each won page, EXIT, STILL TREASURE
+LEFT? NO, FLEE? NO, the next wave's page; waves 2 and 3 watched with NOLOAD, the cells read at A BATTLE BEGINS (the party
+stays on AUTO, no menu).
+- **Wave 1** (`w1c`): placement as Combat 268's `rw1o` (25 cells equal), 3929 each.
+- **Wave 2** (`w2b`; twelve sivaks, twelve bozaks, six red dragons): placement **36/36**. The original's won page
+  **2050 each**: all six red dragons and one bozak fled (status 3 at the end). Ours (autowin, all killed) 5326; less the
+  fled (six dragons 2478 and 3 gems each, the bozak 247 and 20 steel) 12301 / 6 = 2050: **equal by ours' rule** (fled foes
+  give no experience and no money, combat_screen.gd `defeated`). Second look: Combat 268's `rw1o2` (wave 1, two dragons and
+  ten bozaks fled) 23574 less the fled = 14248, the original's page exactly.
+- **Wave 3** (`w3`; twelve sivaks, eight bozaks, THE LAST STRAGGLERS TRY DESPERATELY TO STOP YOU.): placement **26/26**
+  (ours `o_rw3c`); **1906 each** in both (none fled).
+No difference.
+
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
 
 Lab `~/gbr/combat_lab/combat268` (archive combat268_lab.tgz; tools in combat267: `klab/k268.py` = k267.py with env FRAMES,
