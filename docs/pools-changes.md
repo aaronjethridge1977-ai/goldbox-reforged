@@ -3371,3 +3371,15 @@ ten great basilisks every lab copy carries).
   pages and the walk after 0 px but the mini-map and the place line's known wrap (§7.26). The same giants from the room
   behind (12,3, FIRE GIANTS POUR OUT ...): see below. Not run: the wanderers (0x82D1, RANDOM) and the medusae or spiders
   of the three rolled squares (0x9D3A, RANDOM 99).
+- **Row 15, Kalistes' Temple (block 69), the four set fights main 334 and Combat 263-264 left** (main 334's `g334/sv/H_al`,
+  [009E] 0 so the guards' roll waits): the slaves' guards, RESCUE (11,10 E to 12,10, [0272] 10: three drow priests, five
+  sorceresses, a drider) 25/25; the second group, YES (12,5, [0272] 12: eight priestesses, two champions, a pet of
+  Kalistes, a drider) 28/28; the squad at the long table, ATTACK (14,3 N to 14,2, [0272] 0: six priests, six
+  priestesses) 28/28; the attendant's alarm (4,10 W to 3,10, [026D] 32: two champions, six priestesses, two driders)
+  26/26. The won pages and the pile (VIEW TAKE POOL EXIT, VIEW, the items) 0 px. Not run: the spider's and the pet's
+  wanderers (0x8DCA, 0x8EC6: RANDOM 99 into [00BF] just before the compare, as the guards' roll).
+- **Row 18, Kalistes' Parlor (block 82; the upper level geo 82 from the Player's `H_p178_foyer`, the lower geo 84 from
+  main 334's `H_od`)**: the chute (5,13 S to 5,14, [01F7] 0: PETS AND SPIDERS SWARM UP THE CHUTE ..., two pets, four giant
+  spiders, four phase spiders) 17/17 in play, then THE CHUTE IS CLEAR. DO YOU WISH TO JUMP DOWN? and YOU LAND WITH A THUD
+  0 px but the mini-map; the guard room (3,14 W to 2,14: four priests, four priestesses) 25/25; the roomful of drow (12,14 E
+  to 13,14) 25/25; the late worker, ATTACK (11,9 E to 12,9, [020C] 0: HE'S STILL HERE ...) 23/23.
