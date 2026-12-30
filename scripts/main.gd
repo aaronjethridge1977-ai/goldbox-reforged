@@ -4885,6 +4885,16 @@ func _open_ahead() -> int:
 	# (Talonius' Curse eclmenu.pas: a write sets partyPos at once; eclvm.pas EclSetupMonster measures MaxMonsterDist
 	# from partyPos; read only), so the distance is measured from them.
 	var map: GeoMap = _maps[_map_index].map
+	# Combat 273 (DOSBox lab combat273 c273arr2: the Aerie's arrival from the overland, ECL1.33 0x8066 SPRITE_START 27,
+	# 1, 255, 1 in the init after LOAD_FILES 33: the dragons one square north, 22,7 ...; Talonius' Pools eclvm.pas
+	# EclLoadFiles loads the map at once, read only): an init's LOAD_FILES map is measured, though the walking screen
+	# changes to it only after the init (ours measured the last area's map: distance 0, the dragons beside the party).
+	if not _vm.on_overland and not _vm.area_map.is_empty() and int(_vm.area_map[0]) < 127 \
+			and _maps[_map_index].id != int(_vm.area_map[0]):
+		for m in _maps:
+			if m.id == int(_vm.area_map[0]):
+				map = m.map
+				break
 	var x := _vm.read_byte(EclVM.PARTY_X)
 	var y := _vm.read_byte(EclVM.PARTY_Y)
 	var f := _vm.read_byte(EclVM.PARTY_DIR) & 3
