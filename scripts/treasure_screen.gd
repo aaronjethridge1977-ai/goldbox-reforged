@@ -997,7 +997,10 @@ func _unhandled_input(event: InputEvent) -> void:
 						_mode = "take"
 						# Death Knights (Talonius' Pools postcbt.pas LootTakeMenu sets the light to 1, read only; DOSBox,
 						# the bank's vault, lab combat214 o_vt1: TAKE: with MONEY lit): menus first_word_on_open loot_take.
-						EclVM.menu_first("loot_take")
+						# Curse (game.json loot take_keeps_light; main chat 351, DOSBox check 723's start, the guild's treasure room,
+						# lab data/w351 q04): T lit ITEMS, TAKE's place; its LootTakeMenu leaves the one light (read only).
+						if not bool(_layout().get("take_keeps_light", false)):
+							EclVM.menu_first("loot_take")
 					_refresh()
 				"POOL": _pool()
 				"SHARE": _share()
