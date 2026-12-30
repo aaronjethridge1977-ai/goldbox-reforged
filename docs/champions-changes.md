@@ -56,6 +56,26 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 270, 2026-12-29): B's altar; K's mobat rooms, centipedes and rats; L's cell
+
+Lab `~/gbr/combat_lab/combat270` (archive combat270_lab.tgz). Tools as Combat 269's, with `combat270/tools/both.sh <save>
+<tag> "<orig keys>" <opening key> "<ours keys>"`: the original (k269, HP1 HP1ALL HPPARTY, CELLSNEW=<the opening key>),
+then ours twice (`cells` after the key; `autowin` before it and the won page's shot). Lab saves by main 324's `krsv.py`
+(GEO=2:66 or 3:80) from main's `g323/kr/kD` (slot J) and `lW` (slot E), each beside its square; the squares from the
+script's map (the event byte & 63) and the search block's ON_GOTO (`tools/ecl.py dis`). No difference.
+- **B5, the altar** (`g324/kr_bA`, slot C, 12,6 S: Enter, up, YOU LOOK DOWN UPON CLERICS ..., THE EGGS SUDDENLY
+  EXPLODE ..., A CLERIC SPOTS YOU ...): five baaz, three black robe mages, two clerics, an evil curate; placement
+  **17/17** (`ba1`; ours `o_ba1`), **589 each** in both (`o_ba2/w1.png`; seven fled in panic, none got away).
+- **K, ECL2.66's search events** (event = the square's byte & 63): 14 at 4,2 (the hanging prisoner, ATTACK: four mobats,
+  four evil fighters) **14/14, 410 each**; 16 at 1,4 (THINGS STOP CHEWING ON A CORPSE ...: a mobat, twelve giant rats)
+  **19/19, 65 each** (393 / 6); 20 at 6,5 (CREATURES DROP ON YOU FROM ABOVE.: four mobats) **10/10, 190 each**; 21 at 5,7
+  (THE ROOM ECHOES WITH THE SCREECHING OF MOBATS ...: six mobats) **12/12, 285 each**; 15 at 0,0 (the man smeared with
+  honey, RESCUE: nine centipedes) **15/15, 48 each**; 18 at 2,7 (the cage of rats, ATTACK: three evil fighters, six giant
+  rats) **15/15, 174 each** (`k14`-`k21`; ours `o_k14`-`o_k21w`).
+- **L, the cell** (event 9 at 9,5, from 8,5 E; [4CAE] bit 8 clear): YOU SPOT A YOUNG WOMAN ... MINOTAURS EMERGE FROM THE
+  CELL AND ATTACK! starts the fight at the step (no key); 3 + RANDOM 7 minotaurs: the original's six (the roll 3), ours
+  with GBR_ROLLS=3: placement **12/12** (`lc1`; ours `o_lc1`), **1092 each** in both.
+
 ### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room, R's gate (6); G's crypt door and room 19; K's green dragons; L's warehouse
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
