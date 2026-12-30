@@ -3681,3 +3681,20 @@ killed in the original's run (26650 over five); the others equal. Won pages 0 px
 the mercenaries' waves (0x8776, 0x8977, done by main 338), the chancellor (0x89E9), the patrols.
 
 **Equal**: six fights, the envoy's dice (main path); no code change.
+
+### 7.96 Kuto's gate: the warriors placed after the dragons and mages (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273`, the Player's `p225_realm` as main 332's `H_kuto` (party facing W at 14,11; `Enter Up Enter Enter y`
+and Enter): DRAGONS DESCEND ... PHLANERIANS COME TO YOUR AID. (ECL1.16 0x857D; SPRITE_START 27, 0, 255, 7: the foes from
+the N, E and S; LOAD_MON 4 white dragons, 15 black mages, 7 PHLANARIAN WARRIORs, the warriors on the party's side).
+The party and the 19 foes equal, the warriors not (25/32): the original's first warrior stood at 26,12 and the six others
+at 30,13 / 29,12 / 31,14 / 28,11 / 32,15 / 27,10; ours put the seven at those six and 31,13. Three original runs read
+the same cells (`c273ku` four seconds after the fight opens, `c273ku2` one, `c273ku3` at once), so not a move.
+*seen*/*code*: the original places in load order, so the warriors come after the foes; 26,12 is the slot (4,2), outside
+a W-facing party's band and the start square of an E-facing one: the first warrior is placed on the grid the last foe's
+way (the E) left, fresh, and from the second on the grid is fresh for the party's W. Talonius' Pools combatst.pas
+PlaceAllCreatures (read only) resets the facing before PrepareCombatOccupancy, which would give 30,13; the original
+doesn't. **Fixed** (ecl.json rule `ally_after_foes_grid`, Placement.place_ally; only with SPRITE_START's ways and the
+allies loaded together after foes): 32/32 against all three runs, the won pages equal but the known YES/NO line.
+
+**Fixed**: one fight (main path: Kuto's gate); code change: yes.

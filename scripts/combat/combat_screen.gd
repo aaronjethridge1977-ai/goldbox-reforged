@@ -1089,7 +1089,27 @@ func _place() -> void:
 			home.append(m)
 	var side_list: Array = home + allies
 	var party_sizes := side_list.map(func(m): return Combat.foot_size(m))
-	var party_cells := placer.place_team(side_list.size(), _facing, Vector2i.ZERO, true, party_sizes, down)
+	# Pools: allies loaded together after foes are placed after the foes (Placement.place_ally); `foes_before` foes
+	# come before them (later ones, as the reserve, after them too in the original, never between them).
+	var spread := (hostile_dirs & 0xF) != 0 and EclScript.rule("hostile_directions")
+	var foes_before := 0
+	var allies_after := spread and not allies.is_empty() and EclScript.rule("ally_after_foes_grid")
+	if allies_after:
+		var first := _monsters.find(allies[0])
+		var last := _monsters.find(allies[allies.size() - 1])
+		for f in foes:
+			var at := _monsters.find(f)
+			if at < first:
+				foes_before += 1
+			elif at < last:
+				allies_after = false
+		allies_after = allies_after and foes_before > 0
+	var party_cells: Array[Vector2i]
+	if allies_after:
+		party_cells = placer.place_team(home.size(), _facing, Vector2i.ZERO, true, party_sizes.slice(0, home.size()),
+			down, [], side_list.size())
+	else:
+		party_cells = placer.place_team(side_list.size(), _facing, Vector2i.ZERO, true, party_sizes, down)
 	var party_dir: int = Placement.FACING_TO_DIR[_facing]
 	var ahead: Vector2i = Placement.SQUARE_STEP[_facing] * _distance
 	var mon_list: Array = turned + foes
@@ -1100,10 +1120,15 @@ func _place() -> void:
 			reserve.append(k)
 	var mon_cells: Array[Vector2i]
 	var foe_dirs: Array = []
-	if (hostile_dirs & 0xF) != 0 and EclScript.rule("hostile_directions"):
+	if spread:
 		# Death Knights: the foes come from SPRITE_START's ways in turn (Placement.place_spread).
 		mon_cells = placer.place_spread(mon_list.size(), hostile_dirs & 0xF, _facing, _distance, mon_sizes, reserve)
 		foe_dirs = placer.spread_facing.map(func(f): return Placement.FACING_TO_DIR[f])
+		if allies_after:
+			var half := (side_list.size() - down.size() + 1) / 2
+			for j in allies.size():
+				var way: int = (placer.spread_facing[turned.size() + foes_before - 1] + 2) % 4 if j == 0 else _facing
+				party_cells.append(placer.place_ally(way, half, int(party_sizes[home.size() + j])))
 	else:
 		mon_cells = placer.place_team(mon_list.size(), (_facing + 2) % 4, ahead, false, mon_sizes, [], reserve)
 	for m in _party:

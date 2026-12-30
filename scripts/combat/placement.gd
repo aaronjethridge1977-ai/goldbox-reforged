@@ -92,10 +92,12 @@ static func encounter_distance(field: Battlefield, px: int, py: int, facing: int
 ## `unheld` (the monsters): figures placed as the others, counted in the first line's half, whose cells stay free
 ## (Champions' reserve, status 9: GAME.OVR 0xFD14 sets its icon size 0 after 0xF513 placed it, so the occupancy rebuild
 ## 0x3F685 leaves it out; the slot it took stays used, the slot table DS:0x43CC).
+## `side_count` (Pools' allies placed after the foes, place_ally): the first line's half counts the whole side, not
+## just these `count`.
 func place_team(count: int, facing: int, anchor: Vector2i, is_party: bool,
-		sizes: Array = [], down: Array = [], unheld: Array = []) -> Array[Vector2i]:
+		sizes: Array = [], down: Array = [], unheld: Array = [], side_count: int = -1) -> Array[Vector2i]:
 	var free := _free_slots(facing)
-	var half := (count - down.size() + 1) / 2
+	var half := ((count if side_count < 0 else side_count) - down.size() + 1) / 2
 	var out: Array[Vector2i] = []
 	for i in count:
 		out.append(_place_one(facing, anchor, is_party, half, free,
@@ -139,6 +141,25 @@ func place_spread(count: int, ways: int, party_facing: int, distance: int, sizes
 			int(sizes[i]) if i < sizes.size() else 1, not i in unheld))
 		spread_facing.append(team_facing)
 	return out
+
+
+## Pools (ecl.json rule "ally_after_foes_grid"; Combat 273, *seen*): with SPRITE_START's ways set, the original places
+## the figures in load order, so allies loaded after the foes come after them, on the party's team (anchor the party's
+## square, `half` from the whole side). The first of them keeps the grid the last foe's way left: a fresh one for that way
+## (`facing`: the way the foe came from, not the party's facing), and from the next on the grid is fresh again for the
+## party's facing. DOSBox, Kuto's gate (ECL1.16 0x85BB, the Player's p225_realm as lab `H_kuto`, party facing W, the
+## last of 19 foes from the E): the first of seven PHLANARIAN WARRIORs at 26,12 (the E grid's start square, outside the
+## W grid's band), the six others 30,13 / 29,12 / 31,14 / 28,11 / 32,15 / 27,10; three runs (`c273ku`, `c273ku2` read a
+## second after the fight opens, `c273ku3` at once). Talonius' Pools combatst.pas PlaceAllCreatures (read only) resets the
+## facing before PrepareCombatOccupancy, which would put the first at 30,13; the original does not.
+var _ally_free := []
+var _ally_facing := -1
+
+func place_ally(facing: int, half: int, fp: int = 1) -> Vector2i:
+	if facing != _ally_facing:
+		_ally_facing = facing
+		_ally_free = _free_slots(facing)
+	return _place_one(facing, Vector2i.ZERO, true, half, _ally_free, fp, true)
 
 
 func _free_slots(facing: int) -> Array:
