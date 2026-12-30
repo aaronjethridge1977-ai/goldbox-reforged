@@ -611,6 +611,15 @@ Not yet checked in DOSBox unless it says so.
   menu keeps the list's light, as Silver's, Pools' and Death Knights' list_exit_keeps_light; EXIT still lights its
   place, check 737): ours `data/w343/c_t350` k24, k25, k27 pixel-equal to `p04`, `p05`, `p10`. Champions takes the
   same rule (its coin menu is SELECT EXIT; not seen).
+  **The loot pile's TAKE menu and item list on Esc, main chat 351, seen; two differences, fixed** (pl.py, check 723's
+  start in slot G, RandSeed 11111111, Right Up K Return Return: the guild's treasure room, VIEW TAKE POOL SHARE EXIT
+  with VIEW lit, lab `data/w351`): **T opens TAKE: MONEY ITEMS EXIT with ITEMS lit** (TAKE's place: the hotkey sets
+  the one light and LootTakeMenu leaves it; `q04`; menucore.pas and postcbt.pas, read only), **ours lit MONEY**
+  (Curse's first_word_on_open reset it at loot_take). I: ITEMS: TAKE EXIT with TAKE lit (`q05`); **Esc lights MONEY**
+  (`q06`, second look `q08`), **ours ITEMS**; EXIT lights ITEMS (`q10`), as ours. **Fixed** (game.json loot
+  `take_keeps_light`, read in treasure_screen.gd, and `list_exit_keeps_light`, Silver's / Pools' / Death Knights'):
+  ours `data/w343/c_t351c` k06-k11 pixel-equal to `q03`-`q07`, `q10`. Not seen: the list straight from the menu (a
+  pile with items and no coins; by the shared light Esc lights VIEW, EXIT TAKE, as Silver's).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
