@@ -589,6 +589,18 @@ Not yet checked in DOSBox unless it says so.
   and FAELAR show none either) (`data/w348/d10`; second look: camp.pas CampDisplayMenu, the listed effect ids named
   by the spell that sets them, read only). Ours (`data/w343/c_d348` k23): pixel-equal; the target picks equal but the
   camp fire.
+  **The shop's TAKE / POOL coin menu, main chat 349, seen; one difference, fixed** (pl.py, the lab's slot A, the walk
+  from 7,13 E to Tilverton's General Store at 2,3, YES): BUY VIEW POOL APPRAISE EXIT, POOL gives BUY VIEW TAKE POOL
+  SHARE APPRAISE EXIT with TAKE lit (the same index as POOL's); TAKE: "PLATINUM 1800" at row 2, SELECT TYPE OF COIN
+  SELECT EXIT with SELECT lit; S: HOW MUCH PLATINUM WILL YOU TAKE?; 100 Enter: back to the coin menu, PLATINUM 1700;
+  MATHEW's sheet PLATINUM 100, ENCUMBRANCE 100; leaving with coins pooled: "AS YOU LEAVE THE SHOPKEEPER SAYS, ...
+  LEFT SOME MONEY HERE." YES NO (`data/w349/s01`-`s08`). All equal in ours (`data/w343/c_t6`) but **the shop's menu
+  after the coin menu's EXIT: the original lights VIEW** (the one shared light: the coin menu leaves it on EXIT, its
+  second word; `s07`, second run `u02`), **ours lit TAKE**; and **Esc from the coin menu lights BUY** (the light stays
+  on the coin menu's lit SELECT; `u04`); second look: menucore.pas MenuVertical (sets the light to 1 on entry) and
+  MenuHorizontal (moves it only for a letter or Enter), read only. **Fixed** (shop_screen.gd: a two-word coin menu
+  keeps the shared light; Pool's one-word EXIT still lights TAKE; Pools keeps its own light): `c_t6` k42, k44, k46
+  pixel-equal to `s07`, `u02`, `u04`.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
