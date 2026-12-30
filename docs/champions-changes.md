@@ -56,6 +56,28 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge
+
+Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
+269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
+273's `E_de` (slot E, ECL3.80). No difference.
+- **M, the high cleric's chamber** (event 16 at 11,8-13,9, 0x90BA; SEARCH on, [7ECA] 1: `s`, Enter, then the step from
+  12,9 W): YOU'VE FOUND A TREASURE HIDDEN IN A SECRET DOOR UNDER THE CLERIC'S BED., TREASURE 0, 0, 0, 0, 0, 3, 2, 130:
+  3 gems (750), 2 jewellery (4400) and two random items (list 130), 400 a plus each. **Dice, equal by the rule:** the
+  original **991** each in four runs (main 275's and `hc1`-`hc3`: two +1 items, 5950 / 6) and **1058** in `hc4` (one +2,
+  6350 / 6); ours 1058 (`o_hc1`), then 991 three times (`o_hc2`-`o_hc4`). Main 275's 858 (5150 / 6) was ours before
+  main 325 built Champions' random items: closed.
+- **M, event 12** (13,2-14,3, 0x8B3A; [4CB5] bit 8 clear): YOU ARE ATTACKED BY DRACONIANS! (four of monster 1, two of 4,
+  three kapaks, two sivaks; SPRITE_START 25, 0, 25): placement **17/17** (`c274m12`), **541 each** in both.
+- **M, event 29** (11,0-12,1, 0x9679; [4CB5] bit 4 clear): YOU STUMBLE UPON SOME DRACONIANS IN THE MIDST OF SETTING A
+  TRAP. (six of 1, one of 4, one sivak): placement **14/14** (`c274m29`), **337 each** in both.
+- **L, the bridge** (ECL3.80's on-move at a map edge, [7ED5] 1: from 0,8 W, the square's event neither 1 nor 10, [4CCA]
+  127): WHERE DO YOU WISH TO GO? HUERZYD DUERGHAST, DUERGHAST ([4CF3] 0, [4CCC] bit 128 clear): A BRIDGE OVER A RIVER OF
+  LAVA IS GUARDED BY DRACONIANS., ATTACK GUARDS, DRACONIANS RUN TO THE FAR END ... (five kapaks, four sivaks):
+  placement **15/15** (`c274br`), **647 each** in both. The keystone's page after the pile not looked at.
+- Not fought: Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
+  Sanction's random bands: no seed hook in Champions' original lab.
+
 ### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild; Q's second wave
 
 Lab `~/gbr/combat_lab/combat273` (`batchQ.sh`, saves `ksv/`), Combat 270's tools (`both.sh`, `place.py`, `events.py`) on
