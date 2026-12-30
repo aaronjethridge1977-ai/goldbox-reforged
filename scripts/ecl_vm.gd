@@ -2339,16 +2339,22 @@ func _award_experience(a: Array) -> void:
 ## many item ids into ITEM0.DAX block 1's 17-byte definitions (from 1; type 255 or past the end: none). Each item goes to
 ## the list's head, so the last named comes first. The list number 254 tells the fight's end to take treasure_items.
 ## DOSBox (ECL1.36 0x89B5 TREASURE 0, 0, 0, 1, 76: the commander's gift, item 76 a +1, the results page 80 each of five).
-## The original adds to the coins and list already made since the last fight; ours starts them again (not seen to matter).
+## Pools (ecl.json rule treasure_adds): a TREASURE adds to the coins and list already made since the last fight, shop or
+## CLEAR_MON (Talonius' Pools eclvm.pas EclTreasure, read only; DOSBox Combat 272, the Web's forest village at 8,8, ECL1.83
+## 0x929C-0x92B2: three TREASUREs, 1 item, 1 item, 2 items, all on the pile and all their pluses in the share, 2967 each;
+## ours kept the last one's two, 2567). Death Knights starts them again (not seen).
 static var _item_defs := PackedByteArray()
 
 
 func _treasure_by_ids(a: Array) -> void:
+	var adds := EclScript.rule("treasure_adds") and treasure.size() == 8 and int(treasure[7]) == 254
+	var before: Array = treasure.duplicate()
 	treasure = [0, 0, 0, 0]
 	for i in 3:
-		treasure.append(_value(a[i]) if i < a.size() else 0)
+		treasure.append((_value(a[i]) if i < a.size() else 0) + (int(before[4 + i]) if adds else 0))
 	treasure.append(254)
-	treasure_items = []
+	if not adds:
+		treasure_items = []
 	if _item_defs.is_empty() and GameItem.names_path != "":
 		var dax := DaxFile.open(GameItem.names_path.path_join("ITEM0.DAX"))
 		if dax != null and dax.blocks.has(1):
