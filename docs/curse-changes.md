@@ -636,6 +636,21 @@ Not yet checked in DOSBox unless it says so.
   THERE IS STILL TREASURE LEFT.  DO YOU WANT TO GO BACK AND CLAIM YOUR TREASURE? with YES lit (`x02`; LootMenu's 'E',
   NONE, read only); y brings the menu back with VIEW lit (`x03`); E asks the same with YES lit (`x04`), y: VIEW lit
   (`x05`); Right does nothing there (`x06`); Esc asks again (`x07`). Ours `data/w343/c_t353c` k06-k12 pixel-equal.
+  **POOL, SHARE and an item's TAKE, main chat 354, seen; equal** (pl.py, check 723's start in slot G, RandSeed 11111111,
+  Right Up k Return Return; lab `data/w354`): P lights POOL (`v02`); S drops SHARE and the menu reads VIEW TAKE POOL EXIT
+  with **EXIT lit** (the light stays at the fourth place, `v03`); T opens ITEMS: TAKE EXIT at once (no coins left;
+  `v04`); T takes the first item and the list keeps TAKE lit and its first line lit (`v05`); EXIT lights TAKE (`v06`).
+  Second look on a new boot `w01`-`w06`, pixel-identical. Ours `data/w343/c_t354` k06-k11 pixel-equal. VIEW from the
+  menu and back (ITEMS SPELLS EXIT; Down doesn't move the party's light at the treasure menu): `y01`-`y06` = `c_t354b`.
+  **The wizard-locked door's menu and AREA's CAST, main chat 354, seen; equal** (the same start): LOCKED. BASH PICK
+  KNOCK EXIT; Esc and E leave it, Right does nothing, B (the seed's roll) opens it: YOU HAVE FOUND THE TREASURE ROOM
+  (`a01`-`a09` = `c_t354d`, outside ours' mini-map). A failed PICK says nothing; CAST's list (ALWYN'S SPELLS IN MEMORY)
+  opens on its last spell; Home lights PRAYER, Return casts it at once (ALWYN / IS PRAYING ... TOMAS, timed pages, about
+  0.12 s each in the lab's DOSBox; PRAYER leaves the list and the spell above, DISPEL MAGIC, is lit); DISPEL asks CAST
+  SPELL ON WHOM; **Esc there does nothing** (twice), E goes back to the list (`b01`-`b10`, `c01`-`c05`, film `film/pr_*`;
+  ours `c_t354e` / `c_t354f` / `c_t354h` / `c_t354i` pixel-equal once ours' timed pages end; Up / Down in the list are
+  ours' QoL, known-differences). **The armoury's box answered NO** (check 1064's start: Up Return Left Up n): the box
+  doesn't ask again when the party walks back in (`z01`-`z10` = `c_t354c`, outside ours' mini-map).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
