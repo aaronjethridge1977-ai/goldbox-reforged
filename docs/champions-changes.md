@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses)
+### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
 
 Lab `~/gbr/combat_lab/combat268` (archive combat268_lab.tgz; tools in combat267: `klab/k268.py` = k267.py with env FRAMES,
 a shot at every panel change). The original's walking menu wants Enter (MOVE) before the arrows.
@@ -76,6 +76,25 @@ a shot at every panel change). The original's walking menu wants Enter (MOVE) be
   `continue_prompt`, as Death Knights').
   The load at 2,3 N, Enter, up goes straight into the fight in both (`o16z` s00 1.5 s after the key; ours 2,2 UNDEAD
   ATTACK!); the YOU SEE PILES OF BODIES page is the step into 2,3 (main 321).
+- **O7, the Dragonlance's draconians** (`I_o7_door_11_12`, 11,12 E: Enter, right, up, BASH (a strength roll: one run's
+  failed), the page; four bozaks, four kapaks): placement **14/14**. On AUTO the original lost (`o7o`: a bozak's
+  Lightning Bolt, Slow, two Stinking Clouds, the kapaks' paralysis), ours won seed 11 in 4 rounds (its bozaks cast Charm
+  Person and Lightning Bolt too): dice. Every foe poked to 1 HP (`o7h`): **902 each**, VIEW TAKE POOL SHARE EXIT; ours'
+  seed 11 902 each, the same menu (main 320's pages after, equal).
+- **O18, the blue dragon** (`J_o18_door_2_7_buffed`, 2,7 S: Enter, up, the page): placement **7/7**. Both: SIR LOIN's
+  FOOTMAN'S DRAGONLANCE HITTING FOR 88 (his own HP) kills the dragon; the original's breath killed MOONSHINE first (50 HP,
+  no save shown), so **1610 each to five = 8050 = ours' 3650 + 2 jewelry 4400** (ours 1341 each to six, seed 11); TAKE POOL
+  SHARE EXIT in both. The original asks CONTINUE BATTLE with the dragon dead; ours ends at once (the 2026-11-10 QoL).
+- **H, the six ogres** (main's `g327/kr_h6`, slot A, 12,12 N: Enter, up, the page): placement **12/12**; won on AUTO in
+  the original (`h6o`) and ours (seeds 11, 12), **180 each** (six ogres of 180) in both.
+- **H, the meeting room's ATTACK** (`g331/kr_mt`, slot A, 8,9 N: Enter, up, ATTACK, the page; 27 OGREs): placement
+  **33/33**; foes poked to 1 HP (`mto`): 810 each, ours 4860 / 6 = 810 (main 331's pages).
+- **R, the gate's first wave** (`g327/kr_rw`, slot C, 7,9 N: Enter, up, the page, ATTACK; a sivak, six red dragons,
+  twelve bozaks; k268 reads every record's cell, not 18): placement **25/25**; poked to 1 HP (`rw1o`): 3929 each, as
+  main 327 and ours. Waves 2 and 3 not compared (a party left on AUTO skips the fight menu: k268 now reads the cells at A
+  BATTLE BEGINS too; the chain's second try lost two members to the poked fight).
+- **R, the hostages' red dragons** (`g327/kr_rh`, slot C, 7,6 S: Enter, up, the page): placement **10/10**; on AUTO both
+  lost to the breath (`rho`, ours seed 11); main 327's poked win 2152 each.
 
 ### Compared and built (Combat 267, 2026-12-29): the partly rows' fights C2, K (the Prison Lord), I11, Q9, P13, Jadefang
 
