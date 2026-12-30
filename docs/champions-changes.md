@@ -56,6 +56,20 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild
+
+Lab `~/gbr/combat_lab/combat273` (`batchQ.sh`, saves `ksv/`), Combat 270's tools (`both.sh`, `place.py`, `events.py`) on
+Combat 270's `E_lc` (slot E; [4C3A] 0 and [4CCA] 127: ECL3.80's full search list at 0x84F0). 14,10 and 10,14 sometimes
+load on an EXIT-only menu: Esc first (it does nothing at the main menu), then MOVE. No difference.
+- **The dark elf** (event 7 at 14,11, 0x8BF5; [4CAE] bit 4 clear, [4CB3] 255): YOU FIND A DARK ELF SURROUNDED BY
+  FIGHTERS., WHAT DO YOU DO? LEAVE ATTACK PARLAY, ATTACK (0x8C8F: seven evil champions, an elvish mage): placement
+  **14/14** (`c273lde`), **1948 each** to six in ours and in the original's first run (its second: 2922 each to the four
+  standing, the same 11688).
+- **The drunk minotaurs** (event 15 at 9,9, 0x9381; [4CAE] bit 128 clear): SOME EXTREMELY DRUNK MINOTAURS ...; 3 + RANDOM
+  7 minotaurs: the original's ten (the roll 7), ours with GBR_ROLLS=7: placement **16/16** (`c273ldm2`), **1820 each**.
+- **The thieves' guild** (event 22 at 10,15, 0x9803; [4CCD] 3 poked: the thief's sign): the two pages, BLUFF LEAVE
+  ATTACK, ATTACK (0x990C: five evil champions): placement **11/11** (`c273ltg`), **662 each** in both.
+
 ### Compared (Combat 270, 2026-12-29/30): B's altar; K's mobat rooms, centipedes and rats; L's cell; C's catacombs (eleven); E's keep (six); Q's citadel (five)
 
 Lab `~/gbr/combat_lab/combat270` (archive combat270_lab.tgz). Tools as Combat 269's, with `combat270/tools/both.sh <save>
