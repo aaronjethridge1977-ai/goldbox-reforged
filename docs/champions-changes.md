@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -98,6 +98,14 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   3: the original's cleric TURNED undead, which give nothing (Combat 268): 0 the original **83** = (578 - two zombies at
   38) / 6, ours 96 with all killed; 3 the original **82** = (746 - three ghouls at 83) / 6, ours 124 (each figure's worth
   by a lab print in combat267's proj, `o_c274p3x`). Equal by the rules.
+- **D, Gargath's fixed fights** (the second event list, [4C5C] 255; from the same save, each beside its square): event 21
+  at 1,0 (THE UPPER GATE HOUSE ..., ATTACK) **16/16, 434 each**; 30 at 7,7 (DRACONIAN GUARDS ARE POSTED ..., FIGHT) **13/13,
+  192**; 40 at 13,6 (OFFICERS ARE STUDYING PLANS ..., ATTACK; ITEM block 48's pluses in the share) **13/13, 581**; 41 at
+  11,10 (SOLDIERS SHARPENING WEAPONS, ATTACK) **19/19, 654**; 43 at 12,1 (A CLERIC ORDERS ZOMBIES AND SNAKES TO ATTACK!, the
+  fight at the step; 500 steel, 3 gems, 2 jewellery) **17/17, 1379**; 45 at 4,0 (THIS ROOM IS HEAVILY GUARDED ...) **19/19**,
+  the original **572** with SIR LOIN down and a kapak and a baaz got away (status 3): (3081 - 147 - 153 + 2 x (55 - 15
+  steel, the two kept their 10 and 5)) / 5 = 572; ours 531 with all killed and six standing (`c274g21`-`c274g45`). Not
+  fought: 32 and 34 (behind the secret doors: SEARCH and a roll), 27-29 (pages).
 - Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll); Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
   Sanction's random bands (now open to the seed poke above).
 
