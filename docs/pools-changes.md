@@ -3665,3 +3665,19 @@ Strength-adjusted, flags 0x14: ours' can_guard as Talonius' Pools combat.pas Com
 GUARD macro stopped (main 335 compared those pages with QUICK).
 
 **Equal**: seven fights (main path); no code change.
+
+### 7.95 The Cave of the Beholder's fights, cell by cell (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch O), main 338's copies (HP 255), block 36: Arcam's duel (`b_dd`, 13,13, 0x94C3) 8/8; the hall of
+the dead (`b_hd`, 12,12, 0x8E24) 21/21; the foiled ambush (`b_uf`, 9,10, 0x8ECE) 14/14; the maniacal spectres (`b_sp9`,
+7,1, 0x92C3) 16/16; the Bane minions, ATTACK (`b_mn9`, 11,4, 0x8F52) 14/14; ARCAM'S UNDEAD! (`b_un9`, 8,2, 0x9279)
+10/10. The undead's won page differed (the original 2804 each, ours 1894): its mix is three chained draws (the subroutine
+at 0x96E4: [00BF]+1 vampires, Random([00BF]+1)+1 wraiths, Random(wraiths)+1 vampire clerics) and the lab forced only the
+first; given the original's draws (`GBR_ROLLS=0,1`, `c273bun2`) ours fields its VAMPIRE, WRAITH and two VAMPIRE CLERICs,
+10/10, whose 16829 XP is the original's 2804 each; the original's own second run rolled two wraiths (dice). The envoy's
+FIRE ELEMENTALS! (`b_ev`, 11,11, 0x8CF8) 10/11: the elementals act before the first menu, so three original runs
+(`c273bev`, `bev2`, `bev3`) read them on three different cells, and its won page (5330 against ours' 4441) is ALWYN
+killed in the original's run (26650 over five); the others equal. Won pages 0 px but the known key offset. Not compared:
+the mercenaries' waves (0x8776, 0x8977, done by main 338), the chancellor (0x89E9), the patrols.
+
+**Equal**: six fights, the envoy's dice (main path); no code change.
