@@ -2389,6 +2389,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick = keep
 		_refresh()
 		return
+	if key == KEY_ESCAPE and _mode == "list" and _walk and _list_kind == "cast" \
+			and bool(GameData.game().get("menus", {}).get("walk_cast_esc_keeps_light", false)):
+		# Curse (game.json menus walk_cast_esc_keeps_light; main chat 355, DOSBox lab w355 p03-p04): Esc from the adventure
+		# menu's CAST list (CHOOSE SPELL: CAST EXIT, CAST lit) leaves the light, so the walking menu lights AREA; ours lit
+		# CAST (EXIT's place).
+		_act(choice)
+		return
 	if key == KEY_ESCAPE and _mode == "camp" \
 			and bool(GameData.game().get("menus", {}).get("camp_esc_keeps_light", false)):
 		# Curse (game.json menus camp_esc_keeps_light; main chat 355, DOSBox lab w355 s25 / r12): Esc from the camp leaves
