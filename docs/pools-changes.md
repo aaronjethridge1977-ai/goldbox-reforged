@@ -3308,3 +3308,11 @@ found for the stewards).
   walking menu ([01CE] 2, [01CD] 77). `g342/pd/sj1_H_ck` (to the first fight), `sj2_H_ck` (one wave), `sj3_H_ck` (all
   four), ours `o_sj1`-`o_sj3`: **every page 0 cells** (the four won pages 0 px; the rest but the mini-map), the waves'
   fields not compared (39-92 cells at each start: Combat's).
+- **The four waves' fields** (Combat 269; lab `combat259/pd`, the original by `prun.sh` from main 318's save (`g318/g_ck`)
+  with main 342's keys and the seed poke, a `cells` read at each wave's first party menu (`out/c269ck_H_ck`); ours by
+  `ours.sh c269ck` with GBR_ROLLS 0 (the stone's RANDOM 30) and GBR_FIELDLOG; `combat_lab/combat269/tools/cmpfield.py`):
+  wave 1 (13 skeletons, 10 minions of Bane, 5 medusae) **35/35**, wave 2 (21 skeletons, 10 minions, 5 medusae, 2 liches)
+  **44/44**, wave 3 (38 skeletons, 10 minions, 5 medusae, 3 liches) **62/62** (the ten past the field's room off it, size 0,
+  on the same cells in both), wave 4 (14 skeletons, 10 minions, 5 medusae, 4 liches) **39/39**; the original's table at
+  wave 4 keeps wave 3's slots 40-62 past its end (size 0, a stale tail: the 0 ending the list is after them). The won pages
+  were main 342's (2794 each). **Equal**; row 26 has no fight left.
