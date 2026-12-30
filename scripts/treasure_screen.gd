@@ -1024,6 +1024,14 @@ func _unhandled_input(event: InputEvent) -> void:
 						_refresh()
 				"EXIT":
 					_mode = "menu"
+					if key == KEY_ESCAPE and bool(_layout().get("take_esc_keeps_light", false)):
+						# Curse, Champions (game.json loot take_esc_keeps_light; main chat 353, DOSBox: Curse check 723's start,
+						# the guild's treasure room, lab data/w353 u05 / u09, second look u11; Champions the Citadel's cache,
+						# klab tr353 ca353_o12, second look cb353_o6 / o10 / o13; Talonius' Curse menucore.pas MenuHorizontal
+						# and postcbt.pas LootTakeMenu, read only: Esc leaves the one light): ITEMS lit, Esc lights TAKE;
+						# MONEY lit, VIEW. EXIT still lights its own place (POOL). Ours lit POOL on Esc.
+						var at := was_lit
+						_pick = at if at >= 0 and at < _menu().size() else 0
 					_vault_light()
 					_refresh()
 		"coins":
