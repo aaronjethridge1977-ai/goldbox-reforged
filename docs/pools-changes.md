@@ -3698,3 +3698,32 @@ doesn't. **Fixed** (ecl.json rule `ally_after_foes_grid`, Placement.place_ally; 
 allies loaded together after foes): 32/32 against all three runs, the won pages equal but the known YES/NO line.
 
 **Fixed**: one fight (main path: Kuto's gate); code change: yes.
+
+### 7.97 Phlan after Kuto's gate: the sewer invaders, the soldier, the hostages; QUICK cleared at each fight (Combat 276, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat276/pd` (`prun.sh` on combat245's pdlab, `ours.sh` on a worktree copy with `patch_rolls.py`'s GBR_ROLLS), from
+main 332's `H_kuto` by `ku1`'s keys (Kuto's gate, the dragons by `foesz=* winq6`, TAKE, EXIT, NO), no save poked: the gate
+writes [00D3] 1 and [00CF] 1 (ECL1.16 0x85D1), and entering the area zeroes [00A1] / [00A2] (§ init_zeroes), so a lab copy
+can't carry them; the counter is walked instead.
+- **The counter** (*seen*, `o_w1`): ECL1.16's square script (0x88B4, event 0 to 0x896F) adds 1 to [00A1] on each step onto
+  an event-0 square, and also on Up into the wall at 1,5 E (no move): [00A1] 1 after the gate's step, 3 after two bumps.
+  Ours the same (the invaders at the same press, `u_w2` k66). At 18 a d100 (RANDOM 99) of 10 or less fires (the original
+  `dsw7DD8=00000000`, a first draw of 0; ours `GBR_ROLLS=0`).
+- **The invaders** (0x89CB: [00A2] 0 -> 1; SPRITE_START 83, INVADERS EMERGE FROM A SEWER DRAIN. DO YOU ATTACK?, 7 RED
+  MAGEs, 9 ZHENTIL WARRIORs, 6 PHLANARIAN WARRIORs on the party's side): the page, the field **28/28** (`o_w2` cells,
+  `u_w2`), THE PARTY HAS WON. 13996 each, the treasure's menu **equal**.
+- **The soldier** (the next 18, [00A2] 1 -> 0x8A99): A SOLDIER RUNS UP TO YOU. 'THEY ARE IN A HOUSE BY KUTO'S GATE. THEY
+  HAVE HOSTAGES!' **equal** (`o_w5` / `u_w5` k121, `GBR_ROLLS=0,0`). Later counts (with [00A2] 2-5) give the invaders again.
+- **The hostages** (0,9 event 45, 0x9B11: [0250] 1, [00D2] bit 128 clear, [00D3] 1): A FAMILY IS BEING HELD AT KNIFEPOINT.
+  DO YOU ATTACK? (k139), the field **16/16** (a BIT O MOANDER and 9 BLACK MAGEs), 11680 each, THERE IS STILL TREASURE
+  LEFT..., NO, THE MOTHER THANKS YOU DEMURELY ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!, EXIT, the menu **equal**
+  (`o_w6` / `u_w6` k153-k159); after it [00D3] 255, [00D2] 129.
+- **Fixed: QUICK doesn't carry into the next fight** (*seen*, `o_w3`: GARRET, put on QUICK by `winq6` in the gate fight,
+  read record +0x1F0 1 at the treasure and 0 at the invaders' first menu, then had his own menu (k76); *code*: Talonius'
+  Pools cbtacts.pas UseLeadership, read only, at CombatMain's start: each party figure's quick := its NPC flag). Ours kept
+  the record byte (Pool's rule, check 5), so ALWYN, on QUICK from the gate, fought the invaders by himself (`u_w2`); now
+  game.json `quick_cleared_at_fight` (combat.gd _setup_figure): ALWYN's own menu (`u_w3`). **Not built:** the same
+  routine's paladin leadership (a paladin, OKAY, takes each NPC follower with INT over 3 on 20/40/80 by paladin level +
+  5 per CHA over 13 against d100; no page): no save with a paladin and an NPC.
+
+**Fixed**: one rule (main path: every fight after a QUICK); code change: yes. Fights compared: three, all equal.
