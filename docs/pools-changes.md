@@ -3625,3 +3625,20 @@ game, `c273pk` peeked [009C] 0): YOU CATCH THE OTYUGHS! (12,5 S, [00A1] 1, [016F
 Not compared: the wanderers (0x85D9, 0x864B).
 
 **Equal**: seven fights (main path); no code change.
+
+### 7.92 The Descent's fights, cell by cell (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batches K and L). Main 330's copies (`g330/sv`, HP 255): the captains at 9,3 (`H_cap`, 0x9298) 11/11;
+DROW WARRIORS! ([018F] 2, `H_capw`, 0x9991) 12/12; the abbess's sorceresses (`H_abbhp`, 10,6, 0x98F0) 12/12 and, after
+that fight won, EXIT and NO, THE ABBESS DEFENDS HERSELF! (0x996A) 12/12 (ours' cells from its second fight, `cmpf2.py`;
+ours needs longer pauses between the won pages' keys, `c273eabb2`). Copies of `H_p172s_wagon_door` ([009A] 60, [00A7] 0,
+[00A0] the facing; the rooms' events, codes 18 and up, through a door: the save's wall byte 0x403 set): THE SHARP-EYED
+DROW SPOT YOU! (3,1 W, 0x897F) 15/15; DROW BLADES BLOCK YOUR WAY., FIGHT (7,7 E, 0x987D) 16/16; YOU NEARLY COLLIDE WITH
+ZHENTIL WARRIORS (8,2 W, 0x9687) 14/14 (the first run's 13/14: a warrior had moved on its initiative; the original's
+second run, read one second after the step, `c273ezh2`, has it on ours' 25,11); THE CHAINS SPRING OPEN! ([0195] 4, 12,4
+E, 0x974A: seven umber hulks and 27 more, 38 figures in play) 38/38. Won pages 0 px but ours' mini-map and the known key
+offset; the sorceresses' stale tail one longer in the original (not in play). Not compared: the second waves (NOW
+SPIDERS RUSH YOU!, NOW DROW ASSAIL YOU!), the cleric's ATTACK (0x95EE), Traned's ambush (0x9158), the archers and the
+patrols (the wanderers).
+
+**Equal**: nine fights (main path); no code change.
