@@ -3341,3 +3341,33 @@ copies; GBR_FIELDLOG), `combat269/tools/cmpfield.py`.
 **Equal**; with 7.43, 7.44, 7.66 and 7.69 the court's and ground floor's six set fights are compared from the page to the
 pile; the stale tail of fled records past the figures in play is one longer in the original in two of six (never a figure
 in play).
+
+### 7.85 The partly rows' open fights: the Steading, the Fire Giant Cave, Kalistes' Temple, the arena's later rounds, the Parlor (Combat 271, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat271`: lab copies by its `mksv.py` (main's, writing to `combat271/sv`), placed one square before each event's square and
+facing it, flags poked only to open the event; `both.sh <copy> <tag> "<keys>"` runs the original (`combat259/pd/prun.sh`, :85,
+`cells` at the first party menu, `xpall`, `foesz=* wing`) then ours (`ours.sh`, :86, GBR_FIELDLOG) and `cmpfield.py`;
+`won.py` matches the original's frames from the win on to ours' (320x200 pixels). Every fight's first-round cells are
+compared figure by figure (names by `xpall`); "in play" leaves out the stale fled records past them (status 9, size 0: the
+ten great basilisks every lab copy carries).
+
+- **Row 7, the Hill Giant Steading (block 21), the twelve COMBATs not reached** (main 323's `g323/sv/H_zr`; keys
+  `m poke00A1=0` then the event's): the guard room (9,14, 0x8812: six ogres, three ogre mages, an iron golem) 26/26; the hill
+  giants' insult (7,13, [0115] 128, YES: ten hill giants) 26/26; the assassins (5,10, NO: eight) 24/24; the Fire Knife
+  commander (3,9: ten assassins, two fire giants) 18/18 in play; the ogres and ettins (7,9, [0114] 0, ATTACK ETTINS: seven
+  ogres, two ogre shamans, eight ettins) 33/33; the cloud giants (9,10, [0114] 3: five, two shamans, two mages) 15/15 in
+  play; the otyughs (15,6: a greater, three, three neo, four carrion crawlers) 27/27; a private room (3,12, YES: five rogues,
+  three master thieves in both) 24/24; the rear guard's ATTACK (3,6: eight hill giants, two ogres) 16/16 in play; the
+  monsters springing from every corner (5,0, ATTACK: seven hill giants, seven ettins, five ogre shamans) 35/35; the
+  antechamber's dragons (11,1: a black, a white) 18/18. Every won page (THE PARTY HAS WON. EACH CHARACTER RECEIVES ...,
+  the pile's VIEW TAKE POOL SHARE EXIT and VIEW where there is one) and the walk after **0 px** but the mini-map. The
+  dagger's and the vault's COMBATs (0x961F, 0x9C5D) are treasure pages (no monster loaded; main's §7.50). The wanderers'
+  bands (0x8657, RANDOM) not run.
+- **Row 8, the Fire Giant Cave (block 32), the fights Combat 262 left** (main 321's `g321/sv/H_fA`): the fire giants at the
+  door from the corridor (11,1, FALL AWAY ...: eight fire giants, two shamans, three fire elementals) 29/29; the mage's
+  escape and her guards (10,4: seven fire giants, six assassins) 19/19 in play; FIRE GIANTS BLOCK YOUR WAY. (13,12: ten)
+  26/26; GUARDS SURROUND YOU (2,3, [0134] 128: eight fire giants, four salamanders) 28/28; the dragons (0,2: a green, two
+  red) 19/19; the assassins' table, ATTACK (11,10: ten) 26/26; the assassins dressing their knives (13,9: six) 22/22. Won
+  pages and the walk after 0 px but the mini-map and the place line's known wrap (§7.26). The same giants from the room
+  behind (12,3, FIRE GIANTS POUR OUT ...): see below. Not run: the wanderers (0x82D1, RANDOM) and the medusae or spiders
+  of the three rolled squares (0x9D3A, RANDOM 99).
