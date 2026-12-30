@@ -621,6 +621,15 @@ klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`
   **Esc lights VIEW** (`ch352_o5`, second look T Esc again `o9`), **ours lit TAKE**; EXIT lights TAKE (`o7`), as ours.
   Fixed (content): game.json loot `list_exit_keeps_light` (Curse's and Silver's one shared light); ours `tr352/o_t352b`
   o3-o9 pixel-equal to `ch352_o3`-`o9`.
+  **Main chat 353 (seen; one difference, fixed): TAKE: MONEY ITEMS EXIT** (a pile with coins and items, no fight: the
+  Citadel's treasure cache, ECL3.96 0x9B4E, from `data/g324/kr_p26` (the Player's `H_p_courtyard_landed` at 13,10 E);
+  klab `tr353`, `m|up|enter|enter`, then the keys): T lights **ITEMS** (`ca353_o5`; Curse's take_keeps_light, by the
+  shared light already ours); I, Esc lights MONEY (`o7`); I, EXIT lights ITEMS (`o9`); M, Esc from SELECT TYPE OF COIN
+  SELECT EXIT lights MONEY (`o11`); **Esc from TAKE with MONEY lit lights VIEW** (`o12`, second look `cb353_o10`),
+  with ITEMS lit TAKE (`cb353_o6`), with EXIT lit (Right) POOL (`cb353_o13`); TAKE's EXIT lights POOL (`o14`). **Ours
+  lit POOL on every Esc from TAKE** (`o_ca353` o12). Fixed: game.json loot `take_esc_keeps_light` (as Curse's, seen the
+  same run); ours `o_ca353b`, `o_cb353b` pixel-equal at every frame but the two random items' names (dice: WHITE MU
+  SCROLL, SHORT SWORD in the original).
 - [4CF8] (THE THIEF GASPS vs Mysellia's offer): no frame this run.
 
 ### Built (main chat 272, 2026-12-20)

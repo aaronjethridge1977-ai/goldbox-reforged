@@ -626,6 +626,12 @@ Not yet checked in DOSBox unless it says so.
   BRACERS, MACE, FLAIL; `s03`); **Esc lights VIEW** (`s04`, second look T Esc again `s08`); **EXIT lights TAKE**
   (`s06`). Ours `data/w343/c_t352` k07-k13 pixel-equal to `s02`-`s08`. (Check 1266's ashen remains, the dark pit, have
   coins too: TAKE: MONEY ITEMS EXIT with ITEMS lit, as main 351's fix, `r07`.)
+  **Esc at TAKE: MONEY ITEMS EXIT, main chat 353, seen; one difference, fixed** (pl.py, check 723's start in slot G,
+  RandSeed 11111111, Right Up K Return Return as main 351; lab `data/w353`): T lights ITEMS (`u04`); **Esc lights TAKE**
+  (`u05`, second look T Esc again `u11`); T, M, Esc from the coin list lights MONEY (`u08`), **Esc lights VIEW** (`u09`):
+  Esc leaves the one light (menucore.pas MenuHorizontal returns NONE without touching menuChoice; LootTakeMenu's
+  'E', NONE ends; read only). **Ours lit POOL** (Esc taken as EXIT's place). Fixed: game.json loot
+  `take_esc_keeps_light` (treasure_screen.gd); ours `data/w343/c_t353b` k06-k14 pixel-equal to `u03`-`u11`.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
