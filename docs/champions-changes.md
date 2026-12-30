@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room, R's gate (6); G's crypt door and room 19
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room, R's gate (6); G's crypt door and room 19; K's green dragons; L's warehouse
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
 foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
@@ -113,6 +113,12 @@ No difference.
   is the dice), placement **15/15** (`m19`; ours seeds 12 and 13, nine each), **2085 each** in both (nine of 1390; ours
   `o_m19w`). Ours' seed 11 read 14 cells after the fight had begun (a minion's cell gone): a late read, not a
   difference.
+- **K, the green dragons' lair** (`g323/kr/kD`, slot J, 3,13 S: Enter, up, THIS CAVERN IS THE LAIR ...): two green
+  dragons, placement **8/8** (`kd`; ours `o_kd`), **1551 each** in both (ours 4908 and two jewelry, 9308 / 6), TAKE POOL
+  SHARE EXIT.
+- **L, the warehouse's ATTACK** (`g323/kr/lW`, slot E, 5,1 S: Enter, up, THE WAREHOUSE IS CRAWLING WITH MINOTAURS., ATTACK;
+  main 323 took LEAVE): three minotaurs, placement **9/9** (`lw`; ours `o_lw`), **546 each** in both (three of 1092), VIEW
+  TAKE POOL EXIT.
 No difference.
 
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
