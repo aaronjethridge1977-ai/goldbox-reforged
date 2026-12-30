@@ -553,6 +553,15 @@ Not yet checked in DOSBox unless it says so.
   ON's HOW WILL YOU GET TO SHADOWDALE? / TRAIL WILDERNESS EXIT: three frames equal DOSBox's cell for cell (as chats 191-192).
 - *Picking a member* (SelectChar): E or Escape clears the pick only when EXIT is offered (Pool either way). Ours: check
   the pick menus for Curse.
+  **Main chat 346, seen (pl.py, the lab's slot A at 7,13 E, MATHEW the paladin's VIEW; frames `data/w346`, ours
+  `data/w343/c_t2` from the same slot, 22 frames pixel-equal after the fix):** TRADE TO? (coins) opens on MATHEW; Esc takes
+  the light off and the question stays (o02-o03); Home from no one lights PHILIPPE (o04); E back to the sheet with DROP
+  lit (o05, as ours); Enter with no one back with TRADE lit (o10). **Difference (main path, fixed):** the pick opens on
+  the last member *chosen* on this VIEW, not on the one lit when Esc or E left it (p01-p05: MARK chosen earlier, End End
+  to LEDERA, Esc, E, TRADE: MARK lit; ours lit LEDERA; second look Talonius' viewchar.pas tradeTarget, read only; Pool's
+  the same). **HEAL WHOM? / CURE WHOM?** as TRADE TO?: Esc takes the light off and stays, E leaves DROP lit, Enter with
+  no one TRADE (q01-q07; ours left on Esc with TRADE lit: game.json menus `heal_whom_as_trade`, Curse only until Pool's
+  and Silver's are seen). The coin menu after TRADE TO? reads SELECT TYPE OF COIN  SELECT EXIT, Esc back to the sheet (o07-o08; seen in main chat 175).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

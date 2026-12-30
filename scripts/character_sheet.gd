@@ -111,7 +111,8 @@ var _pick: int:
 		EclVM.menu_hl = v
 var _pending := ""       # what whom/confirm/coin/amount are for: trade, drop, use, sell, coin_trade, coin_drop
 var _target := 0         # member chosen for a trade; -1 no one (after Esc), -2 past the party's end (bug 19)
-var _target_kept := 0    # the member lit when Esc took the light off: the next TRADE starts there (DOSBox)
+var _target_kept := 0    # the member lit when Esc took the light off: a scroll's or item's WHOM starts there
+var _trade_from := 0     # TRADE TO? / WITH WHOM? open on the last member chosen on this VIEW, else the viewed one
 var _coin_asked := false # TRADE's coins: HOW MUCH asked on this visit (EXIT / Esc then go back to TRADE TO?)
 var _coin := 4           # the coin type chosen
 var _coin_cursor := 0    # index into the coins held
@@ -212,7 +213,8 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	_people = people
 	_title = title
 	_index = clampi(start, 0, maxi(people.size() - 1, 0))
-	_target = _index      # TRADE TO? / WITH WHOM? start on the last one chosen (lab)
+	_target = _index
+	_trade_from = _index    # tradeTarget := curChar on VIEW's entry (Talonius' viewchar.pas, read only)
 	if not people.is_empty() and not people[_index].is_monster:
 		people[_index].refresh_load_word()     # VIEW's entry works the record out again (GAME.OVR 0x2165C)
 	_mode = "view"
@@ -1337,6 +1339,14 @@ func _measure() -> void:
 		_move[p] = p.movement
 
 
+## TRADE TO? / TRADE WITH WHOM? open on the last member chosen on this VIEW (the viewed one at first): the one lit
+## when Esc or EXIT left the pick isn't kept (main chat 346, DOSBox at Curse's 7,13, MATHEW's coins: MARK chosen,
+## then End End to LEDERA, Esc, E, TRADE: MARK lit, frames w346/p01-p05; Talonius' Curse and Pool viewchar.pas
+## tradeTarget, read only).
+func _open_trade_whom() -> void:
+	_target = _trade_from if _trade_from < _people.size() else 0
+
+
 func _after_change(items_changed: bool = true) -> void:
 	for p in _people:
 		p.recalculate(types)
@@ -1973,8 +1983,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					# T: TRADE TO? SELECT EXIT with EXIT lit, Enter back to the sheet, twice; S selected).
 					if not bool(GameData.game().get("menus", {}).get("trade_to_keeps_lit", false)):
 						_pick = 0
-					if _target < 0:
-						_target = _target_kept
+					_open_trade_whom()
 				"DROP", "DEPOSIT":
 					_pending = "coin_drop"
 					_coin_cursor = 0
@@ -1990,10 +1999,18 @@ func _unhandled_input(event: InputEvent) -> void:
 					_pick = 0
 			_refresh()
 		"pal_whom":
+			# Curse (game.json menus heal_whom_as_trade): SelectChar with EXIT, as TRADE TO?: Esc takes the light off
+			# and stays; EXIT leaves the shared light on its place (DROP lit), SELECT with no one on TRADE (main chat
+			# 346, DOSBox at slot A's 7,13: MATHEW's HEAL, frames w346/q01-q07; Talonius' Curse PaladinLayOnHands, read only).
+			var as_trade := bool(GameData.game().get("menus", {}).get("heal_whom_as_trade", false))
 			if key == KEY_HOME:
 				_target = (_target - 1 + _people.size()) % _people.size() if _target >= 0 else _people.size() - 1
 			elif key == KEY_END:
 				_target = (_target + 1) % _people.size() if _target >= 0 else 0
+			elif cancel and as_trade:
+				_target = -1
+			elif choice == "EXIT" and as_trade:
+				_mode = "view"
 			elif cancel or choice == "EXIT" or (choice == "SELECT" and _target < 0):
 				_mode = "view"
 				_pick = 0
@@ -2185,8 +2202,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					_pending = "trade"
 					_mode = "whom"
-					if _target < 0:
-						_target = _target_kept
+					_open_trade_whom()
 			elif choice == "DROP":
 				if it.readied:
 					_say("MUST BE UNREADIED")
@@ -2246,6 +2262,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_mode = "items" if _pending == "trade" else "view"
 			elif choice == "SELECT":
 				var to: PartyMember = _people[_target] if _target >= 0 else null
+				if _target >= 0:
+					_trade_from = _target     # kept only for a member chosen (Esc's or EXIT's light isn't)
 				if _pending == "trade":
 					var it := _item()
 					if to == null and it != null:
