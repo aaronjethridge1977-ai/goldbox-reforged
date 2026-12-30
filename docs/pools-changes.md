@@ -3564,3 +3564,26 @@ to 7, still 19, `c273zalq`): 22 ZHENTIL WARRIORs (`c273zal`, `c273zal2`); ours r
 keeps 5 (the init writes it after its LOAD_FILES); entering from the tower (0x8040 skips that write) gives 19 too.
 
 **Equal**: Thorne's Cave 12 fights, Zhentil Keep 7 (main path); one difference fixed (the alarm's count, a code change).
+
+### 7.89 Manshoon's Tower's fights (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch F, `run2.sh`: the original's cells after the fight opens against ours' GBR_FIELDLOG). Block 48,
+copies of `H_c263_manshoon_ambush_won` (level 2) and the Player's `H_p171c_tower_court`:
+- level 2: the dragons (4 black, 4 green, 1 red; from 12,9 W and 14,9 E, [0163] 18) 15/15 and 15/15; MANSHOON'S
+  SCREAMING FANATICS ([0163] 24, NO) 17/17; the spiders ([00A8] 1: gaze, giant and stone spiders, the PET OF KALISTES)
+  22/22; ZHENTIL GUARDS STAND THEIR GROUND. ([0163] 10, YES) 20/20;
+- the gate's alarm (0x87A1, SPRITE_START 79, 2, 255, [0167] then SPRITE_ADVANCE; the ways 6, 5 and 12) 20/20 each.
+  The first runs of 6 and 5 read 18/20: two warriors next to the party, but they had moved on their initiative before
+  the frame (the original's second runs `c273arm_11`, `c273arm_12`, read with the arena dump straight after the
+  start: 20/20 each, the two at ours' 34,13 and 32,11, 33,18 and 20,7);
+- EVIL FORCES HAVE GATHERED! (0x90C4, by the seed poke: evil knights, evil champions, greater otyughs, fire giant
+  mages with the Zhentil warriors and mages) 20/20 each; the evil clerics (0x92FF) 19/19;
+- the servants' bands (0x8614, [009A] 0, seven bands by the seed poke and GBR_ROLLS: ettins and ogre mages, fire
+  giants, ettins and greater otyughs, otyughs, Zhentil warriors, red mages, dark lords) 12, 12, 13, 13, 14, 14, 12 all
+  equal.
+
+Won pages 0 px but ours' mini-map and the known key offset (the item list's first YES/NO, 18,40-40,47, one key
+apart). The Zhentil guards' left-over slots: the original keeps one more stale basilisk slot after the in-play ones
+(25 against 24; none placed, not seen).
+
+**Equal**: Manshoon's Tower's 20 fights (main path); no code change.
