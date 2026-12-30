@@ -578,6 +578,17 @@ Not yet checked in DOSBox unless it says so.
   the game's start clear it; neither VIEW's entry nor MAGIC's EXIT does (second look: the two runs, and Talonius' Curse
   camp.pas NoncombatCastMenu / CampMainMenu, magic.pas lastSpellTarget, and Pool's castTarget, read only: alike). Ours:
   `EclVM.cast_target`. Ours from the save after the fix (`data/w343/c_sh`, k28 / k58): pixel-equal but the camp fire.
+  **The adventure menu's CAST, then VIEW's scroll, main chat 348, seen, equal** (pl.py, the same save in slot H): End
+  End to ALWYN, CAST, CURE SERIOUS WOUNDS: ALWYN lit (`data/w348/a04`), End End, Enter on NESSA (the spell list stays
+  up after the cast; E back to AREA); End x3 to FAELAR, VIEW, ITEMS, READY the scroll, USE, REMOVE CURSE, CAST:
+  **NESSA lit** (`a13`); E x3, Home x3 to ALWYN, CAST: ALWYN lit again (`b04`: the entry clears it), on TOMAS, then the
+  scroll: **TOMAS lit** (`b09`). Ours (`data/w343/c_x348`, k05 k25 k34 k52): the four frames pixel-equal.
+  **DISPLAY's effect names, main chat 348, seen, equal** (the same save): ENCAMP, MAGIC, TOMAS's RESIST FIRE on
+  himself, NESSA's ENLARGE on herself, DISPLAY: each member's name, then " <NO SPELL EFFECTS>" or the effect's spell
+  name: TOMAS **RESIST FIRE**; NESSA none (Enlarge's effect isn't on DISPLAY's list; the save's .FX files on DURGIN
+  and FAELAR show none either) (`data/w348/d10`; second look: camp.pas CampDisplayMenu, the listed effect ids named
+  by the spell that sets them, read only). Ours (`data/w343/c_d348` k23): pixel-equal; the target picks equal but the
+  camp fire.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
