@@ -111,7 +111,7 @@ var _pick: int:
 		EclVM.menu_hl = v
 var _pending := ""       # what whom/confirm/coin/amount are for: trade, drop, use, sell, coin_trade, coin_drop
 var _target := 0         # member chosen for a trade; -1 no one (after Esc), -2 past the party's end (bug 19)
-var _target_kept := 0    # the member lit when Esc took the light off: a scroll's or item's WHOM starts there
+var _cast_target := -1   # CAST SPELL ON WHOM's member (the original's castTarget): the one last cast on, -1 none
 var _trade_from := 0     # TRADE TO? / WITH WHOM? open on the last member chosen on this VIEW, else the viewed one
 var _coin_asked := false # TRADE's coins: HOW MUCH asked on this visit (EXIT / Esc then go back to TRADE TO?)
 var _coin := 4           # the coin type chosen
@@ -215,6 +215,7 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	_index = clampi(start, 0, maxi(people.size() - 1, 0))
 	_target = _index
 	_trade_from = _index    # tradeTarget := curChar on VIEW's entry (Talonius' viewchar.pas, read only)
+	_cast_target = -1
 	if not people.is_empty() and not people[_index].is_monster:
 		people[_index].refresh_load_word()     # VIEW's entry works the record out again (GAME.OVR 0x2165C)
 	_mode = "view"
@@ -1339,6 +1340,14 @@ func _measure() -> void:
 		_move[p] = p.movement
 
 
+## CAST SPELL ON WHOM (a scroll's or an item's) opens on the member last cast on, else the viewed one: Esc or EXIT
+## leaves no one (the original passes castTarget itself to SelectChar), so the next pick starts on the viewed member
+## again (main chat 346, DOSBox, the Player's p117a2 save, FAELAR's REMOVE CURSE scroll: Home to NESSA, Esc, E, USE,
+## CAST: FAELAR lit, frames w346/s08-s13; Talonius' Curse magic.pas lastSpellTarget and Pool's castTarget, read only).
+func _cast_from() -> int:
+	return _cast_target if _cast_target >= 0 and _cast_target < _people.size() else clampi(_index, 0, maxi(_people.size() - 1, 0))
+
+
 ## TRADE TO? / TRADE WITH WHOM? open on the last member chosen on this VIEW (the viewed one at first): the one lit
 ## when Esc or EXIT left the pick isn't kept (main chat 346, DOSBox at Curse's 7,13, MATHEW's coins: MARK chosen,
 ## then End End to LEDERA, Esc, E, TRADE: MARK lit, frames w346/p01-p05; Talonius' Curse and Pool viewchar.pas
@@ -1598,8 +1607,7 @@ func _after_uses() -> void:
 	if SpellCaster.needs_member(spells, _use_id):
 		_mode = "use_whom"
 		_pick = 0
-		if _target < 0:
-			_target = _target_kept
+		_target = _cast_from()
 		return
 	_use_on(_who())
 
@@ -2081,8 +2089,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif SpellCaster.needs_member(spells, id):
 					_mode = "scroll_whom"
 					_pick = 0
-					if _target < 0:
-						_target = _target_kept
+					_target = _cast_from()
 				else:
 					_cast_scroll(m, m)
 			_refresh()
@@ -2091,8 +2098,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			# stays; SELECT with no one backs out to the ITEMS page; Home from no one lights the last member; End from
 			# no one is bug 19: SELECT casts on no one, the scroll's spell used up. Check 316.
 			if cancel:
-				if _target >= 0:
-					_target_kept = _target
 				_target = -1
 			elif key == KEY_HOME:
 				if _target == -1:
@@ -2109,6 +2114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif choice == "EXIT" or (choice == "SELECT" and _target == -1):
 				_mode = "items"
 				_use_it = null
+				_cast_target = -1
 			elif choice == "SELECT" and _target == -2:
 				# bug 19: cast on no one, the spell used up
 				if _mode == "use_whom":
@@ -2117,12 +2123,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					_spend_scroll(m, _scroll, _scroll_slot())
 					_scroll = null
-				_target = _target_kept
+				_cast_target = -1
+				_target = _index
 				_mode = "items"
 				_after_change()
 			elif choice == "SELECT" and _mode == "use_whom":
+				_cast_target = _target
 				_use_on(_people[_target])
 			elif choice == "SELECT":
+				_cast_target = _target
 				_cast_scroll(m, _people[_target])
 			_refresh()
 		"cast":
@@ -2243,8 +2252,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if cancel and bool(GameData.game().get("menus", {}).get("whom_esc_exits", false)):
 				_mode = "items" if _pending == "trade" else "view"
 			elif cancel:
-				if _target >= 0:
-					_target_kept = _target
 				_target = -1
 			elif key == KEY_HOME:
 				if _target == -1:

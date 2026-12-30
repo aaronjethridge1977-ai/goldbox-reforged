@@ -562,6 +562,13 @@ Not yet checked in DOSBox unless it says so.
   the same). **HEAL WHOM? / CURE WHOM?** as TRADE TO?: Esc takes the light off and stays, E leaves DROP lit, Enter with
   no one TRADE (q01-q07; ours left on Esc with TRADE lit: game.json menus `heal_whom_as_trade`, Curse only until Pool's
   and Silver's are seen). The coin menu after TRADE TO? reads SELECT TYPE OF COIN  SELECT EXIT, Esc back to the sheet (o07-o08; seen in main chat 175).
+  **CAST SPELL ON WHOM (a scroll's), main chat 346, seen** (pl.py, the Player's `p117a2_r6_pile` in slot H, FAELAR's
+  MU scroll: READY it, USE, REMOVE CURSE, CAST; frames `data/w346/s01-s13`, ours `data/w343/c_sc`, 8 frames equal after):
+  the pick opens on the caster; Home to NESSA, Esc (no one lit, the question stays), E back to the items; USE, CAST again:
+  **FAELAR lit** (ours lit NESSA, the member lit when Esc took the light off). **Difference (main path, fixed,
+  game-wide):** the original passes its castTarget itself to SelectChar, so Esc / E leave no one and the next pick opens
+  on the viewed member; after a cast, on the one cast on (second look Talonius' Curse magic.pas lastSpellTarget and Pool's
+  castTarget, read only). A Curse scroll is USEd only when readied (USE on an unreadied one did nothing; Enter took READY).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
