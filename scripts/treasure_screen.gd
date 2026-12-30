@@ -1032,7 +1032,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					_mode = "amount"
 			else:
 				var part := maxi(coin_menu().find(choice), 0)
-				if key == KEY_ESCAPE and bool(_layout().get("list_exit_keeps_light", false)):
+				# Curse too (and every game with a two-word coin menu): DOSBox main chat 350, check 737's start, the
+				# elegant bedroom's pile at ECL6 10,12 (lab data/w350 p04-p05, second look p09-p10): T, Esc from SELECT
+				# TYPE OF COIN SELECT EXIT lit VIEW (the list's lit SELECT; Talonius' Curse menucore.pas, read only: Esc
+				# leaves the one light); ours lit TAKE. EXIT still lights its own place (check 737).
+				if key == KEY_ESCAPE and (bool(_layout().get("list_exit_keeps_light", false)) or coin_menu().size() > 1):
 					# Death Knights (Combat 238, DOSBox lab combat238 f/p244-p246: the Dragon Pit's lair, M from TAKE: MONEY
 					# ITEMS EXIT, Esc from the coin list lit MONEY; Talonius' Pools money.pas TakeMoneyMenu, read only: its
 					# vertical menu leaves the one shared light where it was): Esc keeps the list's light, as from the items.
