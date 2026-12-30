@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair and the patrol
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
 foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
@@ -72,6 +72,20 @@ stays on AUTO, no menu).
   ten bozaks fled) 23574 less the fled = 14248, the original's page exactly.
 - **Wave 3** (`w3`; twelve sivaks, eight bozaks, THE LAST STRAGGLERS TRY DESPERATELY TO STOP YOU.): placement **26/26**
   (ours `o_rw3c`); **1906 each** in both (none fled).
+No difference.
+- **H, 'SPIES!' and the ogres from the previous room** (`g324/kr_hS`, slot A, 4,8 W: Enter, up, the page, WALK PAST, the
+  page, 'SPIES!' SHOUTS AN OGRE.): placement **12/12** and, after VIEW POOL EXIT and THE OGRES FROM THE PREVIOUS ROOM
+  RESPOND TO THE NOISE., **12/12** (`sp1c`, `sp2c`; ours `o_sp1`, `o_sp2`); **180 each** for each fight in both. The second
+  fight's A BATTLE BEGINS shows too briefly for a screen read: k269's CELLSNEW reads the records as soon as a fresh foe
+  list is complete (THAC0 set) and the cells are the same twice running (a first try read a half-built list).
+- **H, MOROG's ogres and the divided ogres** (`g331/kr_mt0`, slot A, 8,9 N: Enter, up, GREET, TELL ABOUT ASSASSINS, the
+  page): placement **16/16** (ten ogres), then AS YOU FINISH OFF THE OGRES ... DIVIDE INTO TWO SIDES.: **20/20**, six ogres
+  against the party and eight on its side (record +0x18A 0; ours' cells list them as party) (`mm1`, `mm2`; ours `o_mm1`,
+  `o_mm2`); **300 and 180 each** in both, then THE ASSASSINS HAVE ARRIVED ... (main 331's pages).
+- **H, the random patrol** (`g333/kr_pat`, slot A, 14,10 N: MOVE, up until A PATROL APPROACHES.; ATTACK): the original's
+  came at the sixth step (14,4 N, 06:10), **ten ogres** (the roll 4, + 6); ours with main 333's lab GBR_ROLLS (now in
+  combat267's `sync.sh`: 99 five times, then 4; one roll a step) the same square and clock; placement **16/16** (`pt1`,
+  ours `o_pt1`), **300 each** in both (ours `o_pt2`).
 No difference.
 
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
