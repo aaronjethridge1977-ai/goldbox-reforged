@@ -3600,8 +3600,26 @@ SMASH GLOBES (the 750 experience first) 20/20; the dracolisks (0x8BD9: [00A1] 25
 poke) 14/14. Won pages 0 px but ours' mini-map, the fights' dice (the hit points) and the known key offset (the
 treasure's and Tyranthraxus' last page one key apart).
 
-Not compared: the alcove's knight with [0010] 1 (0x92D8): the poke in the copy did not hold in the original (it showed
-DETECT MAGIC / APPROACH / CHARGE / LEAVE, the elf's menu, whose fight is the one above), ours took the YES path; the rest
-fights (basilisks, trees: 0x856D, 0x8596).
+The alcove's knight (4,6, 0x921A) from a copy with the bank's byte [0010] 1: **differed and is fixed**. The original
+showed the elf's menu, DETECT MAGIC / APPROACH / CHARGE / LEAVE (`c273dal` k03), though a peek after the step read the
+byte 1 (`c273p10`); ours took YOU PENETRATE THE RAKSHASA'S ILLUSION. DO YOU ATTACK? **Fixed: a script's read of [0010]
+answers whether any creature has Detect Magic's effect** (content/pools ecl.json rule detect_magic_cell; scripts/ecl_vm.gd
+_value, the shared core, small; Talonius' Pools eclmenu.pas ReadGbvm, bank offset 0x0F, read only; a write still goes to
+the bank). ECL1.66's elf (0x8CC3) and alcove, and ECL1.69, read it: with Detect Magic up the original goes straight to
+the illusion's page. After the fix the alcove's menu is the original's, and DETECT MAGIC, then ATTACK, fights the same
+rakshasa 8/8 (`c273dal2`). Not compared: the alcove's YES path with Detect Magic up (0x92D8), the rest fights
+(basilisks, trees: 0x856D, 0x8596).
 
-**Equal**: Myth Drannor's 12 fights (main path); no code change.
+**Equal**: Myth Drannor's 12 fights (main path); one difference fixed (the [0010] read, a code change).
+
+### 7.91 The Tower of Marcus' other fights (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch H): ALL AROUND, VICIOUS TREES (the garden, block 70, from main 328's `H_gd` at 5,9 W, RANDOM 5
+0 by the seed poke, 0x86B8) 12/12; DROW! ODDLY, THE DARK ELVES DO NOT STRIKE., ATTACK (5,5, main 336's `H_wa1`, 0x969D)
+14/14. On the upper levels (block 71, copies of main 329's `p199_pincer_door`) the steps onto the otyughs' squares
+(9,7 W), the woman's (3,11 S), the berserkers' (10,13 E), the visage's (6,12 S) and the otyugh army's (10,10 E) ran no
+fight in either game: the on-move's table gives [009C] 0 there (peeked, `c273pk`), and the otyughs' YOU HEAR THE
+OTYUGHS TAKE A STEP, THEN STOP. is the same page. Not compared: those five fights (0x8862, 0x8D49, 0x8F34, 0x9440,
+0x9585: the squares' approach that sets [009C] is still to find) and the wanderers.
+
+**Equal**: two fights and five steps (main path); no code change.

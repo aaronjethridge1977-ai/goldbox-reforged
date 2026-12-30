@@ -2220,6 +2220,17 @@ static func _in_byte_bank(addr: int) -> bool:
 	return addr >= BYTE_BANK and addr < BYTE_BANK + 0x400 and EclScript.rule("byte_bank")
 
 
+## Pools (ecl.json rule detect_magic_cell; Combat 273, *seen*: DOSBox lab combat273 c273dal, c273p10: Myth Drannor's
+## alcove, ECL1.66 0x9276 COMPARE [0010], 1, from a lab copy with the bank's byte [0010] 1 (peeked 1 after the step):
+## the original showed the elf's menu, DETECT MAGIC / APPROACH / CHARGE / LEAVE, as for 0; ours read the byte and took
+## YOU PENETRATE THE RAKSHASA'S ILLUSION.): a script's read of that cell answers 1 while any creature has Detect Magic's
+## effect, else 0; a write still goes to the bank (Talonius' Pools eclmenu.pas ReadGbvm, bank offset 0x0F, read only).
+## ECL1.66's elf (0x8CC3) and alcove, and ECL1.69 read it.
+func _detect_magic_addr() -> int:
+	var c = EclScript.rule_value("detect_magic_cell")
+	return EclScript.to_engine(String(c).hex_to_int()) if c != null else -1
+
+
 func _value(a: Dictionary) -> int:
 	var t: int = a.type
 	match t:
@@ -2227,6 +2238,8 @@ func _value(a: Dictionary) -> int:
 			return int(a.value)
 		0x01, 0x03:
 			var addr := int(a.value) & 0xFFFF
+			if addr == _detect_magic_addr():
+				return 1 if PartyMember.party_detects_magic(party) else 0
 			if _in_byte_bank(addr):
 				return read_byte(addr) if t == 0x01 else read_byte(addr) | (read_byte(addr + 1) << 8)
 			return read_var(addr)
