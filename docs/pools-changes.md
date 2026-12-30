@@ -3373,7 +3373,13 @@ ten great basilisks every lab copy carries).
   26/26; GUARDS SURROUND YOU (2,3, [0134] 128: eight fire giants, four salamanders) 28/28; the dragons (0,2: a green, two
   red) 19/19; the assassins' table, ATTACK (11,10: ten) 26/26; the assassins dressing their knives (13,9: six) 22/22. Won
   pages and the walk after 0 px but the mini-map and the place line's known wrap (§7.26). The same giants from the room
-  behind (12,3, FIRE GIANTS POUR OUT ...): see below. Not run: the wanderers (0x82D1, RANDOM) and the medusae or spiders
+  behind (12,2 S to 12,3, FIRE GIANTS POUR OUT ... 'THE MAGE WARNED YOU!'): the script sets [002E] 1 there (2 at FALL
+  AWAY), the party surprised, so every foe acts before the party's first menu: five `cells` reads at that menu gave five
+  layouts (17 to 22 of 29). A second look with the field polled from the fight's start (lab `sendburst0` then `cells`
+  every 0.3 s, `c271fp6`, `c271fp7`): at the first read 28 of 29 on ours' cells, the 29th the first mover already off
+  its square (a giant at 22,11 for 21,13 in one run, another at 18,13 for 18,12 in the other; each on ours' cell in the
+  other run), then the foes step in one by one. **Equal**; ours' surprise flag (combat.gd surprise_flags, the party's
+  bit) gives the same first round. Not run: the wanderers (0x82D1, RANDOM) and the medusae or spiders
   of the three rolled squares (0x9D3A, RANDOM 99).
 - **Row 15, Kalistes' Temple (block 69), the four set fights main 334 and Combat 263-264 left** (main 334's `g334/sv/H_al`,
   [009E] 0 so the guards' roll waits): the slaves' guards, RESCUE (11,10 E to 12,10, [0272] 10: three drow priests, five
@@ -3383,6 +3389,14 @@ ten great basilisks every lab copy carries).
   26/26. The won pages, the pile (VIEW TAKE POOL EXIT, VIEW, the items) and past its EXIT (SOON ALL THE SLAVES ARE
   GATHERED OUTSIDE THEIR PENS. and the walk) 0 px but the mini-map and the place line's known wrap. Not run: the spider's and the pet's
   wanderers (0x8DCA, 0x8EC6: RANDOM 99 into [00BF] just before the compare, as the guards' roll).
+- **Row 23, Mulmaster's arena, the later rounds** (ECL1.26 0x8C87: round [00BF] from 1 to [00A6], each round's monsters from
+  the tables at 0x989A-0x98B2; main 322's `H_arhp` as `combat271/sv/ar4` with [00A1] 1; the original's [00A6] poked to 4 at
+  the barriers' page, ours given lab GBR_ROLLS 2): round 1, two black dragons, 18/18; round 2, four purple worms and four
+  displacer beasts, 24/24; round 3, three salamanders and seven pyro snakes, 26/26 (two original runs, `c271arA`, `c271arB`,
+  against ours' `c271ar`); each round's won page and THE CROWD CHEERS. ... 'THE NEXT ROUND!' as round 1's (§7.74). In two
+  original runs of four a QUICK member threw a dagger in round 1 (THE PARTY HAS FOUND TREASURE, the pile; ours none):
+  Combat 263's lab note, not a rule; it shifts the keys, so round 4 (four of monster 51, five of 32: [00A6] 4 needs [00A1]
+  bit 0) was not read in the original (two tries, both with the pile).
 - **Row 18, Kalistes' Parlor (block 82; the upper level geo 82 from the Player's `H_p178_foyer`, the lower geo 84 from
   main 334's `H_od`)**: the chute (5,13 S to 5,14, [01F7] 0: PETS AND SPIDERS SWARM UP THE CHUTE ..., two pets, four giant
   spiders, four phase spiders) 17/17 in play, then THE CHUTE IS CLEAR. DO YOU WISH TO JUMP DOWN? and YOU LAND WITH A THUD
@@ -3395,3 +3409,7 @@ ten great basilisks every lab copy carries).
   SPIDERS ARRIVE.: four pets, six drow sorcerors, two gaze spiders) 29/29; DRIDERS AND SPIDERS ARE UPON YOU! (13,1 S to
   13,2, after block 84's page: six driders, four stone spiders) 27/27. Won pages and the pile 0 px. Not run: the slaves'
   guards (0x94AF, 0x95C6: through block 84's pages), the driders of 0x933C, the basilisks (0x99D5) and 0x9BB1.
+**Equal**, 39 fights (12, 8, 4, 13 and 2 by row, and the private room's second band): no placement, won page or page after differs (main path: rows 7, 8, 15, 18, 23 of the Pools completion
+list). Code change: none. Open: the wanderers' bands and rolled squares (RANDOM) in blocks 21, 32 and 69; the arena's
+round 4; the Parlor's slaves' guards, the driders of 0x933C, the basilisks, 0x9BB1; row 16's Web fights not yet listed one
+by one against Combat 262-264's.
