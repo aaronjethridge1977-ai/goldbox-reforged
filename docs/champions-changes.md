@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair and the patrol
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians and the assassins
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
 foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
@@ -86,6 +86,17 @@ No difference.
   came at the sixth step (14,4 N, 06:10), **ten ogres** (the roll 4, + 6); ours with main 333's lab GBR_ROLLS (now in
   combat267's `sync.sh`: 99 five times, then 4; one roll a step) the same square and clock; placement **16/16** (`pt1`,
   ours `o_pt1`), **300 each** in both (ours `o_pt2`).
+- **H, the main barracks' ATTACK** (`g324/kr_hB`, slot A, 6,11 S: Enter, up, ATTACK; main 324 took GREET): twelve ogres,
+  placement **18/18** (`hb1`; ours `o_hb1`), **360 each** in both, back on the walking screen at 6,12 S with no page.
+- **H, PICK UP MONEY's draconians** (`kr_mt` as Combat 268's: the 27 ogres won (33 cells again), YOU HAVE SLAUGHTERED THE
+  OGRE LEADERSHIP ... PICK UP MONEY, THE ASSASSINS ATTACK AS YOU SCRAMBLE FOR THE MONEY.): an aurak, five sivaks, three
+  bozaks, six baaz, placement **21/21** (`mp1`, `mp2`; ours `o_mp1`). The original's page **1506 each**: AXEL down, a bozak
+  and three baaz fled. Ours (autowin, all killed: aurak 2160 and 2 gems, sivak 512 and a gem, bozak 247 and 20 steel, baaz
+  153 and 5 steel; a lab print in combat267's proj) 8309; less the fled 7533, over the five standing **1506**: equal by
+  ours' rule (main 331's 2565 against 1384 was the members standing and the fled).
+- **H, the assassins after MOROG's pair** (THE ASSASSINS HAVE ARRIVED AND FALL UPON THE DISORGANIZED OGRES.): four sivaks,
+  three bozaks and the eight ogres on the party's side, placement **21/21**, the sides equal (`mm3`; ours `o_mm3`); **651
+  each** in both (2789 and 1120 in coins, over six).
 No difference.
 
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
