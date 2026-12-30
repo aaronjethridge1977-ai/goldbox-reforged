@@ -1077,6 +1077,18 @@ func _note_redraw(addr: int, value: int) -> void:
 			refresh_carry = true   # a script's write, not the walk's (see refresh_carry)
 
 
+## Pools (ecl.json rule loaded_map_cell; Combat 273, *seen*: DOSBox lab combat273 c273zal, c273zalq: Zhentil Keep's
+## alarm, ECL1.19 0x8283 ADD 3, [00C6] and 0x82D6 LOAD_MON 79, [00C6]: from a load of the Player's p171a_zk_inside the
+## original's [00C6] is 19 whatever the save's byte (5, then 7), so 22 ZHENTIL WARRIORs; ours read the save's 5: 8):
+## each read of a 3D map, LOAD_FILES's and a saved game's load, writes the map's id into that cell, the area state's
+## loadedMapId (Talonius' Pools view3d.pas Load3DMap, types.pas TAreaState, saveload.pas LoadGame, read only). ECL1.19's
+## init writes 5 there after its LOAD_FILES, so the first entry keeps 5.
+func mark_loaded_map(m: int) -> void:
+	var c = EclScript.rule_value("loaded_map_cell")
+	if c != null:
+		write_byte(EclScript.to_engine(String(c).hex_to_int()), m)
+
+
 func write_var(addr: int, value: int) -> void:
 	addr &= 0xFFFF
 	value &= 0xFFFF
@@ -3590,6 +3602,7 @@ func _exec(ins: Dictionary) -> void:
 				area_map = [m, 0, 0]
 				write_byte(AREA_MAP_ID, m)
 				on_overland = false
+				mark_loaded_map(m)
 			if EclScript.rule("load_files_walls") and a.size() > 1:
 				# Pools (main chat 306; Talonius' Pools eclvm.pas EclLoadFiles, read only): the second operand is the wall
 				# set, 255 keeps the loaded one.

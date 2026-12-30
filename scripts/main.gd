@@ -2749,6 +2749,7 @@ func load_original_save(letter: String) -> bool:
 				_map_index = i
 				_vm_map = i
 				_walls_for = -1
+				_vm.mark_loaded_map(_maps[i].id)   # Pools: the load reads the map again (EclVM.mark_loaded_map)
 				break
 	# The saved wall ahead (0x3204), as the original reads it back before the init (chat 61).
 	_vm.write_byte(EclVM.WALL_AHEAD, s[pos_at + 3])
