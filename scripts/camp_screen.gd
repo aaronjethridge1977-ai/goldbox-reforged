@@ -2389,12 +2389,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick = keep
 		_refresh()
 		return
-	if key == KEY_ESCAPE and _mode == "list" and _walk and _list_kind == "cast" \
-			and bool(GameData.game().get("menus", {}).get("walk_cast_esc_keeps_light", false)):
+	if key == KEY_ESCAPE and _mode == "list" and ((_walk and _list_kind == "cast" \
+			and bool(GameData.game().get("menus", {}).get("walk_cast_esc_keeps_light", false))) \
+			or (not _walk and _list_kind in ["cast", "memorize"] \
+			and bool(GameData.game().get("menus", {}).get("list_esc_keeps_light", false)))):
 		# Curse (game.json menus walk_cast_esc_keeps_light; main chat 355, DOSBox lab w355 p03-p04): Esc from the adventure
 		# menu's CAST list (CHOOSE SPELL: CAST EXIT, CAST lit) leaves the light, so the walking menu lights AREA; ours lit
-		# CAST (EXIT's place).
+		# CAST (EXIT's place). list_esc_keeps_light (w355 n03-n06): from MAGIC's CAST and MEMORIZE lists Esc comes back
+		# to MAGIC's menu with CAST lit; ours lit MEMORIZE / SCRIBE.
+		var keep := _pick
 		_act(choice)
+		if _mode == "magic":      # _leave_list lights EXIT's place (Pool's); not after a pending page or the walk's close
+			_pick = keep
+			_refresh()
 		return
 	if key == KEY_ESCAPE and _mode == "camp" \
 			and bool(GameData.game().get("menus", {}).get("camp_esc_keeps_light", false)):
