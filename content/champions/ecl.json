@@ -37,7 +37,8 @@
 		"0x2E10": "0x2C90",
 		"0xB203": "0xBA03"
 	},
-	"window_game": {"0x61": "0x5C", "0xCD": "0x100", "0xD6": "0x109"},
+	"window_game": {"0x61": "0x5C", "0xCD": "0x100", "0xD6": "0x109", "0x72": "0x5A"},
+	"_window_game_race": "Combat 275 (DOSBox, Gargath ECL2.48, the secret doors' search 0x9BC6: per member from the first, the race 0x7C72 at 5 or under (not human) counts 1, under 2 (an elf) 1 more, SEARCH 1 more, a human without SEARCH draws nothing; then RANDOM 5 under the count finds the door): the race is the record's own byte 0x5A in Champions' numbers (0 Silvanesti, 1 Qualinesti, ... 6 human). From the Player's p367 copy I_s32 (9,3 N, the step onto event 32 at 9,2): seed 0 (first draw 0) BAND AIDA HAS FOUND A SECRET DOOR (lab combat275 c275s32pg p01; again at 8,1, c275s33pg p01): SIR LOIN and AXEL GREASE (race 6) drew nothing; seed CF7D5733 (first draw 1) BAND AIDA again (c275s32r1 p01): an elf counts 2, so Champions' numbers, not Pool's mapped ones. Ours read 0 for everyone (window_reads_silver with no race_at): SIR LOIN found it.",
 	"_window_game": "The character window's reads that give the member's own record byte (main chat 269): ECL1.17 9C6D, the tithe on entering an outpost (DOSBox, the Champions lab: SIR LOIN GIVES HIS TITHE TO THE KNIGHTHOOD.), loads each member and takes a knight (level 0xCD not 0) of the Crown (order 0x61 = 1) for a tenth (ROB 0, 10), another knight with 20 steel or more for all but 20 steel; 0xD6 picks HIS or HER. The record bytes: the order 0x5C (Crown 1, Sword 2: the hall's petition writes 2 there), the knight's level 0x100 (the eighth class level), the gender 0x109 (1 female). Which window offset is which record byte is read from the routine, not from a reconstruction (Krynn has none): open for the other offsets.",
 	"divide_remainder": "0x7F3F",
 	"rules": {
