@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights; J's eleven
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -106,6 +106,13 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   the original **572** with SIR LOIN down and a kapak and a baaz got away (status 3): (3081 - 147 - 153 + 2 x (55 - 15
   steel, the two kept their 10 and 5)) / 5 = 572; ours 531 with all killed and six standing (`c274g21`-`c274g45`). Not
   fought: 32 and 34 (behind the secret doors: SEARCH and a roll), 27-29 (pages).
+- **J, Neraka (ECL2.64)**, the Player's p388 `neraka_arrive` (slot B, [4C8B] 1: MAYA, monster 23, loaded on the
+  party's side in each), each beside its square: a step, one page, the fight. Eleven fights, placement and won pages
+  equal (the share over the six members; MAYA's foes count, she takes none): event 4 at 1,8 **17/17, 153**; 5 at 13,8 (THE
+  ENTRANCE IS GUARDED.) **11/11, 129**; 6 at 15,11 **14/14, 231**; 8 at 8,12 **13/13, 183**; 9 at 9,10 **12/12, 197**; 12 at
+  15,9 **17/17, 313**; 14 at 12,15 **12/12, 237**; 15 at 14,15 (eleven of monster 5) **18/18, 58**; 16 at 13,3 **13/13,
+  207**; 19 at 5,9 **14/14, 252**; 22 at 6,12 (a jewel: 2200) **8/8, 775** (`c274j4`-`c274j22`). Not fought: J7's (only
+  without MAYA) and the patrols on event-0 squares ([4C07] to 10).
 - Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll); Huerzyd's patrols (a RANDOM 99 under 6 a step, the five in turn by [4C09]) and mobats (ECL3.81 0x84E0),
   Sanction's random bands (now open to the seed poke above).
 
