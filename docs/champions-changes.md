@@ -616,6 +616,11 @@ klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`
   pixel at each (`x2`, `x3`, `y3`, `y4`, `z3`, `z4`). TAKE: MONEY ITEMS EXIT not seen (no coins there).
   Main chat 350: Esc from the coin list (SELECT EXIT) now keeps the list's light, as seen in Curse
   (curse-changes, main 350) and Silver; Champions' own not seen.
+  **Main chat 352 (seen; one difference, fixed):** the item list straight from the menu (this pile has no coins; klab
+  `tr352`, the same save, `m,left,up`, Enter twice): T opens ITEMS: TAKE EXIT at once (SOLAMNIC PLATE, `ch352_o4`);
+  **Esc lights VIEW** (`ch352_o5`, second look T Esc again `o9`), **ours lit TAKE**; EXIT lights TAKE (`o7`), as ours.
+  Fixed (content): game.json loot `list_exit_keeps_light` (Curse's and Silver's one shared light); ours `tr352/o_t352b`
+  o3-o9 pixel-equal to `ch352_o3`-`o9`.
 - [4CF8] (THE THIEF GASPS vs Mysellia's offer): no frame this run.
 
 ### Built (main chat 272, 2026-12-20)

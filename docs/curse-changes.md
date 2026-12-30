@@ -620,6 +620,12 @@ Not yet checked in DOSBox unless it says so.
   `take_keeps_light`, read in treasure_screen.gd, and `list_exit_keeps_light`, Silver's / Pools' / Death Knights'):
   ours `data/w343/c_t351c` k06-k11 pixel-equal to `q03`-`q07`, `q10`. Not seen: the list straight from the menu (a
   pile with items and no coins; by the shared light Esc lights VIEW, EXIT TAKE, as Silver's).
+  **The item list straight from the menu, main chat 352, seen; equal** (pl.py, check 1064's start in slot G, RandSeed
+  11111111, Up Return Left Up y Return: Tilverton's hideout, the armoury's metal box; lab `data/w352`): VIEW TAKE POOL
+  EXIT (no SHARE: no coins; `s02`); **T opens ITEMS: TAKE EXIT at once** (NECKLACE, ELFIN CHAIN MAIL, two LONG SWORDs,
+  BRACERS, MACE, FLAIL; `s03`); **Esc lights VIEW** (`s04`, second look T Esc again `s08`); **EXIT lights TAKE**
+  (`s06`). Ours `data/w343/c_t352` k07-k13 pixel-equal to `s02`-`s08`. (Check 1266's ashen remains, the dark pit, have
+  coins too: TAKE: MONEY ITEMS EXIT with ITEMS lit, as main 351's fix, `r07`.)
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
