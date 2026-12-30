@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 270, 2026-12-29): B's altar; K's mobat rooms, centipedes and rats; L's cell
+### Compared (Combat 270, 2026-12-29/30): B's altar; K's mobat rooms, centipedes and rats; L's cell; C's catacombs (eleven); E's keep (six); Q's citadel (five)
 
 Lab `~/gbr/combat_lab/combat270` (archive combat270_lab.tgz). Tools as Combat 269's, with `combat270/tools/both.sh <save>
 <tag> "<orig keys>" <opening key> "<ours keys>"`: the original (k269, HP1 HP1ALL HPPARTY, CELLSNEW=<the opening key>),
@@ -75,6 +75,37 @@ script's map (the event byte & 63) and the search block's ON_GOTO (`tools/ecl.py
 - **L, the cell** (event 9 at 9,5, from 8,5 E; [4CAE] bit 8 clear): YOU SPOT A YOUNG WOMAN ... MINOTAURS EMERGE FROM THE
   CELL AND ATTACK! starts the fight at the step (no key); 3 + RANDOM 7 minotaurs: the original's six (the roll 3), ours
   with GBR_ROLLS=3: placement **12/12** (`lc1`; ours `o_lc1`), **1092 each** in both.
+- **C, the catacombs (ECL1.34)**, lab copies of the Player's `E_kr361_c2_door_E` (slot E, every catacomb flag clear) by
+  `combat270/tools/place.py` (beside the square, facing it); events 21, 22 and 25 fight only once some of event 18's foes
+  got away ([4C56] 255, set at 0x8F2C): poked. Eleven fights, every placement equal and every won page equal by ours'
+  rules (members down share nothing, foes that got away or were turned away give nothing; the sums by a lab print of each
+  figure's worth in combat267's proj):
+  event 2 at 8,1 (the cleric destroying papers: a cleric, seven skeletons, four zombies) **18/18, 25 each**: ten undead
+  TURNED and gone, the cleric 133 and one skeleton 18 = 151 / 6; event 5 at 4,3 (the argument, ATTACK) **14/14, 209**
+  (SIR LOIN down: 1047 / 5); event 6 at 4,2 (the bronze eggshells, ATTACK: seven baaz) **13/13, 190**; event 8 at 9,4
+  (giant rats and skeletons boil up) **14/14, 7** (three skeletons turned: five rats of 9 = 45 / 6); event 18 at 7,4 (THERE
+  THEY ARE!) **18/18, 174** (four baaz got away: 1698 less four of 163 = 1046 / 6); event 21 at 10,9 (the patrol's ambush)
+  **15/15, 209**; event 22 at 10,7 (HOBGOBLINS TRY TO PREVENT YOU ..., the fight at the step) **16/16, 50**; event 25 at
+  11,11 (the vague mutterings, ATTACK) **23/23, 243**; event 28 at 3,15 (the mass of hobgoblins and humans, ATTACK)
+  **21/21, 241** (AXEL down: 1206 / 5); event 29 at 1,9 (the hobgoblins filing out: two white dragons, seven hobgoblins)
+  **15/15, 323**; event 16 at 13,5 (the whirling light, recognised: JERK AWAKE, then the ambush) **21/21, 1772** (the
+  TREASURE's six gems, three jewels and ITEM1 block 38's POTION +1 and RING +1 count 8950 with the foes' 1687)
+  (`c2`-`c29`; ours `o_c2`-`o_c29w`). Not fought: 7 and 13 (TREASURE only), 12 (SEARCH's skeletons), 17, 26, 27 (pages).
+- **E, Gargath Keep (ECL2.49)**, lab copies of the Player's `G_e18_door` (slot G; the flags of events 5, 7, 20-22 and 46
+  clear) by `place.py`; the tower top from the save itself (Enter, up, the stairs' UP, YOU ARE AT THE TOP OF THE TOWER
+  ..., LARGE, BLACK SHAPES ...). Six fights, placement and won pages equal: event 5 at 10,10 (the practice room: two
+  elvish curates, six evil fighters, two thaumaturgists) **16/16, 546**; event 7 at 15,10 (fighters dividing loot, with
+  the TREASURE's 500 steel, 3 gems, 2 jewels) **13/13, 1410**; event 20 at 5,14 (the dice game, ATTACK: four elvish
+  killers, three evil fighters) **13/13, 355**; event 21 at 9,7 (the kapaks at the door, ATTACK) **10/10, 111**; event 22
+  at 11,6 (the crude altar: twelve, and ITEM block 49's two MU scrolls +2) **18/18, 841**; event 46 at 0,15 (MYRTANI
+  ESCAPES. BLACK DRAGONS SWOOP DOWN ...: three black dragons) **9/9, 782** (`e5`-`e46`; ours `o_e5`-`o_e46w`).
+- **Q, the Second Citadel (ECL3.96)**, lab copies of the Player's `F_q9_door_2_7` (slot F) by `place.py`. Five fights,
+  placement and won pages equal: event 2 at 5,14 (a gate tower's contingent: four bozaks, three sivaks) **13/13, 572**;
+  event 4 at 8,14 (DRACONIANS SWARM YOU AS YOU ENTER.) **13/13, 572**; event 7 at 6,8 (the door bursts open: a red dragon,
+  four sivaks) **11/11, 1046**; event 13 at 11,11 (NEARLY REACHED THE TOP ..., MONSTERS LEAP DOWN FROM THE LADDER.: an
+  enchanter, three evil champions) **10/10, 514**; event 25 at 15,10 (the dispirited guards, YES: two evil
+  champions, four sivaks) **12/12, 773** (`q2`-`q25`; ours `o_q2`-`o_q25w`). Not fought: the random MORE DRACONIANS
+  ARRIVE squares (RANDOM 99 < 20, the counts by the dice) and the second wave at 6,8.
 
 ### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room, R's gate (6); G's crypt door and room 19; K's green dragons; L's warehouse
 
