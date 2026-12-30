@@ -1299,6 +1299,10 @@ func _back_from_rest() -> void:
 		# VIEW MAGIC REST ALTER FIX EXIT with FIX lit, lab combat216 f/Y3.png).
 		if bool(GameData.game().get("camp_rest", {}).get("back_on_rest", false)):
 			_pick = maxi(_camp_menu().find("FIX" if _fix_back else "REST"), 0)
+		elif _fix_back and bool(GameData.game().get("menus", {}).get("fix_keeps_light", false)):
+			# Curse (game.json menus fix_keeps_light; main chat 355, DOSBox lab w355 s24 / r11; Talonius' Curse camp.pas
+			# CampFixMenu leaves the light, read only): FIX lit again after its rest. Pool's: the REST menu's (SAVE).
+			_pick = maxi(_camp_menu().find("FIX"), 0)
 		_fix_back = false
 		_show_menu()
 
@@ -2384,6 +2388,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_act(choice)
 		_pick = keep
 		_refresh()
+		return
+	if key == KEY_ESCAPE and _mode == "camp" \
+			and bool(GameData.game().get("menus", {}).get("camp_esc_keeps_light", false)):
+		# Curse (game.json menus camp_esc_keeps_light; main chat 355, DOSBox lab w355 s25 / r12): Esc from the camp leaves
+		# the shared light where it was, so the walking menu lights that place (FIX lit, Esc: LOOK).
+		_act(choice)
 		return
 	_pick = items.find(choice)
 	if _mode == "camp" and choice == "EXIT" and items.size() > CAMP_MENU.size():
