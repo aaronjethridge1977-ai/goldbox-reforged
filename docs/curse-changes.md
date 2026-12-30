@@ -569,6 +569,15 @@ Not yet checked in DOSBox unless it says so.
   game-wide):** the original passes its castTarget itself to SelectChar, so Esc / E leave no one and the next pick opens
   on the viewed member; after a cast, on the one cast on (second look Talonius' Curse magic.pas lastSpellTarget and Pool's
   castTarget, read only). A Curse scroll is USEd only when readied (USE on an unreadied one did nothing; Enter took READY).
+  **CAST SPELL ON WHOM, one target for camp CAST and VIEW's scroll, main chat 347, seen** (pl.py, the same save in slot H:
+  ENCAMP, MAGIC, ALWYN's CAST, CURE SERIOUS WOUNDS on NESSA (End End from ALWYN), EXIT, EXIT, VIEW FAELAR, ITEMS, his
+  REMOVE CURSE scroll, CAST: **NESSA lit** (frame `data/w347/a08`); second run, MAGIC, CAST (ALWYN lit again: CAST's
+  entry clears it), CURE SERIOUS WOUNDS on TOMAS, EXIT, MAGIC's EXIT, VIEW FAELAR, the scroll: **TOMAS lit** (`b05`).
+  Ours lit FAELAR both times. **Difference (main path, fixed, game-wide):** the original keeps one castTarget for the
+  session: the camp's or the adventure menu's CAST and VIEW's scroll / item pick share it; CAST's entry, leaving camp and
+  the game's start clear it; neither VIEW's entry nor MAGIC's EXIT does (second look: the two runs, and Talonius' Curse
+  camp.pas NoncombatCastMenu / CampMainMenu, magic.pas lastSpellTarget, and Pool's castTarget, read only: alike). Ours:
+  `EclVM.cast_target`. Ours from the save after the fix (`data/w343/c_sh`, k28 / k58): pixel-equal but the camp fire.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

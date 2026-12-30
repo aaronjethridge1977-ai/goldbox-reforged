@@ -164,7 +164,10 @@ var _cast_id := 0
 var _caster: PartyMember = null    # while choosing whom a spell is cast on
 ## CAST SPELL ON WHOM starts on the last target picked since MAGIC was opened (chat 83, DOSBox: LIRA's ENLARGE on
 ## CEDRIC, then REDUCE: the light starts on CEDRIC; the camp menu after EXIT has LIRA lit).
-var _last_target: PartyMember = null
+## The session's one target (EclVM.cast_target): VIEW's scroll / item pick shares it (main chat 347).
+var _last_target: PartyMember:
+	get: return EclVM.cast_target
+	set(v): EclVM.cast_target = v
 var _rng2 := RandomNumberGenerator.new()
 var _hour_steps := 0
 var _ordering := -1                # ORDER: the member being moved, or -1
@@ -253,7 +256,6 @@ func _init() -> void:
 
 func open(party: Array[PartyMember], period: int, percent: int) -> void:
 	_party = party
-	_last_target = null
 	_period = period
 	_percent = percent
 	_rest_steps = 0
@@ -1163,8 +1165,8 @@ func _open_save_list() -> void:
 func _magic_menu() -> void:
 	# The MAGIC menu forgets the last target (main chat 133, DOSBox, check 497: CEDRIC's SLOW POISON on DORN, EXIT
 	# from the list, CAST CURE LIGHT WOUNDS: CAST SPELL ON WHOM lights CEDRIC again; cast straight from the list it
-	# lights DORN, chat 83's case).
-	_last_target = null
+	# lights DORN, chat 83's case). CAST's entry clears it, not the MAGIC menu's (main chat 347: the target stays after
+	# MAGIC's EXIT, for VIEW's scroll pick, DOSBox w347/b05; Talonius' Curse camp.pas NoncombatCastMenu, read only).
 	_to_menu("magic", _magic_items())
 
 
@@ -1427,6 +1429,7 @@ func _interrupt() -> void:
 	# lost; the next camp's REST TIME is 00:00:00 and they must be picked again.
 	for m in _party:
 		m.cancel_learning()
+	_last_target = null
 	visible = false
 	_anim.stop()
 	interrupted.emit()
@@ -2430,6 +2433,7 @@ func _act(choice: String) -> void:
 				"ALTER": _alter_menu()
 				"FIX": _fix()
 				"EXIT":
+					_last_target = null      # leaving camp clears it (Talonius' Curse camp.pas CampMainMenu's end)
 					visible = false
 					_anim.stop()
 					closed.emit()
@@ -2467,7 +2471,9 @@ func _act(choice: String) -> void:
 			_refresh()
 		"magic":
 			match choice:
-				"CAST": _open_list("cast")
+				"CAST":
+					_last_target = null
+					_open_list("cast")
 				"MEMORIZE": _open_list("memorize")
 				"SCRIBE": _open_list("scribe")
 				"DISPLAY":
@@ -2480,7 +2486,6 @@ func _act(choice: String) -> void:
 					_rest_menu("magic")
 				"EXIT":
 					_pick = _magic_items().size() - 1
-					_last_target = null
 					_show_menu()
 			_refresh()
 		"list":

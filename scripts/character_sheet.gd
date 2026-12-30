@@ -111,7 +111,11 @@ var _pick: int:
 		EclVM.menu_hl = v
 var _pending := ""       # what whom/confirm/coin/amount are for: trade, drop, use, sell, coin_trade, coin_drop
 var _target := 0         # member chosen for a trade; -1 no one (after Esc), -2 past the party's end (bug 19)
-var _cast_target := -1   # CAST SPELL ON WHOM's member (the original's castTarget): the one last cast on, -1 none
+## CAST SPELL ON WHOM's member (the original's castTarget): the one last cast on, -1 none. The session's one
+## (EclVM.cast_target), shared with the camp's CAST and kept across VIEW's visits (main chat 347, DOSBox w347/a08, b05).
+var _cast_target: int:
+	get: return _people.find(EclVM.cast_target) if EclVM.cast_target != null else -1
+	set(v): EclVM.cast_target = _people[v] if v >= 0 and v < _people.size() else null
 var _trade_from := 0     # TRADE TO? / WITH WHOM? open on the last member chosen on this VIEW, else the viewed one
 var _coin_asked := false # TRADE's coins: HOW MUCH asked on this visit (EXIT / Esc then go back to TRADE TO?)
 var _coin := 4           # the coin type chosen
@@ -215,7 +219,6 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	_index = clampi(start, 0, maxi(people.size() - 1, 0))
 	_target = _index
 	_trade_from = _index    # tradeTarget := curChar on VIEW's entry (Talonius' viewchar.pas, read only)
-	_cast_target = -1
 	if not people.is_empty() and not people[_index].is_monster:
 		people[_index].refresh_load_word()     # VIEW's entry works the record out again (GAME.OVR 0x2165C)
 	_mode = "view"
