@@ -3587,3 +3587,21 @@ apart). The Zhentil guards' left-over slots: the original keeps one more stale b
 (25 against 24; none placed, not seen).
 
 **Equal**: Manshoon's Tower's 20 fights (main path); no code change.
+
+### 7.90 Myth Drannor's fights (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch G, `run2.sh`), copies of `H_p194_md_door` (block 66, [01D7] 1, the rest of the flags 0), one
+step before each square: the elf at the table (10,7): APPROACH (0x8DBF SPRITE_START 255, 2, 70, 1) 8/8 and CHARGE (no
+SPRITE_START in the event) 8/8; the spectres (3,10, 0x8E3D) 13/13; RAKSHASAS APPEAR AROUND YOU. with the knights (8,4,
+0x909B) 21/21; the rakshasas by the knights' bodies (14,1, 0x9218) 13/13; the knight on the table (7,15, 0x9434) 21/21;
+MONSTERS ARE WAITING IN AMBUSH. at 1,3 (0x957E, [00BF] 8: giant and enormous spiders, the knights on the party's side)
+23/23; the altar's rakshasas and Banite clerics (3,14, 0x98D0) 23/23; Tyranthraxus (5,1, 0x9BEB) by ATTACK 20/20 and by
+SMASH GLOBES (the 750 experience first) 20/20; the dracolisks (0x8BD9: [00A1] 25 steps, RANDOM 99 under 11 by the seed
+poke) 14/14. Won pages 0 px but ours' mini-map, the fights' dice (the hit points) and the known key offset (the
+treasure's and Tyranthraxus' last page one key apart).
+
+Not compared: the alcove's knight with [0010] 1 (0x92D8): the poke in the copy did not hold in the original (it showed
+DETECT MAGIC / APPROACH / CHARGE / LEAVE, the elf's menu, whose fight is the one above), ours took the YES path; the rest
+fights (basilisks, trees: 0x856D, 0x8596).
+
+**Equal**: Myth Drannor's 12 fights (main path); no code change.
