@@ -597,6 +597,8 @@ klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`
   the item list as Curse's: no LOOT title, from row 1 (`q3`; Enter there took the lit SOLAMNIC PLATE, `q4`, ours the
   same already). game.json `loot` {picture 60, enter_takes_lit, title "", first_row 1, rows 22}; ours now equal to the
   pixel at each (`x2`, `x3`, `y3`, `y4`, `z3`, `z4`). TAKE: MONEY ITEMS EXIT not seen (no coins there).
+  Main chat 350: Esc from the coin list (SELECT EXIT) now keeps the list's light, as seen in Curse
+  (curse-changes, main 350) and Silver; Champions' own not seen.
 - [4CF8] (THE THIEF GASPS vs Mysellia's offer): no frame this run.
 
 ### Built (main chat 272, 2026-12-20)

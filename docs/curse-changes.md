@@ -601,6 +601,16 @@ Not yet checked in DOSBox unless it says so.
   MenuHorizontal (moves it only for a letter or Enter), read only. **Fixed** (shop_screen.gd: a two-word coin menu
   keeps the shared light; Pool's one-word EXIT still lights TAKE; Pools keeps its own light): `c_t6` k42, k44, k46
   pixel-equal to `s07`, `u02`, `u04`.
+  **The loot pile's coin list on Esc, main chat 350, seen; one difference, fixed** (pl.py, check 737's start in slot
+  G, the RandSeed set to 11111111 as the check's tpseed, the check's walk to the elegant bedroom at ECL6 10,12; YES,
+  Enter): VIEW TAKE POOL SHARE EXIT with VIEW lit; T (coins and gems only, no items) goes straight to "PLATINUM 5000",
+  GEMS 12, JEWELRY 15, SELECT TYPE OF COIN SELECT EXIT with SELECT lit; **Esc lights VIEW** (the list's lit SELECT,
+  the one shared light; `data/w350/p05`, second look T Esc again `p09`-`p10`, and menucore.pas, read only), **ours
+  lit TAKE** (by the code: Esc ran as EXIT, the second word). Right at the menu doesn't move the light in the
+  original (Enter then opened VIEW's sheet, `p06`-`p07`). **Fixed** (treasure_screen.gd: Esc from a two-word coin
+  menu keeps the list's light, as Silver's, Pools' and Death Knights' list_exit_keeps_light; EXIT still lights its
+  place, check 737): ours `data/w343/c_t350` k24, k25, k27 pixel-equal to `p04`, `p05`, `p10`. Champions takes the
+  same rule (its coin menu is SELECT EXIT; not seen).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
