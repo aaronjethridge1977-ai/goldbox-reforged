@@ -618,6 +618,12 @@ var arrival_calls := 0
 ## lists) makes it 0 as it opens (0x2D6B9); the YES / NO question 0x2D9A0 makes it 1 (NO). DOSBox: the walking
 ## menu lights it (after VIEW's EXIT, ENCAMP; after SEARCH, SEARCH); Enter and Space there do nothing.
 static var menu_hl := 0
+## CAST SPELL ON WHOM's member, one for the session (the original's castTarget / lastSpellTarget): the camp's or the
+## adventure menu's CAST and VIEW's scroll or item pick share it. Entering CAST and leaving camp clear it; VIEW's entry
+## doesn't (main chat 347, DOSBox, the Player's Curse p117a2: ALWYN's camp CURE SERIOUS WOUNDS on NESSA, then on
+## TOMAS, MAGIC's EXIT, VIEW FAELAR, his REMOVE CURSE scroll: NESSA, then TOMAS lit, frames w347/a08, b05; Talonius'
+## Curse camp.pas / magic.pas and Pool's castTarget, read only: alike).
+static var cast_target: PartyMember = null
 
 
 ## The lit word of a horizontal menu of `count` words (as 0x2CCDE: past the end it is the first word from now on).
