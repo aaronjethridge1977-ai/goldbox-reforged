@@ -3492,3 +3492,43 @@ Won pages: 0 px but the mini-map for every one read.
 
 **Equal**: 37 fights' placements (main path: the Pools completion list's rows 7, 8, 15, 16, 18, 23); one difference
 fixed (the funnel web's share, a code change). Open: none in these rows' fights but the parked outdoor fields.
+
+### 7.87 The Dragons' Aerie's fights; an init's LOAD_FILES map measured for SPRITE_START (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (Combat 272's `run2.sh`, `tools/cmpf.py`, `tools/mksv.py`; `tools/pre.py tx ty` the square and facing
+one step before a square of block 33; `tools/won2.sh` the won pages). **Block 33's square events** are ECL1.33 0x824D's
+ON_GOTO by the square's code from 0 (0x82DE codes 0-4, the wanderers' zones; 5 the scroll; 6 the duel hall; 9 the
+dracoliches; 10, 11, 13, 14, 16, 19, 26, 30 the rooms below; 15 the pit; 17 the gate; 23-25 the caches). Copies of
+Combat 262's `H_c262_aerie_duel_won` (7,6 S) put one step before each square (mksv), each fight against one original
+run:
+- **the duel hall** (code 6; the visit count [0143], 0x84E5's ON_GOTO from 0; [00A2] 0 to fire): visit 2 is THE HALL
+  STILL REEKS ... alone (no fight: CLEAR_TEXT_EXIT ends it), visit 4 DRAGONS FILE IN FROM THE DOORS OPPOSITE OF YOU
+  (0x88DC, two white, two green, one black) 12/12, visit 8 DRAGONS ARE SPARRING (0x8A35 to 0x9DDB, 3 and 2) 17/17,
+  visit 11 YOU COME FACE TO FACE WITH A DRAGON! (0x8ADE) 7/7;
+- the white dragon and Modthryth's followers at 4,1 (from 3,1 E: journal 67, THE DRAGONS FEEL YOUR BODY WARMTH ...,
+  0x8E0B) 18/18; the arguing dragons at 4,14 (0x9036) 11/11; the black dragons' homage at 11,1 (YES, 0x9142) 12/12; the
+  amphora at 11,15 (journal 61, 0x92CE) 10/10; Modthryth's snakes at 5,4 (0x964E) 14/14; the white dragons at 0,1
+  (0x96F6) 9/9; the imprisoned green dragon at 0,6, ATTACK ([002E] 2) and SET IT FREE ([002E] 1) (0x9834) 7/7 each;
+  Modthryth at the archway, 15,6 (0x9940) 17/17; the dracoliches at 8,1 (the Player's `H_p169za_dracolich_buffed`, [0141]
+  0; 0x8C89) 9/9;
+- **the wanderers** (0x82F1: [009F] 25 steps on codes 0-4, [009E] under 7, RANDOM 99 under 6, RANDOM 5 the count,
+  the zone the square's code; code 0 rolls the two kinds again), by the seed poke (DS:0x7DD8) and ours' given rolls,
+  [009F] 24 and [00A4] 0 in the copy ([00A4] 6, the duel hall's, takes the zone's air text instead of the roll): zone 1
+  (two white kinds) 10/10, zone 2 (black) 10/10, zone 3 (green) 8/8, zone 4 (blue) 10/10, code 0 with both kinds 0 and
+  both 5 10/10 and 11/11;
+- **the arrival** (the overland's 0,1 W from the Player's `H_p168w_aerie_door_buffed`: MOVE, Left, THERE IS A CAVE IN
+  THE MOUNTAINSIDE. DO YOU ENTER? YES; WARNED OF YOUR COMING, DRAGONS RUSH TO DEFEND THE AERIE., 0x9DF9 with 1 and 1):
+  **differed and is fixed** (below); after the fix 14/14 (`c273arr3`, the original with another seed: the same cells).
+Won pages: 0 px but ours' mini-map for every one; the item lists after a win differ only by the known key offset of ours'
+win macro (one Return behind: the original's READY had turned the lit item). Not fights, not compared here: the caches
+(codes 23-25, SEARCH on), the sword in the bones (11,10), the locks' menu, the dying dragon's menu.
+
+**Fixed: SPRITE_START in an init measures the map LOAD_FILES named** (scripts/main.gd _open_ahead, the shared core, small;
+Talonius' Pools eclvm.pas EclLoadFiles loads the map at once and EclSetupMonster measures from it, read only). The Aerie's
+init (ECL1.33 0x8028 LOAD_FILES 33, the party put at 8,15 N, 0x8066 SPRITE_START 27, 1, 255, 1) gives the arrival's
+dragons the distance 1: the original's cells 22,7, 20,7, 18,7, 20,5, 18,5, 16,5, 17,3, 15,3 (`c273arr2` and `c273arr3`,
+two seeds); ours measured on the last area's map (the walking screen changes maps only after the init): distance 0, the
+dragons at 24,12 ... beside the party (seeds 1-3 the same). With the distance forced to 1 in the lab ours placed them on
+the original's cells; after the fix the same with no force. Every game (the map switch after the init is ours alone).
+
+**Equal**: 20 fights' placements (row 9, main path); one difference fixed (the arrival's distance, a code change).
