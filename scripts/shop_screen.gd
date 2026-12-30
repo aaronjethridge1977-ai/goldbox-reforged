@@ -1006,6 +1006,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _mode == "list" and choice == "EXIT" and key not in [KEY_ENTER, KEY_KP_ENTER] \
 			and bool(_layout().get("list_exit_keeps_lit", false)):
 		keeps_lit = true
+	# Curse's coin list: Esc leaves the shared light on the list's lit word (its MenuHorizontal moves it only for a
+	# letter or Enter; DOSBox, main chat 349, data/w349 u04: TAKE, Esc, BUY lit).
+	if _mode == "coins" and key == KEY_ESCAPE and TreasureScreen.coin_menu().size() > 1:
+		keeps_lit = true
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	if _mode == "menu":
@@ -1045,7 +1049,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					_mode = "amount"
 			else:
 				_mode = "menu"
-				_pick = _back_light(_menu_items().find("TAKE") if CoinPile.has_money(pile) else 0)
+				# Curse's SELECT EXIT (and the other games' two-word coin menu): the shop's menu lights the coin menu's
+				# word, the one shared light (EXIT: the second word; Esc leaves it: see keeps_lit above). DOSBox, main
+				# chat 349, Tilverton's General Store from the lab's slot A (data/w349 s07, u02: VIEW lit; u04: Esc,
+				# BUY lit); Talonius' Curse menucore.pas MenuVertical / MenuHorizontal, read only. Pool's lights TAKE.
+				if TreasureScreen.coin_menu().size() <= 1 or bool(_layout().get("menu_keeps_choice", false)):
+					_pick = _back_light(_menu_items().find("TAKE") if CoinPile.has_money(pile) else 0)
 			_refresh()
 		"ask_leave":
 			if choice == "YES":
