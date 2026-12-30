@@ -3413,3 +3413,82 @@ ten great basilisks every lab copy carries).
 list). Code change: none. Open: the wanderers' bands and rolled squares (RANDOM) in blocks 21, 32 and 69; the arena's
 round 4; the Parlor's slaves' guards, the driders of 0x933C, the basilisks, 0x9BB1; row 16's Web fights not yet listed one
 by one against Combat 262-264's.
+
+### 7.86 The Web's other fights, the Parlor's last four, the wanderers of blocks 21, 32 and 69; TREASURE adds (Combat 272, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat272`: `run2.sh <copy> <tag> "<keys>" [offset]` runs the original (`cells` at the first party menu, a peek of the
+band index [00BF]) and then ours with that roll forced (lab `GBR_ROLLS`; `GBR_ROLL99`, a lab hook in `combat259/pd/proj`
+only, answers every RANDOM 99, so the Web's wander rolls on the way miss in ours as the poked counter keeps them away in
+the original), then `tools/cmpf.py` (slot by slot; "in play" leaves out the stale fled records both sides carry).
+`tools/webwalk.py <site> x y` walks block 83 from a site's entry (main 326's area-map copies `g326/sv/H_*`, one per
+site), `tools/webev.py` lists each site's events, `tools/cpsv.py` / `tools/mksv.py` make the lab copies. Won pages by
+`combat271/won.py`: every one below is 0 px but ours' mini-map unless said.
+
+**The Web's sites (row 16, block 83; one map for all seven, [01E8] the site).** Its COMBATs: the fights load their monsters
+in the subroutine 0x9BEC (three kinds from 0x9D6E / 0x9D74 / 0x9D7A by the band [00BF], counts from 0x9D80 by [009B] +
+[0216]: 0 or 18), so `fights.py` marks them treasure pages; the true treasure pages are 0x8BC5, 0x8F34, 0x932D, 0x94A1,
+0x9518, 0x98DC, 0x9982, 0x99EA (no monster). Combat 262-264 compared eight (the village's trapdoors, both bands; the
+ramparts' spiders at 3,5; the chase; the stockade's SING; the forest village's wall; HELP HER? NO; the dwarf clothes; the
+cocoons). The rest, each against one original run with its band given to ours:
+- the ruined city's 1,9 (0x8D25, DROW GUARDS FALL UPON YOU!, band 5) 17/17; its large patrol at 5,6 (DISGUISE YOURSELF? NO,
+  0x8ECA, [009B] 1, band 4) 15/15; the spiderlike structure's guards at 8,8 (0x8FE5, band 4, [009B] 1) 23/23, its patrol at
+  8,7 (THEY SPOT YOU!, band 5) 15/15, its 8,4 (0x96D0, band 5) 17/17; the forest village's 8,7 (0x9006, band 5) 17/17;
+- the forest village's funnel web at 8,8 (INVESTIGATE FURTHER? YES, WHO CLIMBS IN?, ENTER: YOU RUSH IN AND ENCOUNTER
+  SPIDERS!, 0x92BF) 18/18, **its won page differed and is fixed** (below); the temple's 5,2 (SPIDERS DRAG SOMETHING UP A
+  WALL. STOP THEM? YES, 0x939E, band 0) 18/18; the ramparts' stash at 6,1 (DO YOU TRY TO GET THEM? YES, AS YOU TRY TO SHAKE
+  THE STASH LOOSE, SPIDERS RAIN ON YOU!, 0x9A78, band 1) 15/15; the ruined city's trapdoor at 3,1 (LIFT IT?, ELFIN CHAIN,
+  the pile's EXIT, SPIDERS BOIL OUT OF THE HOLE!, band 0) 13/13; the village's pickpockets at 5,2 (THROW IN WEBS, [009B] 1,
+  SPIDERS ATTACK!, band 1) 22/22; the stockade's fresh dirt at 2,9 (DIG, the weapon, DIG DEEPER? YES, A CAVE!, ENTER? YES,
+  SPIDERS ATTACK!, band 0) 18/18;
+- the Eyes of Kalistes at the first arrival (lab copy with [0213] 0 and [021D] bit 0 clear: YOU EMERGE FROM THE POOL ...,
+  DID YOU HAVE HELP AT THE TEMPLE? NO, 'METHINKS YOU TAKE UNDUE CREDIT.', SPIDERS FALL UPON YOU!, 0x83DD, band 0 with
+  [0216] 1) 24/24, then MORE SPIDERS APPEAR. ... SLIP AWAY and THERE SEEMS LITTLE ELSE TO FIND HERE. equal;
+- YOU ARE DISCOVERED! (the wander, 0x9AAA then 0x9C98's RANDOM 5): see the last item.
+- **The wander count is equal step by step** (a second look at its rule): the ramparts' walk to 6,1 without pokes, the
+  original peeked after every step (`c272wc`), ours printing its RANDOM 99s (`c272wcu`): [009C] is 1 at the entry, adds 1
+  on each square whose code has no event in the site, rolls from 10 on (0,3, 1,3, 2,3, 2,4, 5,4, 5,3, 5,1), skips 1,9,
+  2,9, 3,4, 4,4 and 5,2: the same squares in both.
+- Not compared: block 80's band fights on the area map (an outdoor field, parked as Pools' outdoor field cell by cell).
+
+**Fixed: a TREASURE adds to what earlier ones made** (content/pools ecl.json rule treasure_adds; scripts/ecl_vm.gd
+_treasure_by_ids; Talonius' Pools eclvm.pas EclTreasure, read only: money added, items put at the list's head, the list
+emptied only by CLEAR_MON, a fight's end or a shop). The funnel web's fight is made by three TREASUREs (0x929C item 149, a
++4; 0x92A7 item 130, +3; 0x92B2 two of item 110, +3 each): the original's THE PARTY HAS WON. EACH CHARACTER RECEIVES
+**2967** (`c272f88` k47: the spiders and all 13 pluses), ours 2567 (only the last TREASURE's two items); after the fix
+2967, the pile and its items 0 px (`c272f88x`). The only Pools event with more than one TREASURE before a COMBAT (a scan
+of every block). Death Knights unchanged (not seen).
+
+**Row 18, the Parlor's last fights (the lower level, main 334's `H_od`, [020B] poked):** the slaves' guards, BEFORE YOU CAN
+SPEAK, THE GUARDS RETURN!, come at the first slave room entered ([020B] 4): the women first (5,2 N to 5,1, Arta's 'HELP
+THEM, PLEASE.', block 84's page: four drow priests, four wizards, two driders, 0x94AF) 16/16, the men first (9,2 N to 9,1:
+two electric spiders, four priestesses, four sorcerors, 0x95C6) 16/16; DRIDERS. YOU SHOULD HAVE KNOWN ... (14,4 E to 15,4,
+[020B] 1, THE END OF YOUR DESCENT ..., 0x933C) 18/18 (the won page not read: the original's win macro left that fight
+running); the eggs' NOTHING (2,5 S to 2,6, AS YOU EXAMINE THE EGGS, THEIR NURSEMAIDS COMES BACK., BASILISKS., 0x99D5,
+fifteen great basilisks) 21/21, then DURING BATTLE YOU INADVERTENTLY CRUSHED HER EGGS., THE COMMOTION BRINGS SOMEONE.
+and Kalistes' fight equal (ours' won page fell between two shots); DESTROY's pages (CONGRATULATIONS ..., NO EGG REMAINS
+WHOLE ..., to Kalistes) equal. 0x9BB1 is the drow slave's fight, Combat 263's 27 of 27 (§7.74): not open.
+
+**Row 23, the arena's round 4** (four ettins and five ogres): the original's round 1 poked to round 4's monsters at the
+BARRIERS page ([00BF] 4, [00C0] 51, [00C1] 4, [00C2] 32, [00C3] 5; `c272a4a`, `c272a4b`, the same field twice).
+Ours played rounds 1 to 3 to reach it (lab GBR_ROLLS 2: [00A6] 4; `c272a4w`, more win keys
+per round): **15 of 15** against both, the party in the same cells after three won rounds as at a fresh start.
+
+**The wanderers by the seed poke** (rows 7, 8, 15; the original's seed at DS:0x7DD8 set before the step, §7.77; ours'
+rolls given, the counter poked into the lab copy for both):
+- **The Steading (block 21, 0x85DC)**: [00A1] 19, so the step makes it 20; d100 at most 10; north of row 10 the band is 3 +
+  d5 (bands 3-7 from 4,4 S: carrion crawlers and neo-otyughs 15/15, medusae and displacer beasts 17/17, evil knights
+  and swordsmen 16/16, rogues and master thieves 14/14, black mages and swordsmen 14/14), south of it the band is the
+  running count [00A0] (from 6,11 S, [00A0] 0, 1, 2: twelve ogres and an ogre mage 19/19, eight hill giants 14/14, eight
+  ettins 14/14).
+- **The Fire Giant Cave (block 32)**: the wanderers (0x82D1: [00A1] 19, d100 at most 5, the band d4; from 5,4 S: 5 of
+  monster 76, 6 of 5, 7 of 74, 6 of 47) 11/11, 12/12, 13/13, 12/12; the three rolled squares (0x9D3A: d100 under 50 the
+  spiders, else ten medusae): 8,8 spiders 18/18 and medusae 16/16, 9,14 medusae 16/16, 2,0 spiders 18/18.
+- **Kalistes' Temple (block 69)**: the spider and two mages (1,7 W to 0,7, [009A] 4, 0x8DCA, DO YOU ATTACK? YES) 9/9; the
+  pet and two guards (4,2 E to 5,2, 0x8EC6) 9/9.
+- **The Web's YOU ARE DISCOVERED!** (the ramparts' walk without pokes to 0,3, where the count first reaches 10 in both
+  (above), the seed 0x1000007D: d100 0, then 0x9C98's band 3): four driders, four drow wizards, two large iron golems
+  17/17 (`c272rd3`).
+Won pages: 0 px but the mini-map for every one read.
+
+**Equal**: 37 fights' placements (main path: the Pools completion list's rows 7, 8, 15, 16, 18, 23); one difference
+fixed (the funnel web's share, a code change). Open: none in these rows' fights but the parked outdoor fields.
