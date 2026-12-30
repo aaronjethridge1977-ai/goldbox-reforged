@@ -3642,3 +3642,14 @@ SPIDERS RUSH YOU!, NOW DROW ASSAIL YOU!), the cleric's ATTACK (0x95EE), Traned's
 patrols (the wanderers).
 
 **Equal**: nine fights (main path); no code change.
+
+### 7.93 Silk's fights, cell by cell (Combat 273, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat273` (batch M), main 330's and 338's copies (HP 255): the dice room (`H_dc`, 12,15, block 71 on map 68,
+0x83BA) 16/16 (the first run's 15/16: SILK, the party's seventh, had moved toward the drow on her initiative; the
+original's second run, read a second after the fight opens, `c273sdc2`, has her on ours' 27,11); the alchemist's
+laboratory, ATTACK (`H_lab`, 14,5, 0x8AC6) 15/15; the prison post, YES (`H_pg8`, 14,12, 0x8235) 15/15. Won pages 0 px but
+the known key offset; the stale tails one longer in the original in two (not in play). Not compared: the guard
+station (0x8958, its RANDOM 2), the pets and spiders of block 68 (0x95A7, 0x9613), the golem (0x97A8), the patrols.
+
+**Equal**: three fights (main path); no code change.
