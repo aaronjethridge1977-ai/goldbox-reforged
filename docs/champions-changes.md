@@ -56,6 +56,45 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 275, 2026-12-30): L's minotaur patrol and pier, D's secret-door fights, C12's SEARCH skeletons, Jelek's inn; two fixes
+
+Lab `~/gbr/combat_lab/combat275` (`both.sh` and `ours2.sh` over Combat 274's `k274.py` and combat267's `ours267.sh`;
+`pg.py`, k274 that only shoots after each |-part of the keys; `geo.py` prints a GEO block's events and walls; `cmp2.py`
+compares ours' scaled shots with the original's frames outside the mini-map; lab copies in `ksv/` by g324's `krsv.py`
+with GEO=f:blk). **Two differences, both fixed.**
+- **L, the minotaur patrol** (ECL3.80): the step script sets [4CB0] to 255 whenever x is under 10 (so a poke at 14,10 is
+  undone), and event 19 at 3,2 / 3,4 / 3,6 facing west goes straight to it (0x94B1 to 0x8749, no roll). From Combat 273's
+  `E_de` at 4,2 W (`E_p19`): YOU ARE STOPPED BY A MINOTAUR PATROL. / WHAT DO YOU DO? / PARLAY FIGHT RUNAWAY equal but ours'
+  mini-map and the SEARCH word (`c275p19pg` p01, ours `o_c275pg`); FIGHT (`seed=0`, three minotaurs; ours GBR_ROLLS=0)
+  **9/9, 546 each** in both (`c275p19`).
+- **L, the pier** (event 24 at 1,12, 0x99AA; [4CAE] 59, the woman rescued): YOU SEE THE WOMAN WHOM YOU RESCUED ..., the
+  amulet, journal 19, SHE DISAPPEARS AGAIN., EXIT: seven frames equal but the mini-map and the SEARCH word (`c275pier`
+  p00-p06, ours `o_c275pr`). Event 25 is the screams (0x9B5D), not the pier.
+- **D, the secret doors** (ECL2.48, the second list): event 31 at 8,5 and 33 at 8,1 are doors (EAST, WEST); **32 at 9,2**
+  (NORTH! DRACONIANS POUR THROUGH THE DOOR!, 0x90F7) and **34 at 5,0** (YOU ARE ATTACKED BY THE MINIONS OF TAKHISIS!, 0x9191)
+  the fights. The search 0x9BC6 goes member by member: the race [7C72] at 5 or under (not human) counts 1, under 2 (an elf)
+  one more, SEARCH one more; a human without SEARCH draws nothing; RANDOM 5 under the count finds the door. From `I_g21`
+  (9,3 N and 6,0 W: `I_s32`, `I_s34`), `seed=0`: **BAND AIDA HAS FOUND A SECRET DOOR** in the original (`c275s32pg` p01, and
+  at 8,1 `c275s33pg` p01: SIR LOIN and AXEL GREASE, human, drew nothing), **SIR LOIN in ours**. Ours read the window's
+  0x72 as 0 for everyone (Silver's window read with no race_at). Seed CF7D5733 (a first draw of 1): BAND AIDA again
+  (`c275s32r1` p01), so an elf counts 2: the race is the record's own byte 0x5A in Champions' numbers (6 human, 1
+  Qualinesti), as the Citadel's disguise reads it (ECL3.96 0x9663: no dwarves or kender, 3 to 5). **Fixed** (ecl.json
+  window_game 0x72 -> 0x5A): ours' two frames now equal outside the mini-map (`o_c275s32f0`, `o_c275s32f1`). The fights:
+  32 **13/13, 192 each** (1053 + 100 steel's worth over six), 34 **15/15, 347 each** (`c275s32`, `c275s34`).
+- **C12, the SEARCH skeletons** (ECL1.34 event 12, the room 0-2,6-7, 0x8863): `s` turns SEARCH on (the place line shows
+  it; Combat 270's Enter then took the lit SEARCH and turned it off); the copy faces a wall, so LOOK (`l`) runs the square
+  again: PILES OF SKELETONS ..., YOUR SEARCHING IS SUCCESSFUL ... (`c275c12c` p04-p08). The fight **24/24**; the original
+  **27 each** with five skeletons TURNED (status 3), ours 42 with all killed: (252 - 5 x 18) / 6 = 27, equal by Combat
+  268's rule (`c275c12`).
+- **F, Jelek's inn** (ECL2.50 0x8105, rest interrupted on an inn room, event 6 at 1,10-1,15; the room's rest script makes
+  every 5-minute step interrupt: [7ED3] 100, [7ED2] 1): a copy of `F_f7` at 1,11 with [4C73] 255, [4C7A] 1 and SKYLA's
+  files taken out (`F_inn`; the handler adds 1 and 2 is the fight). ENCAMP, REST: the original's menu is **REST DAYS HOURS
+  MINS ADD SUBTRACT EXIT** (Curse's columns and hot letters; `c275inn` p02, `c275inn2` p02-p03), ours had Pool's INC DEC
+  (A did nothing). **Fixed** (game.json camp_rest.menu): the rest frames 0 px. H, A, A, A, REST: at 04:30 A CRACKLING
+  SOUND FILLS THE AIR. ... 'THEY KILLED SKYLA.' (p04; ours equal but the SEARCH word); the fight **14/14, 426 each** in
+  both (2559 / 6; `c275inn`).
+- Left: no Champions fight in rows C, D, F, L. N's rest spot and the way into Duerghast are pages (main's).
+
 ### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights, J's eleven, Q's random draconians, M/N's and L's random bands
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
