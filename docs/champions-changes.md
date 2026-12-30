@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild
+### Compared (Combat 273, 2026-12-30): L's dark elf, drunk minotaurs and thieves' guild; Q's second wave
 
 Lab `~/gbr/combat_lab/combat273` (`batchQ.sh`, saves `ksv/`), Combat 270's tools (`both.sh`, `place.py`, `events.py`) on
 Combat 270's `E_lc` (slot E; [4C3A] 0 and [4CCA] 127: ECL3.80's full search list at 0x84F0). 14,10 and 10,14 sometimes
@@ -69,6 +69,9 @@ load on an EXIT-only menu: Esc first (it does nothing at the main menu), then MO
   7 minotaurs: the original's ten (the roll 7), ours with GBR_ROLLS=7: placement **16/16** (`c273ldm2`), **1820 each**.
 - **The thieves' guild** (event 22 at 10,15, 0x9803; [4CCD] 3 poked: the thief's sign): the two pages, BLUFF LEAVE
   ATTACK, ATTACK (0x990C: five evil champions): placement **11/11** (`c273ltg`), **662 each** in both.
+- **Q, the door's second wave** (ECL3.96 event 7 at 6,8 with [4C03] bit 8 set, from Combat 270's `F_q7` poked: 0x8E86):
+  ANOTHER WAVE OF ENEMIES ATTACK. DO YOU FLEE?, NO (two sivaks, three red dragons): placement **11/11** (`c273qw2`), **1868
+  each** in both. Not fought: the random MORE DRACONIANS ARRIVE squares (RANDOM 99 < 20 at each step; no seed hook in k269).
 
 ### Compared (Combat 270, 2026-12-29/30): B's altar; K's mobat rooms, centipedes and rats; L's cell; C's catacombs (eleven); E's keep (six); Q's citadel (five)
 
