@@ -509,6 +509,13 @@ Not yet checked in DOSBox unless it says so.
 - *ALTER's PICS* (CampAlterMenu): Pool's "MONSTERS ON/OFF PORTRAITS ON/OFF EXIT" (M, P) becomes "PICS ON ANIMATION
   ON/OFF EXIT" (P, A; with pics off only "PICS OFF EXIT"); ICON opens Curse's portrait editor. Ours: the toggles and
   ICON per game.
+  **Seen in DOSBox, equal (main chat 345,** pl.py, the lab's slot A: BEGIN, the two opening pages at 7,13 E, frames
+  `data/w345/pics`; ours `data/w343/c_pa`, `c_pb` from the same slot, `data/w345/coursA.sh` with SLOT=A; whole frames
+  equal but the camp picture's fire, an animation phase): CAMP's row reads "CAMP:SAVE VIEW MAGIC REST ALTER FIX EXIT"
+  (no space, FIX there), ALTER's "ALTER: ORDER DROP SPEED ICON PICS EXIT"; P opens "PICS ON  ANIMATION ON  EXIT", A
+  swaps ANIMATION ON / OFF, P gives "PICS OFF  EXIT" (A does nothing then), P again "PICS ON" with ANIMATION as it
+  was; E back to ALTER with SPEED lit. Row 24 equal pixel for pixel in all 14 frames (two runs, keys `p a a p p e` and
+  `p p a p a e e`).
 - *CAST from camp* (NoncombatCastMenu): the list keeps its highlight after a cast (Pool goes back to the start); no
   frame round the message area. Ours: keep the highlight for Curse.
 - **Seen in DOSBox (main chat 212, check 826, lab `data/c212/ck220`):** after ALWYN's CURE SERIOUS WOUNDS the list comes back with the light on the same row (on the next row's spell when the level's last copy went: SLAY LIVING); at the lab's speed no heal line stays up. Ours lit the last spell (Combat's ready edit, `ck221/cast_keeps_light.diff`). **Spell ids 58, 67, 71** are Curse's Cure Serious Wounds, Neutralize Poison and Cure Critical Wounds, Pool's item powers on the same numbers (Keoghtom's Ointment, the Manual): ours' camp cast ran Pool's (fixed: game.json `camp_spells`; the original's cure 10 -> 26 HP). Not yet: 56 Restoration and 75 Raise Dead outside fights. **Main chat 216:** 43 and 89 Remove Curse outside fights are one Curse handler: a Bestow Curse effect goes, else the first cursed item is unreadied with its curse byte kept ("HAS AN ITEM UN-CURSED"); Pool's cleared the byte (check 844: MATCH after the fix). 85 Fire Shield in camp asks FLAME TYPE (effects 50 / 54 and 143): ours adds nothing (request to Combat, known-differences). **Main chat 217:** 69 Protection from Evil 10' Radius (WHOM) and 88 Minor Globe (the caster) from camp: equal (check 846).
@@ -915,7 +922,7 @@ Not yet checked in DOSBox unless it says so.
   item menu with READY lit (ours the same since this run). GARRET's two SCROLLs readied and used: each is an effect item
   (UseItem's "uses an item" path, not ItemReadable), gone after USE, HALVE added, READY lit, as ours; ours shows GARRET /
   USES AN ITEM / SCROLL for its pause, the original's screen at 0.4 s was already the list (the film started late:
-  the pause's length not seen; needs a scroll from a fresh load). "oops!" needs a spell scroll on a fighter: still to see. V on the camp item menu: does nothing in the original (main chat 199).
+  the pause's length not seen; needs a scroll from a fresh load). "oops!" on a fighter: seen in main chats 170 and 200 (below). V on the camp item menu: does nothing in the original (main chat 199).
   **Seen in DOSBox, main chat 200** (lab data/c200/use, oops; films at 60 fps): (a) USE on GARRET's SCROLL (an effect
   item) at speed 4: GARRET / USES AN ITEM / SCROLL typed in 3 frames, held 5 frames (83 ms), the inside cleared, the
   list; the second SCROLL at speed 9: held 12 frames (200 ms). The rebuild's PauseOnly is game speed x 100 ms: the
