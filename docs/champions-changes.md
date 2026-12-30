@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights, J's eleven, Q's random draconians
+### Compared (Combat 274, 2026-12-30): M's high cleric's chamber, Huerzyd's two draconian fights; L's bridge; F's three fights; D's seven patrols and six fixed fights, J's eleven, Q's random draconians, M/N's and L's random bands
 
 Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.sh` and `k274.py` are Combat 270's and
 269's with a longer boot wait, the PC being slow). Huerzyd from main 323's `nT` (slot G, ECL3.81), Sanction from Combat
@@ -122,6 +122,15 @@ Lab `~/gbr/combat_lab/combat274` (`batchB.sh`, `batchM.sh`, saves `ksv/`; `both.
   five in turn by [4C09], tables at 0x98A7): placement **14/14, 13/13, 12/12, 12/12, 13/13**, won **639, 251, 306, 362, 571**
   each in both (`c274hp0`-`c274hp4`); MOBATS SWOOP DOWN IN RAVENOUS FURY! ([4CB7] 128; 2 + RANDOM 6 mobats: the seed's
   second draw 5, seven, ours GBR_ROLLS=0,5) **13/13, 332** (`c274hmb`).
+- **L, Sanction's random bands** (ECL3.80 0x8572 on an event-0 square: RANDOM 99 under 6 while [4C09] isn't 255): from
+  Combat 273's `E_de` at 14,10 E onto 15,10, [4C09] poked 0 (the save's 255 having ended them), `seed=0` / GBR_ROLLS.
+  SWAGGERING MERCENARIES ARE SPOILING FOR A FIGHT., FIGHT (the eight bands by [4C0A], tables at 0x9D6E): placement **11/11,
+  12/12, 13/13, 13/13, 12/12, 12/12, 13/13, 13/13**, won **662, 794, 516, 818, 636, 835, 517, 927** each in the original
+  (`c274lm0`-`c274lm7`, band 5 `c274lm5b`: SEARCH is on in this save and the first run's key came before the menu); ours
+  the same but band 4, **769** with all killed: the original's party charmed an EVIL CHAMPION, who ended on the party's
+  side and counts nothing (4614 - 795 = 3819 / 6 = 636; ours' charm at a fight's end not exercised, `autowin`).
+  MINOTAURS ATTACK! ([4CB0] 128; 3 + RANDOM 7: the seed's second draw 0, three) **9/9, 546** (`c274lma`). Not fought: the
+  minotaur patrol ([4CB0] 255: the copy loads on an EXIT-only menu that neither Esc nor Enter cleared).
 - Not fought: Jelek's inn (0x8398: the rest interrupted a third time without Skyla, a roll; the seed would serve, but a
   rest's interruption wants its own setup).
 
