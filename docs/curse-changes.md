@@ -320,6 +320,11 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    MenuHorizontal, Escape returns no key, and SelectChar with no EXIT goes on asking). Ours did Pool's (Esc un-lit the
    member): ecl.json `who_esc_ignored`; ours `data/w343/c_who1` equal after. Home / End step as Pool's; ours keeps Up /
    Down as well (P33).
+   **Main chat 344:** two "not seen" items in CREATE, seen and equal (pl.py, slot B from `tr/s`, dice 11111111; frames
+   `data/w344/mu`): **an elf MAGIC-USER/THIEF starts LEVEL 3/4, EXP 8333** (m13, second look a reroll m14: 3/4, 8333;
+   game.json chargen experience 16: 8333, the free training as check 693's three classes); **the icon editor's colour
+   list reads WEAPON BODY HAIR SHIELD ARM LEG EXIT after 1ST-COLOR, FACE in HAIR's place after 2ND-COLOR** (i02, i03;
+   second look i04). In Curse's lists End steps one row down (End x6 reaches MAGIC-USER/THIEF from FIGHTER).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
@@ -1046,13 +1051,13 @@ Not yet checked in DOSBox unless it says so.
   a human fighter, an elf fighter / magic-user / thief, a human paladin rolled twice, a human magic-user, a half-elf
   cleric / ranger: every .GUY and .FX byte equal but memory pointers). The lists titled (PICK RACE ...) with SELECT
   EXIT, SELECT lit; REROLL STATS? and SAVE <NAME>? with NO lit; no portrait step; the page without the portrait frame,
-  PLATINUM 300. The rebuild's 8,333 for a magic-user / thief (two classes) kept, not seen. Curse's age table: DS 0x404E.
+  PLATINUM 300. The rebuild's 8,333 for a magic-user / thief (two classes) kept: **seen (main chat 344)**, LEVEL 3/4, EXP 8333. Curse's age table: DS 0x404E.
   The draws: the random id, the age, six 3d6 each ability (Random(100) for 18/xx), each class's old gold dice, two
   rolls of each class's first hit dice, then two rolls of each trained class's die a level.
 - **Main chat 188: SAVE <NAME>? over the icon page** (CustomizePortrait runs under the combat palette, 0 and 8 swapped,
   and puts the normal one back before the question: the page black, the icons' outlines dark grey; DOSBox cr/a11.png;
   ours `IconEditor.backdrop()`). **The editor's own Curse look** (game.json "icon_editor"): PARTS 1ST-COLOR 2ND-COLOR
-  SIZE EXIT, the colour list's HAIR as FACE after 2ND-COLOR (from the code, not seen), the shared lit word inverse
+  SIZE EXIT, the colour list's HAIR as FACE after 2ND-COLOR (**seen, main chat 344**), the shared lit word inverse
   (REROLL STATS?'s NO leaves it on 1ST-COLOR; IS THIS ICON OK? opens on NO), the boxes' edges (READY white, ACTION
   light grey; the page's colour 0 shows dark grey): cr/a09-a11 against ours' cr/u2/v16-v18, every cell equal.
 - **Main chat 187: the load-time recalc stays out** (task 3): the original's LoadChar works RecalcClassStats, the
