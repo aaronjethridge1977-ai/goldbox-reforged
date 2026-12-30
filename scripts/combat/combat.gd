@@ -167,6 +167,11 @@ func _setup_figure(c: Dictionary, body := false) -> void:
 	# The computer runs monsters, NPCs (0x6BB8 128+) and members a script set to 0x80 (an NPC is the player's with
 	# SETTINGS: CONTROL NPCS: led_npc).
 	c["led"] = not body and led_npc(c)
+	if not body and GameData.game().get("quick_cleared_at_fight", false):
+		# Pools (game.json quick_cleared_at_fight; Combat 276, seen: GARRET left on QUICK by Kuto's gate fight had his own
+		# menu in the sewer invaders' fight, record +0x1F0 back to 0; Talonius' Pools cbtacts.pas UseLeadership, read
+		# only): each fight's start sets a party figure's quick byte from its NPC flag alone, so QUICK never carries over.
+		set_record_quick(c.who, false)
 	c["quick"] = c.team == 1 or (c.who.npc >= 128 and not c.led) or c.who.script_team == 0x80 or record_quick(c.who)
 	c["moves"] = 0
 	c["attacks"] = 0
