@@ -3356,11 +3356,15 @@ ten great basilisks every lab copy carries).
   giants' insult (7,13, [0115] 128, YES: ten hill giants) 26/26; the assassins (5,10, NO: eight) 24/24; the Fire Knife
   commander (3,9: ten assassins, two fire giants) 18/18 in play; the ogres and ettins (7,9, [0114] 0, ATTACK ETTINS: seven
   ogres, two ogre shamans, eight ettins) 33/33; the cloud giants (9,10, [0114] 3: five, two shamans, two mages) 15/15 in
-  play; the otyughs (15,6: a greater, three, three neo, four carrion crawlers) 27/27; a private room (3,12, YES: five rogues,
-  three master thieves in both) 24/24; the rear guard's ATTACK (3,6: eight hill giants, two ogres) 16/16 in play; the
+  play; the otyughs (15,6: a greater, three, three neo, four carrion crawlers) 27/27; a private room (3,12, YES; the band
+  by a RANDOM 2: five rogues and three master thieves in both, 24/24; a second run gave the original six swordsmen and
+  four evil knights, ours the same with that roll forced (lab GBR_ROLLS 0), 26/26); the rear guard's ATTACK (3,6: eight hill giants, two ogres) 16/16 in play; the
   monsters springing from every corner (5,0, ATTACK: seven hill giants, seven ettins, five ogre shamans) 35/35; the
   antechamber's dragons (11,1: a black, a white) 18/18. Every won page (THE PARTY HAS WON. EACH CHARACTER RECEIVES ...,
-  the pile's VIEW TAKE POOL SHARE EXIT and VIEW where there is one) and the walk after **0 px** but the mini-map. The
+  the pile's VIEW TAKE POOL SHARE EXIT and VIEW where there is one) and the walk after **0 px** but the mini-map; past
+  the pile's EXIT (THERE IS STILL TREASURE LEFT ... NO) the commander's YOU FIND A LETTER ON THE COMMANDER'S DESK. and
+  journal 83, the cloud giants' CONGRATULATIONS THE PARTY GAINS EXPERIENCE! equal too (ours run apart with one more
+  Return: its win macro stops a frame earlier, on THE PARTY WINS.; a lab matter). The
   dagger's and the vault's COMBATs (0x961F, 0x9C5D) are treasure pages (no monster loaded; main's §7.50). The wanderers'
   bands (0x8657, RANDOM) not run.
 - **Row 8, the Fire Giant Cave (block 32), the fights Combat 262 left** (main 321's `g321/sv/H_fA`): the fire giants at the
@@ -3376,10 +3380,18 @@ ten great basilisks every lab copy carries).
   sorceresses, a drider) 25/25; the second group, YES (12,5, [0272] 12: eight priestesses, two champions, a pet of
   Kalistes, a drider) 28/28; the squad at the long table, ATTACK (14,3 N to 14,2, [0272] 0: six priests, six
   priestesses) 28/28; the attendant's alarm (4,10 W to 3,10, [026D] 32: two champions, six priestesses, two driders)
-  26/26. The won pages and the pile (VIEW TAKE POOL EXIT, VIEW, the items) 0 px. Not run: the spider's and the pet's
+  26/26. The won pages, the pile (VIEW TAKE POOL EXIT, VIEW, the items) and past its EXIT (SOON ALL THE SLAVES ARE
+  GATHERED OUTSIDE THEIR PENS. and the walk) 0 px but the mini-map and the place line's known wrap. Not run: the spider's and the pet's
   wanderers (0x8DCA, 0x8EC6: RANDOM 99 into [00BF] just before the compare, as the guards' roll).
 - **Row 18, Kalistes' Parlor (block 82; the upper level geo 82 from the Player's `H_p178_foyer`, the lower geo 84 from
   main 334's `H_od`)**: the chute (5,13 S to 5,14, [01F7] 0: PETS AND SPIDERS SWARM UP THE CHUTE ..., two pets, four giant
   spiders, four phase spiders) 17/17 in play, then THE CHUTE IS CLEAR. DO YOU WISH TO JUMP DOWN? and YOU LAND WITH A THUD
   0 px but the mini-map; the guard room (3,14 W to 2,14: four priests, four priestesses) 25/25; the roomful of drow (12,14 E
-  to 13,14) 25/25; the late worker, ATTACK (11,9 E to 12,9, [020C] 0: HE'S STILL HERE ...) 23/23.
+  to 13,14) 25/25; the late worker, ATTACK (11,9 E to 12,9, [020C] 0: HE'S STILL HERE ..., an ogre and six sorceresses)
+  23/23; the pets (6,14 W to 5,14, [01F7] 0: PETS SCURRY ABOUT. THEY ATTACK!, six) 12/12 in play; the lower level's
+  wanderers (6,5 W to 5,5, event 20, 0x963C: [020E] steps through six bands, poked 1-6): DRIDERS! (six) 22/22, PHASE
+  SPIDERS! (six) 22/22, SPIDERS! (six electric, four stone) 26/26, MORE SPIDERS! (four electric, three stone, two gaze)
+  25/25, MEDUSAE! (six) 25/25, SALAMANDERS! (six) 22/22. Won pages and the pile 0 px. The kitchen (3,1 W to 2,1: YOU'VE FOUND THE KITCHEN. ... from block 84, STORM CRIES OUT., RESCUE, GUARDS, PETS AND
+  SPIDERS ARRIVE.: four pets, six drow sorcerors, two gaze spiders) 29/29; DRIDERS AND SPIDERS ARE UPON YOU! (13,1 S to
+  13,2, after block 84's page: six driders, four stone spiders) 27/27. Won pages and the pile 0 px. Not run: the slaves'
+  guards (0x94AF, 0x95C6: through block 84's pages), the driders of 0x933C, the basilisks (0x99D5) and 0x9BB1.
