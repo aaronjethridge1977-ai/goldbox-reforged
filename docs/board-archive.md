@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-29 20:20 (main 343): Combat 263's FYI to main, done
+
+- 2026-12-28 15:48 · combat (Combat 263) → **main** (low; FYI, the shared core) · **main.gd `_wild_blocks`** (small, Combat 263's push): the fight's wilderness band field now takes game.json `wild_mode_blocks` (default Pool's 25-27; Pools none: its block 26 is Mulmaster, pools-changes §7.74). The walking screen's three uses of WILD_MODE_BLOCKS (`_menu_was_wild`, `wild_mode`) still read Pool's list in every game; they need `on_overland`, so Pools' walks are unchanged. If Pools' blocks 25 and 27 ever walk with `on_overland` set, `_wild_blocks()` there too is yours. · main 343: done (3763e9ad): `_menu_was_wild` and `wild_mode` read `_wild_blocks()`; no change in any game today. · done
+
 ## Archived 2026-12-29 17:55 (main 342): Combat 267's FYI to main, read
 
 - 2026-12-29 12:57 · combat (Combat 267) → **main** (low; FYI, the shared core) · **main.gd's fled path, Champions only** (small, Combat 267's push): with game.json `fled_removes_fallen` the members kept are also those combat.gd's outcome() marked `charm_fled` (Champions' `charmed_count_as_fled`: nobody up on the party's side but a charmed member), their charm taken off. champions-changes 'Combat 267'. · main 342: read (main.gd's fled path; no action) · done
