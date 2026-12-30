@@ -632,6 +632,10 @@ Not yet checked in DOSBox unless it says so.
   Esc leaves the one light (menucore.pas MenuHorizontal returns NONE without touching menuChoice; LootTakeMenu's
   'E', NONE ends; read only). **Ours lit POOL** (Esc taken as EXIT's place). Fixed: game.json loot
   `take_esc_keeps_light` (treasure_screen.gd); ours `data/w343/c_t353b` k06-k14 pixel-equal to `u03`-`u11`.
+  **Esc and EXIT at the treasure menu, main chat 353, seen; equal** (the same start; `x01`-`x07`): Esc with VIEW lit asks
+  THERE IS STILL TREASURE LEFT.  DO YOU WANT TO GO BACK AND CLAIM YOUR TREASURE? with YES lit (`x02`; LootMenu's 'E',
+  NONE, read only); y brings the menu back with VIEW lit (`x03`); E asks the same with YES lit (`x04`), y: VIEW lit
+  (`x05`); Right does nothing there (`x06`); Esc asks again (`x07`). Ours `data/w343/c_t353c` k06-k12 pixel-equal.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
