@@ -100,7 +100,7 @@ var _no_map := false
 ## some of them over the band.
 const WILD_MODE_BLOCKS := [25, 26, 27]
 ## The fight's wilderness band field by Pool's band blocks above; another game's in game.json "wild_mode_blocks" (the
-## walking screen's uses keep Pool's list; combat lane, Combat 263: Pools has none,
+## walking screen's uses too, main 343; combat lane, Combat 263: Pools has none,
 ## its block 26 is Mulmaster, whose arena the original builds as a dungeon field: DOSBox pdlab c263ara, the arena's
 ## terrain 23 floor with the map's walls, bank 0's inDungeon [0022] 1; Talonius' Pools combatst.pas LoadCombatTileSet,
 ## read only: the field by inDungeon alone; ours drew Pool's wilderness band field there).
@@ -5660,7 +5660,7 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 		_vm.ecl = null
 		return
 	if arrive and not loading and not defer:
-		_menu_was_wild = _vm_block in WILD_MODE_BLOCKS   # 0x49F9 = 0x49FA, the area left (GAME.OVR 0x3F2B)
+		_menu_was_wild = _vm_block in _wild_blocks()   # 0x49F9 = 0x49FA, the area left (GAME.OVR 0x3F2B)
 	_deferred_prev_block = _vm_block
 	_deferred_arrival = false
 	_deferred_then_arrive = false
@@ -5754,7 +5754,7 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 ## The pending arrival (Q26 (a)): the loaded block's init, on-move and square event, as a NEW_ECL's.
 func _arrive_deferred() -> void:
 	_deferred_arrival = false
-	_menu_was_wild = _deferred_prev_block in WILD_MODE_BLOCKS
+	_menu_was_wild = _deferred_prev_block in _wild_blocks()
 	_by_new_ecl = false
 	_init_and_arrive(_vm_block, true, true, false, true)
 
@@ -6841,7 +6841,7 @@ func _draw_screen() -> void:
 		menu = []
 	elif _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
 		# The walking menu (see _menu_was_wild).
-		var wild_mode: bool = _vm_block in WILD_MODE_BLOCKS
+		var wild_mode: bool = _vm_block in _wild_blocks()   # game.json wild_mode_blocks (main 343, Combat 263's FYI)
 		if wild_mode and _vm.on_overland and not _menu_was_wild:
 			body = ""
 			_message.text = ""
