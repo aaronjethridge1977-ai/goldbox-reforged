@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room; R's gate (6)
+### Compared (Combat 269, 2026-12-29): R's gate waves 2 and 3; H's 'SPIES!' pair, MOROG's pair, the patrol, the barracks, the money's draconians, both assassins' fights, the melee and the draconians' room, R's gate (6); G's crypt door and room 19
 
 Lab `~/gbr/combat_lab/combat269` (archive combat269_lab.tgz; tool `combat267/klab/k269.py` = k268 with env HP1ALL, every
 foe back to 1 HP at every tick after the first read, and HPPARTY, a standing member under 60 HP back to 90: with k268's
@@ -106,6 +106,13 @@ No difference.
   ours 8022 all killed, less the four (153 and 5 steel each) 7370 / 6 = 1228: equal by ours' rule.
 - **R, the gate with [4CEB] 6** (`g326/kr_g6`, slot C, 7,9 N: Enter, up, THERE ARE FEWER GUARDS NOW ..., ATTACK): a sivak,
   a red dragon, a bozak, placement **9/9** (`g6`; ours `o_g6`), 712 each (main 326's page).
+- **G, the draconians at the crypt door** (`g330/kr_cd2`, slot D, 12,14 S: Enter, up, the page): four kapaks, two
+  bozaks, placement **12/12** (`cd2`; ours `o_cd2`), 207 each (main 330's page).
+- **G, room 19's spectral minions** (`g330/kr_r20`, slot D, 13,3 E: Enter, up, the page, RIGHT, the sword taken, EXIT;
+  Left Up Left Up Right Up to 13,1, NO, 'YOU ARE BEREFT OF HONOR!'): nine minions this time (main 330 saw ten: the count
+  is the dice), placement **15/15** (`m19`; ours seeds 12 and 13, nine each), **2085 each** in both (nine of 1390; ours
+  `o_m19w`). Ours' seed 11 read 14 cells after the fight had begun (a minion's cell gone): a late read, not a
+  difference.
 No difference.
 
 ### Compared and built (Combat 268, 2026-12-29): the partly rows' fights O16 (the arena's corpses), O7, O18, H's six ogres and meeting room, R's first wave and hostages
