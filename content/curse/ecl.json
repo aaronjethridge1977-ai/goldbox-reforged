@@ -39,6 +39,8 @@
 	},
 	"divide_remainder": "0x7F3F",
 	"rules": {
+		"who_esc_ignored": true,
+		"_who_esc_ignored": "Main chat 343 (*seen*: pl.py from the Player's p93a2_c2_knives, the sewers' climb at ECL2.3 0xAE1B WHO WILL CLIMB? (event 18, 3,9 E; YES): ALWYN lit; End lit DURGIN, End FAELAR, Esc kept FAELAR and the question, Down nothing, Esc nothing, Home DURGIN, Up and Down nothing, keypad End FAELAR, Esc nothing, Enter took FAELAR (THE WALLS PROVE TOO SLIMY FOR FAELAR); frames data/c343/w23/w23k0-k11; second look Talonius' Curse menucore.pas MenuHorizontal and charhlp.pas SelectChar, read only: Escape comes back as no key and a WHO with no EXIT goes on asking): Esc does nothing at a script's WHO (Pool's un-lights the member). Home / End step as Pool's; ours keeps Up / Down too (P33, Jeremy: both pairs in every list), so not who_up_down_only. main.gd's WHO keys.",
 		"refresh_reads_wall_ahead": true,
 		"figure_same_head_not_redrawn": true,
 		"pic_own_disk": true,

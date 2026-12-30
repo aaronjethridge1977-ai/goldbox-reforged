@@ -314,6 +314,12 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    **Main chat 201 (checks 755-756):** the temple's preserving room and biers equal; **the encounter menu takes Enter as
    its lit word** in Curse, as MENU_HORIZONTAL (DOSBox twice at the rakshasa's hall, 9,6 of the ruins; frames-only
    `chk9055`).
+   **Main chat 343:** **a script's WHO: Esc does nothing** (*seen*, pl.py from the Player's `p93a2_c2_knives`, the
+   sewers' climb, ECL2.3 0xAE1B WHO WILL CLIMB?, frames `data/c343/w23/w23k0-k11`: End End lit DURGIN then FAELAR, Esc
+   kept FAELAR and the question, Home DURGIN, Up / Down nothing, Enter took FAELAR; second look Talonius' Curse
+   MenuHorizontal, Escape returns no key, and SelectChar with no EXIT goes on asking). Ours did Pool's (Esc un-lit the
+   member): ecl.json `who_esc_ignored`; ours `data/w343/c_who1` equal after. Home / End step as Pool's; ours keeps Up /
+   Down as well (P33).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
