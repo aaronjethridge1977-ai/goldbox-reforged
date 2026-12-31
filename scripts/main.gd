@@ -4767,6 +4767,7 @@ func _on_walk_view_closed() -> void:
 		_walk_light_at_camp = -1
 	_event_image = null
 	_vm.sprite_id = -1
+	_vm.end_kept_blank()    # Pools: back from VIEW the view is drawn again after a CLEAR_BOX (Combat 277)
 	_rider_step()     # chat 120: back from VIEW the wilderness's view is drawn again
 	_show()
 
@@ -4784,6 +4785,7 @@ func _on_camp_closed() -> void:
 		EclVM.menu_hl = _walk_light_at_camp
 		_walk_light_at_camp = -1
 	_vm.place_drawn = {}     # chat 121: leaving camp draws the screen anew (the time and sky as now)
+	_vm.end_kept_blank()    # ... and the view after Pools' CLEAR_BOX (Combat 277)
 	if not _party.is_empty():
 		_vm.selected = clampi(_camp._sel, 0, _party.size() - 1)
 		_vm.list_lit = _vm.selected
