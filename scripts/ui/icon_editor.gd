@@ -108,6 +108,20 @@ func _words() -> Array:
 
 func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 	var g := _screen
+	if String(_cfg().get("box", "")) == "krynn":
+		# Champions (game.json icon_editor box krynn; main chat 357, klab tr357 ca357_o8): both boxes light grey, white top
+		# and left (two pixels at the left), dark grey right (two) and bottom, on the black page.
+		g.img.fill_rect(Rect2i(x, y, 24, 24), GameScreen.EGA[7])
+		g.img.fill_rect(Rect2i(x, y, 23, 1), GameScreen.EGA[15])
+		g.img.fill_rect(Rect2i(x, y, 2, 23), GameScreen.EGA[15])
+		g.img.fill_rect(Rect2i(x, y + 23, 1, 1), GameScreen.EGA[15])
+		g.img.fill_rect(Rect2i(x + 23, y, 1, 1), GameScreen.EGA[8])
+		g.img.fill_rect(Rect2i(x + 22, y + 1, 2, 23), GameScreen.EGA[8])
+		g.img.fill_rect(Rect2i(x + 1, y + 23, 23, 1), GameScreen.EGA[8])
+		var kic := _art.record_icon(d, attack)
+		if kic != null:
+			g.img.blend_rect(kic, Rect2i(0, 0, mini(kic.get_width(), 24), mini(kic.get_height(), 24)), Vector2i(x, y))
+		return
 	if String(_cfg().get("box", "")) == "curse":
 		# The box as the original shows it under the combat palette (a10.png): READY light grey with white edges top
 		# and left (two pixels at the left), ACTION the page's grey with light grey edges; black right (two) and bottom.
@@ -135,7 +149,9 @@ func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 
 func _draw() -> void:
 	var g := _screen
-	g.img.fill(GameScreen.EGA[8])
+	# Champions (game.json icon_editor black_page; main chat 357, klab tr357 ca357_o8): the page and row 24 black.
+	var black_page := bool(_cfg().get("black_page", false))
+	g.img.fill(GameScreen.EGA[0 if black_page else 8])
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 23, 22)
@@ -164,7 +180,7 @@ func _draw() -> void:
 		# The combat palette shows colour 0 (the inverse word's letters) dark grey.
 		for y in range(192, 200):
 			for x in 320:
-				if g.img.get_pixel(x, y) == GameScreen.EGA[0]:
+				if not black_page and g.img.get_pixel(x, y) == GameScreen.EGA[0]:
 					g.img.set_pixel(x, y, GameScreen.EGA[8])
 		g.update()
 		return
