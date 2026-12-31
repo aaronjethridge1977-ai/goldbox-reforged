@@ -2250,3 +2250,25 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   Ours `g311/s_sb356d` equal after. Not compared: FIX with a hurt party (no Player save has one: every party in
   `.lab/stuck/silver-partly` checked so far is whole); the routine puts FIX back, as ours.
 
+
+## 64. FIX with a hurt party; the paladin's HEAL and CURE; the dual-class sheet line (main chat 357, 2026-12-30)
+
+- **FIX with a hurt party** (lab copies of the Player's `H_p138f_wyverns_won` with the record's current HP, byte 0x1B5
+  (Talonius' Silver types.pas, read only; record.json's HP), lowered: `c340/st310/hurt357` GARRET 30/93, KELVAN 50/92;
+  `hurt357b` TOMAS 10/51): **equal** (*seen*, olab `fx357a` k02: both whole, 09:14 -> 15:44, FIX lit; `fx357b` k02-k03:
+  09:14 -> 11:54, then VIEW; ours `g311/s_fx357a`, `s_fx357b` 0 px apart).
+- **The paladin's HEAL and CURE on VIEW** (Jeremy's party has one: SIR KILLEMGOOD, his slot C; his record put into a lab
+  copy of `H_p138f_wyverns_won` as member 1, `c340/st310/pal357`, DURGIN 20/56): **fixed** (*seen* `hl357b` k01-k04,
+  `hl357c` k01-k08, `cu357a` k01-k08; second look Talonius' Silver viewchar.pas CanHeal, CanCure, PaladinLayOnHands,
+  PaladinCureDisease, read only). VIEW reads ITEMS SPELLS HEAL CURE EXIT; H: HEAL WHOM? SELECT EXIT, the paladin
+  picked; Down, Return: DURGIN 20 -> 44 (2 a paladin level) and the sheet drops HEAL (a day's effect 109). Esc at HEAL
+  WHOM? takes the member off and stays (three times); Return then goes back with HEAL lit (the word taken's place:
+  ViewCharMenu puts the light back). C on himself: IS NOT DISEASED, CURE ANYWAY: YES NO (NO lit); N back on CURE; Y
+  spends the use (CURE gone). Ours offered neither (Silver's game.json had no paladin block): game.json `paladin`
+  (effects 109 / 110, uses at 0x6D, the four disease effects at START.EXE 0xF95E, `healthy`: YES on a healthy member
+  says '<paladin> CURES THE HEALTHY', the reconstruction's line, not filmed: it shows for one PauseOnly) and menus
+  `heal_whom_back_lit`. Ours `g311/s_hl357b2`, `s_hl357c`, `s_cu357a` pixel-equal but ours' mini-map (QoL).
+- **The dual-class sheet line** (the same record: paladin 12, an old fighter level 8 at 0x11A): **fixed** (*seen*
+  `hl357b` k01, `hl357c` k07; Talonius' Silver viewchar.pas DisplayChar, read only): PALADIN/FIGHTER, LEVEL 12/8. Ours
+  PALADIN, LEVEL 12: game.json sheet `dual_line`. Curse's sheet (its viewchar.pas) adds the old level to the level line
+  only (no class name), and Pools' names the class as Silver: not seen in DOSBox, in known-differences.
