@@ -2631,6 +2631,9 @@ func _act(choice: String) -> void:
 							# k10): ALTER comes back with ICON lit (the camp's own saved light).
 							if bool(GameData.game().get("icon_editor", {}).get("back_on_icon", false)):
 								_pick = maxi(_items().find("ICON"), 0)
+							# Main chat 358 (olab c340/st310/ic358b k13: THE PARTY MAKES CAMP... gone; Talonius' Pool,
+							# Curse and Silver camp.pas redraw the whole screen after the ICON page, read only): as VIEW's return.
+							_say_lines([])
 							_refresh())
 						add_child(_icon_editor)
 					_icon_editor.open(GameData.find_game_path(), _who())
