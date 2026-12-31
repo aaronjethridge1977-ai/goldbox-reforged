@@ -173,6 +173,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -193,6 +194,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 - Combat (Lead 2026-12-28 04:02): 1. Silver Blades' 6 partly rows in completion.md: compare each open fight, win it in the original, post the won save to .lab/stuck/silver/ for main's after-fight pages. 2. Pools' rows the same, row by row. 3. Champions' rows the same. Parked: Pools' outdoor field cell by cell (no TpDice trace).
@@ -729,6 +731,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -817,24 +821,18 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
-- 2026-12-31 · combat (Combat 277) · **Pools (lab only): arrows and bolts are ITEMS types 30 and 12, so a bow or crossbow shoots** (content/pools game.json ammo_types; item_types.gd arrow_type / quarrel_type, used by party_member.gd _missiles, combat.gd choose_weapon, character_sheet.gd's ready; DOSBox lab combat277/pd `o_e23h` k32-k34: the original's HALDOR on QUICK readied his COMPOSITE LONG BOW +2 and shot, 50 ARROWS +2 to 48, his .THG type 30). Before: Pool's 73 / 28 (a hand weapon and a launcher in Pools), so no Pools party member could shoot: QUICK kept the melee weapon, AIM had no shots. Pool, Curse, Silver, Krynn unchanged.
-- 2026-12-31 · combat (Combat 277) · **Every game with the RE-MEMORIZE QoL on: a pick dropped (NO at MEMORIZE THESE SPELLS?, EXIT at SPELLS OK?) leaves the plan as it was** (scripts/ui/rememorize.gd hold / drop_picks, camp_screen.gd; main 356's request). Before: the dropped pick stayed in the plan and was memorized at the next REST.
-- 2026-12-30 · combat (Combat 277) · **Pools (lab only): the rest's interruption line is YOUR REPOSE IS SUDDENLY INTERRUPTED! for game speed x 0.1 s** (content/pools game.json camp_rest interrupted / pause_s; DOSBox lab combat277/pd `o_rti9` b41_01-02 at speed 9; Talonius' Pools gametime.pas CampRest, read only). Before: Pool's THE PARTY IS RUDELY INTERRUPTED! for speed x 0.225 s.
-- 2026-12-30 · combat (Combat 277) · **Pools (lab only): CLEAR_BOX blanks the view past the script's end until a redraw** (content/pools game.json clear_box_blanks_view; **shared core, small**: ecl_vm.gd _box_blank_kept / end_kept_blank, main.gd calls it after the walking VIEW and the camp; DOSBox lab combat277/pd `o_trn` k35, k41, `o_trn2` k46: the Descent's Traned, LET HER GO? NO, the view black through the pages and the walking menu, drawn again after VIEW). Before: ours drew the view at the script's end. Curse and Silver (clear_box_redraws) unchanged.
+
 - 2026-12-30 · main (chat 357) · **Silver (Jeremy's game: his party has a paladin): VIEW offers a paladin HEAL and CURE; the sheet names a changed-class human's old class (PALADIN/FIGHTER, LEVEL 12/8); Esc at HEAL WHOM? takes the member off and stays, and the sheet's light comes back on the word taken** (content/silverblades game.json paladin, sheet dual_line, menus heal_whom_back_lit; scripts/character_sheet.gd, Combat's screen: small, flag-gated, this push; *seen* olab `c340/st310/hl357b`, `hl357c`, `cu357a` with Jeremy's SIR KILLEMGOOD in a lab copy of `H_p138f_wyverns_won`; Talonius' Silver viewchar.pas, read only). Before: no HEAL / CURE (Silver had no paladin block), PALADIN 12, Esc left. silver-blades-changes §64.
-- 2026-12-30 · combat (Combat 276) · **Pools (lab only): QUICK doesn't carry into the next fight** (content/pools game.json quick_cleared_at_fight; combat.gd _setup_figure; DOSBox from main 332's H_kuto, lab combat276/pd `o_w3`: GARRET, put on QUICK by Kuto's gate fight, record +0x1F0 1 at the treasure, 0 at the sewer invaders' first menu, then his own menu (k76); Talonius' Pools cbtacts.pas UseLeadership, read only). Before: Pool's rule (the record byte kept), so a member left on QUICK fought the next fight by himself. Pool, Curse, Silver unchanged. Not built: the same routine's paladin leadership of NPC followers.
 - 2026-12-30 · main (chat 356) · **Silver: the camp's REST menu reads REST DAYS HOURS MINS ADD SUBTRACT EXIT, and Enter takes its lit word** (game.json camp_rest menu, enter_takes_lit; *seen* olab `c340/st310/sc356b`-`sc356d`; Talonius' Silver gametime.pas CampRestMenu, read only). Before: Pool's INC DEC, Enter rested.
 - 2026-12-30 · main (chat 356) · **Curse (main path): MAGIC's REST keeps the shared light (ADD), Enter at REST takes the lit word, SAVE WHICH GAME lights its letter** (game.json menus first_word_on_open as a list without magic_rest, save_letters_lit; camp_rest enter_takes_lit; camp_screen.gd, Combat's screen: one flag-gated line; *seen* pl.py `data/w356` a16-a20; Talonius' Curse camp.pas, gametime.pas CampRestMenu, saveload.pas SaveGame, read only). Before: REST lit, Enter rested, no letter lit.
 - 2026-12-30 · main (chat 356) · **Curse (main path), Champions (lab only): Esc from ALTER's SPEED and PICS leaves the shared light; Curse's MAGIC REST ends with CAST lit; Champions' PICS reads PICS ON ANIMATION ON** (game.json menus alter_sub_esc_keeps_light, pics_animation; camp_rest magic_back_keeps_light; camp_screen.gd, Combat's screen: flag-gated; *seen* pl.py `data/w356` d04 / d15 / d19, b03; klab tr356 cg356 o6 / o8 / o10, o9; Talonius' Curse camp.pas, read only). Before: SPEED lit after either; REST lit after MAGIC's rest; Pool's MONSTERS / PORTRAITS.
 - 2026-12-30 · main (chat 356) · **Champions (lab only): Curse's camp lights** (game.json menus fix_keeps_light, camp_esc_keeps_light, list_esc_keeps_light, walk_cast_esc_keeps_light, save_letters_lit, first_word_on_open + camp_save; camp_rest enter_takes_lit; *seen* twice klab tr356 cc356 / cd356 / ce356, cf356). Before: after FIX SAVE, Esc from the camp SEARCH, the lists' Esc EXIT's place, the walking CAST list's Esc AREA, Enter at REST rested.
 - 2026-12-30 · main (chat 355) · **Curse (main path): the shared light stays on Esc in the camp** (game.json menus esc_keeps_light, camp_esc_keeps_light, fix_keeps_light, walk_cast_esc_keeps_light, list_esc_keeps_light; loot ask_enter; camp_screen.gd, Combat's screen: small, flag-gated, this push; *seen* twice pl.py check 723's start `data/w355` s/r/p/n frames; Talonius' Curse menucore.pas MenuHorizontal, camp.pas, postcbt.pas, read only): Esc from ALTER / MAGIC / the camp / the CAST and MEMORIZE lists leaves the light (ALTER Esc: SAVE; FIX lit, Esc from the camp: LOOK; the adventure CAST list's Esc: AREA; MAGIC's lists' Esc: CAST); FIX keeps FIX lit; Enter at THERE IS STILL TREASURE LEFT takes the lit word. Before: Pool's (Esc = EXIT's place; after FIX SAVE; Enter ignored at the question).
 - 2026-12-30 · main (chat 355) · **Silver: the camp's, MAGIC's and the walking menu's light come back on the word last taken** (game.json menus camp_own_lights, walk_light_kept: the Pools / Death Knights switches; *seen* twice olab `c340/st310/sc355a`, `sc355b`; Talonius' Silver camp.pas / explore.pas, read only): ALTER's / MAGIC's Esc light ALTER / MAGIC, leaving camp lights ENCAMP, VIEW's and CAST's return VIEW / CAST. Before: FIX, SEARCH, MOVE.
-- 2026-12-30 · combat (Combat 275) · **Champions (lab only): the script window's race (0x7C72) is the record's own byte 0x5A, in Champions' numbers** (content/champions ecl.json window_game 0x72; DOSBox Gargath's secret doors ECL2.48 0x9BC6, lab combat275 `c275s32pg` p01 and `c275s33pg` p01 (seed 0), second look `c275s32r1` p01 (seed CF7D5733, a first draw of 1): BAND AIDA, an elf, finds the door; SIR LOIN and AXEL GREASE, human, draw nothing without SEARCH). Before: 0 for everyone (Silver's window read with no race_at), so the leader always searched first and everyone had the elves' bonus. Also read by the Citadel's disguise (ECL3.96 0x9663).
-- 2026-12-30 · combat (Combat 275) · **Champions (lab only): the REST menu is REST DAYS HOURS MINS ADD SUBTRACT EXIT** (content/champions game.json camp_rest.menu, Curse's columns and hot letters R D H M A S E; DOSBox Jelek's inn room, lab combat275 `c275inn` p02, second look `c275inn2` p02-p03). Before: Pool's INC DEC (A did nothing).
-- 2026-12-30 · combat (Combat 275) · **Silver Blades: Esc at the treasure's TAKE: MONEY ITEMS EXIT keeps the one shared light** (content/silverblades game.json loot take_esc_keeps_light, main 353's Curse and Champions rule; DOSBox the wyverns' lair from p138e_lair_door, lab combat275/sb op/w49-w61): ITEMS lit, Esc lights TAKE (w50, second look w58); MONEY lit, VIEW (w53, w61); EXIT lit, POOL (w56). Before: POOL every time. Pools and Death Knights unchanged (Pools seen: Esc lights TAKE every time, ours already so).
-
 - 2026-12-30 · main (chat 353) · **Curse (main path), Champions (lab only): Esc at the treasure's TAKE: MONEY ITEMS EXIT keeps the one shared light** (game.json loot take_esc_keeps_light; treasure_screen.gd, Combat's screen: a small change, this push; *seen* Curse pl.py check 723's start `data/w353` u05 / u09, second look u11; Champions klab tr353 the Citadel's cache `ca353_o12`, second look `cb353_o6` / `o10` / `o13`; Talonius' Curse menucore.pas / postcbt.pas LootTakeMenu, read only): ITEMS lit, Esc lights TAKE; MONEY lit, VIEW; EXIT lit, POOL. Before: POOL every time (Esc as EXIT's place). TAKE's EXIT unchanged (POOL). Silver, Pools, Death Knights unchanged (not seen; request to Combat).
 - 2026-12-30 · main (chat 352) · **Champions (lab only): Esc from the treasure's item list keeps the one shared light** (content/champions game.json loot list_exit_keeps_light; treasure_screen.gd unchanged; *seen* klab tr352 ch352_o5 / o9, the Tomb's spirit pile from the Player's p384 H): straight from VIEW TAKE POOL EXIT, Esc lights VIEW, EXIT TAKE. Before: Esc lit TAKE. As Curse, Silver, Pools and Death Knights.
 - 2026-12-29 · main (chat 343) · **Curse (main path): Esc at a script's WHO does nothing; the light and the question stay** (ecl.json who_esc_ignored; main.gd's WHO keys; *seen* pl.py at the sewers' WHO WILL CLIMB?, ECL2.3, frames `data/c343/w23`; Talonius' Curse MenuHorizontal). Pool's un-lights the member; Silver's as Curse's (main 342); Pools' takes the lit member (main 341).
@@ -853,13 +851,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
-- 2026-12-30 · combat (Combat 274) · **Lab: Champions' original draws from Turbo Pascal's generator with its seed at DS:0x43AE** (seed x 134775813 + 1, as Pool's DS:0x4428 and Pools' DS:0x7DD8; found by two DS dumps around one step of Huerzyd's, one draw 0xEF8C5DC4 -> 0x1C36E4D5). `combat_lab/combat274/k274.py` (k269 with a longer boot wait) takes a key `seed=<hex>`: `seed=0` makes the next draw 0 under any range, so a step's RANDOM 99 band fires (Gargath's seven patrols fired and compared: champions-changes 'Combat 274'); ours by GBR_ROLLS. Champions' random bands (Huerzyd's patrols, Q's MORE DRACONIANS, Sanction's) are now open to compare.
-- 2026-12-30 · combat (Combat 272) · **Lab: any Pools script band by the seed poke plus ours' given rolls** (combat272 `run2.sh`): the original `dsw7DD8=<seed>` before the step (a seed whose next draws give the d100 and the band: Combat 264's tpseq), ours `GBR_ROLLS=<band>` and `GBR_ROLL99` (answers every RANDOM 99: 0 to fire a wanderer, 99 to keep the walk's wander rolls away). A counter the step adds to (block 21's and 32's [00A1], 69's [009A]) is poked into the lab copy for both; the Web's [009C] is set by the site's entry (1), so walk to the step where it reaches 10 instead.
-- 2026-12-30 · combat (Combat 271) · **Lab: a Pools field before any foe moves: `sendburst0` then `cells sleep0.3` repeated** (combat259/pd/shots.py keys: Enter sent without waiting, the table read every 0.3 s from the fight's start). Where the party is surprised (the script's [002E] 1) every foe acts before the first party menu, so a `cells` read there is no placement check (Combat 262's lesson); the polled reads show the opening field with only the first mover already off its square, then the foes step in one by one (the Fire Giant Cave's POUR OUT, pools-changes §7.85). Also: ours' win macro (`wing`/`winq` in ours.sh) ends a frame earlier than the original's (on THE PARTY WINS.), so keys past a pile need one more Return in ours.
+
 
 ## For the Test List
+
 
 
 
