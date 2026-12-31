@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-31 06:56 (Gold Box Lead)
+
+### Rule changes
+
+- 2026-12-31 · combat (Combat 278) · **Curse (main path): the ICON page's frame shows under the combat palette** (content/curse game.json icon_editor frame_swap; scripts/ui/icon_editor.gd; DOSBox main 357's data/w357 b10; ours combat278/cu k13, 14 px apart): black and dark grey swapped on the frame cells. Before: the frame in the normal colours (2,512 px apart).
+- 2026-12-31 · combat (Combat 278) · **Silver Blades (main path): arrows are ITEMS type 30, quarrels type 12, so a bow or crossbow shoots** (content/silverblades game.json ammo_types; item_types.gd ammo_list; DOSBox combat278/sb `op/bt2_01`-`02`, `op/b46`: KELVAN's COMPOSITE LONG BOW, two shots, 30 ARROWS +1 to 28; Talonius' Silver charhlp.pas, read only). Before: Pool's 73 / 28 (in Silver a misc item and the sling), so no Silver bow or crossbow could shoot: AIM offered no TARGET, QUICK kept the hand weapon.
+- 2026-12-31 · combat (Combat 278) · **Pools (lab only): bolts are ITEMS types 12 and 74, one slot** (content/pools game.json ammo_types quarrel [12, 74]; item_types.gd ammo_for / ammo_slot, party_member.gd _missiles, combat.gd choose_weapon, character_sheet.gd's ready; DOSBox combat278/pd `o_rd2` k29, `o_rd8` k108: READY on the 10 BOLTS refused beside the 8 BOLTS, the AIM shot 8 to 7; Talonius' Pools charhlp.pas / viewchar.pas, read only). Before: both kinds could be readied and only type 12 was shot.
+
 ## Archived 2026-12-31 03:09 (Combat 278)
 
 ### Requests

@@ -174,6 +174,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -194,6 +195,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -733,6 +735,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -824,16 +828,16 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-31 · main (chat 358) · **Curse (main path), Champions (lab only): Esc from ALTER's PARTY ORDER keeps the shared light** (game.json menus alter_sub_esc_keeps_light now covers ORDER's SELECT stage; scripts/camp_screen.gd, Combat's screen: small, this push; *seen* Curse pl.py check 723's start `data/w358` o10-o12, Champions klab `tr358/co358` o7-o9): SELECT lit, Esc: ALTER with ORDER lit, then SAVE, then the walking menu's first word. Before: DROP, VIEW, the second word (EXIT's place). Silver's ORDER and SPEED equal (its own saved light).
 - 2026-12-31 · main (chat 358) · **Pools (lab only): PARTY ORDER has no colon, and Enter at ORDER takes the lit word (EXIT leaves for ALTER from either stage, the HAS BEEN SELECTED lines kept)** (content/pools game.json menus order_prompt, order_enter_takes_lit; scripts/camp_screen.gd, Combat's screen: flag-gated, this push; *seen* pdlab `g358/pd/po358_p163a_start` k03-k06; Talonius' Pools camp.pas PartyOrderMenu, read only). Before: PARTY ORDER:, Enter was SELECT / PLACE (Pool's).
 - 2026-12-31 · main (chat 358) · **Pools (lab only): ALTER reads ORDER DROP SPEED ICON LEVEL EXIT; the ICON page is black with Curse's words and lights, FACE, both boxes the combat cursor's shape in Pools' grey; IS THIS ICON OK? opens on YES, ALTER comes back on ICON; Esc does nothing anywhere on the page** (content/pools game.json alter_menu, icon_editor lit / black_page / box bevel + box_fill / face / ok_lit / back_on_icon / esc_ignored; scripts/ui/icon_editor.gd, Combat's screen: two small flag-gated additions (box 'bevel', esc_ignored), this push; *seen* pdlab `g358/pd/ic358c_p163a_start`, `ie358_p163a_start`; Talonius' Pools camp.pas, chargen.pas CustomizeIcon, read only). Before: PICS, Pool's grey page, COLOR-1 COLOR-2, no light, ORDER lit after, Esc went back. pools-changes §7.108.
 - 2026-12-31 · main (chat 358) · **Every game: the camp's box is empty after ALTER's ICON page** (scripts/camp_screen.gd, Combat's screen: one line, this push; *seen* Silver olab `c340/st310/ic358b` k13, Curse `data/w358/j14`, Champions klab `tr358/cj358` o9, Pools `ic358c` k21; Talonius' Pool, Curse, Silver and Pools camp.pas redraw the whole screen after the page, read only): THE PARTY MAKES CAMP... gone, as after VIEW. Before: the line stayed.
 - 2026-12-31 · main (chat 358) · **Silver, Champions (lab only): ICON's 2ND-COLOR list reads FACE in HAIR's place** (game.json icon_editor face, as Curse's; *seen* olab `ic358a` k15, klab `ci358` o14 / second look `cj358` o4; Talonius' Silver chargen.pas, read only). silver-blades-changes §67, champions-changes 'main chat 358'.
-- 2026-12-31 · combat (Combat 278) · **Curse (main path): the ICON page's frame shows under the combat palette** (content/curse game.json icon_editor frame_swap; scripts/ui/icon_editor.gd; DOSBox main 357's data/w357 b10; ours combat278/cu k13, 14 px apart): black and dark grey swapped on the frame cells. Before: the frame in the normal colours (2,512 px apart).
-- 2026-12-31 · combat (Combat 278) · **Silver Blades (main path): arrows are ITEMS type 30, quarrels type 12, so a bow or crossbow shoots** (content/silverblades game.json ammo_types; item_types.gd ammo_list; DOSBox combat278/sb `op/bt2_01`-`02`, `op/b46`: KELVAN's COMPOSITE LONG BOW, two shots, 30 ARROWS +1 to 28; Talonius' Silver charhlp.pas, read only). Before: Pool's 73 / 28 (in Silver a misc item and the sling), so no Silver bow or crossbow could shoot: AIM offered no TARGET, QUICK kept the hand weapon.
-- 2026-12-31 · combat (Combat 278) · **Pools (lab only): bolts are ITEMS types 12 and 74, one slot** (content/pools game.json ammo_types quarrel [12, 74]; item_types.gd ammo_for / ammo_slot, party_member.gd _missiles, combat.gd choose_weapon, character_sheet.gd's ready; DOSBox combat278/pd `o_rd2` k29, `o_rd8` k108: READY on the 10 BOLTS refused beside the 8 BOLTS, the AIM shot 8 to 7; Talonius' Pools charhlp.pas / viewchar.pas, read only). Before: both kinds could be readied and only type 12 was shot.
 - 2026-12-31 · main (chat 357) · **Silver (Jeremy's game): ALTER's ICON page is black with Curse's words and lights; IS THIS ICON OK? opens on YES and ALTER comes back on ICON** (content/silverblades game.json icon_editor; scripts/ui/icon_editor.gd (ok_lit) and camp_screen.gd (back_on_icon), Combat's screens: small, flag-gated, this push; *seen* olab `c340/st310/al357a`; Talonius' Silver chargen.pas, read only). Before: Pool's grey page, COLOR-1 COLOR-2, no light, Enter did nothing. silver-blades-changes §65 (DROP equal).
 - 2026-12-31 · main (chat 357) · **Champions (lab only): ALTER's DROP with YES lights ORDER; ICON's page is black with Curse's words and lights** (content/champions game.json menus drop_yes_lights_first, icon_editor lit / box krynn / black_page; scripts/ui/icon_editor.gd, Combat's screen: small, flag-gated, this push; *seen* klab tr357 ca357, cb357). Before: DROP lit after YES; Pool's grey page, COLOR-1 COLOR-2, no light. champions-changes 'main chat 357'.
 - 2026-12-30 · main (chat 357) · **Curse (main path): ALTER's DROP with YES lights ORDER** (game.json menus drop_yes_lights_first; scripts/camp_screen.gd, Combat's screen: small, flag-gated, this push; *seen* pl.py check 723's start, lab `data/w357` b08-b25; Talonius' Curse menucore.pas YesNoMenu, camp.pas CampDropMenu, read only). Before: DROP lit after YES (Pool's), then Esc lit VIEW. curse-changes 'main chat 357'.
@@ -864,11 +868,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
