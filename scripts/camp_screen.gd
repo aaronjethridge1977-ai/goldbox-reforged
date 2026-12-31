@@ -2388,8 +2388,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if choice == "":
 		return
 	if key == KEY_ESCAPE and ((_mode in ["alter", "magic"] \
-			and bool(GameData.game().get("menus", {}).get("esc_keeps_light", false))) or (_mode in ["speed", "pics"] \
+			and bool(GameData.game().get("menus", {}).get("esc_keeps_light", false))) or ((_mode in ["speed", "pics"] \
+			or (_mode == "order" and _ordering < 0)) \
 			and bool(GameData.game().get("menus", {}).get("alter_sub_esc_keeps_light", false)))):
+		# ORDER's PARTY ORDER: SELECT EXIT too (main chat 358: Curse lab w358 o10-o12, Champions klab tr358 co358 o7-o9:
+		# SELECT lit, Esc: ALTER with ORDER lit, then SAVE, then the walking menu's first word).
 		# Curse's SPEED and PICS too (menus alter_sub_esc_keeps_light; main chat 356, DOSBox lab w356 d15, d19: FASTER
 		# or PICS ON lit, Esc: ALTER with ORDER lit; d04: EXIT lit, Esc: SPEED); their EXIT keeps its index (Pool's).
 		# Champions (game.json menus esc_keeps_light; Combat Chat 186, DOSBox, the Champions lab's save G at Throtl): Esc
