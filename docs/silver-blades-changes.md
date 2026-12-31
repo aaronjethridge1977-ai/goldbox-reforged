@@ -2316,3 +2316,10 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
   THE PARTY MAKES CAMP... is gone once IS THIS ICON OK? YES brings ALTER back. Ours kept it: **fixed** for every game
   (camp_screen.gd, as VIEW's return; Curse seen too, `data/w358/j14`). Ours `g311/s_ic358c` k12-k16 pixel-equal.
 - **ALTER's LEVEL** (`ic358b` k14-k15): NOVICE SQUIRE VETERAN ADEPT CHAMPION, Esc back to ALTER: **equal**.
+- **ALTER's ORDER and SPEED** (`os358a`: SELECT, PLACE, SELECT, Esc back to ALTER and the camp; `sp358a`: GAME SPEED = 4,
+  FASTER, SLOWER, Esc): **equal** (ours `g311/s_os358a`, `s_sp358a`; Silver keeps its own saved light, unlike Curse's and
+  Champions' ORDER fixed this chat).
+- **The paladin's CURE on a diseased member** (lab save `c340/st310/dis358`: `pal357` with effect 31, one of the routine's
+  four disease ids, added to DURGIN's CHRDATH2.SFX and the list's last link pointed on; `cd358a`: `v c Down Return`):
+  CURE WHOM?, DURGIN taken with no question, the sheet back without CURE (no uses left): **equal** (ours `s_cd358a`;
+  Talonius' Silver viewchar.pas PaladinCureDisease: DURGIN IS CURED for one PauseOnly, not caught by either's shots).

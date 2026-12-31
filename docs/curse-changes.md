@@ -723,7 +723,7 @@ Not yet checked in DOSBox unless it says so.
   does (its black lines dark grey, its dark grey dots black; `data/w357` b10); ours drew it in the normal colours
   (2,512 px apart). Now icon_editor.gd swaps black and dark grey on the frame cells (game.json icon_editor frame_swap):
   ours `combat_lab/combat278/cu` k13 14 px from b10 (seven frame dots, known-differences), k14 14 px from b11-b13.
-  **ICON's lists, the camp after ICON, VIEW's ITEMS; main chat 358, seen + the routines; one difference, fixed** (check
+  **ICON's lists, the camp after ICON, VIEW's ITEMS, ORDER's Esc; main chat 358, seen + the routines; two differences, fixed** (check
   723's start in slot G, RandSeed 11111111; lab `data/w358` i00-i28, j00-j16, v / w / x / y frames, `crun.sh`; Talonius'
   Curse camp.pas, viewchar.pas, charhlp.pas PrintBottomLine, read only): (9) **the camp's box is empty after the ICON
   page**: YES at IS THIS ICON OK? brings ALTER back without THE PARTY MAKES CAMP... (`j14`; camp.pas redraws the whole
@@ -737,6 +737,10 @@ Not yet checked in DOSBox unless it says so.
   D / H / U on a readied item: MUST BE UNREADIED and CAN'T HALVE THAT for one PauseOnly in both (the original's 1.2 s
   shots missed them; timing, not ruled). Down moves ours' light (the original's End / Home only): the lists' kept QoL
   (known-differences).
+  (10) **Esc from ALTER's PARTY ORDER keeps the shared light** (`o00`-`o13`: ORDER, SELECT, PLACE, SELECT again; SELECT
+  lit, Esc: ALTER with ORDER lit (`o10`), Esc: the camp's SAVE (`o11`), Esc: AREA (`o12`)); ours lit DROP, VIEW, CAST
+  (EXIT's place): ORDER's SELECT stage joins menus alter_sub_esc_keeps_light (camp_screen.gd). Ours `c_t358o` before,
+  `c_t358o2` equal after (the fire's frame and ours' mini-map only). Champions the same (champions-changes).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

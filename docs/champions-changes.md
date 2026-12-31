@@ -56,14 +56,19 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (main chat 358, 2026-12-31): ICON's lists, the camp after ICON, ALTER's LEVEL; one fix (lab only)
+### Compared (main chat 358, 2026-12-31): ICON's lists, the camp after ICON, ALTER's LEVEL and ORDER; two fixes (lab only)
 
 DOSBox (klab `krynn/klab/tr358`, `runk.sh` from `data/g324/kr_p26`, slot H). **ICON's lists** (`ci358`): PARTS (HEAD
 WEAPON EXIT, NEXT PREV KEEP EXIT), 1ST-COLOR (WEAPON BODY HAIR SHIELD ARM LEG EXIT) and their Esc, as Curse's; **2ND-COLOR
 reads FACE in HAIR's place** (o14; second look `cj358` o4): game.json icon_editor `face` (Curse's and Silver's too).
 **The camp after ICON** (`cj358` o9): THE PARTY MAKES CAMP... gone once YES brings ALTER back (fixed for every game in
 camp_screen.gd, silver-blades-changes §67). **LEVEL** (`cl358`): NOVICE SQUIRE VETERAN ADEPT CHAMPION; Esc back to ALTER
-(o5), Enter takes the lit level and ALTER comes back (o8). Ours (`ours358.sh`, NOQOL) `o_cj358` and `o_cl358` pixel-equal (the last frame: the mini-map, QoL).
+(o5), Enter takes the lit level and ALTER comes back (o8). Ours (`ours358.sh`, NOQOL) `o_cj358` and `o_cl358` pixel-equal (the last frame: the mini-map, QoL). **ORDER** (`co358`): PARTY ORDER:
+SELECT EXIT, SELECT, PLACE, SELECT again; Esc: ALTER with **ORDER** lit (o7), then SAVE (o8), then MOVE (o9); ours lit
+DROP, VIEW, AREA (EXIT's place): fixed with Curse's (menus alter_sub_esc_keeps_light covers ORDER's SELECT stage); ours
+`o_co358b` equal after. **VIEW's ITEMS** (`cv358`, `cw358`): READY USE TRADE DROP HALVE JOIN EXIT; the lit item moves on
+Down / Up (End and Home do nothing: Curse's opposite); TRADE WITH WHOM? SELECT EXIT, Esc there does nothing: equal (ours
+`o_cv358`) but ours' End also moves the light (an extra key, known-differences).
 
 ### Compared (main chat 357, 2026-12-31): ALTER's DROP and ICON, as Curse's; two fixes (lab only)
 

@@ -3948,4 +3948,10 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   question: no pixel changes; CustomizeIcon skips every extended key): ours went back a level: **fixed**, icon_editor
   `esc_ignored`.
 
-**Fixed**: three (lab only); code change: yes.
+- **ALTER's ORDER** (`po358`: O, Enter (KELVAN / HAS BEEN SELECTED, PLACE EXIT), Right, Enter): the prompt reads PARTY ORDER
+  with no colon, and Enter takes the lit word: EXIT at PLACE goes back to ALTER with ORDER lit and the two lines kept
+  (k06; PartyOrderMenu leaves on EXIT or Esc from either stage). Ours drew PARTY ORDER: and took Enter as SELECT / PLACE
+  (Pool's rule): **fixed**, menus `order_prompt`, `order_enter_takes_lit` (camp_screen.gd, flag-gated). Ours `o_po358`
+  before, `o_po358b` equal after.
+
+**Fixed**: five (lab only); code change: yes.
