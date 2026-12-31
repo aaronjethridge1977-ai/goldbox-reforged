@@ -2438,8 +2438,9 @@ func _act(choice: String) -> void:
 		_own_light[_mode] = _pick
 		if _mode == "camp" and choice in ["MAGIC", "ALTER"]:
 			_own_light.erase(choice.to_lower())
-	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE", "REST"]):
+	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER", "SAVE"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE", "REST"]):
 		# Curse's light back on the first word (main chat 185); Silver's by site: its camp VIEW keeps the light (main 267)
+		# Champions' SAVE WHICH GAME opens on A (site camp_save; main chat 356, DOSBox)
 		EclVM.menu_first(("camp_" if _mode == "camp" else "magic_") + choice.to_lower())
 	match _mode:
 		"camp":
