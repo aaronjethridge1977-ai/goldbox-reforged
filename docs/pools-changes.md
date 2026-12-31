@@ -3727,3 +3727,17 @@ can't carry them; the counter is walked instead.
   5 per CHA over 13 against d100; no page): no save with a paladin and an NPC.
 
 **Fixed**: one rule (main path: every fight after a QUICK); code change: yes. Fights compared: three, all equal.
+
+### 7.98 Vala's cave: the digging's random fights (Combat 276, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+ECL1.37's square script (0x828B; event 0, or any square once [01AB] is 255, to 0x832C): each step adds 1 to [009E]; at
+25, with [009F] under 4, a d100 (RANDOM 99) of 5 or less adds 1 to [009F], zeroes [009E] and starts a fight: THE DIGGING
+HAS DISTURBED THE GHOSTS IN THE RUINS. (SPRITE_START 53; 4 of monster 53, 3 of 54) while [01AB] bit 128 is clear, else
+WORMS BREAK THROUGH THE WALLS. (69 x 5), both with THEY ATTACK! (0x9A58). Lab copies of the Player's
+`H_p166r_breach_door_trained_buffed` by mksv at 12,8 N with [009E] 24 (`combat276/sv/V_g`) and also [01AB] 128 (`V_w`);
+the original `dsw7DD8=00000000 m Up` (a first draw of 0), ours `GBR_ROLLS=0` (`combat276/pd` `vg_keys.txt`):
+- **The ghosts** (`o_vg` / `u_vg`): the page (k04), the field **13/13**, THE PARTY HAS WON. 1601 each, THE PARTY HAS FOUND
+  NO TREASURE, EXIT **equal**; [009E] 0, [009F] 2 after.
+- **The worms** (`o_vw` / `u_vw`): the page, the field **11/11**, 5216 each, the pages after **equal**.
+
+Every fight of block 37 now compared. No code change.
