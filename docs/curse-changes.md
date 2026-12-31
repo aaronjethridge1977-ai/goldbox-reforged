@@ -723,6 +723,20 @@ Not yet checked in DOSBox unless it says so.
   does (its black lines dark grey, its dark grey dots black; `data/w357` b10); ours drew it in the normal colours
   (2,512 px apart). Now icon_editor.gd swaps black and dark grey on the frame cells (game.json icon_editor frame_swap):
   ours `combat_lab/combat278/cu` k13 14 px from b10 (seven frame dots, known-differences), k14 14 px from b11-b13.
+  **ICON's lists, the camp after ICON, VIEW's ITEMS; main chat 358, seen + the routines; one difference, fixed** (check
+  723's start in slot G, RandSeed 11111111; lab `data/w358` i00-i28, j00-j16, v / w / x / y frames, `crun.sh`; Talonius'
+  Curse camp.pas, viewchar.pas, charhlp.pas PrintBottomLine, read only): (9) **the camp's box is empty after the ICON
+  page**: YES at IS THIS ICON OK? brings ALTER back without THE PARTY MAKES CAMP... (`j14`; camp.pas redraws the whole
+  screen after CustomizePortrait); ours kept the line: fixed for every game (camp_screen.gd, as VIEW's return; Silver's
+  §67). Equal: PARTS (HEAD WEAPON EXIT, NEXT PREV KEEP EXIT, the head stepping), 1ST-COLOR (WEAPON BODY HAIR ...) and
+  2ND-COLOR (WEAPON BODY FACE ...) with their NEXT and KEEP, SIZE (SMALL KEEP EXIT), every Esc back, Enter at IS THIS
+  ICON OK? (NO lit) back to the page (ours `c_t358i`, `c_t358j`: 14 px, the frame's dots above). **VIEW's ITEMS**
+  (ALWYN): READY USE TRADE DROP HALVE JOIN EXIT, End steps the lit item, R readies / unreadies it, T: TRADE WITH WHOM?
+  SELECT EXIT and Esc there does nothing, D on an unreadied item: YOUR SLING WILL BE GONE FOREVER / DROP IT? YES NO (Esc
+  does nothing, N back, Y drops it and lights the next item), Esc from the list: the sheet: equal (ours `c_t358v`-`y`).
+  D / H / U on a readied item: MUST BE UNREADIED and CAN'T HALVE THAT for one PauseOnly in both (the original's 1.2 s
+  shots missed them; timing, not ruled). Down moves ours' light (the original's End / Home only): the lists' kept QoL
+  (known-differences).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

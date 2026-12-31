@@ -2304,3 +2304,15 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
 - Equal, not a difference: Silver's original NEXT walks every figure in reach, allies first by distance (GARRET, NESSA,
   DURGIN, ALWYN, then the hulk; Talonius' Silver BuildAimTargets keeps allies), which is ours' cycle with SETTINGS'
   TARGETING SKIPS PARTY off; ours' default skips the party (QoL).
+
+## 67. ICON's lists, SIZE, ALTER's LEVEL; the camp after ICON (main chat 358, 2026-12-31)
+
+- **ICON's lists** (the Player's `H_p138f_wyverns_won`; olab `c340/st310/ic358a` k03-k17, `ic358b` k03-k12; Talonius'
+  Silver chargen.pas CustomizeIcon, read only): PARTS (HEAD WEAPON EXIT, then NEXT PREV KEEP EXIT; the head steps), 1ST-COLOR
+  (WEAPON BODY HAIR SHIELD ARM LEG EXIT; BODY's NEXT recolours), SIZE (SMALL KEEP EXIT) and every Esc back: **equal**
+  (ours `g311/s_ic358a`, `s_ic358b` pixel-equal). **2ND-COLOR reads FACE in HAIR's place** (k15 / k04; the routine swaps
+  Face in for 2ND-COLOR): **fixed**, game.json icon_editor `face` (as Curse's); F takes it.
+- **The camp after ICON** (`ic358b` k13-k16; the routine's caller redraws the whole screen, as Pool's and Curse's):
+  THE PARTY MAKES CAMP... is gone once IS THIS ICON OK? YES brings ALTER back. Ours kept it: **fixed** for every game
+  (camp_screen.gd, as VIEW's return; Curse seen too, `data/w358/j14`). Ours `g311/s_ic358c` k12-k16 pixel-equal.
+- **ALTER's LEVEL** (`ic358b` k14-k15): NOVICE SQUIRE VETERAN ADEPT CHAMPION, Esc back to ALTER: **equal**.

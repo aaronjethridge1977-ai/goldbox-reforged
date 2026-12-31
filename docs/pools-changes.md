@@ -3927,3 +3927,25 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   `o_sp1` k81: to be read). Ours' default (the party skipped) is unchanged by either.
 
 **Fixed**: one rule (every Pools crossbow, main path); code change: yes. Fights compared: one (the shot and its count).
+
+### 7.108 The camp's ALTER: LEVEL, the ICON page (main chat 358, 2026-12-31; lab only, `GBR_GAME=pools`)
+
+- DOSBox pdlab (`data/g358/prun324.sh`, the Player's `p163a_start`; frames `g358/pd/ic358c_p163a_start`,
+  `ie358_p163a_start`, `lv358_p163a_start`; Talonius' Pools camp.pas CampAlterMenu, gdconsts.pas, chargen.pas
+  CustomizeIcon, menucore.pas MenuHorizontal, read only). Ours `g358/o_ic358g`, `o_ie358`, `o_lv358` from the same save
+  with the portmaster's question answered first (N, Enter, Enter: the original's boot answers it); the pages compared at
+  320x200 (`data/w358/pdc.py`).
+- **ALTER reads ORDER DROP SPEED ICON LEVEL EXIT** (k02); ours Pool's PICS: **fixed**, game.json `alter_menu`. LEVEL
+  (NOVICE ... CHAMPION; Esc back on LEVEL, Right, Enter leaves): equal.
+- **The ICON page** (k03-k21): black, Pools' frame, Curse's words and lights (PARTS 1ST-COLOR 2ND-COLOR SIZE EXIT with
+  SIZE lit; 2ND-COLOR's parts read FACE), both boxes the combat cursor's shape (white top and two left columns, black
+  bottom and two right columns) in Pools' grey 150,166,178; IS THIS ICON OK? with YES lit; YES: ALTER with ICON lit and
+  the camp's box empty. Ours drew Pool's grey page, COLOR-1 COLOR-2, no light, ORDER lit after: **fixed**, game.json
+  icon_editor (lit, black_page, box bevel with box_fill, face, ok_lit 0, back_on_icon; icon_editor.gd's box 'bevel',
+  Combat's screen, small and flag-gated). After: row 25 equal in every frame; 54 px left in the ACTION icon (its head a few
+  pixels apart: the icon's attack frame, Combat's renderer; request on the board, known-differences).
+- **Esc does nothing anywhere on the page** (`ie358`: Esc at the main menu, PARTS, NEXT, both colour lists, SIZE and the
+  question: no pixel changes; CustomizeIcon skips every extended key): ours went back a level: **fixed**, icon_editor
+  `esc_ignored`.
+
+**Fixed**: three (lab only); code change: yes.
