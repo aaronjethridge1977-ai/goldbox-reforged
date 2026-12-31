@@ -12,6 +12,7 @@ extends RefCounted
 
 const KEY := "rememorize"
 const META := &"gbr_rememorize"
+const HELD := &"gbr_rememorize_held"   # the plan when MEMORIZE's list opened (drop_picks)
 
 
 static func on() -> bool:
@@ -65,6 +66,24 @@ static func note_pick(m: PartyMember, table: SpellTable) -> void:
 			spare[k] = int(spare[k]) - 1
 			out.append(id)
 	m.set_meta(META, out)
+
+
+## MEMORIZE's list opens with nothing picked yet: the plan as it stands is kept, so dropped picks can be undone.
+static func hold(m: PartyMember) -> void:
+	m.set_meta(HELD, {"had": m.has_meta(META), "plan": plan(m).duplicate()})
+
+
+## The picks were dropped (NO at MEMORIZE THESE SPELLS?, Death Knights' EXIT at SPELLS OK?): the plan goes back to
+## what it was when the list opened (main chat 356, *seen* in ours: Curse, NO, then REST memorized FIND TRAPS anyway).
+static func drop_picks(m: PartyMember) -> void:
+	if not m.has_meta(HELD):
+		return
+	var h: Dictionary = m.get_meta(HELD)
+	if bool(h["had"]):
+		m.set_meta(META, (h["plan"] as Array).duplicate())
+	elif m.has_meta(META):
+		m.remove_meta(META)
+	m.remove_meta(HELD)
 
 
 ## REST: puts back every copy of the plan that is missing from memory, while slots allow.

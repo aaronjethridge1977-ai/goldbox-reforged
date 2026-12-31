@@ -1709,6 +1709,8 @@ func _open_list(kind: String) -> void:
 			# A character who can't memorize: nothing happens (lab: a fighter).
 			if m.status != PartyMember.STATUS_OKAY or not m.has_slots():
 				return
+			if m.learning_spells().is_empty():
+				Rememorize.hold(m)     # main chat 356's request: a NO puts the QoL's plan back
 			if bool(GameData.game().get("menus", {}).get("memorize_keep", false)) and not m.learning_spells().is_empty():
 				_list_kind = "memorize"
 				_pending_first = true
@@ -2538,6 +2540,7 @@ func _act(choice: String) -> void:
 				_pending_first = false
 				if choice == "EXIT":
 					_who().cancel_learning()
+					Rememorize.drop_picks(_who())
 					if first:
 						_mode = "magic"     # the list's page is MEMORIZE's 11 rows: its light on the 11th (f/V0)
 						_open_list("memorize")
@@ -2556,6 +2559,7 @@ func _act(choice: String) -> void:
 					_next_starter()
 				else:
 					_who().cancel_learning()
+					Rememorize.drop_picks(_who())
 					_open_list("memorize")
 				return
 			if choice == "NO":
@@ -2563,6 +2567,7 @@ func _act(choice: String) -> void:
 					_who().cancel_scribing()
 				else:
 					_who().cancel_learning()
+					Rememorize.drop_picks(_who())
 			_magic_menu()
 		"display":
 			if choice in ["NEXT", "PREV"] and _display_list():
