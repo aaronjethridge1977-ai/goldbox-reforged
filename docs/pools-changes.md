@@ -3741,3 +3741,15 @@ the original `dsw7DD8=00000000 m Up` (a first draw of 0), ours `GBR_ROLLS=0` (`c
 - **The worms** (`o_vw` / `u_vw`): the page, the field **11/11**, 5216 each, the pages after **equal**.
 
 Every fight of block 37 now compared. No code change.
+
+### 7.99 The Temple of Tyr: the banshee compared (Combat 276, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Block 50, 12,3 E, PULL ROPES, YES twice (0x9241-0x93CC; Combat 261's `bn` keys, `combat276/pd/bn3_keys.txt`) from main
+322's `p167d_tyr_office_rested` with HP 255 (`g332/hp255.py`, `combat276/sv/H_bn255`), so the shriek kills no one:
+DAMAGE 192, 1, 6, 230, 4 is 1d6 + 230 to every figure of the list that fails a save vs spell (Talonius' Pools eclvm.pas
+EclDamage, fxengine.pas RollSavingThrow, read only). The original `dsw7DD8=00000000` at the shriek's page: TOMAS and PRIAM
+hit for 231 (k30), the same in two runs (`o_bn2`, `o_bn3`); with seed 3E192DDA and the real HP five die (`o_bn`). Ours with
+a lab hook giving the saves in list order (`patch_saves.py`, GBR_SAVES=1,1,1,0,1,1,0): the page's layout (two hits, a
+blank row between), the field **19/19** (the banshee, six MARGOYLEs, seven members), THE PARTY HAS WON. 833 each, NO
+TREASURE, the bell tower's menu **equal**; the damage 235 against 231 (ours' 1d6 isn't the lab's GBR_ROLLS: dice).
+No code change. Every fight of blocks 50 and 54 now compared.
