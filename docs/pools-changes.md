@@ -3768,3 +3768,38 @@ back in [00A6] 0-7 in the eight runs, the fields **15/15, 10/10, 9/9, 12/12, 14/
 (906 ... 8650) equal; bands 2 and 3 left a pile in the original (band 3's: a HAMMER, `o_tw3t` k18: a member's throw in
 the QUICK fight; ours' otyughs carry nothing, APDBG) and none in ours: the fight's own actions, not a rule.
 No code change. Left in the row: block 67's random fights.
+
+### 7.101 The Tower of Marcus: block 67's random fights (Combat 277, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Lab `combat277/pd` (combat276's `prun.sh` / `ours.sh` / `cmpf.py`; `mont.py` puts the original's and ours' frames side by
+side), lab copies of main 322's `H_p204_l9` by mksv (the wall byte 0x403 set to the open side). ECL1.67's square script
+(0x829E; the event [002D] & 63 to the table at 0x82FF):
+- **Event 1, the wanderers** (0x83A3): when [0011] differs from [00A4] and the countdown [009A] is out, RANDOM 20 (0x83C5):
+  1 PANICKED SERVANTS ... / THEY PASS BY., 0 a fight while [0250] is 0 (the same fight as a rest's interruption, 0x80FD).
+  The band is [00A7], cycling 0-7: 0-5 EVIL ALLIES OF MARCUS! with the tables at 0x9923 (x4), 0x9929 and 0x992F (x1);
+  6 and 7 PROWLING MONSTERS! (monster 4 x1, 2 x2); [009A] 4. Copies `W67_0`-`W67_6` at 4,4 E with [00A7] 0-6, the
+  original `dsw7DD8=00000000 m Up` (a first draw of 0), ours `GBR_ROLLS=0` (`w67_batch.sh`, `o_w0`-`o_w6`, `u_w0`-`u_w6`):
+  the fields **13/13** (bands 0-5) and **10/10** (PROWLING), the shares 2850, 4840, 4642, 5528, 5914, 3557, 5184, the
+  FOUND (NO) TREASURE pages and the menus after **equal**.
+- **Event 2, the tower guards** (0x8549, with [009E] and [00A1] not 1): RANDOM 20 (0x8559) at or under [00A3] fires, [00A3]
+  up 1, BEYOND THE ARCH, SOMETHING MOVES!, TOWER GUARDS! (52 x3, 87 x [00A3], 88 x2, 81 x2). Copy `G67` at 6,5 E with
+  [00A3] 3 (`o_g` / `u_g`): the field **18/18**, 5305 each, the pile's menu and THERE IS STILL TREASURE LEFT **equal**.
+- **Event 6, the conclave's cat** (0x87B4, the fourth visit: [009D] 3 -> 4): RANDOM [0020] names who STEPS ON A CAT'S TAIL!,
+  'UNBELIEVERS!', then the worshippers' fight (0x8817, the no-items cell). Copy `C67` at 13,10 S with [009D] 3: a draw of 3
+  (seed 00070000; ours `GBR_ROLLS=3`) names KELVAN in both; **a draw of 7, one past the seventh member** (seed 00030000,
+  [00BF] 7 peeked at the page in a second run `o_c7b`; ours `GBR_ROLLS=7`), names HALDOR in both; the field **20/20**
+  (two runs), 4714 each, NO TREASURE, A CHANCE TO ESCAPE THROUGH THE ARCHES! **equal**.
+
+**Equal**: nine fights; no code change. Every fight of block 67 now compared.
+
+### 7.102 The Descent: the second waves (Combat 277, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+Combat 273's copies `e_shd` (3,1 W) and `e_zh` (8,2 W), the first fight won by `foesz=* winq6`, its pile's EXIT and NO,
+then the second fight (keys `s_keys.txt`, `z_keys.txt`; ours' second FIELD block, `cmpf.py ... 1`):
+- **NOW SPIDERS RUSH YOU!** (ECL1.35 0x8985, after THE SHARP-EYED DROW SPOT YOU!; 6 x7, 5 x4, 20 x5): the field **22/22**,
+  3373 each, NO TREASURE, the walking menu **equal** (`o_s2` / `u_s2`).
+- **NOW DROW ASSAIL YOU!** (0x9698, after the Zhentil warriors; 36 x4, 38 x3, 40 x1): the field **14/14**, 11566 each, the
+  pile's menu, THERE IS STILL TREASURE LEFT **equal** (`o_z2` / `u_z2`); the first fight's pile menus (VIEW TAKE POOL
+  SHARE EXIT, VIEW TAKE POOL EXIT) equal too.
+
+**Equal**: two fights; no code change.
