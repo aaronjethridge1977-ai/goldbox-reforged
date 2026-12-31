@@ -4321,6 +4321,14 @@ func _end_look() -> void:
 		_look_light = -1
 
 
+## The class tables read for every class `m` holds (Pools' aren't read yet: main chat 357).
+static func _tables_cover(ct: ClassTables, m: PartyMember) -> bool:
+	for c in m.class_indices():
+		if c >= ct.thac0_60.size() or c >= ct.saves.size():
+			return false
+	return true
+
+
 ## NPC_ADD: the monster record joins the party as an NPC (the computer runs them in
 ## fights; control 128 + morale / 2). The original takes up to 8 in the party.
 func _add_npcs() -> void:
@@ -4392,7 +4400,11 @@ func _add_npcs() -> void:
 		if CurseTraining.active():
 			if ct != null and record_npc > 127:
 				CurseTraining.recalc(m, ct, SpellTable.shared(_game_path), _game_path, _types)
-		elif ct != null and m.raw.size() > 0xB8:
+		elif ct != null and m.raw.size() > 0xB8 and _tables_cover(ct, m):
+			# Pools (main chat 357, Combat 277's request: Traned's NPC_ADD at the Descent, ECL1.35): its START.EXE gives ours
+			# no class tables yet, so Pool's recount isn't run (it indexed past them: SCRIPT ERRORs); the record's own
+			# values stand. Pools' own join recounts an NPC record over 0x7F (Talonius' Pools saveload.pas AddCharToParty:
+			# RecalcClassStats, read only): not built (known-differences).
 			m.apply_class_tables(ct, SpellTable.shared(_game_path))
 		m.recalculate(_types)
 		m.refresh_load_word()     # ADD_NPC works the record out again (0x3933; Combat Chat 29's load word)
