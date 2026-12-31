@@ -1294,7 +1294,10 @@ func _fix_said() -> void:
 ## on CAST MEMORIZE SCRIBE DISPLAY REST EXIT).
 func _back_from_rest() -> void:
 	if _rest_back == "magic":
-		_pick = MAGIC_MENU.find("REST")
+		# Curse leaves the shared light where REST's menu had it: R's place, so MAGIC lights CAST (game.json camp_rest
+		# magic_back_keeps_light; main chat 356, DOSBox lab w356 b03; Talonius' Curse camp.pas RestForSpellPrep, read only).
+		if not bool(GameData.game().get("camp_rest", {}).get("magic_back_keeps_light", false)):
+			_pick = MAGIC_MENU.find("REST")
 		_magic_menu()
 	else:
 		# Death Knights lights REST again (game.json camp_rest.back_on_rest; Combat 212, DOSBox: REST, R, the rest done:
@@ -2382,8 +2385,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if choice == "":
 		return
-	if key == KEY_ESCAPE and _mode in ["alter", "magic"] \
-			and bool(GameData.game().get("menus", {}).get("esc_keeps_light", false)):
+	if key == KEY_ESCAPE and ((_mode in ["alter", "magic"] \
+			and bool(GameData.game().get("menus", {}).get("esc_keeps_light", false))) or (_mode in ["speed", "pics"] \
+			and bool(GameData.game().get("menus", {}).get("alter_sub_esc_keeps_light", false)))):
+		# Curse's SPEED and PICS too (menus alter_sub_esc_keeps_light; main chat 356, DOSBox lab w356 d15, d19: FASTER
+		# or PICS ON lit, Esc: ALTER with ORDER lit; d04: EXIT lit, Esc: SPEED); their EXIT keeps its index (Pool's).
 		# Champions (game.json menus esc_keeps_light; Combat Chat 186, DOSBox, the Champions lab's save G at Throtl): Esc
 		# from ALTER or MAGIC leaves the shared light where it was, so the camp's menu lights the word at that place:
 		# ALTER opened on ORDER, Esc: SAVE lit (twice); SPEED lit, Esc: MAGIC; MAGIC's MEMORIZE lit, Esc: VIEW. Pool's
