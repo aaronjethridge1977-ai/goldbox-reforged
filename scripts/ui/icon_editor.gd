@@ -122,6 +122,22 @@ func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 		if kic != null:
 			g.img.blend_rect(kic, Rect2i(0, 0, mini(kic.get_width(), 24), mini(kic.get_height(), 24)), Vector2i(x, y))
 		return
+	if String(_cfg().get("box", "")) == "bevel":
+		# Pools (game.json icon_editor box bevel, box_fill; main chat 358, pdlab g358/pd/ic358c_p163a_start k03): both
+		# boxes the combat cursor's shape (white top and left two columns, black bottom and right two columns, the corner
+		# pixels as combat_screen.gd's _bevel) filled with the game's grey (Pools' 150,166,178, COMSPR's slot 87).
+		var f: Array = _cfg().get("box_fill", [170, 170, 170])
+		g.img.fill_rect(Rect2i(x, y, 24, 24), Color8(int(f[0]), int(f[1]), int(f[2])))
+		g.img.fill_rect(Rect2i(x, y, 23, 1), GameScreen.EGA[15])
+		g.img.fill_rect(Rect2i(x, y, 2, 23), GameScreen.EGA[15])
+		g.img.fill_rect(Rect2i(x + 22, y + 1, 2, 23), GameScreen.EGA[0])
+		g.img.fill_rect(Rect2i(x + 1, y + 23, 23, 1), GameScreen.EGA[0])
+		g.img.set_pixel(x + 23, y, GameScreen.EGA[0])
+		g.img.set_pixel(x, y + 23, GameScreen.EGA[15])
+		var bic := _art.record_icon(d, attack)
+		if bic != null:
+			g.img.blend_rect(bic, Rect2i(0, 0, mini(bic.get_width(), 24), mini(bic.get_height(), 24)), Vector2i(x, y))
+		return
 	if String(_cfg().get("box", "")) == "curse":
 		# The box as the original shows it under the combat palette (a10.png): READY light grey with white edges top
 		# and left (two pixels at the left), ACTION the page's grey with light grey edges; black right (two) and bottom.
