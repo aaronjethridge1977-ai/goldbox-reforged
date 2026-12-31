@@ -756,7 +756,9 @@ func _draw_walk() -> void:
 			var words: Array = GameData.game().get("difficulty", {}).get("menu", [])
 			_scr.menu_line(24, words, 0, EclVM.menu_lit(words.size()))
 		"order":
-			_labelled("PARTY ORDER:", ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"], 13)
+			# Pools (menus order_prompt; main chat 358, po358 k03; gdconsts.pas partyOrderPrompt): PARTY ORDER, no colon.
+			var op := String(GameData.game().get("menus", {}).get("order_prompt", "PARTY ORDER:"))
+			_labelled(op, ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"], op.length() + 1)
 		"drop":
 			_scr.text(0, 24, "DROP FROM PARTY?", PROMPT)
 			_scr.menu_line(24, YES_NO, 17, EclVM.menu_lit(YES_NO.size()))
@@ -2350,7 +2352,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_act("REST")
 		return
-	if _mode == "order" and key in [KEY_ENTER, KEY_KP_ENTER]:
+	if _mode == "order" and key in [KEY_ENTER, KEY_KP_ENTER] \
+			and not bool(GameData.game().get("menus", {}).get("order_enter_takes_lit", false)):
+		# Pools (menus order_enter_takes_lit; main chat 358, pdlab g358/pd/po358_p163a_start k05-k06: PLACE EXIT with EXIT
+		# lit, Enter: ALTER, the HAS BEEN SELECTED lines kept; Talonius' Pools camp.pas PartyOrderMenu, read only) takes
+		# the lit word, so EXIT leaves from either stage.
 		# ORDER's loop (GAME.OVR 0x19056) takes Enter as S / P whatever word is lit: SELECT or PLACE, the light kept
 		# (main chat 159, DOSBox at 3:0's camp: ALTER ORDER '.' (EXIT lit) Enter: BROTHER SEAN HAS BEEN SELECTED, PLACE
 		# EXIT with EXIT lit). Ours took EXIT.
