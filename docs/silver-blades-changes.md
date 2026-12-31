@@ -2272,3 +2272,22 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   `hl357b` k01, `hl357c` k07; Talonius' Silver viewchar.pas DisplayChar, read only): PALADIN/FIGHTER, LEVEL 12/8. Ours
   PALADIN, LEVEL 12: game.json sheet `dual_line`. Curse's sheet (its viewchar.pas) adds the old level to the level line
   only (no class name), and Pools' names the class as Silver: not seen in DOSBox, in known-differences.
+
+## 65. Bows and crossbows: Silver's arrows are type 30, its quarrels type 12 (Combat 278, 2026-12-31)
+
+Silver renumbered its ITEMS as Pools later did: type 30 is the arrows (slot 10, 1d6), 12 the quarrels (slot 10, flags
+0x8A, 1d4), 27 the light crossbow, 28 the sling; 73 is no ammunition. Ours used Pool's 73 and 28, so no Silver bow or
+crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
+
+- *Seen* (DOSBox, Silver's original on combat177/olab :88, a lab copy of `H_p141x_d3_armory`, the armory fought again by
+  0x4C95 = 18, MOVE, Down, Up, GET TREASURE): in the camp KELVAN put his LONG SWORD and MIRROR away, readied his
+  COMPOSITE LONG BOW (his 30 ARROWS +1 already readied) and was moved to the back by ALTER, ORDER; in the fight AIM,
+  NEXT to the UMBER HULK at RANGE = 3, TARGET: two shots, HITTING FOR 9 and 8 (lab combat278/sb `op/bt2_01`, `bt2_02`);
+  VIEW, ITEMS: 28 ARROWS +1 (`op/b46`). His .STF holds the arrows as type 30, the 20 QUARRELS as type 12. *Code*:
+  Talonius' Silver charhlp.pas, read only: the arrow slot takes type 30, the bolt slot type 12.
+- Ours before: no TARGET on the same hulk at range 3 (`sb/ours_u1` k42). **Fixed**: game.json `ammo_types` {arrow 30,
+  quarrel 12} (item_types.gd). After: two shots (`sb/ours_u2`, `ours_u3` run.log), 28 ARROWS +1 and the same list
+  (`ours_u3` k44).
+- Equal, not a difference: Silver's original NEXT walks every figure in reach, allies first by distance (GARRET, NESSA,
+  DURGIN, ALWYN, then the hulk; Talonius' Silver BuildAimTargets keeps allies), which is ours' cycle with SETTINGS'
+  TARGETING SKIPS PARTY off; ours' default skips the party (QoL).

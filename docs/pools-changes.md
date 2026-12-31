@@ -3899,3 +3899,31 @@ poked): THE PARTY HAS WON., 3940 each, the treasure menu and the pile **equal** 
 
 **Fixed**: one rule (every Pools bow and crossbow, main path); code change: yes. Fights compared: one, equal. Every COMBAT of
 block 23 now compared.
+
+### 7.107 A player's AIM with a crossbow: Pools' two kinds of bolts (Combat 278, 2026-12-31; lab only, `GBR_GAME=pools`)
+
+A lab copy of Combat 277's `R66t` (Myth Drannor's trees at 4,4). In the camp KELVAN put his scimitar and SILVER SHIELD
+away and readied his LIGHT CROSSBOW and his 8 BOLTS (ITEMS type 74); ALTER, ORDER moved him to fifth, so he stood in the
+back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight, AIM, NEXT, TARGET.
+
+- **The bolt slot** (*seen*: READY on his 10 BOLTS (type 12) with the 8 BOLTS readied was refused: still NO, `o_rd2` k29-k30;
+  *code*: Talonius' Pools charhlp.pas RecalcStats and viewchar.pas ToggleReadyItem, read only: types 12 and 74 both fill
+  the one bolt slot, and a second is refused with already using ...). Ours let both be readied (`u_rd8` k29).
+- **The shot** (*seen*: AIM offered TARGET once he stood clear (RANGE = 3, `o_rd6` k81); one bolt, HITTING FOR 9, `o_rd7`
+  b83_01; 8 BOLTS to 7 and encumbrance 3174 to 3173 after the fight, `o_rd8` k106-k108; no pile: from the won page
+  straight to the walking menu, k88; *code*: cbtacts.pas MakeAttack counts the readied ammunition down and only a thrown
+  weapon used up goes to the pile). Ours shot type 12 only (10 BOLTS to 9, `u_rd8` k108), so a crossbow with type 74
+  bolts alone never shot.
+- **Fixed**: game.json `ammo_types` quarrel [12, 74] (item_types.gd `ammo_list` / `ammo_for` / `ammo_slot`, used by
+  party_member.gd `_missiles`, combat.gd `choose_weapon`, character_sheet.gd's ready). After: ours refuses the 10 BOLTS
+  and shoots the 8 BOLTS to 7, then the walking menu with no pile (`u_rd8b` k29, k108, k86-k88).
+- Equal, not a difference: with a foe next to him (the trees are large figures, so a tree two rows up touches the front
+  row) AIM offers no TARGET for a launcher (`o_rd4` k65; the aim menu shows TARGET for a bow only while no foe is
+  adjacent, cbtacts.pas AimTargetMenu).
+- **Found, not built (the original AIM, SETTINGS' TARGETING SKIPS PARTY off):** Pools' NEXT list leaves the allies out
+  (cbtacts.pas BuildAimTargets: CanTarget with allowAlly 0, for spells too); seen for an attack: KELVAN's first NEXT went
+  from himself to the tree (RANGE 0 to 2, then 3) past allies at range 1 (`o_rd4` k63-k65, `o_rd6` k79-k81). Ours' original
+  cycle walks every figure. The spell side not filmed yet (ALWYN's CURE SERIOUS WOUNDS went off with no aim shown,
+  `o_sp1` k81: to be read). Ours' default (the party skipped) is unchanged by either.
+
+**Fixed**: one rule (every Pools crossbow, main path); code change: yes. Fights compared: one (the shot and its count).

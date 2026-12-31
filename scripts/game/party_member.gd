@@ -460,16 +460,12 @@ func _missiles(types: ItemTypes) -> void:
 	if f & ItemTypes.FLAG_THROWN:
 		ammo = weapon
 	elif f & ItemTypes.FLAG_LAUNCHER:
-		var want := -1
-		if f & ItemTypes.FLAG_ARROWS:
-			want = ItemTypes.arrow_type()
-		elif f & ItemTypes.FLAG_QUARRELS:
-			want = ItemTypes.quarrel_type()
-		if want < 0:
+		var want := ItemTypes.ammo_for(f)
+		if want.is_empty():
 			missile_ready = true      # a sling
 			return
 		for it in items:
-			if it.readied and it.type == want:
+			if it.readied and it.type in want:
 				ammo = it
 				break
 	missile_ready = ammo != null
