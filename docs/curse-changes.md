@@ -695,6 +695,16 @@ Not yet checked in DOSBox unless it says so.
   (`b01`-`b03`; ALWYN HAS MEMORIZED FIND TRAPS shows for one PauseOnly, not caught: `film/c03`). Ours `data/w343/c_t356f`
   (k14-k28 = a13-a27) pixel-equal outside the camp fire's frame and ours' mini-map, with ours' QoL save list and
   RE-MEMORIZE off (with RE-MEMORIZE on, a spell answered NO still comes back at the next REST: QoL, to Combat).
+  **ALTER's SPEED and PICS, and MAGIC's REST with a spell to memorize; main chat 356, seen + the routines; two
+  differences, fixed** (the same start; `d01`-`d20`, `b01`-`b05`; Talonius' Curse camp.pas CampSpeedMenu, CampAlterMenu's
+  P loop, CampMagicMenu / RestForSpellPrep, read only): (6) **Esc from SPEED or PICS leaves the shared light**: S, S, F
+  (FASTER lit), Esc: ALTER with ORDER lit (`d19`), then Esc: the camp's SAVE (`d20`); PICS (PICS ON lit), Esc: ORDER
+  (`d15`); SPEED opened on EXIT (S taken at SPEED's place), Esc: SPEED (`d04`); ours lit SPEED every time (EXIT's index,
+  Pool's): menus alter_sub_esc_keeps_light. (7) **MAGIC's REST ends with the light at R's place**: YES at MEMORIZE THESE
+  SPELLS?, R (00:04:30), R: MAGIC with CAST lit (`b03`), Esc: SAVE (`b04`); ours lit REST (Pool's lab rule): camp_rest
+  magic_back_keeps_light. Equal: L and O at ALTER do nothing; GAME SPEED's FASTER / SLOWER and its line. Ours
+  `c_t356h` (k10-k29 = d01-d20) and `c_t356j` equal after; ALWYN HAS MEMORIZED FIND TRAPS stays a PauseOnly in ours and
+  wasn't caught in the lab's DOSBox (timing, not ruled; a key typed during it is lost in ours: `c_t356i` k18-k19).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

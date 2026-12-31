@@ -56,7 +56,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
-### Compared (main chat 356, 2026-12-30): the camp's lights, as Curse's; six fixes (lab only)
+### Compared (main chat 356, 2026-12-30): the camp's lights, as Curse's; eight fixes (lab only)
 
 DOSBox (klab `krynn/klab/tr356`, `runk.sh` from `data/g324/kr_p26`, the Citadel's courtyard, slot H; ours
 `ours356.sh`, `NOQOL=1` for the save list; Champions has no reconstruction: each rule seen in two runs). **FIX** ends with FIX lit (`cc356_o2`; ours SAVE):
@@ -73,6 +73,10 @@ look (`cf356`, another path): ALTER (ORDER) Esc: SAVE; the lists' Esc: CAST (o7,
 MAGIC (o23). Equal: ESC from REST lights MAGIC's REST, then the camp's ALTER (the shared light);
 QUIT TO DOS with NO lit, N: VIEW; CAST by SIR LOIN (no spells) at the walking menu lights MOVE in both. Ours after the
 fixes: every row 24 equal, `ce356` pixel-equal.
+**ALTER's SPEED and PICS** (`cg356`): Esc from SPEED with FASTER lit lights ORDER (o6), from SPEED opened on EXIT lights
+SPEED (o8), from PICS ORDER (o10), then Esc from ALTER SAVE (o11); ours lit SPEED each time: menus
+alter_sub_esc_keeps_light. **PICS reads PICS ON  ANIMATION ON  EXIT** (o9; ours Pool's MONSTERS ON PORTRAITS ON): menus
+pics_animation, as Curse's (what PICS OFF changes in Champions not seen). Ours `o_cg356` pixel-equal (11 frames).
 
 ### Compared (Combat 275, 2026-12-30): L's minotaur patrol and pier, D's secret-door fights, C12's SEARCH skeletons, Jelek's inn; two fixes
 
