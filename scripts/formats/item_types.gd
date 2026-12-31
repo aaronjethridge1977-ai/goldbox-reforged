@@ -55,6 +55,16 @@ static func load_file(game_path: String) -> ItemTypes:
 	return t
 
 
+## The game's arrow and quarrel types (game.json ammo_types; Pool's 73 and 28 when unset). Pools renumbered its
+## ITEMS: arrows 30, bolts 12 (Combat 277).
+static func arrow_type() -> int:
+	return int((GameData.game().get("ammo_types", {}) as Dictionary).get("arrow", TYPE_ARROW))
+
+
+static func quarrel_type() -> int:
+	return int((GameData.game().get("ammo_types", {}) as Dictionary).get("quarrel", TYPE_QUARREL))
+
+
 func has(type: int) -> bool:
 	return type >= 0 and type < records.size()
 

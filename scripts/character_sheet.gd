@@ -1425,7 +1425,7 @@ func _ready_item(m: PartyMember, it: GameItem) -> String:
 		if not o.readied or o == it:
 			continue
 		hands += types.hands(o.type)
-		if o.type == it.type and (it.type == ItemTypes.TYPE_ARROW or it.type == ItemTypes.TYPE_QUARREL):
+		if o.type == it.type and (it.type == ItemTypes.arrow_type() or it.type == ItemTypes.quarrel_type()):
 			blocking = o
 		elif types.slot(o.type) == slot and slot <= 8:
 			blocking = o

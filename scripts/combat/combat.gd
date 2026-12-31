@@ -1447,7 +1447,7 @@ func choose_weapon(i: int) -> void:
 		var f := types.flags(best_missile.type)
 		var has_ammo := (f & ItemTypes.FLAG_THROWN) != 0 or f == 0x0A
 		if f & ItemTypes.FLAG_LAUNCHER and not has_ammo:
-			var want := ItemTypes.TYPE_ARROW if f & ItemTypes.FLAG_ARROWS else ItemTypes.TYPE_QUARREL
+			var want := ItemTypes.arrow_type() if f & ItemTypes.FLAG_ARROWS else ItemTypes.quarrel_type()
 			for it in m.items:
 				if it.readied and it.type == want:
 					has_ammo = true

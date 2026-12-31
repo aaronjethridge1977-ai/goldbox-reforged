@@ -462,9 +462,9 @@ func _missiles(types: ItemTypes) -> void:
 	elif f & ItemTypes.FLAG_LAUNCHER:
 		var want := -1
 		if f & ItemTypes.FLAG_ARROWS:
-			want = ItemTypes.TYPE_ARROW
+			want = ItemTypes.arrow_type()
 		elif f & ItemTypes.FLAG_QUARRELS:
-			want = ItemTypes.TYPE_QUARREL
+			want = ItemTypes.quarrel_type()
 		if want < 0:
 			missile_ready = true      # a sling
 			return

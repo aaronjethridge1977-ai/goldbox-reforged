@@ -3878,3 +3878,24 @@ the menu **equal** (`o_lb` / `u_lb`, `lbo_keys.txt` / `lbu_keys.txt`; ours' load
 poked to rerun the init doesn't work: the load reads [0016], `o_t34` booted in block 16.)
 
 **Equal**: one fight; no code change. Every fight of block 34 now compared (the vault's and the old man's piles aside).
+
+### 7.106 Phlan's ettins at the Troll Toss Tavern; Pools' arrows and bolts (Combat 277, 2026-12-31; lab only, `GBR_GAME=pools`)
+
+ECL1.23's search entry, event 12 (0x9A85), runs only with [0011] 2: [0011] is the party's facing (0-3, ecl.json), so the
+bar's event is the step onto 1,13 facing south. Block 16 loads map 16 or 17 by [00CF] (0x87E3: the crossing at events 3 /
+44); on map 17 the step onto 1,12 facing south (event 33, 0x8797) is NEW_ECL 23, which keeps the map. A lab copy of the
+Player's `p163b_phlan_camp` (`sv/E23b`: map byte 17, [00CF] 1, 1,11 S), MOVE, Up, Up: A SIGN OVER THIS DOOR READS
+'TROLL TOSS TAVERN', then PIC 147's 'GREETINGS.' HE CONTINUES., journal 9, 'WOULD YOU CARE TO FIGHT THE ETTINS?' YES: the
+field (51 x8) **14/14**, every page to it **equal** but ours' mini-map (`o_e23b` / `u_e23b`); won on QUICK (the ettins' HP
+poked): THE PARTY HAS WON., 3940 each, the treasure menu and the pile **equal** (`o_e23w` / `u_e23w`).
+
+- **Fixed: Pools' arrows and bolts** (*seen*: the original's HALDOR on QUICK put his scimitar and shield away, readied his
+  COMPOSITE LONG BOW +2 and shot: 50 ARROWS +2 to 48, `o_e23h` k32-k34, the same after `o_e23w`; ours' HALDOR GUARDED,
+  `u_e23d`). His .THG holds the arrows as ITEMS type 30 (byte 46), the Player's saves' BOLTS as type 12; Pools' 73 is a
+  hand weapon and 28 a launcher. Ours looked for Pool's 73 and 28, so no Pools bow or crossbow was ever ready to shoot
+  (party_member.gd `_missiles`, combat.gd `choose_weapon`). Now game.json `ammo_types` {arrow 30, quarrel 12}
+  (item_types.gd `arrow_type` / `quarrel_type`; Talonius' Pools combatai.pas, read only: the computer readies the bow when
+  the arrow slot holds ammunition). After: ours' HALDOR readies the bow and shoots (`u_e23f`). The other games keep 73 / 28.
+
+**Fixed**: one rule (every Pools bow and crossbow, main path); code change: yes. Fights compared: one, equal. Every COMBAT of
+block 23 now compared.
