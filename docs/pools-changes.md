@@ -3753,3 +3753,18 @@ a lab hook giving the saves in list order (`patch_saves.py`, GBR_SAVES=1,1,1,0,1
 blank row between), the field **19/19** (the banshee, six MARGOYLEs, seven members), THE PARTY HAS WON. 833 each, NO
 TREASURE, the bell tower's menu **equal**; the damage 235 against 231 (ours' 1d6 isn't the lab's GBR_ROLLS: dice).
 No code change. Every fight of blocks 50 and 54 now compared.
+
+### 7.100 The Tower of Marcus: the wanderers of block 70 (Combat 276, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+ECL1.70's square script (0x8440; an event under 9 to the table, event 0 to 0x8506, then 0x8511 with [00A4] not 1): when
+[0011] differs from [009E] and the countdown [009B] is out, RANDOM [0170] against [00C2] 1: 0 a fight, 1 THEY DON'T SEE
+YOU.; the band is RANDOM 7 (0-7) among the ones not yet met (mask [00A5], a bit each), its leader x 1 and its monster x
+count from the tables at 0x985A-0x989E (leaders 6, 2, 4, 22, 92, 106, 81, 3; monsters 5, 42, 42, 67, 87, 83, 82, 84;
+counts 8, 3, 2, 5, 7, 6, 7, 4), MARAUDING BEASTS! / OTYUGHS! / PATROL OF MARCUS! by the band, [0170] up 10, [009B] 4.
+Lab copy of the Player's `H_p196_tower_door` by mksv at 9,11 S with [009E] 255 (`combat276/sv/T_w`); per band a seed
+whose first draws give 0 under 20 and 21 and the band under 7 and 8 (`tw_seeds.txt`; Turbo Pascal's `(seed >> 16) mod n`,
+Combat 264's tpseq), `m Up`; ours `GBR_ROLLS=0,<band>` (`tw_batch.sh`, `o_tw0`-`o_tw7`, `u_tw0`-`u_tw7`): the band read
+back in [00A6] 0-7 in the eight runs, the fields **15/15, 10/10, 9/9, 12/12, 14/14, 13/13, 14/14, 11/11**, the shares
+(906 ... 8650) equal; bands 2 and 3 left a pile in the original (band 3's: a HAMMER, `o_tw3t` k18: a member's throw in
+the QUICK fight; ours' otyughs carry nothing, APDBG) and none in ours: the fight's own actions, not a rule.
+No code change. Left in the row: block 67's random fights.
