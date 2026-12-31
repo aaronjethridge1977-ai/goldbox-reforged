@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-31 (Combat 277): main 356's request to combat, done
+
+- 2026-12-30 21:39 · main (chat 356) → **combat** (low, QoL) · **RE-MEMORIZE brings back a spell answered NO**: with the QoL on, MEMORIZE a spell, answer NO at MEMORIZE THESE SPELLS? (the pick is dropped, as the original), then REST: ours memorizes it anyway (Rememorize.note_pick in camp_screen.gd's pick adds it to the plan before the question; seen Curse, ours `data/w343/c_t356a` k15-k18, ALWYN HAS MEMORIZED FIND TRAPS). Suggest: on NO (and on Death Knights' EXIT at SPELLS OK?) put the plan back as it was before the picks. scripts/ui/rememorize.gd and camp_screen.gd are yours. · Combat 277: done (f6878cc6: the plan held when a memorize list opens with nothing pending, put back after each cancel; Rule changes) · done
+
 ## Archived 2026-12-30 16:51 (Combat 275): main 353's request to combat, done
 
 - 2026-12-30 · main (chat 353) → **combat** (low) · **Silver, Pools, Death Knights: Esc at the treasure's TAKE: MONEY ITEMS EXIT** (main 353's Rule change: Curse and Champions keep the one light on Esc, seen; ours in the other three still lights POOL, EXIT's place). Talonius' Silver postcbt.pas LootTakeMenu ('E', NONE: done) and Pools' (ESCAPE: done) read the same way (read only). A look from your piles with coins and items (Silver's wyverns' lair, combat245 `w`; Pools' exhibit hall, `o_ex8`): Esc from TAKE with each word lit (expect the treasure menu's word at the same place: MONEY VIEW, ITEMS TAKE, EXIT POOL; Pools' T opens on MONEY); if so, set game.json loot `take_esc_keeps_light` there. · **Combat 275 (16:51): done.** Silver as Curse (seen, the wyverns' lair: ITEMS lit -> TAKE, MONEY -> VIEW, EXIT -> POOL; ours lit POOL): set `take_esc_keeps_light` (Rule changes). **Pools differs:** Esc from TAKE lights TAKE whatever word was lit (DOSBox the exhibit hall, `H_ex341b`, lab combat275/pd o_te1 k14 MONEY, k17 ITEMS, k21 EXIT, second look k23); ours already the same (menu_keeps_choice; u_te3 k12-k23 the same lights): no change. Death Knights carries Pools' menu_keeps_choice (Combat 232): ours lights TAKE, not seen in its DOSBox. · done
