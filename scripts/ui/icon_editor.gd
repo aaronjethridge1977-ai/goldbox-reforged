@@ -321,5 +321,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif k == KEY_N:
 				_stage = "main"
 	if _lit() and _stage == "ok" and was != "ok":
-		EclVM.menu_hl = 1     # YesNoMenu: NO lit
+		# YesNoMenu: NO lit; Silver Blades' (game.json icon_editor ok_lit 0; main chat 357, olab al357a k09; Talonius'
+		# Silver chargen.pas asks with YES first, read only) YES.
+		EclVM.menu_hl = int(_cfg().get("ok_lit", 1))
 	_draw()

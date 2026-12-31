@@ -2627,6 +2627,10 @@ func _act(choice: String) -> void:
 						_icon_editor = IconEditor.new()
 						_icon_editor.finished.connect(func(_c: bool) -> void:
 							_pick = 0        # IS THIS ICON OK? YES: ORDER lit (main chat 91, DOSBox)
+							# Silver Blades (game.json icon_editor back_on_icon; main chat 357, olab c340/st310/al357a
+							# k10): ALTER comes back with ICON lit (the camp's own saved light).
+							if bool(GameData.game().get("icon_editor", {}).get("back_on_icon", false)):
+								_pick = maxi(_items().find("ICON"), 0)
 							_refresh())
 						add_child(_icon_editor)
 					_icon_editor.open(GameData.find_game_path(), _who())
