@@ -55,14 +55,40 @@ static func load_file(game_path: String) -> ItemTypes:
 	return t
 
 
-## The game's arrow and quarrel types (game.json ammo_types; Pool's 73 and 28 when unset). Pools renumbered its
-## ITEMS: arrows 30, bolts 12 (Combat 277).
+## The game's arrow and quarrel types (game.json ammo_types: a type or a list of types; Pool's 73 and 28 when unset).
+## Pools renumbered its ITEMS: arrows 30 (Combat 277), bolts 12 and 74, which share the one bolt slot (Combat 278).
+static func ammo_list(kind: String) -> Array[int]:
+	var v = (GameData.game().get("ammo_types", {}) as Dictionary).get(kind, TYPE_ARROW if kind == "arrow" else TYPE_QUARREL)
+	var out: Array[int] = []
+	for t in (v if v is Array else [v]):
+		out.append(int(t))
+	return out
+
+
 static func arrow_type() -> int:
-	return int((GameData.game().get("ammo_types", {}) as Dictionary).get("arrow", TYPE_ARROW))
+	return ammo_list("arrow")[0]
 
 
 static func quarrel_type() -> int:
-	return int((GameData.game().get("ammo_types", {}) as Dictionary).get("quarrel", TYPE_QUARREL))
+	return ammo_list("quarrel")[0]
+
+
+## The ammunition types a launcher with ITEMS flags `f` shoots (none for a sling or a thrown weapon).
+static func ammo_for(f: int) -> Array[int]:
+	if f & FLAG_ARROWS:
+		return ammo_list("arrow")
+	if f & FLAG_QUARRELS:
+		return ammo_list("quarrel")
+	return []
+
+
+## The ammunition slot an item type fills: "arrow", "quarrel" or "" (two readied items of one slot can't be).
+static func ammo_slot(type: int) -> String:
+	if type in ammo_list("arrow"):
+		return "arrow"
+	if type in ammo_list("quarrel"):
+		return "quarrel"
+	return ""
 
 
 func has(type: int) -> bool:
