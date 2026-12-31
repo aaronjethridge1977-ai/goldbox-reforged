@@ -673,6 +673,7 @@ var redraw_calls := 0      # the CALLs that redrew the view so far (main's _arri
 var view_redrawn := false   # the script ran something that redraws the view (main's _stale_view; main chat 110)
 var view_blank := false
 var _box_blank := false   # view_blank set by Curse's CLEAR_BOX (cleared by a view op or the script's stop)
+var _box_blank_kept := false   # Pools' CLEAR_BOX: the black view outlasts the script (game.json clear_box_blanks_view)
 var box_ends_big := false   # Curse's CLEAR_BOX drew the frame over a full-screen picture (main.gd drops it; main chat 281)
 var _runes_to_box := false
 
@@ -976,11 +977,20 @@ func run(max_steps: int = 20000) -> State:
 		_exec(ins)
 	if state in [State.DONE, State.IDLE]:
 		box_line_kept = ""    # read only at a NEW_ECL (main.gd); kept no further than the script that set it
-	if _box_blank and state in [State.DONE, State.IDLE]:
+	if _box_blank and not _box_blank_kept and state in [State.DONE, State.IDLE]:
 		# Curse's CLEAR_BOX: the view comes back when the script stops (DOSBox, Yulash's SNEAK IN, main chat 192).
 		_box_blank = false
 		view_blank = false
 	return state
+
+
+## A full screen over the walking screen (VIEW, the camp) draws it anew on the way back: Pools' kept CLEAR_BOX black
+## ends (Combat 277, o_trn2 k46). main.gd calls it.
+func end_kept_blank() -> void:
+	if _box_blank_kept:
+		_box_blank_kept = false
+		_box_blank = false
+		view_blank = false
 
 
 # ---------------------------------------------------------------- memory
@@ -2587,6 +2597,7 @@ func _exec(ins: Dictionary) -> void:
 				dirty_from_damage = damage_seen
 		if _box_blank:
 			_box_blank = false
+			_box_blank_kept = false
 			view_blank = false
 	if op == "COMBAT":
 		view_held = -1
@@ -3014,6 +3025,7 @@ func _exec(ins: Dictionary) -> void:
 						# Curse eclvm.pas EclCall redraw the map view when the party moved or a picture, a figure or the
 						# sky changed, read only): a redraw ends CLEAR_BOX's black view. Ours kept it black.
 						_box_blank = false
+						_box_blank_kept = false
 						view_blank = false
 					draw_dirty = false
 					# Pools (rule exit_redraws_moved): the redraw clears the moved mark and the picture and figure flags too
@@ -3281,6 +3293,16 @@ func _exec(ins: Dictionary) -> void:
 				# check 732).
 				if selected >= 0:
 					list_lit = selected
+			elif bool(GameData.game().get("clear_box_blanks_view", false)):
+				# Pools (Combat 277, *seen*: the Descent's Traned, ECL1.35 0x9214, NPC_ADD then CLEAR_BOX with no CALL
+				# after it: the view window black through THE CAPTIVES SLOWLY RECOVER, journal 77 and the walking menu,
+				# drawn again after VIEW and back, lab combat277 o_trn2 k35 / k41 / k46; Talonius' Pools eclvm.pas
+				# EclClearBox draws the frame, the party and the misc line, EclExit no view, read only): the view stays
+				# black past the script's end until a redraw (a view op, a CALL with something dirty, a turn or step,
+				# a screen over it: end_kept_blank). Ours drew the view at once.
+				_box_blank = true
+				_box_blank_kept = true
+				view_blank = true
 		"SPRITE_START":
 			if _wait_typing():
 				return
