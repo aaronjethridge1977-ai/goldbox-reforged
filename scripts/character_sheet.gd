@@ -295,7 +295,7 @@ func _build() -> void:
 			_next_said()
 		elif _mode == "pal_said":
 			_mode = "view"
-			_pick = 0
+			_pick = _pal_back_pick()
 		elif _mode == "scroll_oops":
 			_scroll = null
 			_mode = "items"
@@ -564,6 +564,21 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	# Champions (game.json sheet class_prefix; main chat 274, DOSBox, the Player's p387 save I, camp VIEW of all six): a
 	# cleric's line starts with the god (record byte 0x5D: BAND AIDA 4 MISHAKAL CLERIC, BOO BEGONE 2 MAJERE CLERIC), a
 	# mage's with the robe (0x5E: MOONSHINE, LUNA TICK 1 WHITE MAGE). Multi-classes not seen: as they are.
+	# Silver Blades (game.json sheet dual_line; main chat 357, DOSBox olab c340/st310/hl357b k01: Jeremy's SIR KILLEMGOOD,
+	# paladin 12 with an old fighter level 8, reads PALADIN/FIGHTER and LEVEL 12/8; Talonius' Silver viewchar.pas
+	# DisplayChar, read only): a human's class line adds the first earlier class whose old level is below the current
+	# class's, and once any old level is held the level line is the current level, then that old level after a slash.
+	var dual_old := -1
+	var dual_seen := false
+	if bool(sheet.get("dual_line", false)) and CurseTraining.dual_level(m) > 0:
+		for c in 7:
+			var o := CurseTraining.old_level(m, c)
+			if o > 0:
+				dual_seen = true
+				if o < CurseTraining.dual_level(m):
+					dual_old = c
+					class_line += "/" + PartyMember.CLASSES[c].replace("MAGE", "MAGIC-USER")
+					break
 	var prefix: Dictionary = sheet.get("class_prefix", {}).get(class_line, {})
 	if not prefix.is_empty():
 		class_line = _game_name(prefix, g_rec, "") + class_line
@@ -581,6 +596,10 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	var levels := PackedStringArray()
 	for c in m.class_indices():
 		levels.append(str(m.level_in(c)))
+	if dual_seen:
+		levels = PackedStringArray([str(CurseTraining.dual_level(m))])
+		if dual_old >= 0:
+			levels.append(str(CurseTraining.old_level(m, dual_old)))
 	_t(1, 7, "LEVEL", W)
 	_t(7, 7, "/".join(levels) if not levels.is_empty() else "0", W)
 	if bool(sheet.get("xp_one_line", false)):
@@ -863,6 +882,16 @@ func _spell_ids() -> Array[int]:
 # (SpellCaster.ended). The bottom line shows for game speed x 100 ms (PrintBottomLine's PauseOnly).
 
 var _pal_line := ""
+# Silver Blades (game.json menus heal_whom_back_lit; main chat 357, DOSBox olab c340/st310/hl357c k03-k07; Talonius'
+# Silver viewchar.pas ViewCharMenu puts horizChoice back after H / C, read only): the sheet's light comes back on the
+# place of the word taken (HEAL's), whatever the WHOM page ends with; Esc there takes the member off and stays.
+var _pal_back := -1
+
+
+func _pal_back_pick() -> int:
+	if _pal_back >= 0 and bool(GameData.game().get("menus", {}).get("heal_whom_back_lit", false)):
+		return mini(_pal_back, maxi(_view_menu().size() - 1, 0))
+	return 0
 
 
 static func _pal_cfg() -> Dictionary:
@@ -944,7 +973,7 @@ func _paladin_heal(m: PartyMember, t: PartyMember) -> void:
 		"FEELS BETTER" if ok else "IS UNAFFECTED"))])
 
 
-func _paladin_cure(m: PartyMember, t: PartyMember) -> void:
+func _paladin_cure(m: PartyMember, t: PartyMember, found: bool = true) -> void:
 	var ids := _paladin_diseases()
 	var keep: Array = []
 	for a in t.affects:
@@ -959,6 +988,11 @@ func _paladin_cure(m: PartyMember, t: PartyMember) -> void:
 		for a in m.affects:
 			if int(a.effect) == cured:
 				a["end"] = 1
+	# Silver Blades (game.json paladin healthy; main chat 357, Talonius' Silver viewchar.pas PaladinCureDisease, read
+	# only): YES at CURE ANYWAY on a member with none names the paladin: "<paladin> CURES THE HEALTHY".
+	if not found and _pal_cfg().has("healthy"):
+		_paladin_say("%s %s" % [m.name, String(_pal_cfg()["healthy"])])
+		return
 	_paladin_say("%s %s" % [t.name, String(_pal_cfg().get("cured", "IS CURED"))])
 
 
@@ -2005,6 +2039,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				"HEAL", "CURE":
 					# SelectChar from the party's first member, SELECT lit.
 					_pending = "pal_heal" if choice == "HEAL" else "pal_cure"
+					_pal_back = _view_menu().find(choice)
 					_mode = "pal_whom"
 					_target = 0
 					_pick = 0
@@ -2014,12 +2049,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			# and stays; EXIT leaves the shared light on its place (DROP lit), SELECT with no one on TRADE (main chat
 			# 346, DOSBox at slot A's 7,13: MATHEW's HEAL, frames w346/q01-q07; Talonius' Curse PaladinLayOnHands, read only).
 			var as_trade := bool(GameData.game().get("menus", {}).get("heal_whom_as_trade", false))
+			var back_lit := bool(GameData.game().get("menus", {}).get("heal_whom_back_lit", false))
 			if key == KEY_HOME:
 				_target = (_target - 1 + _people.size()) % _people.size() if _target >= 0 else _people.size() - 1
 			elif key == KEY_END:
 				_target = (_target + 1) % _people.size() if _target >= 0 else 0
-			elif cancel and as_trade:
+			elif cancel and (as_trade or back_lit):
 				_target = -1
+			elif back_lit and (choice == "EXIT" or (choice == "SELECT" and _target < 0)):
+				_mode = "view"
+				_pick = _pal_back_pick()
 			elif choice == "EXIT" and as_trade:
 				_mode = "view"
 			elif cancel or choice == "EXIT" or (choice == "SELECT" and _target < 0):
@@ -2036,10 +2075,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_refresh()
 		"pal_cure_q":
 			if choice == "YES":
-				_paladin_cure(m, _people[_target])
+				_paladin_cure(m, _people[_target], false)
 			elif choice == "NO":
 				_mode = "view"
-				_pick = 0
+				_pick = _pal_back_pick()
 			_refresh()
 		"order":
 			if choice == "EXIT" or cancel:
