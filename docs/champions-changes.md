@@ -56,6 +56,18 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (main chat 357, 2026-12-31): ALTER's DROP and ICON, as Curse's; two fixes (lab only)
+
+DOSBox (klab `krynn/klab/tr357`, `runk.sh` from `data/g324/kr_p26`, slot H; ours `ours357.sh`). **DROP**: SIR LOIN / WILL
+BE GONE, DROP FROM PARTY? with NO lit (`ca357_o3`); N lights DROP (o4); Esc does nothing (o6), Enter takes NO (o7); Y drops
+him and ALTER lights **ORDER** (o14), Esc then the camp's SAVE (o15); second look `cb357` (Left, Enter: YES taken, ORDER
+lit, then SAVE). Ours lit DROP after YES (Pool's): menus drop_yes_lights_first (Curse's, curse-changes 'main chat 357').
+**ICON**: PARTS 1ST-COLOR 2ND-COLOR SIZE EXIT opened with SIZE lit (ICON's place, o8, o10), Esc: IS THIS ICON OK? with NO
+lit (o9, o11), Y back on ORDER (o12); a black page with a black row 24, both boxes light grey with white top / left (two
+pixels at the left) and dark grey right (two) / bottom. Ours drew Pool's grey page, COLOR-1 COLOR-2 and no light: game.json
+icon_editor (lit, Curse's words, box krynn, black_page; scripts/ui/icon_editor.gd, Combat's screen, small and
+flag-gated). Ours `o_ca357b` pixel-equal o1-o15 (o16: the mini-map, QoL). Not compared: the colour lists' words (Pool's).
+
 ### Compared (main chat 356, 2026-12-30): the camp's lights, as Curse's; eight fixes (lab only)
 
 DOSBox (klab `krynn/klab/tr356`, `runk.sh` from `data/g324/kr_p26`, the Citadel's courtyard, slot H; ours

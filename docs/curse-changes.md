@@ -705,6 +705,20 @@ Not yet checked in DOSBox unless it says so.
   magic_back_keeps_light. Equal: L and O at ALTER do nothing; GAME SPEED's FASTER / SLOWER and its line. Ours
   `c_t356h` (k10-k29 = d01-d20) and `c_t356j` equal after; ALWYN HAS MEMORIZED FIND TRAPS stays a PauseOnly in ours and
   wasn't caught in the lab's DOSBox (timing, not ruled; a key typed during it is lost in ours: `c_t356i` k18-k19).
+  **ALTER's DROP and ICON, MAGIC's CAST on a member; main chat 357, seen + the routines; one difference, fixed** (the
+  same start; lab `data/w357` b00-b25, c00-c15; Talonius' Curse camp.pas CampAlterMenu / CampDropMenu, menucore.pas
+  YesNoMenu / MenuVertical, read only): (8) **DROP's YES lights ORDER**: D: ALWYN / WILL BE GONE, DROP FROM PARTY? with
+  NO lit (`b08`); N: DROP lit (`b09`); Esc does nothing (`b20`), Enter takes NO (`b21`); Y drops ALWYN and ALTER lights
+  ORDER (`b23`), Esc then the camp's SAVE (`b24`); ours lit DROP after YES (Pool's) and VIEW after Esc: menus
+  drop_yes_lights_first (YesNoMenu asks on the shared light, NO's place first). Equal: ICON opens with SIZE lit (ICON's
+  place, `b10`), Esc there asks IS THIS ICON OK? with NO lit (`b11`), D and Esc do nothing, Enter goes back to the
+  editor, Y leaves on ORDER (`b18`). The ICON page's frame differs (display; a request to Combat, known-differences).
+  MAGIC's CAST (ALWYN, CURE SERIOUS WOUNDS lit at the list's opening, `c06`): CAST SPELL ON WHOM with ALWYN picked
+  (`c08`), Esc takes him off and stays (`c09`), Enter (SELECT with no one) back to the list (`c10`), C and Enter cast on
+  ALWYN (the list without CURE SERIOUS, PRAYER lit, `c12`); Enter casts PRAYER (`c15`): equal. Up / Down don't move the
+  list's light in the original (`c07`, `c13`-`c14`; MenuVertical takes Home / End only): ours' arrows are the kept QoL
+  (known-differences). ALWYN IS FULLY HEALED and ALWYN CASTS PRAYER show for a PauseOnly: ours' shots caught them, the
+  original's 1.2 s shots didn't (timing, not ruled). Ours `c_t357c`, `c_t357e` equal after.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
