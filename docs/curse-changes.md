@@ -679,6 +679,22 @@ Not yet checked in DOSBox unless it says so.
   scrolls lights SCRIBE; Esc from MAGIC then lights the camp's MAGIC (the third place) and Esc from the camp the walking
   VIEW (`n07`-`n09`), equal. ALWYN / HAS NO COPYABLE SCROLLS shows for game speed x 100 ms in both (PrintCreatureMessage's
   PauseOnly): the lab's shot caught ours' and not the original's (timing, not ruled). Ours `c_t355j`, `c_t355k` equal.
+  **MEMORIZE with a spell chosen, MAGIC's REST, SAVE WHICH GAME, a real REST; main chat 356, seen + the routines; three
+  differences, fixed** (pl.py, check 723's start in slot G, RandSeed 11111111, Right Up k Return Return e n Return; lab
+  `data/w356` a01-a29, b01-b05, c03; Talonius' Curse camp.pas CampMainMenu / CampMagicMenu / CampMemorizeMenu,
+  gametime.pas CampRestMenu, saveload.pas SaveGame, menucore.pas YesNoMenu, read only): ALWYN's MEMORIZE, M on FIND
+  TRAPS (3 2 -> 3 1), Esc: ALWYN'S SPELLS TO MEMORIZE with EXIT, Return: MEMORIZE THESE SPELLS? YES NO with **NO lit**
+  (YesNoMenu), Return takes NO (`a11`-`a15`; equal). (1) **MAGIC's REST keeps the shared light: ADD** (REST's index;
+  `a16`), Esc from REST lights MAGIC's REST (`a18`); the camp's REST lights REST (`a23`; CampMainMenu sets the first word,
+  CampMagicMenu's R doesn't); ours lit REST: menus first_word_on_open now the list of every site but magic_rest. (2)
+  **Enter at REST takes the lit word**: ADD, REST TIME 00:00:05, no rest (`a17`); ours rested: camp_rest
+  enter_takes_lit. (3) **SAVE WHICH GAME: A B C ... lights A** (the shared light, SAVE's place; `a20`); ours lit none:
+  menus save_letters_lit (camp_screen.gd). Equal: G saves, QUIT TO DOS with NO lit, N: the camp with VIEW lit
+  (`a21`-`a22`); REST, H, A (ADD lit, 00:01:00), R: an hour's rest, the camp with **SAVE** lit (REST's place,
+  `a23`-`a26`); YES at MEMORIZE THESE SPELLS?, MAGIC's REST shows 00:04:30, R rests at once and MAGIC lights CAST
+  (`b01`-`b03`; ALWYN HAS MEMORIZED FIND TRAPS shows for one PauseOnly, not caught: `film/c03`). Ours `data/w343/c_t356f`
+  (k14-k28 = a13-a27) pixel-equal outside the camp fire's frame and ours' mini-map, with ours' QoL save list and
+  RE-MEMORIZE off (with RE-MEMORIZE on, a spell answered NO still comes back at the next REST: QoL, to Combat).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

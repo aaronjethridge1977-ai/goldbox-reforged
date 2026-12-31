@@ -56,6 +56,24 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (main chat 356, 2026-12-30): the camp's lights, as Curse's; six fixes (lab only)
+
+DOSBox (klab `krynn/klab/tr356`, `runk.sh` from `data/g324/kr_p26`, the Citadel's courtyard, slot H; ours
+`ours356.sh`, `NOQOL=1` for the save list; Champions has no reconstruction: each rule seen in two runs). **FIX** ends with FIX lit (`cc356_o2`; ours SAVE):
+menus fix_keeps_light. **Esc from the camp** leaves the camp's light for the walking menu: FIX lit gives SEARCH
+(`cc356_o3`), SAVE lit gives MOVE (`cc356_o14`, `cd356_o9`); ours SEARCH every time: camp_esc_keeps_light. **MAGIC's CAST
+and MEMORIZE lists** (MOONSHINE's), Esc: MAGIC lights CAST (`cd356_o5`, `o7`; ours MEMORIZE, SCRIBE): list_esc_keeps_light.
+**The walking CAST list**, Esc: MOVE (`cd356_o11`; ours AREA): walk_cast_esc_keeps_light. **MAGIC's REST** lights ADD (the
+shared light, as Curse; equal) and **Enter takes it**: REST TIME 00:00:05, no rest (`ce356_o4`; ours rested): camp_rest
+enter_takes_lit. **SAVE WHICH GAME** lights **A** (`ce356_o7` with ALTER lit before S, `cf356_o24` with MAGIC lit; ours none):
+save_letters_lit. A taken letter puts the shared light on its word (MAGIC's R gives ADD from CAST lit too, `cf356_o10`),
+so A is SAVE's place, as Curse's; the site camp_save (camp_screen.gd) changes nothing there (harmless, kept). Second
+look (`cf356`, another path): ALTER (ORDER) Esc: SAVE; the lists' Esc: CAST (o7, o9); REST, A, Enter: 00:00:10, no rest
+(o12); Esc from the camp with ALTER lit: ENCAMP (o15); the walking CAST list's Esc: MOVE (o17); ALTER, SPEED lit, Esc:
+MAGIC (o23). Equal: ESC from REST lights MAGIC's REST, then the camp's ALTER (the shared light);
+QUIT TO DOS with NO lit, N: VIEW; CAST by SIR LOIN (no spells) at the walking menu lights MOVE in both. Ours after the
+fixes: every row 24 equal, `ce356` pixel-equal.
+
 ### Compared (Combat 275, 2026-12-30): L's minotaur patrol and pier, D's secret-door fights, C12's SEARCH skeletons, Jelek's inn; two fixes
 
 Lab `~/gbr/combat_lab/combat275` (`both.sh` and `ours2.sh` over Combat 274's `k274.py` and combat267's `ours267.sh`;

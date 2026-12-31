@@ -2237,3 +2237,16 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   caster's REST and FIX with a rest (the routine puts REST / FIX back; ours follows it with camp_own_lights); CAST by a
   non-caster flashes GARRET / HAS NO SPELLS MEMORIZED for one PauseOnly in both (the lab's shots caught ours' and not
   the original's: timing, not ruled).
+
+## 63. The camp's REST menu: ADD SUBTRACT, and Enter takes its lit word (main chat 356, 2026-12-30)
+
+- **REST's menu** (the Player's `H_p138f_wyverns_won`, 77,37 E; olab `c340/st310/sorun342.sh`): **fixed** (*seen*,
+  `c340/st310/sc356a` k02, `sc356b` k02-k06, `sc356c` k04-k06, `sc356d` k05-k08; second look Talonius' Silver
+  gametime.pas CampRestMenu, read only: 'Rest Days Hours Mins Add Subtract Exit'; Enter turns into R only when the menu
+  returns Enter itself, a mouse click). ENCAMP, R: REST DAYS HOURS MINS ADD SUBTRACT EXIT with REST lit and REST TIME
+  00:00:00 (MINS' digits white); H, A, A, A: 00:03:00 with ADD lit; Enter with ADD lit adds an hour, no rest (`sc356c`
+  k05); R rests (09:14 -> 11:14) and the camp lights REST (`sc356d` k06); F with no one hurt keeps FIX (k07-k08). Ours
+  had Pool's INC DEC (A did nothing) and Enter rested: game.json camp_rest menu (Champions' columns) and enter_takes_lit.
+  Ours `g311/s_sb356d` equal after. Not compared: FIX with a hurt party (no Player save has one: every party in
+  `.lab/stuck/silver-partly` checked so far is whole); the routine puts FIX back, as ours.
+
