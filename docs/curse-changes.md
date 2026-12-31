@@ -651,6 +651,34 @@ Not yet checked in DOSBox unless it says so.
   ours `c_t354e` / `c_t354f` / `c_t354h` / `c_t354i` pixel-equal once ours' timed pages end; Up / Down in the list are
   ours' QoL, known-differences). **The armoury's box answered NO** (check 1064's start: Up Return Left Up n): the box
   doesn't ask again when the party walks back in (`z01`-`z10` = `c_t354c`, outside ours' mini-map).
+  **After the treasure: the question's Enter, ENCAMP's lights, SEARCH, LOOK, REST, FIX; main chat 355, seen twice; four
+  differences, fixed** (pl.py, check 723's start in slot G, RandSeed 11111111, Right Up k Return Return; lab
+  `data/w355`; Talonius' Curse menucore.pas MenuHorizontal, camp.pas CampMainMenu / CampAlterMenu / CampFixMenu,
+  postcbt.pas LootMenu, eclmenu.pas MenuHorizontalCharacterSelect, read only): (1) **Return at THERE IS STILL TREASURE
+  LEFT's YES** (YES lit) goes back to VIEW TAKE POOL SHARE EXIT with VIEW lit (`s05`; the question's MenuHorizontal
+  returns the lit word's letter); ours ignored Enter (`c_t355c` k08-k11): game.json loot ask_enter. (2) **Esc from
+  ALTER or MAGIC leaves the shared light**: ALTER (opened on ORDER) Esc lights SAVE (`s15`), MAGIC Esc SAVE (`r03`),
+  MAGIC with MEMORIZE lit Esc VIEW (`r06`), ALTER with SPEED lit Esc MAGIC (`r10`); ours lit FIX (EXIT's place, Pool's):
+  menus esc_keeps_light (Champions' switch). (3) **FIX's rest ends with FIX lit** (`s24`, `r11`; CampFixMenu doesn't
+  reset the light; 2 h 05 of rest from 14:52 and from 15:12, ALWYN 42 -> 49, DURGIN 35 -> 42, FAELAR 28 -> 36, GARRET
+  70 -> 79, TOMAS 40 -> 41, equal in ours); ours lit SAVE (the REST menu's): menus fix_keeps_light. (4) **Esc from the
+  camp leaves its light for the walking menu**: FIX lit, Esc: LOOK lit (`s25`, `r12`); ours lit AREA: menus
+  camp_esc_keeps_light (camp_screen.gd). Equal before and after: Enter only at the door's PRESS ENTER page (e, a, Esc do
+  nothing, `s07`-`s11`); ENCAMP opens on SAVE; REST (REST TIME 00:00:00) and Esc: SAVE lit, THE PARTY MAKES CAMP gone
+  (`s22`-`s23`); SEARCH on / off; LOOK moves the clock 10 minutes at once, Return then takes LOOK again (`s19`-`s20`).
+  Ours `data/w343/c_t355d` (k04-k29 = s01-s26) and `c_t355e` (k10-k23 = r01-r14) pixel-equal outside ours' mini-map and
+  the camp fire's frame; SEARCH's place line wraps beside the mini-map (known-differences, the place line's width).
+  **The adventure menu's CAST list, Esc** (the same start, `p01`-`p11`): CHOOSE SPELL: CAST EXIT (CAST lit), Esc: the
+  walking menu lights AREA (`p04`; camp.pas NoncombatCastMenu sets the light to the first word, Esc leaves it); ours lit
+  CAST (EXIT's place): menus walk_cast_esc_keeps_light; ours `c_t355g` equal after. VIEW and Esc, SEARCH, LOOK: equal.
+  The camp's VIEW and back, MAGIC's DISPLAY and back (`q01`-`q11`): equal; SAVE: ours' save list (QoL) in place of SAVE
+  WHICH GAME, so QUIT TO DOS after Esc was not compared.
+  **MAGIC's lists, Esc** (the same start, `n01`-`n13`): CAST's list (CHOOSE SPELL: CAST EXIT) and MEMORIZE's (CHOOSE
+  SPELL: MEMORIZE NEXT EXIT), Esc: MAGIC's menu with **CAST** lit (`n04`, `n06`; CampMemorizeMenu and NoncombatCastMenu
+  light the first word, Esc leaves it); ours lit MEMORIZE / SCRIBE (EXIT's place): menus list_esc_keeps_light. S with no
+  scrolls lights SCRIBE; Esc from MAGIC then lights the camp's MAGIC (the third place) and Esc from the camp the walking
+  VIEW (`n07`-`n09`), equal. ALWYN / HAS NO COPYABLE SCROLLS shows for game speed x 100 ms in both (PrintCreatureMessage's
+  PauseOnly): the lab's shot caught ours' and not the original's (timing, not ruled). Ours `c_t355j`, `c_t355k` equal.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

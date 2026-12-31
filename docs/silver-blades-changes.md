@@ -2220,3 +2220,20 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   plus End and Esc at DURGIN) lights the same member at every step and gives the same page. Main 341's note that
   Silver's SelectChar read as Pools' missed MenuHorizontal's Esc (Pools' returns Escape; Silver's and Curse's no key).
   Curse's reads as Silver's on Esc (its steps are Home / End): not seen, its rule unset.
+
+## 62. Camp's and the walking menu's lights come back on their own word (main chat 355, 2026-12-30)
+
+- **The camp's, MAGIC's and the walking menu's light** (the Player's `H_p138f_wyverns_won`, 77,37 E; olab
+  `c340/st310/sorun342.sh`, the waiting boot): **fixed** (*seen* twice, `c340/st310/sc355a` k01-k14 and `sc355b`
+  k01-k11; second look Talonius' Silver camp.pas CampMainMenu / CampMagicMenu and explore.pas MapMainMenu, read only:
+  each keeps a saved choice after a word is taken and puts it back when the word's screen ends; M, R, A and the walking
+  C, V, E set the light to the first word first). ENCAMP opens on SAVE; ALTER opens on ORDER, Esc lights ALTER (k03),
+  SPEED lit then Esc ALTER (k12); MAGIC opens on CAST, Esc lights MAGIC (k05), MEMORIZE lit then Esc MAGIC (k08); FIX
+  with no one hurt keeps FIX (k13); leaving camp lights ENCAMP (k14; `sc355b` k10-k11); the walking VIEW and Esc lights
+  VIEW (`sc355b` k02); CAST by GARRET (no spells) keeps CAST (k04-k05); the camp's VIEW opens the sheet on TRADE (the
+  light at VIEW's place) and comes back on VIEW (k07-k08). Ours lit FIX (ALTER's and MAGIC's EXIT place), SEARCH after
+  camp and MOVE after VIEW and CAST. game.json menus `camp_own_lights` (Pools' switch) and `walk_light_kept` (Death
+  Knights'); ours after the fix (`g311/s_sb355c`, `s_sb355d`) lights the same word at every step. Not compared: a
+  caster's REST and FIX with a rest (the routine puts REST / FIX back; ours follows it with camp_own_lights); CAST by a
+  non-caster flashes GARRET / HAS NO SPELLS MEMORIZED for one PauseOnly in both (the lab's shots caught ours' and not
+  the original's: timing, not ruled).
