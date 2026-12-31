@@ -276,6 +276,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	var k := (event as InputEventKey).keycode
+	# Pools (game.json icon_editor esc_ignored; main chat 358, pdlab g358/pd/ie358_p163a_start k03-k21: no pixel
+	# changes; Talonius' Pools chargen.pas CustomizeIcon takes no extended key, Esc's included, read only): Esc does
+	# nothing on any of the page's menus or at IS THIS ICON OK?.
+	if k == KEY_ESCAPE and bool(_cfg().get("esc_ignored", false)):
+		return
 	if _lit():
 		var w := _words()
 		if k in [KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD]:
