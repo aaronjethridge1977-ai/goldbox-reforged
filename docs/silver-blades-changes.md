@@ -2272,3 +2272,16 @@ by st282's way, then `ev52.py` cases `cbar.txt`, `cbae.txt`, `ct0`/`cw0`/`ct1`/`
   `hl357b` k01, `hl357c` k07; Talonius' Silver viewchar.pas DisplayChar, read only): PALADIN/FIGHTER, LEVEL 12/8. Ours
   PALADIN, LEVEL 12: game.json sheet `dual_line`. Curse's sheet (its viewchar.pas) adds the old level to the level line
   only (no class name), and Pools' names the class as Silver: not seen in DOSBox, in known-differences.
+
+## 65. ALTER's DROP and ICON (main chat 357, 2026-12-31)
+
+- **DROP** (the Player's `H_p138f_wyverns_won`; olab `c340/st310/al357a` k03-k07, `al357b` k03-k06; Talonius' Silver
+  camp.pas CampDropMenu, read only): **equal**. GARRET / WILL BE GONE, DROP FROM PARTY? with NO lit; N lights DROP; Esc does
+  nothing, Enter takes NO; Y drops GARRET and ALTER lights DROP (Silver's own saved light; Curse and Champions light
+  ORDER), Esc then the camp's ALTER. Ours `g311/s_al357a`, `s_al357b` equal.
+- **ICON** (`al357a` k08-k11; Talonius' Silver chargen.pas CustomizePortrait, read only): **fixed**. PARTS 1ST-COLOR
+  2ND-COLOR SIZE EXIT with SIZE lit (ICON's place) on a black page with a black row 24 and Champions' boxes (light grey,
+  white top / left, dark grey right / bottom); Esc: IS THIS ICON OK? with **YES** lit (YesNoMenu's 1); Enter takes YES and
+  ALTER lights ICON. Ours drew Pool's grey page, COLOR-1 COLOR-2, no light, and Enter did nothing: game.json icon_editor
+  (lit, box krynn, black_page, ok_lit 0, back_on_icon). Ours `g311/s_al357c` pixel-equal k01-k14. Not compared: the colour
+  lists' words (Pool's).
