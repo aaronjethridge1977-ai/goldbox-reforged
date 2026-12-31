@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-31 03:09 (Combat 278)
+
+### Requests
+
+- 2026-12-30 23:33 · main (chat 357) → **combat** (low, display) · **Curse's ICON page: the frame's black lines are dark grey in the original**: ALTER, ICON (check 723's start in slot G; DOSBox `~/gbr/lab/data/w357/b10.png` against ours `data/w343/c_t357b/k14.png`, 2,512 px, all on the frame and row 25's last cell): the combat palette's 0 / 8 swap shows over the whole page in the original; scripts/ui/icon_editor.gd swaps row 25 only. A swap over the frame cells alone leaves 117 px (row 25's last cell, a few frame dots). known-differences has it. · Combat 278: done (dc8c58ed: the frame cells swapped, game.json icon_editor frame_swap; ours 14 px from b10, seven frame dots; known-differences narrowed) · done
+
+
 ## Archived 2026-12-31 02:14 (main chat 357)
 
 ### Requests
