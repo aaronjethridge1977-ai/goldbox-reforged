@@ -3803,3 +3803,78 @@ then the second fight (keys `s_keys.txt`, `z_keys.txt`; ours' second FIELD block
   SHARE EXIT, VIEW TAKE POOL EXIT) equal too.
 
 **Equal**: two fights; no code change.
+
+### 7.103 The Descent: the cleric, Traned's ambush; CLEAR_BOX's black view fixed (Combat 277, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+- **The drow cleric** (event 27 at 7,4, 0x946E; it runs only while [0162] isn't 255, which holds once Manshoon is dead:
+  0x9485, as the princess's page 0x8B99): ZHENTILAR WARRIORS MEET WITH THE DROW. ATTACK LISTEN RETREAT. Copy `e_cl`
+  (Combat 273's `e_zh` at 7,5 N through the door, [0162] 0). ATTACK (THEIR QUARREL IS QUICKLY FORGOTTEN.) and LISTEN (THE
+  ZHENTS DEMAND TRIBUTE., A DROW CLERIC SPEAKS TOO SOFTLY ... MOVE CLOSER? YES, YOU HEAR HER WHISPER ...) both reach the
+  fight at 0x95EE (79 x5, 80 x3, 40 x1): the fields **15/15** both ways, 8600 each, the pages and the pile's menu
+  **equal** (`o_cla` / `u_cla`, `o_cll` / `u_cll`).
+- **Traned's ambush** (event 14 at 12,9-11, 0x8F5A, Traned in the party): a copy of main 334's `H_pn` at 12,8 S (`e_tr`):
+  YOU HEAR FAINT SHUFFLING., SLACKFACED SLAVES ..., TRANED SNIFFS. 'SOMETHING IS UP., ... LET HER GO? YES, SHE COMPOSES
+  HERSELF ..., SUDDENLY A DROW VOICE HISSES! ..., TRANED SHOUTS A DROW COMMAND ... REVEALING A DROW AMBUSH!, BOWS TWANG!
+  TRANED FALLS! (she leaves the party), the fight (0x9158, 39 x6, 37 x2, its TREASURE): the field **14/14** (two runs),
+  15300 each, the pile, TRANED IS WOOZY WITH POISON ..., LET HER GO? YES, THE CAPTIVES SLOWLY RECOVER ..., journal 77
+  **equal** (`o_tr` / `u_tr`, 41 keys).
+- **Fixed: CLEAR_BOX leaves the view black past the script's end** (*seen*, the same with LET HER GO? NO, `o_trn`,
+  `o_trn2`): NPC_ADD 119 brings Traned back (HP 6), then CLEAR_BOX (0x9214) with no CALL after it: the original's view
+  window stays black (the frame's inner box empty) through THE CAPTIVES SLOWLY RECOVER (k35), journal 77 and the walking
+  menu (k41), and comes back after VIEW and Esc (k46) and at a turn (k52); *code*: Talonius' Pools eclvm.pas EclClearBox
+  draws the frame, the party and the misc line, EclExit no view, eclmenu.pas UpdateEclDisplay redraws only what is dirty
+  (read only). Ours drew the corridor at once. Now game.json `clear_box_blanks_view` (ecl_vm.gd CLEAR_BOX,
+  `end_kept_blank`; main.gd calls it after VIEW and the camp): `u_trn3` k35 / k41 / k46 / k52 equal. Curse and Silver
+  (clear_box_redraws) unchanged. Pools' other CLEAR_BOXes are followed by a PICTURE, CALL, NEW_ECL or LOAD_AREA_MAP
+  (which already end the black) except ECL1.1 0x8038 / 0x858A, 1.17 0x965F, 1.25 0x8BAE, 1.51 0x87BA, 1.75 0x8B52 / 0x95E5,
+  1.80 0x8808, 1.81 0x804A (not seen).
+- Not ours to fix (main, board): the join's recount at Traned's NPC_ADD logs SCRIPT ERRORs (ClassTables thac0_at /
+  saves_at index 2, main.gd _add_npcs), before and after this change.
+
+**Fixed**: one rule (a side path); code change: yes. Fights compared: three, all equal.
+
+### 7.104 The Descent's wanderers; Myth Drannor's alcove YES path and rest fights; the rest's interruption line fixed (Combat 277, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+- **The drow archers** (ECL1.35 0x8797: the maze's squares, codes 33 and up, run past the table; [009D] is the on-move's
+  verdict, 1 or 2 cornered, 4 or 8 outfoxed, [0192] the ones met): copies of `e_zh` at 8,0 E through door 4 onto 9,0
+  (code 46, [009C] 4) with [009D] 1 (`A35_1`, YOU CORNER DROW ARCHERS!) and 4 (`A35_4`, YOUR MANEUVERS OUTFOX THE DROW!),
+  35 x4, 39 x3: the fields **13/13** both, 9666 each, the pile's menus **equal** (`o_a1` / `u_a1`, `o_a4` / `u_a4`;
+  [0192] 1 after, peeked).
+- **The patrols** (0x885A, codes 0, 16, 19: when [0011] differs from [00A0] and [009A] is out, RANDOM [015F] (20; 0 fires),
+  then RANDOM 7 for the band among the ones not met (mask [018D]); leaders 39, 80, 6, 47, 67, 80, 67, 45 x2 and monsters
+  35, 32, 38, 44, 69, 79, 76, 74 x 6, 5, 5, 5, 5, 6, 5, 13 from 0x9B3E-0x9B4E, EVIL ON PATROL! for bands 0-3 (band 3 waits
+  for a key), MONSTERS! after; [015F] up 10, [009A] 4): copies of `e_zh` at 5,3 E with [009A] 0, [00A0] 255 (`P35_0`-`P35_7`),
+  the original by combat276's `tw_seeds.txt` (the same two draws as block 70's wanderers), ours `GBR_ROLLS=0,<band>`
+  (`d35_batch.sh`): [018E] read back 0-7, the fields **14/14, 13/13, 13/13, 13/13, 13/13, 14/14, 13/13, 21/21**, the shares
+  10800, 2133, 5500, 8125, 5546, 6386, 1882, 2987 **equal**; band 6 left a HAMMER on the original's pile (`o_p6t` k17: a
+  QUICK member's throw, known-differences' pattern) and none in ours: the fight's own actions.
+- **Myth Drannor's alcove, YES** (ECL1.66 0x9290, with Detect Magic up): a copy of Combat 273's `d_al` with Detect Magic's
+  effect (5) added to CHRDATH4.EFX (a 9-byte record: type, a time word, two bytes, a link, non-zero when another follows;
+  `M_al`; the original read [0010] 1 at the step): A KNIGHT CALLS ..., YOU PENETRATE THE RAKSHASA'S ILLUSION. DO YOU
+  ATTACK? YES, the rakshasa (72 x1, the party's surprise [002E] 2): the field **8/8**, 1000 each, NO TREASURE, the menu
+  **equal** (`o_al` / `u_al`).
+- **The rest fights** (ECL1.66 0x8531): the on-rest script sets [002B] 90 and [002C] 100 on squares with codes under 16
+  (Pools checks every [002B] five-minute ticks against [002C] percent: an 8-hour rest is broken at 7.5 hours); the square's
+  bit 7 sends BASILISKS RAID YOUR CAMP. (46 x4, 59 x2), else TREES CLOSE IN ABOUT YOU. (42 x6). Copies of `d_al` at 4,4
+  (`R66t`) and 6,4 (`R66b`), ENCAMP, REST, HOURS, ADD x8, REST (`r66_keys.txt`): the fields **10/10** (trees) and
+  **13/13** (basilisks), 3000 and 1736 each, the pages at 17:39 **equal** (`o_rt` / `u_rt2`, `o_rb` / `u_rb`).
+- **Fixed: the interruption's line** (*seen*, `o_rti9` b41_01 / b41_02, at game speed 9 so the pause shows: YOUR REPOSE IS
+  SUDDENLY INTERRUPTED! in white on row 19 under REST TIME: 00:00:30, then the trees' page; the string in Pools' GAME.OVR;
+  *code*: Talonius' Pools gametime.pas CampRest, textrend.pas PauseOnly, game speed x 100 ms, no key, read only). Ours had
+  Pool's THE PARTY IS RUDELY INTERRUPTED! for speed x 0.225 s; now game.json camp_rest `interrupted` and `pause_s` 0.1,
+  Curse's (camp_screen.gd _interrupt).
+
+**Fixed**: one rule (every interrupted rest in Pools); code change: yes (content only). Fights compared: fourteen, all equal.
+
+### 7.105 Thorne's arrival from Limbo (Combat 277, 2026-12-30; lab only, `GBR_GAME=pools`)
+
+ECL1.34's init (0x805A, [0150] bit 1 clear) after Limbo's gate (ECL1.18: [0099] 1 gives AERIE / THORNE, NEW_ECL [009B] 34
+after CLEAR_BOX). Main 312's `H_p169zd_limbo_trained` (Limbo, 7,0 W, [0099] 1, [0150] 0; the pdlab's boot opens on
+HALDOR's ITEMS, three Escs back to 'ANYTHING ELSE?'): MOVE ON, THORNE, 'THE SOURCE OF THE STORMS ...', 'HE IS ONE OF THE
+MIGHTIEST ...', 'REMEMBER, THY ITEMS MAY BE DESTROYED! ...', DO YOU CONTINUE TO THORNE? YES, ELMINSTER LEADS YOU TO THE GATE.
+'FAREWELL...', THE WINDS OF LIMBO TEAR AT YOU! ..., then at 1,13 S THRUST THROUGH THE DIMENSIONAL DOOR ... 'PREPARE TO FLY!
+...', the two dragons (26 x2): the field **8/8**, 2336 each, NO TREASURE, HOWLING WINDS WHISTLE THROUGH THE CAVE. ... and
+the menu **equal** (`o_lb` / `u_lb`, `lbo_keys.txt` / `lbu_keys.txt`; ours' load opens at the menu). (A copy with [0016]
+poked to rerun the init doesn't work: the load reads [0016], `o_t34` booted in block 16.)
+
+**Equal**: one fight; no code change. Every fight of block 34 now compared (the vault's and the old man's piles aside).
