@@ -160,6 +160,13 @@ func _draw() -> void:
 		g.tile(39, r, 21)
 	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]:
 		g.tile(p.x, p.y, 20)
+	# Curse (icon_editor frame_swap; main 357's request, Combat 278): the frame shows under the combat palette too, so
+	# its black lines are dark grey and its dark grey dots black (DOSBox ~/gbr/lab/data/w357/b10.png; ours'
+	# data/w343/c_t357b/k14.png with this swap: 2,512 px apart to 14, seven frame dots). The SAVE question's whole-page
+	# swap (normal palette again) puts the frame back.
+	if bool(_cfg().get("frame_swap", false)):
+		for r in [Rect2i(0, 0, 320, 8), Rect2i(0, 184, 320, 8), Rect2i(0, 8, 8, 176), Rect2i(312, 8, 8, 176)]:
+			_swap_0_8_in(g.img, r)
 	var shown := _trial if not _trial.is_empty() else _new
 	g.text(8, 6, "OLD", GameScreen.WHITE)
 	_icon_box(32, 56, _old, false)
@@ -212,10 +219,14 @@ func _draw() -> void:
 
 ## The combat palette's swap undone on a drawn page: black and dark grey change places.
 static func _swap_0_8(img: Image) -> void:
+	_swap_0_8_in(img, Rect2i(0, 0, img.get_width(), img.get_height()))
+
+
+static func _swap_0_8_in(img: Image, r: Rect2i) -> void:
 	var k := GameScreen.EGA[0]
 	var d := GameScreen.EGA[8]
-	for y in img.get_height():
-		for x in img.get_width():
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
 			var c := img.get_pixel(x, y)
 			if c == k:
 				img.set_pixel(x, y, d)

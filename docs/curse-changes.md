@@ -719,6 +719,10 @@ Not yet checked in DOSBox unless it says so.
   list's light in the original (`c07`, `c13`-`c14`; MenuVertical takes Home / End only): ours' arrows are the kept QoL
   (known-differences). ALWYN IS FULLY HEALED and ALWYN CASTS PRAYER show for a PauseOnly: ours' shots caught them, the
   original's 1.2 s shots didn't (timing, not ruled). Ours `c_t357c`, `c_t357e` equal after.
+  **The ICON page's frame; Combat 278, main 357's request, fixed**: the frame shows under the combat palette as the page
+  does (its black lines dark grey, its dark grey dots black; `data/w357` b10); ours drew it in the normal colours
+  (2,512 px apart). Now icon_editor.gd swaps black and dark grey on the frame cells (game.json icon_editor frame_swap):
+  ours `combat_lab/combat278/cu` k13 14 px from b10 (seven frame dots, known-differences), k14 14 px from b11-b13.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
