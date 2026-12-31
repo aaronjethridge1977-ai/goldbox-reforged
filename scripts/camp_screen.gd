@@ -723,7 +723,11 @@ func _draw_walk() -> void:
 				_scr.menu_line(24, _camp_menu(), 0, EclVM.menu_lit(_camp_menu().size()))     # Silver Blades: no label
 		"save":
 			_scr.text(0, 24, "SAVE WHICH GAME:", MAGENTA)
-			_scr.menu_line(24, SAVE_LETTERS, 17, -1)
+			# Curse lights the shared light's letter (game.json menus save_letters_lit; main chat 356, DOSBox: A after
+			# SAVE); Pool's shows none.
+			var save_lit := EclVM.menu_lit(SAVE_LETTERS.size()) \
+					if bool(GameData.game().get("menus", {}).get("save_letters_lit", false)) else -1
+			_scr.menu_line(24, SAVE_LETTERS, 17, save_lit)
 		"rest":
 			# Curse's FIX rests with no rest display; an interruption shows REST TIME (Talonius' Curse gametime.pas
 			# CampRest(False), read only).
