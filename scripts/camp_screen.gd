@@ -2665,6 +2665,11 @@ func _act(choice: String) -> void:
 				_sel = mini(_sel, _party.size() - 1)
 			_lines = []
 			_pick = 1
+			# Curse (game.json menus drop_yes_lights_first; main chat 357, DOSBox check 723's start, lab w357 b23: YES
+			# lights ALTER's ORDER, b09 / b21: NO lights DROP; Talonius' Curse menucore.pas YesNoMenu asks on the shared
+			# light, NO's place first, read only): the answer's place is the light's.
+			if choice == "YES" and bool(GameData.game().get("menus", {}).get("drop_yes_lights_first", false)):
+				_pick = 0
 			_alter_menu()
 		"speed":
 			match choice:
