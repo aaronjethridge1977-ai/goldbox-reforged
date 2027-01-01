@@ -2380,6 +2380,14 @@ func _start_aim(purpose: String = "attack", keep_index: int = -1) -> void:
 	# seed 22222222): GARRET's AIM, NEXT, NEXT, TARGET struck margoyle 8 (28,13), passing the invisible FAELAR and
 	# DURGIN; ours struck margoyle 7 (27,13) and parted at draw 2634.
 	others.assign(others.filter(func(j): return _combat.targetable(me, j)))
+	# Pools of Darkness' cycle leaves the aimer's allies out, for an attack and a spell alike (Talonius' Pools
+	# cbtacts.pas CombatAimMenu's BuildAimTargets: CanTarget with allowAlly 0, the aimer itself allowed, read only;
+	# DOSBox Combat 278 pd o_rd4 / o_rd6, an attack; Combat 279 pd o_sp3 k83-k98, ALWYN's CURE SERIOUS WOUNDS: ALWYN,
+	# the three WALKING TREEs, ALWYN again): game.json fight_menu "aim_skips_allies". The QoL setting below decides
+	# when it is on (its helpful spell walks the party first).
+	if GameData.game().get("fight_menu", {}).get("aim_skips_allies", false) and not skip_party_on():
+		var own: int = _combatants[me].team
+		others.assign(others.filter(func(j): return _combatants[j].team != own))
 	_combat._by_distance(_combatants[me], others)
 	_aim_list.append_array(others)
 	if OS.has_environment("AIMDBG") and purpose == "spell":
@@ -2914,6 +2922,11 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 				# (fight_menu.abort.lit 0; DOSBox, Combat 211, lab combat211: NEXT + Esc n4, EXIT + Enter q7, PREV + Esc
 				# q9), and NO goes back to AIM with the second word lit, PREV (q5, q8: the shared light).
 				_pick = int(_fight_menu().get("abort", {}).get("lit", 1))
+				if bool(_fight_menu().get("abort", {}).get("recentre", false)):
+					# Pools: the aim's Esc / EXIT turns the box off and centres the view on the caster before the question
+					# (Talonius' Pools cbtacts.pas CombatAimMenu: cursorOn off, ScrollView to the caster's cell, read
+					# only; DOSBox Combat 279 pd o_sp3 k100: ALWYN in the view's middle column, no box).
+					_centre_on(_combatants[_combat.active].cell)
 				_refresh()
 				return
 			_aiming = false
@@ -4059,7 +4072,7 @@ func _refresh() -> void:
 			else:
 				img.blit_rect(body, Rect2i(0, 0, CELL, CELL), at)
 	# Casting: the aim cursor and (QoL) the cells the spell will cover.
-	if _casting == "aim":
+	if _casting == "aim" and not (_asking_abort and bool(_fight_menu().get("abort", {}).get("recentre", false))):
 		var cells: Array[Vector2i] = []
 		if _show_area and (_combat.magic.aim_kind(_spell_id) == "area" or not CombatSpells.cone_of(_spell_id).is_empty()):
 			cells = _combat.magic.preview_cells(_combat.active, _spell_id, _spell_cell)
@@ -4118,7 +4131,8 @@ func _refresh() -> void:
 		var at: Vector2i = (e.cell - _view) * CELL
 		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
 				and not (_cmode == "move" and _move_stepped) \
-				and not _asking_flame and not _asking_flame_abort and not _asking_blast and not _aim_flying:
+				and not _asking_flame and not _asking_flame_abort and not _asking_blast and not _aim_flying \
+				and not (_asking_abort and bool(_fight_menu().get("abort", {}).get("recentre", false))):
 			if box_footprint:
 				# DisplayMapViewCentered sets the cursor's size to the figure's, and DrawCursorCell draws the cursor on
 				# each square of the footprint (Talonius' Pools cbtmap.pas, read only). DOSBox, Combat 226 (combat224
