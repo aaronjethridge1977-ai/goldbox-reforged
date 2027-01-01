@@ -1754,6 +1754,11 @@ func _open_list(kind: String) -> void:
 			for row in _scrolls:
 				ids.append(row[2])
 			if ids.is_empty():
+				if GameData.game().get("menus", {}).get("scribe_none_note", true) == false:
+					# Champions (main chat 362, DOSBox klab tr362 se362 / sf362): the box empties, no note.
+					_lines = []
+					_refresh()
+					return
 				_note_name(m.name, "HAS NO COPYABLE SCROLLS")     # lab, chat 22 (GAME.OVR 0x18447)
 				return
 	if ids.is_empty():
