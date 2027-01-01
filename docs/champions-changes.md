@@ -56,6 +56,16 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (main chat 361, 2027-01-01): MEMORIZE THESE SPELLS?; one fix (lab only)
+
+klab `tr361` (`SL=H ONLYO=1 runk.sh` from `tr361/kp361`: `g324/kr_p26` with BAND AIDA's first memorized spell cleared,
+CHRDATH3.SAV 0x46 (the memorized list 0x46-0x55 here, sorted, the empty slots first); ours `ours361.sh`, NOQOL). `cm361`
+(`down|down|e|m|m|up|up|m|esc|n|esc`): RESIST COLD memorized (CLERIC SPELLS: 2 to 1, o8); Esc: **BAND AIDA'S SPELLS TO
+MEMORIZE**, *RESIST COLD, EXIT (o9); Esc: **MEMORIZE THESE SPELLS? YES NO with NO lit** (o11: Curse's, not Silver's
+YES): equal. Ours titled the page SPELLS TO BE MEMORIZED: **fixed**, game.json words `spells_to_memorize`. Ours
+`o_cm361c` o11-o13 0 px (ours' keys Up x4: its list still lacks the god's SPECIAL group, two lines shorter; the open
+request to Combat).
+
 ### Compared (main chat 359, 2027-01-01): VIEW's ITEMS, the light after TRADE and DROP; one fix (lab only)
 
 klab `tr359` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, SIR LOIN's list; ours `ours359.sh`, NOQOL). **The item menu's
