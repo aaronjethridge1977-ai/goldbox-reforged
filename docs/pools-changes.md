@@ -3966,3 +3966,29 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   k03 against ours `combat279/pd/u_ic2` k06: 0 px (was 54); second look k04: only the menu line differs.
 
 **Fixed**: one (lab only); code change: yes.
+
+### 7.110 A helpful spell's AIM: allies out of NEXT; BEGINS CASTING explained (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- §7.107's open question, why ALWYN's CURE SERIOUS WOUNDS went off with no aim shown: its casting time 7 (div 3 = 2)
+  makes it BEGINS CASTING (Talonius' Pools cbtacts.pas CastSpellCombat, read only); the aim comes at ALWYN's later turn
+  in the round (combat.pas: spellCast > 0 casts at once). Ours had that already. Filmed: pdlab, a lab copy of R66t
+  (Combat 277), `combat279/pd/o_sp3` (shots.py's new `untilrow_AIM`: END every member's menu until the aim).
+- **NEXT leaves the allies out for a spell too** (BuildAimTargets: CanTarget allowAlly 0, the aimer allowed): o_sp3
+  k83 ALWYN, k84 / k86 / k88 the three WALKING TREEs, k90 ALWYN; second cycle k92-k98 the same. **Built** for SETTINGS'
+  TARGETING SKIPS PARTY off: game.json fight_menu `aim_skips_allies` (combat_screen.gd _start_aim); an attack too (§7.107's
+  o_rd4 / o_rd6). Ours' default (the setting on: the party skipped, a helpful spell's party first) unchanged.
+- **A spell's TARGET counts the range to the figure's own square** (AimTargetMenu: WalkLine to the aim's cell; Pool's
+  and Curse's CalcDistance take the nearest square): no TARGET on the WALKING TREE whose lower square touches ALWYN
+  (range 1). Ours offered TARGET on all three. **Fixed**: `aim_range_to_cell` (combat_spells.gd why_not_figure). The
+  attack's TARGET is the same code, not seen, not built.
+- **The aim clears CASTS A SPELL from the panel** (magic.pas PrintCastSpellMsg: the message with its pause, then
+  ClearMessageWindow): **fixed**, `aim_clears_message` (Death Knights' flag).
+- **AIM: NEXT with a space** (aimPrompt 'aim: '): **fixed**, `aim_gap` 1 (ours' row 24 was 8 px left).
+- **Esc at the aim: ABORT SPELL magenta, YES lit straight after it, the view centred on the caster, no box**
+  (abortSpellPrompt, YesNoMenu(.., yesChoice); CombatAimMenu's Esc: cursorOn off, ScrollView to the caster): **fixed**,
+  `abort` as Death Knights' plus `recentre` (combat_screen.gd: the box and ours' spell cursor off at the question).
+- Ours `combat279/pd/u_sp3i` (ours.sh SEED=3, lab keys origaim, until=ALWYN, untilaim): k84 / k85 / k87 / k89 / k91 / k93
+  against o_sp3 k83 / k84 / k86 / k88 / k90 / k100: 0 px each (before: `u_sp3` walked the trees with TARGET and kept
+  CASTS A SPELL; row 24 8 px apart; the question yellow with NO lit).
+
+**Fixed**: six (lab only); code change: yes. Not built: the attack's range to the figure's own square (not seen).

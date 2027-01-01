@@ -1353,7 +1353,15 @@ func why_not_figure(i: int, id: int, j: int) -> String:
 	var line: Vector2i = c.clear_line(c.combatants[i], c.combatants[j])
 	if line.y != 1:
 		return "NO CLEAR SHOT"
-	if line.x / 2 > spell_range(i, id):
+	var steps := line.x
+	# Pools of Darkness measures the line from the caster's square to the target's own square (its anchor), not to
+	# the nearest of a large figure's squares (Talonius' Pools cbtacts.pas AimTargetMenu: WalkLine to the aim's cell,
+	# half its length against the range; Pool's and Curse's CalcDistance take the nearest, read only; DOSBox Combat 279
+	# pd o_sp3 k84-k88: ALWYN's CURE SERIOUS WOUNDS, range 1, no TARGET on the WALKING TREE whose lower square touches
+	# him): game.json fight_menu "aim_range_to_cell".
+	if GameData.game().get("fight_menu", {}).get("aim_range_to_cell", false):
+		steps = c.line_steps(c.combatants[i].cell, c.combatants[j].cell, false).x
+	if steps / 2 > spell_range(i, id):
 		return "OUT OF RANGE"
 	return ""
 
