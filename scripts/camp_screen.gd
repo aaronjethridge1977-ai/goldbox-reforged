@@ -929,7 +929,13 @@ func _draw_list() -> void:
 				# characters: "    Cleric :", "Magic-User :"; DOSBox lab combat216 f/N0, f/R0: "    CLERIC : 0  2  1  0").
 				var labels: Array = GameData.game().get("menus", {}).get("memorize_count_labels", ["    CLERIC SPELLS:", "MAGIC-USER SPELLS:"])
 				var label: String = labels[c] if c < 2 else (labels[2] if labels.size() > 2 else "     DRUID :")
-				_scr.text(1, r, "%s %s" % [label, "  ".join(counts).strip_edges(false, true)], GameScreen.GREEN)
+				# Each count at its own column, three apart (Talonius' Curse, Silver Blades and Pools camp.pas
+				# DisplaySpellSlots, read only; DOSBox pdlab main chat 359 g359/pd/mg359_p163a_start k05: "10 2  1"):
+				# a two-digit count doesn't push the next one right.
+				var cells := PackedStringArray()
+				for cnt in counts:
+					cells.append(cnt.rpad(2))
+				_scr.text(1, r, "%s %s" % [label, " ".join(cells).strip_edges(false, true)], GameScreen.GREEN)
 				r += 1
 	_draw_lines()
 	match _mode:
