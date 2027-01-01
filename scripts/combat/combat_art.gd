@@ -143,6 +143,10 @@ func character_icon(m: PartyMember, attack: bool = false) -> Image:
 ## The icon a character record describes (no caching: the icon editor changes it).
 func record_icon(d: PackedByteArray, attack: bool = false) -> Image:
 	var offset := (64 if d[0xC0] == 2 else 0) + (128 if attack else 0)
+	# Pools of Darkness' head is one picture for both poses (Talonius' Pools maptiles.pas LoadIconAnim: CHEAD loads
+	# assetId twice, CBODY assetId + 128; Pool, Curse and Silver load + 128 for both, read only; DOSBox main 358
+	# g358/pd/ic358c_p163a_start k03: ALTER's ICON, the ACTION icon with its head): game.json "icon_head_one_frame".
+	var head_offset := offset - (128 if attack and bool(GameData.game().get("icon_head_one_frame", false)) else 0)
 	var body_dax := _dax("CBODY.DAX")
 	var head_dax := _dax("CHEAD.DAX")
 	var img: Image = null
@@ -156,8 +160,8 @@ func record_icon(d: PackedByteArray, attack: bool = false) -> Image:
 			return null
 		var px: PackedByteArray = bf[0]
 		var key := VGA_KEY if _vga else 0
-		if head_dax and head_dax.blocks.has(d[0xBD] + offset):
-			var hb: PackedByteArray = head_dax.blocks[d[0xBD] + offset]
+		if head_dax and head_dax.blocks.has(d[0xBD] + head_offset):
+			var hb: PackedByteArray = head_dax.blocks[d[0xBD] + head_offset]
 			var hsz := _size(hb)
 			var hw := hsz.x
 			var hh := hsz.y
