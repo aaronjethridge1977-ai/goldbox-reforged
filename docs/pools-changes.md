@@ -3970,3 +3970,14 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   READIED for one pause).
 
 **Fixed**: two (lab only); code change: yes.
+
+### 7.110 A character's head in the attack pose (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- Main 358's request: on ALTER's ICON page the ACTION icon had no head in ours (54 px, x 113-118, y 58-63 and 106-111).
+  Talonius' Pools maptiles.pas LoadIconAnim (read only): for CHEAD the one picture is loaded into both frames, for CBODY
+  the attack frame is picture + 128; Pool's, Curse's and Silver's load + 128 for the head too. Ours looked for the
+  head's + 128 block, which Pools' CHEAD doesn't hold. **Fixed**: game.json `icon_head_one_frame` (combat_art.gd
+  record_icon: the fight's attack frame and the ICON page). Seen: pdlab `~/gbr/lab/data/g358/pd/ic358c_p163a_start`
+  k03 against ours `combat279/pd/u_ic2` k06: 0 px (was 54); second look k04: only the menu line differs.
+
+**Fixed**: one (lab only); code change: yes.
