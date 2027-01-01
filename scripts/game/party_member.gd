@@ -854,11 +854,20 @@ func spend_bundle_spell(it: GameItem, id: int) -> void:
 ## original's checks: GAME.OVR 0x1838D (SCRIBE), 0x17B9D (the member's condition).
 func scribable(table: SpellTable) -> Array:
 	var out: Array = []     # [item, record byte, id]
-	if class_level(1) == 0:
+	# Silver Blades (game.json scribe_by_class; Talonius' Silver Blades magic.pas AddScrollSpells and ClassCanCastSpell,
+	# read only; DOSBox olab main chat 359 c359/st310/mg359 k10: ALWYN, a cleric, lists SPELLS ON SCROLLS, RAISE DEAD to
+	# SLAY LIVING): anyone lists the spells their classes can cast from a scroll, a scroll's list stopping at the first
+	# they can't; a cleric reads a scroll of slot 12 unread. Pool and Curse: the magic-user's spells, a magic-user only.
+	var by_class := bool(GameData.game().get("scribe_by_class", false))
+	if class_level(1) == 0 and not by_class:
 		return out
 	var reading := table.effect(READ_MAGIC) > 0 and has_affect(table.effect(READ_MAGIC))
+	var cleric := by_class and (level_in(0) > 0 or CurseTraining.old_level(self, 0) > CurseTraining.level_at_change(self))
 	for it in items:
-		if it.raw.size() < 63 or not is_scroll(it) or (it.raw[53] != 0 and not reading):
+		if it.raw.size() < 63 or not is_scroll(it):
+			continue
+		if it.raw[53] != 0 and not reading and not (cleric and CharacterSheet.types != null \
+				and CharacterSheet.types.slot(it.type) == 12):
 			continue
 		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
 		if it.type == 73 and not inner.is_empty():
@@ -867,17 +876,28 @@ func scribable(table: SpellTable) -> Array:
 			# scroll's spell byte inside the bundle's records, flagged by a fourth entry.
 			var stride := RecordMap.item_size()
 			for o in range(0, inner.size() - stride + 1, stride):
-				if inner[o + 53] != 0 and not reading:
+				if inner[o + 53] != 0 and not reading and not (cleric and CharacterSheet.types != null \
+						and CharacterSheet.types.slot(inner[o + 46]) == 12):
 					continue
 				for k in [60, 61, 62]:
 					var bid: int = inner[o + k] & 0x7F
-					if bid == 0 or bid > SpellTable.named_count() or table.spell_class(bid) != SpellTable.MAGE:
+					if bid == 0 or bid > SpellTable.named_count():
+						continue
+					if by_class:
+						if not CharacterSheet.scroll_class_can(self, bid, false):
+							break
+					elif table.spell_class(bid) != SpellTable.MAGE:
 						continue
 					out.append([it, o + k, bid, true])
 			continue
 		for k in [60, 61, 62]:
 			var id: int = it.raw[k] & 0x7F
-			if id == 0 or id > SpellTable.named_count() or table.spell_class(id) != SpellTable.MAGE:
+			if id == 0 or id > SpellTable.named_count():
+				continue
+			if by_class:
+				if not CharacterSheet.scroll_class_can(self, id, false):
+					break
+			elif table.spell_class(id) != SpellTable.MAGE:
 				continue
 			out.append([it, k, id])
 	return out
@@ -916,7 +936,9 @@ func scribe_refusal(table: SpellTable, row: Array) -> String:
 	var lvl := table.level(id)
 	# A slot at the spell's level (Curse's 4th and 5th too: Talonius' Curse camp.pas, spellSlots[class, level] > 0;
 	# read only; main chat 206, beside P174).
-	if lvl < 1 or lvl > top_level() or slots(1, lvl) == 0:
+	# Silver Blades' by the spell's own class (scribe_by_class; camp.pas CampScribeMenu, read only).
+	var sc := table.spell_class(id) if bool(GameData.game().get("scribe_by_class", false)) else 1
+	if lvl < 1 or lvl > top_level() or slots(sc, lvl) == 0:
 		return "YOU CAN NOT SCRIBE THAT SPELL."
 	return ""
 
