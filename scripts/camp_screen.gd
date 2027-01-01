@@ -960,10 +960,12 @@ func _draw_list() -> void:
 				_scr.text(0, 24, "SPELLS OK?", MAGENTA)
 				_scr.menu_line(24, _pending_menu(), 11, EclVM.menu_lit(_pending_menu().size()))
 			else:
-				_scr.menu_line(24, _pending_menu(), 1, 0)
+				# Pools' EXIT from column 0 (game.json confirm_spells pending_col; main chat 361, pdlab sd361 k10).
+				_scr.menu_line(24, _pending_menu(), int(GameData.game().get("confirm_spells", {}).get("pending_col", 1)), 0)
 		"confirm":
 			var ask := "SCRIBE THESE SPELLS?" if _list_kind == "scribe" else "MEMORIZE THESE SPELLS?"
-			_scr.text(0, 24, ask, PROMPT)
+			# Pools' prompt magenta (game.json confirm_spells magenta; main chat 361, pdlab sd361 k11).
+			_scr.text(0, 24, ask, MAGENTA if bool(GameData.game().get("confirm_spells", {}).get("magenta", false)) else PROMPT)
 			# Silver Blades' prompt has no space before YES (game.json confirm_spells gap 0; main chat 360).
 			var gap := int(GameData.game().get("confirm_spells", {}).get("gap", 1))
 			_scr.menu_line(24, YES_NO, ask.length() + gap, EclVM.menu_lit(YES_NO.size()))
