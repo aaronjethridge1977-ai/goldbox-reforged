@@ -1197,7 +1197,7 @@ func _refresh() -> void:
 			# Pools asks LOSE IT? (game.json menus drop_prompt; main chat 359, DOSBox pdlab g359/pd/vk359 k09; Talonius' Pools
 			# gdconsts.pas loseItemPrompt, read only).
 			var drop_q := String(GameData.game().get("menus", {}).get("drop_prompt", "DROP IT?"))
-			var prompt := {"drop": drop_q, "sell": "IS IT A DEAL?", "id": "IS IT A DEAL?", "use": "USE IT?"}.get(_pending, "?") as String
+			var prompt := {"drop": drop_q, "sell": _sell_prompt(_item()), "id": "IS IT A DEAL?", "use": "USE IT?"}.get(_pending, "?") as String
 			if _message == "":
 				_t(0, 24, prompt, MAGENTA)
 				_menu(["YES", "NO"], prompt.length() + 1)
@@ -1323,7 +1323,9 @@ func _identify(it: GameItem) -> void:
 	_note = _question
 	_held_key.clear()
 	if _timer != null:
-		_timer.start(CampScreen.TEXT_SPEED * 0.225)     # a script DELAY: game speed x 225 ms (P104: speed 4's)
+		# a script DELAY: game speed x 225 ms (P104: speed 4's); Silver's IdentifyItem a PauseOnly, x 100 ms (game.json
+		# menus id_pause_s; main chat 361, DOSBox olab sh361 k14: the list back by the 1.2 s shot; viewchar.pas, read only)
+		_timer.start(CampScreen.TEXT_SPEED * float(GameData.game().get("menus", {}).get("id_pause_s", 0.225)))
 
 
 var _held_key := KeyBurst.new()   # the keys typed during ID's answer, USES AN ITEM or a result line
@@ -1875,6 +1877,29 @@ func _can_take(p: PartyMember, it: GameItem) -> bool:
 	return p.can_take_item(it)
 
 
+## SELL's and ID's question light YES where game.json menus deal_yes, else NO (Silver: main chat 361, DOSBox olab
+## c361/st310/sh361 k08, sj361 k09 / k11 at the armoury from save D; Talonius' Silver Blades viewchar.pas SellItem and
+## IdentifyItem call YesNoMenu with YES, read only).
+static func _deal_pick() -> int:
+	return 0 if bool(GameData.game().get("menus", {}).get("deal_yes", false)) else 1
+
+
+static func _sell_will_you() -> bool:
+	return bool(GameData.game().get("menus", {}).get("sell_will_you", false))
+
+
+## SELL's prompt: Pool's IS IT A DEAL?; Silver's (game.json menus sell_will_you; main chat 361, DOSBox sj361 k09 / k14:
+## MIRROR, CUTE YELLOW CANARY: WILL YOU SELL IT?; viewchar.pas SellItem, read only: THEM? for a stack, and for an item
+## worth nothing YOUR .. IS WORTHLESS TO ME. / SHALL I DISPOSE OF IT FOR YOU?, a stack ARE WORTHLESS. / WOULD YOU LIKE
+## TO DISCARD THEM?, not filmed).
+static func _sell_prompt(it: GameItem) -> String:
+	if not _sell_will_you() or it == null:
+		return "IS IT A DEAL?"
+	if _sale_price(it) == 0:
+		return "SHALL I DISPOSE OF IT FOR YOU?" if it.count < 2 else "WOULD YOU LIKE TO DISCARD THEM?"
+	return "WILL YOU SELL IT?" if it.count < 2 else "WILL YOU SELL THEM?"
+
+
 ## What a shop pays for an item: half its price.
 ## The shop's offer (GAME.OVR 0x22D41-0x22D8C): half the price; for a stack (count over 1) times the count over 20,
 ## the product a 16-bit word (the arrows' and quarrels' own branch, type 0x49 and also 0x1C, is never taken). Main chat 145,
@@ -2251,13 +2276,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				if not it.readied:
 					_pending = "sell"
 					_question = "I'LL GIVE YOU %d GOLD PIECES FOR YOUR %s" % [_sale_price(it), item_label(it).to_upper()]
+					if _sale_price(it) == 0 and _sell_will_you():
+						_question = ("YOUR %s IS WORTHLESS TO ME." if it.count < 2 else "YOUR %s ARE WORTHLESS.") \
+								% item_label(it).to_upper()
 					_mode = "confirm"
-					_pick = 1
+					_pick = _deal_pick()
 			elif choice == "ID":
 				_pending = "id"
 				_question = "FOR %d GOLD PIECES I'LL IDENTIFY YOUR %s" % [id_price(), item_label(it).to_upper()]
 				_mode = "confirm"
-				_pick = 1
+				_pick = _deal_pick()
 			elif choice == "USE" and in_combat:
 				if not it.readied:
 					_say("MUST BE READIED")
