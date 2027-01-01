@@ -101,6 +101,7 @@ var _index := 0
 var _title := ""
 var _mode := "view"      # view, items, spells, whom, coin_whom, coin, amount, confirm
 var _drawn_mode := ""    # the mode last drawn: Curse lights the item menu's first word as the list comes back
+var _items_word := -1    # the item menu's word taken last on this list (menus items_keep_word), -1 none
 var _cursor := 0         # the chosen item
 ## The lit menu item: the highlight every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B, EclVM.menu_hl;
 ## main chat 122: after VIEW's EXIT, its 4th word, the walking menu lights ENCAMP).
@@ -1130,6 +1131,15 @@ func _refresh() -> void:
 	# GARRET's unreadied SCROLL, USE: MUST BE READIED, then READY lit). game.json menus.first_word_on_open; Pool keeps it.
 	if _mode == "items" and _drawn_mode != "items":
 		EclVM.menu_first("items")
+		# Silver and Pools keep the item menu's own light across an action: back from TRADE WITH WHOM?, DROP IT?
+		# and the rest, the word taken is lit again (game.json menus items_keep_word; main chat 359, DOSBox olab
+		# c359/st310/vi359d k04 TRADE, k06 DROP; pdlab g359/pd/vk359 k08 TRADE after Esc, k10 DROP; Talonius' Silver
+		# viewchar.pas UseItemMenu savedChoice and Pools' own selection, read only). Ours lit the sub-menu's word's place
+		# (EXIT's, NO's: USE; Pools' Esc: READY).
+		if _items_word >= 0 and bool(GameData.game().get("menus", {}).get("items_keep_word", false)):
+			_pick = _items_word
+	elif _mode == "view":
+		_items_word = -1
 	_drawn_mode = _mode
 	_clear()
 	if _people.is_empty():
@@ -1173,7 +1183,10 @@ func _refresh() -> void:
 				var q := PrintWrap.lines(_question, 38)   # the original's printer (main chat 106); lab: "...IDENTIFY" (33) then "YOUR BANDED MAIL"
 				for i in q.size():
 					_t(1, 21 + i, q[i], GameScreen.YELLOW)
-			var prompt := {"drop": "DROP IT?", "sell": "IS IT A DEAL?", "id": "IS IT A DEAL?", "use": "USE IT?"}.get(_pending, "?") as String
+			# Pools asks LOSE IT? (game.json menus drop_prompt; main chat 359, DOSBox pdlab g359/pd/vk359 k09; Talonius' Pools
+			# gdconsts.pas loseItemPrompt, read only).
+			var drop_q := String(GameData.game().get("menus", {}).get("drop_prompt", "DROP IT?"))
+			var prompt := {"drop": drop_q, "sell": "IS IT A DEAL?", "id": "IS IT A DEAL?", "use": "USE IT?"}.get(_pending, "?") as String
 			if _message == "":
 				_t(0, 24, prompt, MAGENTA)
 				_menu(["YES", "NO"], prompt.length() + 1)
@@ -2201,6 +2214,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_refresh()
 		"items":
 			var it := _item()
+			if choice != "":
+				_items_word = _pick
 			if key == KEY_HOME and not m.items.is_empty():
 				_cursor = (_cursor - 1 + m.items.size()) % m.items.size()
 			elif key == KEY_END and not m.items.is_empty():
