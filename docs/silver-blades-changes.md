@@ -2385,3 +2385,25 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
 - **REST with a scroll to scribe** (`sf360`): REST TIME 00:07:15 for the 5th-level CLOUD KILL (k13), R rests to 16:29,
   NESSA HAS SCRIBED / CLOUD KILL for one pause, then MAGIC with REST lit (k14): **equal** (`s_sf360b` k15-k20 0 px once
   ours' rest has run: the harness's wait was shorter than ours' rest in `s_sf360`).
+
+## 70. The shop's ITEMS page: SELL, ID; APPRAISE (main chat 361, 2027-01-01)
+
+The original (olab, `data/c361/st310/sorun359.sh`) from olab's save D laid in slot H (lab `c361/st310/sd361`: 14,7 N at
+the VERDIGRIS ARMOURY's door; Enter takes MOVE, Up, YES): BUY VIEW POOL APPRAISE EXIT; VIEW, ITEMS on GARRET: READY TRADE
+DROP HALVE JOIN SELL ID EXIT (no USE in a shop). Ours `data/g311/sbours311.sh` with the same keys (`wait` for the
+original's End, which does nothing in Silver's lists). Talonius' Silver Blades viewchar.pas SellItem / IdentifyItem and
+menucore.pas YesNoMenu, read only, as the second look.
+- **SELL and ID light YES; SELL asks WILL YOU SELL IT?; the question takes Enter** (`sh361` k08: FOR 100 GOLD PIECES I'LL
+  IDENTIFY / YOUR PLATE MAIL +1, IS IT A DEAL? with YES lit; `sj361` k09 / k14: I'LL GIVE YOU 10 GOLD PIECES FOR YOUR /
+  MIRROR, WILL YOU SELL IT? (5 for the CUTE YELLOW CANARY), YES lit; `sh361` k15-k16: Enter on the item menu's ID (lit
+  again, items_keep_word) reopened the question and Enter took YES: two IDs paid, platinum 96 to 56 at k19). The
+  routines: YesNoMenu(.., 1) for both; THEM? for a stack; an item worth nothing says YOUR .. IS WORTHLESS TO ME. /
+  SHALL I DISPOSE OF IT FOR YOU? (a stack ARE WORTHLESS. / WOULD YOU LIKE TO DISCARD THEM?), not filmed. Ours asked
+  Pool's IS IT A DEAL? with NO lit and took only Y / N: **fixed**, game.json menus `deal_yes`, `sell_will_you`,
+  `yes_no_enter` (character_sheet.gd).
+- **ID's answer is a PauseOnly** (game speed x 100 ms): after YES the list is back by the 1.2 s shot with ID and the item
+  lit (`sh361` k14); ours held I CAN'T TELL ANYTHING NEW ABOUT YOUR PLATE MAIL +1 for Pool's game speed x 225 ms:
+  **fixed**, game.json menus `id_pause_s` 0.1. After: `s_sj361b` k09-k15, `s_sh361c` k08-k19 0 px.
+- **Equal:** SELL on a readied item does nothing (`sh361` k06-k07); NO on either question goes back to the list.
+- **APPRAISE** (`sa361` k04-k06, filmed, ours not compared yet): GARRET / YOU HAVE A FINE COLLECTION OF: / 1 GEM,
+  APPRAISE : GEMS EXIT; Enter: THE GEM IS VALUED AT 250 GP (a roll), YOU CAN : SELL KEEP; Enter: the shop's menu.
