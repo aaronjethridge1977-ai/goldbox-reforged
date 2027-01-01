@@ -3968,6 +3968,11 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 - **Equal:** READY USE TRADE DROP JOIN EXIT (no HALVE); T on a readied item (the GAUNTLETS) does nothing but light TRADE
   (vi359 k03); Esc from the list goes back to the sheet; Down moves the lit item; JOIN and USE on the ELIXIR (MUST BE
   READIED for one pause).
+- **VIEW's SPELLS** (`vs359`, the six sheets): no member of `p163a_start` has a memorized spell, so no sheet offers
+  SPELLS (ITEMS EXIT; HALDOR with his 200 platinum ITEMS TRADE DROP EXIT): nothing to compare yet.
+- **The camp's DISPLAY** (`dp359` k03-k08): Pools' own page (no title, magenta names, GAME.EXE's effect labels but only
+  some shown, the light on the last row at first): not built (known-differences). Leaving it, the camp's box is empty
+  (k09): ours now the same (main chat 359's every-game fix).
 
 **Fixed**: two (lab only); code change: yes.
 

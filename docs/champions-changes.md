@@ -62,7 +62,14 @@ klab `tr359` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, SIR LOIN's list; ours `
 light after a word with its own menu** (`cx359`: the SHIELD, T then E at TRADE WITH WHOM?: READY lit, o4; D, DROP IT?, N:
 READY lit, o6; second look `cy359` on the SHORT BOW, o5 / o7; HALVE on the bow keeps HALVE lit, o8): Curse's first word.
 Ours lit USE: **fixed**, game.json menus first_word_on_open gains `items`; ours `o_cx359b`, `o_cy359` pixel-equal (the
-last frame: the mini-map, QoL).
+last frame: the mini-map, QoL). **HALVE / JOIN** on the 20 ARROWS (`cz359` o4-o6: 10 and 10, then one 60 ARROWS):
+equal. **VIEW's SPELLS** (`cz359` o16 / o21, BAND AIDA and BOO BEGONE): the god's spells (REMOVE CURSE, CHARM PERSON;
+SILENCE 15' RADIUS) under **SPECIAL**; ours read 1ST LEVEL: **fixed**, game.json `spell_level_zero` (as Death Knights').
+**The camp's MAGIC** (`cm359`, `cd359`): CAST's list equal; MEMORIZE reads **SPELLS IN GRIMOIRE** (o7; fixed, words
+spells_book) with a SPECIAL group (BLESS) and SPECIAL SPELLS: 1 that ours lacks (not built: request to Combat,
+known-differences); **DISPLAY** has no title and a lit blank at 1,4, Down / Up move the light, End and Home do nothing
+(`cd359` o3-o7), and the camp's box is empty after it (o8): **fixed**, menus `display_list`, `display_list_arrows`
+(camp_screen.gd; the box for every game). Ours `o_cz359b`, `o_cm359b`, `o_cd359b` equal but MEMORIZE's group.
 
 ### Compared (main chat 358, 2026-12-31): ICON's lists, the camp after ICON, ALTER's LEVEL and ORDER; two fixes (lab only)
 
