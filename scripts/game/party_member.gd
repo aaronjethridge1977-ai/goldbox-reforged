@@ -862,7 +862,7 @@ func scribable(table: SpellTable) -> Array:
 	# from the lab start w360/sc360: ALWYN the cleric lists an unread cleric scroll's RAISE DEAD, FLAME STRIKE, CURSE,
 	# DURGIN the fighter a magic-user scroll's MINOR GLOBE, CLOUD KILL, FAELAR the magic-user a cleric scroll's; ours said
 	# HAS NO COPYABLE SCROLLS): anyone lists every spell on each scroll they can read, with no class test, and a cleric
-	# reads slot 12's scrolls unread. Pool: the magic-user's spells, a magic-user only (lab, chat 22).
+	# reads slot 12's scrolls unread. Pool the same (game.json; DOSBox main chat 360, w360/prun.sh 23 p: ARN the fighter lists RESTORATION).
 	var by_class := bool(GameData.game().get("scribe_by_class", false))
 	var any_class := bool(GameData.game().get("scribe_any_class", false))
 	if class_level(1) == 0 and not by_class and not any_class:
