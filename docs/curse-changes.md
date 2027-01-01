@@ -753,6 +753,19 @@ Not yet checked in DOSBox unless it says so.
   and FAELAR's SPELLS IN MEMORY, the lone EXIT; S on DURGIN's ITEMS EXIT does nothing: `a05`-`a16`), and DURGIN's
   arrows (`c10`-`c16`): HALVE on an unreadied 10 ARROWS makes 5 and 5 after it, JOIN folds all three stacks, the readied
   one too, into an unreadied 30 ARROWS; HALVE and JOIN on the LONG BOW do nothing.
+  **SCRIBE with scrolls; main chat 360, seen + the routine; one difference, fixed** (the lab start `data/w360/sc360`:
+  check 723's party with three scrolls added to the .SWG files: ALWYN an unread cleric scroll, RAISE DEAD / FLAME
+  STRIKE / CURSE; DURGIN a read magic-user scroll, MINOR GLOBE OF INVULNERABILITY / CLOUD KILL; FAELAR the cleric
+  scroll read; `w360/crun.sh` with `START=`, frames `t00`-`t28`; ours `data/w343/c_t360t` before, `c_t360u` after;
+  Talonius' Curse magic.pas AddScrollSpells / AddAllScrollSpells and camp.pas CampScribeMenu, read only): (12) **SCRIBE
+  lists every spell on each readable scroll, any class** (`t06` ALWYN the cleric, `t13` DURGIN the fighter, `t21` FAELAR
+  the magic-user with the cleric scroll; the list in the scrolls' order, a level line at each change, the light on the
+  last row; a cleric reads slot 12's scrolls unread); ours listed the magic-user's spells for a magic-user only (ALWYN
+  HAS NO COPYABLE SCROLLS): game.json `scribe_any_class`, and a pick needs a slot of the spell's own class at its level
+  (party_member.gd scribable, scribe_refusal). After: the lists 0 px (`k12`, `k13`, `k19`, `k21`, `k27`, `k29`). The
+  refusals (YOU ALREADY KNOW THAT SPELL, YOU CAN NOT SCRIBE THAT SPELL.) show for one PauseOnly, gone by the 1.2 s shot:
+  the routine's, not filmed. Pool the same (`w360/prun.sh 23 p`: ARN the fighter lists six RESTORATIONs; ours fixed).
+  ITEMS' USE on a potion and a wand (`w360/sc360u`, frames `u00`-`u17`): filmed, ours not compared yet.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

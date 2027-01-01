@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2027-01-01 13:38 (main chat 360)
+
+### Rule changes
+
+- 2026-12-30 · main (chat 353) · **Curse (main path), Champions (lab only): Esc at the treasure's TAKE: MONEY ITEMS EXIT keeps the one shared light** (game.json loot take_esc_keeps_light; treasure_screen.gd, Combat's screen: a small change, this push; *seen* Curse pl.py check 723's start `data/w353` u05 / u09, second look u11; Champions klab tr353 the Citadel's cache `ca353_o12`, second look `cb353_o6` / `o10` / `o13`; Talonius' Curse menucore.pas / postcbt.pas LootTakeMenu, read only): ITEMS lit, Esc lights TAKE; MONEY lit, VIEW; EXIT lit, POOL. Before: POOL every time (Esc as EXIT's place). TAKE's EXIT unchanged (POOL). Silver, Pools, Death Knights unchanged (not seen; request to Combat).
+- 2026-12-30 · main (chat 352) · **Champions (lab only): Esc from the treasure's item list keeps the one shared light** (content/champions game.json loot list_exit_keeps_light; treasure_screen.gd unchanged; *seen* klab tr352 ch352_o5 / o9, the Tomb's spirit pile from the Player's p384 H): straight from VIEW TAKE POOL EXIT, Esc lights VIEW, EXIT TAKE. Before: Esc lit TAKE. As Curse, Silver, Pools and Death Knights.
+
 ## Archived 2027-01-01 13:40 (Gold Box Lead)
 
 ### Rule changes

@@ -160,7 +160,7 @@ past 1). (Counting each area once, revisits dropped: 14 of 14.)
 Dave's Challenge (optional, after the ending) left out. **Pools: 6 checked, 20 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; row 4 checked by Combat 260's fights, §7.53; the totals brought up by main 339; rows 7, 8, 15, 18, 23 checked by Combat 272, their last open fights, §7.86): 16 / 26 = 61.5%.**
 
 The camp's pages (no area; main chat 358, pools-changes §7.108): ALTER (LEVEL) and its ICON page compared and fixed (words, lights, page, boxes, Esc); the ACTION icon's head 54 px apart (Combat's request). No row's status changes.
-VIEW's ITEMS and the camp's DISPLAY (no area; main chat 359, pools-changes §7.109): the light after TRADE's Esc and DROP's NO (the word taken, fixed), LOSE IT? (fixed); DISPLAY's own page not built (known-differences). No row's status changes.
+VIEW's ITEMS and the camp's DISPLAY (no area; main chat 359, pools-changes §7.109): the light after TRADE's Esc and DROP's NO (the word taken, fixed), LOSE IT? (fixed); DISPLAY's own page built in main chat 360 (pools-changes §7.116: no title, magenta names, GAME.EXE's labels for the game's set of effects, 0 px). SCRIBE THESE SPELLS?'s YES light read from the routine, not filmed (known-differences). No row's status changes.
 
 ---
 

@@ -2365,3 +2365,23 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
   `s_mg359b` pixel-equal on frames 1-12 (13-14 the mini-map). Picking and resting not yet compared. Curse's routine
   lists every spell on a readable scroll (no class test at all): not seen there yet, ours unchanged (Curse offers the
   magic-user's only).
+
+## 69. SCRIBE's picks, SCRIBE / MEMORIZE THESE SPELLS?, REST after SCRIBE (main chat 360, 2027-01-01)
+
+- The Player's `H_p138f_wyverns_won` (olab `c359/st310/sorun359.sh`: `sc360`, `sd360`; ours `g311/s_sc360`, `s_sd360`):
+  ALWYN (cleric) and NESSA (magic-user) at SCRIBE: every pick says YOU ALREADY KNOW THAT SPELL (a cleric knows every
+  cleric spell his slots reach; NESSA knows each of hers), for one PauseOnly (gone by the original's shot; ours' note
+  stays its P104 second): **equal**. The list's light starts on the last row and moves on **Up / Down only**; Home and
+  End do nothing (`sc360` k08-k19; Talonius' Silver menucore.pas MenuVertical, read only); ours moves it on Home / End
+  too (known-differences, a question to the Lead). REST from MAGIC with nothing pending: ADD lit, REST TIME 00:00:00,
+  each Enter adds 5 minutes, Esc back to MAGIC with REST lit: **equal** (`sc360` k22-k28).
+- **SCRIBE THESE SPELLS? and MEMORIZE THESE SPELLS? light YES, with YES right after the question** (the lab save
+  `c359/st310/sk360`: NESSA's Cloud Kill (91) poked unknown at the record's 0x71 + 90; `se360` k13: CLOUD KILL marked, Esc:
+  NESSA'S SPELLS TO SCRIBE with EXIT alone, Enter: SCRIBE THESE SPELLS?YES NO, YES lit; Enter kept the mark, and SCRIBE
+  again showed the pending list first (k16, k17); second look `sm360` k11 from `sn360` (one of NESSA's memorized spells
+  cleared): MEMORIZE THESE SPELLS?YES NO; Talonius' Silver camp.pas CampScribeMenu / CampMemorizeMenu YesNoMenu(..., 1),
+  read only). Ours lit NO after a space, so Enter dropped the marks: **fixed**, game.json `confirm_spells` (yes_lit, gap
+  0; camp_screen.gd). Ours after: `s_sf360` k09-k13, `s_sm360` k08-k13 0 px.
+- **REST with a scroll to scribe** (`sf360`): REST TIME 00:07:15 for the 5th-level CLOUD KILL (k13), R rests to 16:29,
+  NESSA HAS SCRIBED / CLOUD KILL for one pause, then MAGIC with REST lit (k14): **equal** (`s_sf360b` k15-k20 0 px once
+  ours' rest has run: the harness's wait was shorter than ours' rest in `s_sf360`).

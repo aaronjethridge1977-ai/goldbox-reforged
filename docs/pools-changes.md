@@ -4072,3 +4072,20 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   save with a short-range missile beside a tall foe).
 
 **Fixed**: one (lab only); code change: yes.
+
+### 7.116 The camp's DISPLAY (main chat 360, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- *Seen* (main chat 359's film, pdlab `g359/pd/dp359_p163a_start` k03-k08, the Player's `p163a_start`: ENCAMP, MAGIC,
+  DISPLAY, Down, Down, Up, End, Home): no title; a blank first line, then each member's name **magenta**, the effects by
+  their GAME.EXE labels (KELVAN WEARING MAGICAL CLOAK; GARRET FIRE RESISTANT (RING), WEARING MAGICAL BOOTS, WEARING
+  MAGICAL CLOAK; TOMAS INVISIBLE (RING), ...), a blank after each member; NEXT EXIT from column 0. The light opens on the
+  page's last effect (ALWYN's WEARING MAGICAL CLOAK), Down / Up move it with a wrap on the page past names and blanks,
+  End and Home do nothing. *Code* (Talonius' Pools camp.pas CampDisplayMenu and menucore.pas MenuVertical, read only):
+  the blanks are headings (never lit), so the light goes up from the first line; an effect is named only when it is in
+  a fixed set, which the game keeps as a 32-byte set (found in GAME.OVR at 0xEB7D of the lab's copy); none: <No Spell
+  Effects>.
+- **Built:** game.json `display_effects` (GAME.EXE's 38-byte labels, anchored on effect 3 Harrassed by Snakes since
+  Blessed is an item name too; `shown` the set's file and offset; `blanks_lit` false; `name_colour` magenta; `menu_col`
+  0) and menus `display_list`, `display_list_arrows` (effect_names.gd reads the set; camp_screen.gd's list). Ours
+  `g360/o_dp360b` k06-k11 against k03-k08: **0 px** (ours before: the DISPLAY title, cyan names, Pool's labels, no
+  light). The known-differences line is removed.
