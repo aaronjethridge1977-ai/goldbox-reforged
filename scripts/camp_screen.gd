@@ -1041,7 +1041,8 @@ func _display_rows() -> Array:
 					rows.append([" " + n, 1, GameScreen.GREEN, true])
 					any = true
 			if not any:
-				rows.append([" <NO SPELL EFFECTS>", 1, GameScreen.GREEN, true])
+				rows.append([String(GameData.game().get("display_effects", {}).get("none", " <NO SPELL EFFECTS>")), 1,
+						GameScreen.GREEN, true])
 			rows.append([" ", 1, GameScreen.GREEN, true])
 		return rows
 	for m in _party:
@@ -1128,6 +1129,9 @@ func _display_menu() -> Array:
 ## DISPLAY's name for an effect (GAME.OVR 0x1887D-0x18AE0): a spell's effect by the spell's name ("FUNKY--" when no
 ## spell has it), fourteen others by their own words, any other effect not listed (""; a fighter's racial records).
 func display_effect_name(effect: int) -> String:
+	# Silver Blades names every effect from its own table (game.json display_effects; EffectNames, main chat 359).
+	if EffectNames.configured():
+		return EffectNames.label(SpecialAffects.saved_id(effect))     # the game's own number (effects_own turned back)
 	if effect in DISPLAY_SPELL_FX:
 		var n := spells.effect_name(effect)
 		return "FUNKY--" if n.begins_with("EFFECT ") else n
@@ -2195,7 +2199,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		down = key in [KEY_DOWN, KEY_KP_2]
 		if key in [KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN]:
 			return
-	if _mode == "display" and _display_list():
+	if _mode == "display" and _display_list() and bool(GameData.game().get("menus", {}).get("display_list_arrows", false)):
+		# Champions' DISPLAY list moves its light on Down / Up; Home and End do nothing (game.json menus
+		# display_list_arrows; main chat 359, DOSBox klab tr359/cd359 o4-o7: End, End, Home left the lit blank at 1,4,
+		# Down lit SIR LOIN's line; as its item list, Curse's opposite).
+		up = key in [KEY_UP, KEY_KP_8]
+		down = key in [KEY_DOWN, KEY_KP_2]
+		if key in [KEY_HOME, KEY_END]:
+			return
+	elif _mode == "display" and _display_list():
 		# Curse's DISPLAY moves its light on Home / End (7 / 1) only: the arrows (8 / 2) do nothing (main chat 211,
 		# DOSBox: Curse's DISPLAY; the list routine takes Home, End, PgUp, PgDn only: Talonius' Curse menucore.pas
 		# MenuVertical, read only). The spell lists do the same in both games (DOSBox: Pool's ELWEN's MEMORIZE from
@@ -2589,6 +2601,10 @@ func _act(choice: String) -> void:
 				_refresh()
 			else:
 				_pick = 0
+				# Every game: DISPLAY redraws the whole screen on its way out, so the camp's box is empty (main chat
+				# 359, DOSBox: Curse pl.py check 723's start data/w359/d07-d08, Champions klab tr359/cd359 o8; Talonius'
+				# Pool, Curse, Silver and Pools camp.pas CampDisplayMenu end in DisplayNoncombatInterface, read only).
+				_say_lines([])
 				_magic_menu()
 		"whom":
 			if choice == "SELECT" and _whom_off == -2:
