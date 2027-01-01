@@ -3973,8 +3973,12 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 - **The camp's DISPLAY** (`dp359` k03-k08): Pools' own page (no title, magenta names, GAME.EXE's effect labels but only
   some shown, the light on the last row at first): not built (known-differences). Leaving it, the camp's box is empty
   (k09): ours now the same (main chat 359's every-game fix).
+- **MEMORIZE's counts** (`mg359` k05, KELVAN: "MAGIC-USER : 10 2  1"; Talonius' Pools camp.pas DisplaySpellSlots, read
+  only: each count at its own column, three apart): ours joined them with two spaces, so a two-digit count pushed the
+  rest right ("10  2  1"): **fixed** for every game (camp_screen.gd; Curse's and Silver's routines place them the same;
+  a count under ten looks as before). Ours `o_mg359b` k08: 0 px (was 76 px, row 19).
 
-**Fixed**: two (lab only); code change: yes.
+**Fixed**: three (lab only); code change: yes.
 
 ### 7.110 A character's head in the attack pose (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
 
