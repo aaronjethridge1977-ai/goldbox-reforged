@@ -175,6 +175,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -195,6 +196,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -737,6 +739,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -829,13 +833,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
-- 2027-01-01 · combat (Combat 279) · **Pools (lab only): a paladin leads the party's NPCs** (content/pools game.json leadership; combat.gd leadership, combat_screen.gd (no page); DOSBox combat279/pd `o_ld1` k78-k79, `o_ld2`: a lab copy of R66t with HALDOR poked to PALADIN 23, NACACIA gets her own menu; Talonius' Pools cbtacts.pas UseLeadership, read only): each paladin tries each computer-run NPC (OKAY, INT over 3): paladin level 1 20, 2 40, 3+ 80, + 5 per CHA over 13 > 1d100. Before: every NPC computer-run (unless SETTINGS' CONTROL NPCS, which now also stays the player's under Death Knights' leadership).
-- 2027-01-01 · combat (Combat 279) · **Pools (lab only): AIM's NEXT / PREV leave the aimer's allies out, with SETTINGS' TARGETING SKIPS PARTY off** (content/pools game.json fight_menu aim_skips_allies; combat_screen.gd _start_aim; DOSBox combat279/pd `o_sp3` k83-k98: ALWYN's CURE SERIOUS WOUNDS, ALWYN, three WALKING TREEs, ALWYN; combat278 `o_rd4` / `o_rd6` an attack; Talonius' Pools cbtacts.pas BuildAimTargets, read only). Before: every figure. The setting on (ours' default) unchanged.
-- 2027-01-01 · combat (Combat 279) · **Pools (lab only): a spell's TARGET counts the range to the figure's own square; the aim clears CASTS A SPELL; AIM: has a space; Esc at the aim asks ABORT SPELL (magenta, YES lit, no gap) with the view on the caster and no box** (game.json fight_menu aim_range_to_cell, aim_clears_message, aim_gap 1, abort {.., recentre}; combat_spells.gd why_not_figure, combat_screen.gd; DOSBox `o_sp3` k83-k100, ours `u_sp3i` 0 px each; Talonius' Pools cbtacts.pas AimTargetMenu / CombatAimMenu, magic.pas PrintCastSpellMsg, read only). Before: TARGET on a tall figure whose lower square was in reach, CASTS A SPELL under the aim's panel, AIM:NEXT, ABORT SPELL? yellow with NO lit.
-- 2027-01-01 · combat (Combat 279) · **Pools (lab only): a character's head is one picture for both poses** (game.json icon_head_one_frame; combat_art.gd record_icon; DOSBox main 358 `g358/pd/ic358c_p163a_start` k03, ours combat279 `u_ic2` k06 0 px; Talonius' Pools maptiles.pas LoadIconAnim, read only). Before: the ACTION icon and the fight's attack pose had no head.
 - 2027-01-01 · main (chat 359) · **Silver (Jeremy's game), Pools (lab only): the item menu's light comes back on the word taken after TRADE WITH WHOM? and DROP's question; Pools' DROP asks LOSE IT?** (game.json menus items_keep_word, Pools' drop_prompt; scripts/character_sheet.gd, Combat's screen: small, flag-gated, this push; *seen* Silver olab `c359/st310/vi359d` k04 / k06, second look `vi359f`; Pools pdlab `g359/pd/vk359` k08-k10; Talonius' Silver viewchar.pas UseItemMenu savedChoice, Pools' selection and loseItemPrompt, read only). Before: USE lit (the sub-menu's EXIT / NO place; Pools' Esc: READY), DROP IT?.
 - 2027-01-01 · main (chat 359) · **Champions (lab only): the item menu lights READY after TRADE WITH WHOM?'s EXIT and DROP's NO** (content/champions game.json menus first_word_on_open gains items, as Curse's; *seen* klab `tr359/cx359` o4 / o6, second look `cy359` o5 / o7). Before: USE.
 - 2026-12-31 · main (chat 358) · **Curse (main path), Champions (lab only): Esc from ALTER's PARTY ORDER keeps the shared light** (game.json menus alter_sub_esc_keeps_light now covers ORDER's SELECT stage; scripts/camp_screen.gd, Combat's screen: small, this push; *seen* Curse pl.py check 723's start `data/w358` o10-o12, Champions klab `tr358/co358` o7-o9): SELECT lit, Esc: ALTER with ORDER lit, then SAVE, then the walking menu's first word. Before: DROP, VIEW, the second word (EXIT's place). Silver's ORDER and SPEED equal (its own saved light).
@@ -875,11 +877,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
