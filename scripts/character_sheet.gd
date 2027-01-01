@@ -102,6 +102,7 @@ var _title := ""
 var _mode := "view"      # view, items, spells, whom, coin_whom, coin, amount, confirm
 var _drawn_mode := ""    # the mode last drawn: Curse lights the item menu's first word as the list comes back
 var _items_word := -1    # the item menu's word taken last on this list (menus items_keep_word), -1 none
+var _view_word := -1     # the sheet's word taken last (menus view_keeps_word), -1 none
 var _cursor := 0         # the chosen item
 ## The lit menu item: the highlight every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B, EclVM.menu_hl;
 ## main chat 122: after VIEW's EXIT, its 4th word, the walking menu lights ENCAMP).
@@ -223,6 +224,8 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	if not people.is_empty() and not people[_index].is_monster:
 		people[_index].refresh_load_word()     # VIEW's entry works the record out again (GAME.OVR 0x2165C)
 	_mode = "view"
+	_view_word = -1
+	_drawn_mode = ""
 	_note = ""
 	_message = ""      # `pick`: unused; the shared highlight is as the menu that opened the sheet left it
 	# From the global generator, which RECORD MY GAME's seed (main _seed_all) sets: a replay rolls the same
@@ -798,7 +801,9 @@ func _spell_rows(m: PartyMember) -> Array:
 
 
 func _draw_spells(m: PartyMember) -> void:
-	_frame(2)
+	# The item list's frame (Talonius' Silver and Pools viewchar.pas SpellMenu: DrawListFrame, read only): Silver's and
+	# Pools' without the rope under the title (menus list_title_rope; main chat 359, DOSBox olab c359/st310/vs359 k12).
+	_frame(2 if bool(GameData.game().get("menus", {}).get("list_title_rope", true)) else -1)
 	_heading(m, "SPELLS IN MEMORY")
 	var rows := _spell_rows(m)
 	var top := _cast_top if _mode == "cast" else 0
@@ -1140,6 +1145,12 @@ func _refresh() -> void:
 			_pick = _items_word
 	elif _mode == "view":
 		_items_word = -1
+		# Silver puts the sheet's light back on the word taken after each of its pages (game.json menus
+		# view_keeps_word; main chat 359, DOSBox olab c359/st310/vs359 k13: SPELLS, EXIT: SPELLS lit; Talonius' Silver
+		# viewchar.pas ViewCharMenu restores horizChoice after I, S, T, D, H, C, read only). Ours lit ITEMS.
+		if _drawn_mode != "view" and _drawn_mode != "" and _view_word >= 0 \
+				and bool(GameData.game().get("menus", {}).get("view_keeps_word", false)):
+			_pick = mini(_view_word, maxi(_view_menu().size() - 1, 0))
 	_drawn_mode = _mode
 	_clear()
 	if _people.is_empty():
@@ -2017,6 +2028,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if choice != "" and not (cancel and _mode == "view"):
 		_pick = items.find(choice)
 	var m := _who()
+	if _mode == "view" and choice != "" and choice != "EXIT":
+		_view_word = _pick
 	match _mode:
 		"view":
 			if key == KEY_HOME or key == KEY_END:
