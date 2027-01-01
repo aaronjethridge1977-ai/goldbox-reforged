@@ -4089,3 +4089,19 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   0) and menus `display_list`, `display_list_arrows` (effect_names.gd reads the set; camp_screen.gd's list). Ours
   `g360/o_dp360b` k06-k11 against k03-k08: **0 px** (ours before: the DISPLAY title, cyan names, Pool's labels, no
   light). The known-differences line is removed.
+
+### 7.117 SCRIBE THESE SPELLS? (main chat 361, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab, `g361/prun324.sh` from `g361/sv/p361s`: the Player's `p163a_start` with NESSA's known flag for
+  Lightning Bolt (51) cleared, CHRDATH3.SAV 0xB3 + 50 (the known flags from 0xB3, Talonius' Pools types.pas TCharRecord
+  order, read only); tag `sd361`: `e Down Down m s Up Up Up Return esc esc n esc`): NESSA'S SPELLS ON SCROLLS lists
+  each readable scroll's spells, a level line above each, the light on the last (CLOUD KILL, k06); Up x3 lights
+  LIGHTNING BOLT, Enter marks it; Esc: NESSA'S SPELLS TO SCRIBE, *LIGHTNING BOLT, **EXIT from column 0** (k10); Esc:
+  **SCRIBE THESE SPELLS? magenta, a space, YES NO with YES lit** (k11); N: MAGIC with SCRIBE lit (k12). Second look:
+  Talonius' Pools camp.pas CampScribeMenu YesNoMenu(.., yesChoice) (read only). Pools asks nothing at MEMORIZE.
+- **Built:** game.json `confirm_spells` (yes_lit, gap 1, magenta, pending_col 0; camp_screen.gd). Ours `g361/o_sd361b`
+  k12-k14 against k09-k11: **0 px** (before, `o_sd361`: EXIT from column 1, a yellow prompt, NO lit). The
+  known-differences line is replaced (the lab start's place line, below).
+- **Open (lab):** from `p163a_start` ours' camp reads 11,2 S 00:04 where the original reads 3,6 W 00:18 (rows 9-11 and
+  16, 548 px on every camp frame since chat 359): ours seems to replay the import's opening (its `n Enter Enter`);
+  known-differences.
