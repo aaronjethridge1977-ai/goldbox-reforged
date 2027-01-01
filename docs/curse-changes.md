@@ -777,6 +777,10 @@ Not yet checked in DOSBox unless it says so.
   at row 21, and Enter did nothing (Pool's): game.json item_use `uses_first`, menus `yes_no_enter` (Curse's YesNoMenu
   loops MenuHorizontal until Y or N, so DROP IT? and IS IT A DEAL? take Enter too). After: 0 px (`k41`, `k42`; `k42`,
   `k43`).
+  Equal (ours `c_t361p`, `c_t361q`): End past the ninth item wraps to the first; READY / USE on the readied BANDED MAIL
+  (`p15`-`p19`); a readied POTION (lab start `w361/sc361p`: two of check 704's potions appended to ALWYN's .SWG; the
+  shield unreadied first, hands full otherwise) is used up by the shot, the sheet after reads MOVEMENT 4 (`q17`, `q21`);
+  READY on the second potion (type 84) refuses (Wrong Class: ours' note still up at the shot, P104's kept timing).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

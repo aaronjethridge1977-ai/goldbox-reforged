@@ -2405,5 +2405,8 @@ menucore.pas YesNoMenu, read only, as the second look.
   lit (`sh361` k14); ours held I CAN'T TELL ANYTHING NEW ABOUT YOUR PLATE MAIL +1 for Pool's game speed x 225 ms:
   **fixed**, game.json menus `id_pause_s` 0.1. After: `s_sj361b` k09-k15, `s_sh361c` k08-k19 0 px.
 - **Equal:** SELL on a readied item does nothing (`sh361` k06-k07); NO on either question goes back to the list.
-- **APPRAISE** (`sa361` k04-k06, filmed, ours not compared yet): GARRET / YOU HAVE A FINE COLLECTION OF: / 1 GEM,
-  APPRAISE : GEMS EXIT; Enter: THE GEM IS VALUED AT 250 GP (a roll), YOU CAN : SELL KEEP; Enter: the shop's menu.
+- **APPRAISE, BUY, POOL: equal** (ours `s_sa361`, `s_sb361`). APPRAISE (`sa361` k04-k07): GARRET / YOU HAVE A FINE
+  COLLECTION OF: / 1 GEM, APPRAISE : GEMS EXIT; Enter: THE GEM IS VALUED AT .. GP (a roll: 250, ours 100), YOU CAN : SELL
+  KEEP; Enter: the shop's menu. BUY (`sb361` k04-k06): ITEMS: BUY EXIT over the stock, Enter buys the lit item (ours'
+  BOUGHT .. (HAS 2) note is Jeremy's QoL); POOL adds TAKE and SHARE to the shop's menu, VIEW then offers ITEMS EXIT
+  (k08-k09); Esc does nothing on the shop's menu (k10-k11).
