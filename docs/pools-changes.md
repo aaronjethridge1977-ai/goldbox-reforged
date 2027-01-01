@@ -3982,7 +3982,7 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 
 **Fixed**: one (lab only); code change: yes.
 
-### 7.110 A helpful spell's AIM: allies out of NEXT; BEGINS CASTING explained (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+### 7.111 A helpful spell's AIM: allies out of NEXT; BEGINS CASTING explained (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
 
 - §7.107's open question, why ALWYN's CURE SERIOUS WOUNDS went off with no aim shown: its casting time 7 (div 3 = 2)
   makes it BEGINS CASTING (Talonius' Pools cbtacts.pas CastSpellCombat, read only); the aim comes at ALWYN's later turn
