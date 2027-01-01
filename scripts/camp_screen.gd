@@ -964,7 +964,9 @@ func _draw_list() -> void:
 		"confirm":
 			var ask := "SCRIBE THESE SPELLS?" if _list_kind == "scribe" else "MEMORIZE THESE SPELLS?"
 			_scr.text(0, 24, ask, PROMPT)
-			_scr.menu_line(24, YES_NO, ask.length() + 1, EclVM.menu_lit(YES_NO.size()))
+			# Silver Blades' prompt has no space before YES (game.json confirm_spells gap 0; main chat 360).
+			var gap := int(GameData.game().get("confirm_spells", {}).get("gap", 1))
+			_scr.menu_line(24, YES_NO, ask.length() + gap, EclVM.menu_lit(YES_NO.size()))
 
 
 ## The pending list's menu (SPELLS TO BE MEMORIZED / SCRIBED): EXIT, with NEXT and PREV as the list's own when it is
@@ -2576,7 +2578,8 @@ func _act(choice: String) -> void:
 				_magic_menu()
 				return
 			_mode = "confirm"
-			_pick = 1                # NO lit (lab)
+			# NO lit (lab: Pool, Curse); Silver Blades YES (game.json confirm_spells yes_lit; main chat 360).
+			_pick = 0 if bool(GameData.game().get("confirm_spells", {}).get("yes_lit", false)) else 1
 			_refresh()
 		"confirm":
 			if _starting:
