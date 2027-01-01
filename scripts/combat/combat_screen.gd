@@ -2630,7 +2630,15 @@ func _aim_why(j: int) -> String:
 		if why == "" or (m.weapon_ranged_melee and _combat.touching(_combatants[me], _combatants[j])):
 			return ""
 		return why
-	if not _combat.touching(_combatants[me], _combatants[j]):
+	# Pools of Darkness measures a hand weapon's reach (1) from the attacker's square to the aim's square (NEXT / PREV:
+	# the figure's own square), half the line's length, not to the nearest of a large figure's squares (Talonius' Pools
+	# cbtacts.pas AimTargetMenu, the attack as the spell, read only; DOSBox Combat 280 pd o_at1 k79 / k81 / k83 / k87:
+	# ALWYN's MACE, RANGE = 2 and no TARGET on each WALKING TREE, the one whose lower square touches him too):
+	# game.json fight_menu "aim_range_to_cell".
+	if GameData.game().get("fight_menu", {}).get("aim_range_to_cell", false):
+		if _combat.range_between(_combatants[me].cell, _aim_cell) > 1:
+			return "OUT OF RANGE"
+	elif not _combat.touching(_combatants[me], _combatants[j]):
 		return "OUT OF RANGE"
 	# TARGET is offered whatever the attacks left (both games' AimTargetMenu: in reach and another figure); with none
 	# the blow rolls nothing and the turn ends (MakeAttack's attack count test, then EndActions; Talonius' Pool v1.3
