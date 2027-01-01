@@ -56,6 +56,14 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (main chat 359, 2027-01-01): VIEW's ITEMS, the light after TRADE and DROP; one fix (lab only)
+
+klab `tr359` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, SIR LOIN's list; ours `ours359.sh`, NOQOL). **The item menu's
+light after a word with its own menu** (`cx359`: the SHIELD, T then E at TRADE WITH WHOM?: READY lit, o4; D, DROP IT?, N:
+READY lit, o6; second look `cy359` on the SHORT BOW, o5 / o7; HALVE on the bow keeps HALVE lit, o8): Curse's first word.
+Ours lit USE: **fixed**, game.json menus first_word_on_open gains `items`; ours `o_cx359b`, `o_cy359` pixel-equal (the
+last frame: the mini-map, QoL).
+
 ### Compared (main chat 358, 2026-12-31): ICON's lists, the camp after ICON, ALTER's LEVEL and ORDER; two fixes (lab only)
 
 DOSBox (klab `krynn/klab/tr358`, `runk.sh` from `data/g324/kr_p26`, slot H). **ICON's lists** (`ci358`): PARTS (HEAD

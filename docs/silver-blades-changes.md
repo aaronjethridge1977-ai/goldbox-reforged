@@ -2323,3 +2323,18 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
   four disease ids, added to DURGIN's CHRDATH2.SFX and the list's last link pointed on; `cd358a`: `v c Down Return`):
   CURE WHOM?, DURGIN taken with no question, the sheet back without CURE (no uses left): **equal** (ours `s_cd358a`;
   Talonius' Silver viewchar.pas PaladinCureDisease: DURGIN IS CURED for one PauseOnly, not caught by either's shots).
+
+## 68. VIEW's ITEMS page: READY, USE, TRADE, DROP, HALVE, JOIN (main chat 359, 2027-01-01)
+
+- The Player's `H_p138f_wyverns_won`, GARRET's list (olab `c359/st310/sorun342.sh`: `vi359b`, `vi359d`, `vi359f`; ours
+  `g311/s_vi359b` .. `s_vi359f`; Talonius' Silver viewchar.pas UseItemMenu, ToggleReadyItem, charhlp.pas PrintBottomLine,
+  read only). The walking VIEW, ITEMS: READY USE TRADE DROP HALVE JOIN EXIT, READY lit, the MIRROR lit: **equal**.
+- **The light after a word with its own menu** (`vi359d` k04: T, then E at TRADE WITH WHOM?: TRADE lit; k06: D, YOUR
+  MIRROR WILL BE GONE FOREVER, DROP IT? YES NO, N: DROP lit; the routine saves the menu's choice before the word and puts
+  it back after). Ours lit USE both times (the sub-menu's second word's place in the shared light): **fixed**, game.json
+  menus `items_keep_word` (character_sheet.gd); ours `s_vi359e` pixel-equal. Second look `vi359f`: the MIRROR traded to
+  DURGIN (Down, Return): TRADE lit, the list without it: equal.
+- **Equal:** READY on the MIRROR (YOUR HANDS ARE FULL! for one pause, then the page with the MIRROR lit: ours' line stays
+  0.7 s, `s_vi359c` k05 equal once it goes); TRADE WITH WHOM?'s Esc does nothing (the pick and its light stay, as every
+  later key but E); HALVE and JOIN on the MIRROR (nothing); USE on the readied PLATE MAIL (nothing) and on the unreadied
+  LONG SWORD (MUST BE READIED, then the page).

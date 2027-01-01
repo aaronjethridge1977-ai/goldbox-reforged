@@ -3955,3 +3955,18 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   before, `o_po358b` equal after.
 
 **Fixed**: five (lab only); code change: yes.
+
+### 7.109 VIEW's ITEMS page: the light after TRADE and DROP, LOSE IT? (main chat 359, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- DOSBox pdlab (`data/g359/prun324.sh`, the Player's `p163a_start`, KELVAN's list; frames `g359/pd/vi359_p163a_start`,
+  `vj359_`, `vk359_`; Talonius' Pools viewchar.pas UseItemMenu, gdconsts.pas loseItemPrompt, read only). Ours
+  `g359/o_vk359` (before), `o_vk359b` (after), with the portmaster's question answered first (`n Enter Enter`).
+- **The item menu's light comes back on the word taken** (vk359 k08: T on the ELIXIR, TRADE WITH WHOM?, Esc back to the
+  list with TRADE lit; k10: D, N: DROP lit; the routine keeps its own selection across the word). Ours lit READY after
+  TRADE's Esc and USE after NO: **fixed**, game.json menus `items_keep_word` (character_sheet.gd).
+- **DROP asks LOSE IT? YES NO** under YOUR ELIXIR WILL BE GONE FOREVER (k09; ours DROP IT?): **fixed**, menus `drop_prompt`.
+- **Equal:** READY USE TRADE DROP JOIN EXIT (no HALVE); T on a readied item (the GAUNTLETS) does nothing but light TRADE
+  (vi359 k03); Esc from the list goes back to the sheet; Down moves the lit item; JOIN and USE on the ELIXIR (MUST BE
+  READIED for one pause).
+
+**Fixed**: two (lab only); code change: yes.

@@ -87,6 +87,7 @@ work follows the Player's saves, so most areas have a few events compared, not a
 **Champions: 2 checked, 18 partly, 0 not checked of 20: (2 + 9) / 20 = 55.0%.** (main 319: S checked; main 322: C, E, Q partly; main 323: B, N, P, R partly; main 324: B, G, H, P, R walked to their fights, none checked: each names a page after a fight unseen)
 
 The camp's pages (no area; main chat 358, champions-changes 'main chat 358'): ICON's lists (FACE fixed), the camp after ICON, LEVEL. No row's status changes.
+VIEW's ITEMS (no area; main chat 359, champions-changes 'main chat 359'): the light after TRADE WITH WHOM?'s EXIT and DROP's NO (READY, fixed). No row's status changes.
 
 ---
 
@@ -159,6 +160,7 @@ past 1). (Counting each area once, revisits dropped: 14 of 14.)
 Dave's Challenge (optional, after the ending) left out. **Pools: 6 checked, 20 partly of 26 (main 316 from pools-changes §7.11-7.20 and main 315's Dark Phlan run; row 4 checked by Combat 260's fights, §7.53; the totals brought up by main 339; rows 7, 8, 15, 18, 23 checked by Combat 272, their last open fights, §7.86): 16 / 26 = 61.5%.**
 
 The camp's pages (no area; main chat 358, pools-changes §7.108): ALTER (LEVEL) and its ICON page compared and fixed (words, lights, page, boxes, Esc); the ACTION icon's head 54 px apart (Combat's request). No row's status changes.
+VIEW's ITEMS (no area; main chat 359, pools-changes §7.109): the light after TRADE's Esc and DROP's NO (the word taken, fixed), LOSE IT? (fixed). No row's status changes.
 
 ---
 
