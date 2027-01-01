@@ -1029,7 +1029,8 @@ func _draw_display() -> void:
 			_scr.text_inverse(row[1] + a, top_row + i - _display_top, text.substr(a).strip_edges(false, true) if text.strip_edges() != "" else " ")
 		else:
 			_scr.text(row[1], top_row + i - _display_top, text, row[2])
-	_scr.menu_line(24, _display_menu(), 1, 0)
+	# Pools' NEXT EXIT from column 0 (game.json display_effects menu_col; main chat 360, dp359 k03).
+	_scr.menu_line(24, _display_menu(), int(GameData.game().get("display_effects", {}).get("menu_col", 1)), 0)
 
 
 ## DISPLAY's rows: each member's name, the effects the original names, or " <NO SPELL EFFECTS>"; a blank row between
@@ -1039,9 +1040,15 @@ func _display_rows() -> Array:
 	if _display_list():
 		# Curse: a blank first row (lit as DISPLAY opens), each member's name (a label, never lit), the effects (" " and
 		# the name, column 1), a blank row after every member, the last too.
-		rows.append([" ", 1, GameScreen.GREEN, true])
+		# Pools: the blanks are headings too (never lit) and the names magenta (game.json display_effects blanks_lit,
+		# name_colour; main chat 360, DOSBox pdlab g359/pd/dp359_p163a_start k03; Talonius' Pools camp.pas
+		# CampDisplayMenu, read only).
+		var dcfg: Dictionary = GameData.game().get("display_effects", {})
+		var blanks := bool(dcfg.get("blanks_lit", true))
+		var name_colour := MAGENTA if String(dcfg.get("name_colour", "")) == "magenta" else GameScreen.CYAN
+		rows.append([" ", 1, GameScreen.GREEN, blanks])
 		for m in _party:
-			rows.append([m.name, 1, GameScreen.CYAN, false])
+			rows.append([m.name, 1, name_colour, false])
 			var any := false
 			for a in m.affects:
 				var n := display_effect_name(int(a.effect))
@@ -1051,7 +1058,7 @@ func _display_rows() -> Array:
 			if not any:
 				rows.append([String(GameData.game().get("display_effects", {}).get("none", " <NO SPELL EFFECTS>")), 1,
 						GameScreen.GREEN, true])
-			rows.append([" ", 1, GameScreen.GREEN, true])
+			rows.append([" ", 1, GameScreen.GREEN, blanks])
 		return rows
 	for m in _party:
 		if not rows.is_empty():
@@ -2546,6 +2553,10 @@ func _act(choice: String) -> void:
 					_mode = "display"
 					_display_top = 0
 					_display_cursor = 0
+					if _display_list():
+						# The first row a heading (Pools): the light goes up from it, wrapping to the page's last line
+						# that can be lit (dp359 k03: ALWYN's WEARING MAGICAL CLOAK; MenuVertical's SkipLabels).
+						_display_cursor = _display_skip(_display_rows(), 0, _display_page_rows(), false)
 					_refresh()
 				"REST":
 					Rememorize.refill(_party, spells)
