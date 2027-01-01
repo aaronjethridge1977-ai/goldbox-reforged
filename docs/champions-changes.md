@@ -56,6 +56,31 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 281, B): the Throtl Temple's other fights and its walking bands; row B checked
+
+Lab `~/gbr/combat_lab/combat281` (`batchB.sh`, `batchW.sh`, `both.sh` as Combat 280's; `tools/place.py` / `krsv.py` repointed
+to combat267/klab/root (main's c323 root is gone), `tools/poke.py`; the scripts' COMBATs listed per block in `dis/`, `dis/ctx.py`).
+Lab saves from main 324's `g324/kr_bA` (slot C; the temple shares GEO1 map 32 with Throtl). Every placement equal; every won
+page equal by ours' rules (a member down shares nothing; a foe turned away or got away gives nothing, nor its coins). Worths
+from MON1CHA (rolled HP x per-HP + award: baaz 9 x 8 + 81 = 153 with 5 steel, cleric 133, warrior 132, ghoul 83, zombie 38,
+skeleton 18, evil curate 345, hobgoblin 28).
+- **The fixed fights** (event = the square's byte & 63): 1 at 8,4 (the stench, ATTACK: four zombies, three skeletons, a
+  cleric) **14/14, 25** (the cleric and a skeleton, 151 / 6; the rest TURNED); 2 at 8,7 ([4C65] 255: THE CLERIC LOOKS UP IN
+  ANGER, ATTACK) **13/13, 150**; 4 at 1,13 (the opulent temple, YOU'RE JUMPED BY BAAZ.: six) **12/12, 163**; 5 at 15,2
+  (clerics and draconians, ATTACK) **12/12, 98** (two baaz GOT AWAY with their 10 steel: 266 + 306 + 20 = 592); 6 at 9,2
+  ([4C61] 255: the egg carriers, five baaz) **11/11, 135**; 7 at 8,1 ([4C61] 255: the zombies' cleric, ATTACK: six zombies,
+  an evil curate, ITEM block 34) **13/13, 197** (five zombies turned); 9 at 8,6 ([4C52] 0: A CLERIC WITH AN UNDEAD PATROL
+  SURPRISES YOU!) **13/13, 33** (AXEL GREASE slain while held: the cleric and two skeletons, 169 / 5) (`b1`-`b9`; ours
+  `o_b1`-`o_b9w`). b9's first ours read had the GHOUL at 30,13: ours printed the cells after the surprise round, the ghoul
+  had stepped; read before it (`o_b9t`, with a lab trace of the slot search) it stands at 29,14 as the original's.
+- **The walking bands** (0x8257, on an event-0 square while [4C61] 0 and [4C09] not 255: RANDOM 99 <= [4C04] 10, then the
+  band [4C0A] from the tables at 0x91BF, [4C0A] + 1 after each fight, none after band 7; a rest draws RANDOM 5): from 9,4 N
+  onto 9,3, [4C0A] poked, the original's roll by its seed 9 (first draw 8), ours by GBR_ROLLS 8: band 0 **17/17, 37**; 1
+  **13/13, 185** (by five); 2 **15/15, 18**; 3 **18/18, 69**; 4 **13/13, 87**; 5 **19/19, 56**; 6 **16/16, 130**; 7 **13/13,
+  169** (`w0`-`w7`; each gap from ours' all-killed sum is undead turned or a member down).
+- No fix. Row B checked: no Champions fight left in it. **Still Combat's in Champions' partly rows** (the blocks' COMBATs,
+  `dis/`): A (ECL1.32, Throtl: about ten, none fought), and unfought ones in G (2.67), I (2.68), M (3.81), O (3.82), R (3.97).
+
 ### Compared (Combat 281, 2027-01-01): the camp's MEMORIZE, the god's SPECIAL spells; one fix (lab only)
 
 Main 359's request. Lab `~/gbr/combat_lab/combat281` (the original: klab `combat267/klab` on :85, slot H = main 324's
