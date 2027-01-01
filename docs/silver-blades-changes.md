@@ -2338,3 +2338,14 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
   0.7 s, `s_vi359c` k05 equal once it goes); TRADE WITH WHOM?'s Esc does nothing (the pick and its light stay, as every
   later key but E); HALVE and JOIN on the MIRROR (nothing); USE on the readied PLATE MAIL (nothing) and on the unreadied
   LONG SWORD (MUST BE READIED, then the page).
+- **The camp's DISPLAY** (`dt359c`, `ds359`: ENCAMP, MAGIC, DISPLAY; Talonius' Silver camp.pas CampDisplayMenu, read
+  only): no title, a lit blank at 1,4, the members cyan, each effect by the game's own label (FIRE RESISTANT (RING),
+  WEARING MAGICAL BOOTS, IMMUNE TO DISEASE, INVISIBLE (RING), WEARING MAGICAL CLOAK; none: <NO MAGICAL EFFECTS>), Down /
+  Up move the light, End and Home do nothing, NEXT shows the last rows with PREV EXIT; leaving it, the camp's box is
+  empty. Ours had Pool's page (the DISPLAY title, no light, Pool's labels: FIRE RESISTANCE, DISPLACED, <NO SPELL
+  EFFECTS>, and some effects missing: held ids over 0x200 named nothing) and kept THE PARTY MAKES CAMP...: **fixed**
+  (game.json `display_effects`: the labels read from START.EXE, 38-byte entries from effect 0, by the new
+  scripts/formats/effect_names.gd; menus `display_list`, `display_list_arrows`; camp_screen.gd). Ours `s_dt359b`
+  pixel-equal on all 13 frames. **Lab note:** `sorun342.sh` laid the Player's files over olab's SAVE without removing
+  slot H's old ones, so a member with no .SFX (ALWYN here) carried the lab save's CHRDATH4.SFX effects (76, 78, 72:
+  IMMUNE TO DISEASE, CARRYING MAGICAL STONE in `dt359`); `st310/sorun359.sh` removes them first (`dt359c`).

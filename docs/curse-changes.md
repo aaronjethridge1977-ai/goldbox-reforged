@@ -741,6 +741,14 @@ Not yet checked in DOSBox unless it says so.
   lit, Esc: ALTER with ORDER lit (`o10`), Esc: the camp's SAVE (`o11`), Esc: AREA (`o12`)); ours lit DROP, VIEW, CAST
   (EXIT's place): ORDER's SELECT stage joins menus alter_sub_esc_keeps_light (camp_screen.gd). Ours `c_t358o` before,
   `c_t358o2` equal after (the fire's frame and ours' mini-map only). Champions the same (champions-changes).
+  **VIEW's SPELLS, ITEMS' HALVE and JOIN, the camp's DISPLAY; main chat 359, seen + the routines; one difference, fixed**
+  (check 723's start in slot G, RandSeed 11111111; lab `data/w359` a, c, d frames by `crun.sh`; ours `data/w343/c_t359a`,
+  `c_t359c`, `c_t359d` / `c_t359d2`; Talonius' Curse camp.pas CampDisplayMenu, read only): (11) **the camp's box is empty
+  after DISPLAY** (`d07`-`d08`: MAGIC, DISPLAY, Esc, Esc: no THE PARTY MAKES CAMP...; the routine ends in
+  DisplayNoncombatInterface): ours kept the line: fixed for every game (camp_screen.gd). Equal: VIEW's SPELLS (ALWYN's
+  and FAELAR's SPELLS IN MEMORY, the lone EXIT; S on DURGIN's ITEMS EXIT does nothing: `a05`-`a16`), and DURGIN's
+  arrows (`c10`-`c16`): HALVE on an unreadied 10 ARROWS makes 5 and 5 after it, JOIN folds all three stacks, the readied
+  one too, into an unreadied 30 ARROWS; HALVE and JOIN on the LONG BOW do nothing.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
