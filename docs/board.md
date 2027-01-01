@@ -176,6 +176,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -196,6 +197,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -741,6 +743,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -836,10 +840,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
-- 2027-01-01 · combat (Combat 280) · **Pools (lab only): a hand weapon's TARGET at AIM counts the range to the figure's own square** (game.json fight_menu aim_range_to_cell, now the attack's too; combat_screen.gd _aim_why; DOSBox combat279/pd `o_at1` k79-k87: ALWYN's MACE, RANGE = 2 and no TARGET on each WALKING TREE, the middle one's lower square touching him; ours `u_at2` 0 px in six frames; Talonius' Pools cbtacts.pas AimTargetMenu, read only). Before: TARGET on any figure with a square touching. pools-changes §7.115.
 - 2027-01-01 · main (chat 359) · **Silver (Jeremy's game): SCRIBE lists a cleric's (anyone's) scroll spells their classes can cast; a pick needs a slot of the spell's class. Every game: MEMORIZE's counts each at its own column (a two-digit count no longer pushes the rest)** (game.json scribe_by_class; scripts/game/party_member.gd; camp_screen.gd, Combat's screen: a few lines, this push; *seen* olab `c359/st310/mg359` k10 with ours `s_mg359b` 0 px; pdlab `g359/pd/mg359_p163a_start` k05 with ours `o_mg359b` 0 px; Talonius' Silver magic.pas AddScrollSpells, Pools camp.pas DisplaySpellSlots, read only). Before: HAS NO COPYABLE SCROLLS; "10  2  1".
 - 2027-01-01 · main (chat 359) · **Silver (Jeremy's game): VIEW's sheet lights the word taken again after each of its pages (SPELLS, TRADE, DROP); the SPELLS page has no rope under its title (Pools' too)** (game.json menus view_keeps_word, list_title_rope; scripts/character_sheet.gd, Combat's screen: small, this push; *seen* olab `c359/st310/vs359` k12-k13, second look `vt359`; Talonius' Silver viewchar.pas ViewCharMenu, SpellMenu, read only). Before: ITEMS lit; the rope.
 - 2027-01-01 · main (chat 359) · **Every game: the camp's box is empty after MAGIC's DISPLAY** (scripts/camp_screen.gd, Combat's screen: one line, this push; *seen* Curse pl.py check 723's start `data/w359` d07-d08, Champions klab `tr359/cd359` o8, Silver olab `dt359c`; Talonius' Pool, Curse, Silver and Pools CampDisplayMenu end in DisplayNoncombatInterface, read only). Before: THE PARTY MAKES CAMP... stayed.
@@ -886,12 +891,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
-- 2027-01-01 · main (chat 359) · **Silver lab runs by `c340/st310/sorun342.sh` (main 342-358) left slot H's old files in olab's SAVE**: a member whose .SFX the Player's folder lacks (ALWYN in `H_p138f_wyverns_won`) carried the lab save's CHRDATH4.SFX effects (76, 78, 72) in the original. `c359/st310/sorun359.sh` removes CHRDATH* / SAVGAMH.* / VAULTH.* first. A ruling that leaned on such a member's effects wants a second look. Also: the lab's old copies (c150-c348, c310, c311, c270/wta) are gone since the reboot; main's gate worktree is now `data/g359/wta`.
 
 ## For the Test List
+
 
 
 

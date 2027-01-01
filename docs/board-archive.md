@@ -1,6 +1,18 @@
 # Board archive
 
 
+## Archived 2027-01-01 12:41 (Gold Box Lead)
+
+### Rule changes
+
+- 2027-01-01 · combat (Combat 280) · **Pools (lab only): a hand weapon's TARGET at AIM counts the range to the figure's own square** (game.json fight_menu aim_range_to_cell, now the attack's too; combat_screen.gd _aim_why; DOSBox combat279/pd `o_at1` k79-k87: ALWYN's MACE, RANGE = 2 and no TARGET on each WALKING TREE, the middle one's lower square touching him; ours `u_at2` 0 px in six frames; Talonius' Pools cbtacts.pas AimTargetMenu, read only). Before: TARGET on any figure with a square touching. pools-changes §7.115.
+
+### Findings for everyone
+
+- 2027-01-01 · main (chat 359) · **Silver lab runs by `c340/st310/sorun342.sh` (main 342-358) left slot H's old files in olab's SAVE**: a member whose .SFX the Player's folder lacks (ALWYN in `H_p138f_wyverns_won`) carried the lab save's CHRDATH4.SFX effects (76, 78, 72) in the original. `c359/st310/sorun359.sh` removes CHRDATH* / SAVGAMH.* / VAULTH.* first. A ruling that leaned on such a member's effects wants a second look. Also: the lab's old copies (c150-c348, c310, c311, c270/wta) are gone since the reboot; main's gate worktree is now `data/g359/wta`.
+
+
+
 ## Archived 2027-01-01 10:44 (Gold Box Lead)
 
 ### Rule changes
