@@ -168,6 +168,13 @@ func _draw() -> void:
 	# Champions (game.json icon_editor black_page; main chat 357, klab tr357 ca357_o8): the page and row 24 black.
 	var black_page := bool(_cfg().get("black_page", false))
 	g.img.fill(GameScreen.EGA[0 if black_page else 8])
+	# Curse (frame_swap): the frame's glyphs are drawn over the page's black (colour 0), so their see-through pixels show
+	# dark grey under the combat palette, as their black lines (DOSBox ~/gbr/lab/data/w357/b10.png: seven dot pairs on
+	# rows 5-6 and 189-190, dark grey; Combat 280). Ours drew them over the page's grey, which the swap made black.
+	var frame_rects: Array[Rect2i] = [Rect2i(0, 0, 320, 8), Rect2i(0, 184, 320, 8), Rect2i(0, 8, 8, 176), Rect2i(312, 8, 8, 176)]
+	if bool(_cfg().get("frame_swap", false)):
+		for r in frame_rects:
+			g.img.fill_rect(r, GameScreen.EGA[0])
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 23, 22)
@@ -181,7 +188,7 @@ func _draw() -> void:
 	# data/w343/c_t357b/k14.png with this swap: 2,512 px apart to 14, seven frame dots). The SAVE question's whole-page
 	# swap (normal palette again) puts the frame back.
 	if bool(_cfg().get("frame_swap", false)):
-		for r in [Rect2i(0, 0, 320, 8), Rect2i(0, 184, 320, 8), Rect2i(0, 8, 8, 176), Rect2i(312, 8, 8, 176)]:
+		for r in frame_rects:
 			_swap_0_8_in(g.img, r)
 	var shown := _trial if not _trial.is_empty() else _new
 	g.text(8, 6, "OLD", GameScreen.WHITE)

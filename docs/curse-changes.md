@@ -723,6 +723,10 @@ Not yet checked in DOSBox unless it says so.
   does (its black lines dark grey, its dark grey dots black; `data/w357` b10); ours drew it in the normal colours
   (2,512 px apart). Now icon_editor.gd swaps black and dark grey on the frame cells (game.json icon_editor frame_swap):
   ours `combat_lab/combat278/cu` k13 14 px from b10 (seven frame dots, known-differences), k14 14 px from b11-b13.
+  **The seven frame dots; Combat 280, fixed**: they are the frame glyphs' see-through pixels, which show the page's
+  black (colour 0), dark grey under the combat palette; ours laid the glyphs over the page's grey, which the swap made
+  black. Now black goes under the frame's cells before the glyphs (icon_editor.gd, with frame_swap): ours
+  `combat_lab/combat280/cu` k04 **0 px** from b10, and 0 px from b11-b13 above row 24.
   **ICON's lists, the camp after ICON, VIEW's ITEMS, ORDER's Esc; main chat 358, seen + the routines; two differences, fixed** (check
   723's start in slot G, RandSeed 11111111; lab `data/w358` i00-i28, j00-j16, v / w / x / y frames, `crun.sh`; Talonius'
   Curse camp.pas, viewchar.pas, charhlp.pas PrintBottomLine, read only): (9) **the camp's box is empty after the ICON
