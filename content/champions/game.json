@@ -111,6 +111,8 @@
 	"special_spells": {"class": 2, "first": 101, "last": 107, "label": "   SPECIAL SPELLS:", "_about": "Combat 281 (main 359's request; DOSBox klab tr359/cm359_o7, BAND AIDA from g324/kr_p26: SPELLS IN GRIMOIRE opens with SPECIAL BLESS, and '   SPECIAL SPELLS: 1' under the cleric's counts; GAME.OVR 0x1B15D, length-prefixed '   Special Spells:' between the Druid's and the Magic-User's labels): camp MEMORIZE's SPECIAL group and count as Death Knights' (camp_screen.gd _specials_known), the known flags from the game record (spells_known 0x63: BAND AIDA 104-106, holding 104 and 106)."},
 	"_spell_level_zero": "Main chat 359 (DOSBox klab tr359/cz359: VIEW, SPELLS, BAND AIDA's and BOO BEGONE's god spells (REMOVE CURSE, CHARM PERSON; SILENCE 15' RADIUS) under SPECIAL, o16 / o21; as Death Knights'): the level-0 spells' heading. Ours read 1ST LEVEL twice.",
 	"menus": {
+		"scribe_none_note": false,
+		"_scribe_none_note": "Main chat 362 (DOSBox klab tr362 se362 and sf362 from g324/kr_p26, MOONSHINE with three unread MU scrolls, ENCAMP MAGIC SCRIBE: the box empties (THE PARTY MAKES CAMP... gone) and no note at 0.1, 0.3, 0.8 or 1.8 s, SCRIBE stays lit, twice): SCRIBE with nothing to copy says nothing; ours said <NAME> / HAS NO COPYABLE SCROLLS (Pool's). camp_screen.gd.",
 		"display_list": true,
 		"display_list_arrows": true,
 		"_display_list_arrows": "Main chat 359 (DOSBox klab tr359/cd359: End, End, Home left the lit blank at 1,4 (o4-o6), Down lit SIR LOIN's <NO SPELL EFFECTS> (o7)): the DISPLAY list moves on Down / Up, Home and End do nothing (camp_screen.gd); Curse's the opposite.",
