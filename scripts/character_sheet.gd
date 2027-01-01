@@ -1544,8 +1544,9 @@ static func _wears_armour(m: PartyMember) -> bool:
 ## Pool says OOPS! at USE.
 ## Silver Blades (game.json item_use uses_first; viewchar.pas UseItem, magic.pas CastSpell, read only; DOSBox, save J:
 ## TOMAS's NECKLACE, film nk frames 72-77): a combat-only item's USE outside a fight prints <NAME> / USES AN ITEM and the
-## item first, pauses, then asks THAT ITEM / IS A COMBAT-ONLY ITEM... USE IT?; NO keeps it, YES spends a use. Curse's
-## routines read the same (not seen there); Pool's asks first.
+## item first, pauses, then asks THAT ITEM / IS A COMBAT-ONLY ITEM... USE IT?; NO keeps it, YES spends a use. Curse
+## too (main chat 361, DOSBox w361/y33: the question green on rows 19-20, its short pause unseen at 1.2 s); Pool's asks
+## first.
 static func _uses_first() -> bool:
 	return bool(GameData.game().get("item_use", {}).get("uses_first", false))
 
@@ -1991,8 +1992,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	var items := _current_menu()
 	# DROP IT?, IS IT A DEAL? (SELL, ID) and USE IT? take only Y and N: Enter, Esc and Left / Right do nothing (main
 	# chat 90, DOSBox: 3:0's camp VIEW ITEMS DROP and the arms and armour shop's SELL; check 300; USE IT?: chat 91, 304).
-	if _mode == "confirm" and _pending in ["drop", "sell", "id", "use"] and (cancel or event.is_action("ui_accept") \
-			or event.is_action("ui_left") or event.is_action("ui_right")):
+	# Curse's YesNoMenu loops MenuHorizontal until Y or N, so Enter takes the lit word (game.json menus yes_no_enter;
+	# main chat 361, DOSBox: w361/y33-y34, FAELAR's readied WAND OF FIREBALLS, USE IT? with NO lit, Enter: the list;
+	# Talonius' Curse menucore.pas YesNoMenu, read only).
+	var yn_enter := bool(GameData.game().get("menus", {}).get("yes_no_enter", false))
+	if _mode == "confirm" and _pending in ["drop", "sell", "id", "use"] and (cancel \
+			or (event.is_action("ui_accept") and not yn_enter) or event.is_action("ui_left") or event.is_action("ui_right")):
 		return
 	# The VIEW page's menu (VIEW:ITEMS ... EXIT) and the ITEMS menu (READY USE TRADE ...) take only their letters and
 	# Esc (EXIT): Enter and Left / Right do nothing (main chat 90, DOSBox at 3:0's camp, check 303).
@@ -2397,8 +2402,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif _pending == "use" and it != null:
 					_say(_use_item(m, it, true))
 				_mode = "items"
-				if _pending == "use" and _uses_first():
-					_pick = maxi(_item_menu().find("USE"), 0)   # Silver: USE stays lit (film nky)
+				if _pending == "use" and _uses_first() \
+						and bool(GameData.game().get("menus", {}).get("items_keep_word", false)):
+					_pick = maxi(_item_menu().find("USE"), 0)   # Silver: USE stays lit (film nky); Curse lights READY (w361/z34)
 			elif choice == "NO" or cancel:
 				if _pending == "use":
 					_scroll = null
