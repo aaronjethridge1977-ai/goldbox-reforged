@@ -66,6 +66,26 @@ YES): equal. Ours titled the page SPELLS TO BE MEMORIZED: **fixed**, game.json w
 `o_cm361c` o11-o13 0 px (ours' keys Up x4: its list still lacks the god's SPECIAL group, two lines shorter; the open
 request to Combat).
 
+### Compared (Combat 281, 2027-01-01): the camp's MEMORIZE, the god's SPECIAL spells; one fix (lab only)
+
+Main 359's request. Lab `~/gbr/combat_lab/combat281` (the original: klab `combat267/klab` on :85, slot H = main 324's
+`g324/kr_p26`; ours: `combat267/ours267.sh` over the same save, `o_m281`, `o_m281b`; `cmp.py`).
+
+- **Where the god's spells are kept:** the game record's known bytes (spells_known 0x63: BAND AIDA, Mishakal, knows 104
+  REMOVE CURSE, 105 BLESS, 106 CHARM PERSON; BOO BEGONE, Majere, 102 SILENCE 15' RADIUS), no .WIZ; the ids 101-107 are
+  class 2 at level 0 in START.EXE's table (the gods' extra spells). The label is GAME.OVR's, 0x1B15D, length-prefixed
+  `   Special Spells:` (between `     Druid Spells:` and `Magic-User Spells:`).
+- **Seen (the original, k1-k8):** BAND AIDA holds 104 and 106, so SPELLS IN GRIMOIRE opens with SPECIAL / BLESS (the one
+  known and not held) and `   SPECIAL SPELLS: 1` under `    CLERIC SPELLS:` (k1, as main's cm359_o7); the light on it
+  and MEMORIZE: the group goes, 1ST LEVEL's BLESS lit, `SPECIAL SPELLS: 0` stays (k3); Esc: `BAND AIDA'S SPELLS TO
+  MEMORIZE` with SPECIAL / *BLESS (k5), then MEMORIZE THESE SPELLS? YES NO (k6), YES back to MAGIC (k7). BOO BEGONE, who
+  knows and holds 102: no SPECIAL rows, `SPECIAL SPELLS: 0` (k8). Death Knights' rule (Combat 218) in every frame.
+- **Ours** had no SPECIAL group or line: **fixed** (game.json special_spells with Champions' label, the known flags from
+  the record when the game has no .WIZ: camp_screen.gd _specials_known); the pending list's title SPELLS TO MEMORIZE also
+  found by main 361 (its words entry kept). Ours 0 px in all eight frames (m1-m3, m5-m8 to k1-k3, k5-k8; m1 also to
+  main's cm359_o7).
+- Not seen: a member who knows no god spell (no line, by Death Knights' rule), the rest's time for the level-0 pick.
+
 ### Compared (main chat 359, 2027-01-01): VIEW's ITEMS, the light after TRADE and DROP; one fix (lab only)
 
 klab `tr359` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, SIR LOIN's list; ours `ours359.sh`, NOQOL). **The item menu's

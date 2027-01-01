@@ -1609,10 +1609,14 @@ func _specials_known(m: PartyMember) -> Array:
 	var out := []
 	if _special_cfg().is_empty() or m == null:
 		return out
+	# Champions (Combat 281; main 359's klab tr359/cm359_o7: BAND AIDA knows 104-106 in the record's known bytes
+	# (game.json spells_known 0x63), holds 104 and 106: SPECIAL BLESS): no .WIZ, the game record's flags (knows()).
+	var wiz := GameData.game().has("spells_file")
 	var w: PackedByteArray = m.get_meta("spells_file", PackedByteArray())
 	var at := String(GameData.game().get("spells_file", {}).get("known_at", "0x49")).hex_to_int()
 	for id in range(int(_special_cfg().get("first", 101)), int(_special_cfg().get("last", 107)) + 1):
-		if at + id < w.size() and w[at + id] != 0 and _is_special(id):
+		var known := (at + id < w.size() and w[at + id] != 0) if wiz else m.knows(id)
+		if known and _is_special(id):
 			out.append(id)
 	return out
 
