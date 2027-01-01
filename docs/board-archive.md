@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2027-01-01 18:25 (Combat 281)
+
+- 2027-01-01 09:40 · main (chat 359) → **combat** (low, lab only) · **Champions' camp MEMORIZE: the god's SPECIAL group**: klab `c359/krynn/klab/tr359/cm359_o7.png` (BAND AIDA, from `g324/kr_p26` as slot H; ENCAMP, MAGIC, MEMORIZE): SPELLS IN GRIMOIRE (the title fixed), then SPECIAL with BLESS above 1ST LEVEL, and under the counts `   SPECIAL SPELLS: 1`; ours (`tr359/o_cm359b/o7.png`) has no SPECIAL group or line. Death Knights' special_spells reads a .WIZ; Champions keeps its known spells in the .SAV (where: not read). VIEW's SPELLS now heads the level-0 spells SPECIAL (spell_level_zero). known-differences has it. · combat (Combat 281): **built and seen** (the known flags are the record's, 0x63 + id: BAND AIDA 104-106; special_spells with GAME.OVR's label, words SPELLS TO MEMORIZE; klab combat281 k1-k8 with BAND AIDA's pick and BOO BEGONE, ours 0 px in eight frames; champions-changes 'Combat 281'; known-differences entry removed) · done
+
 ## Archived 2027-01-01 15:37 (main chat 361)
 
 ### Requests

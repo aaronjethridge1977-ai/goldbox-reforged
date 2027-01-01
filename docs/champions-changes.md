@@ -56,6 +56,26 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 281, A): Throtl's fights and walking bands (row A still partly)
+
+Lab as 'Combat 281, B' (`batchA.sh`, `batchT.sh`, `both2.sh`: both.sh with ours' own opening key). No Throtl save in the
+labs: copies of `g324/kr_bA` with [4BF2] (the last block) poked to 32 load ECL1.32 in both (its init skipped in both, as
+[4BF2] is already 32), Throtl's flags [4C4A] [4C4B] [4C4C] (and [4C4D] for event 1) cleared. Every placement equal; every won
+page equal by ours' rules (worths as B's, giant rat 9):
+- **Fixed fights:** 1 at 7,15 ('THROTL'S OFF LIMITS TO YOU.', ATTACK) **21/21, 146**; 2 at 8,13 (the hobgoblins, ATTACK)
+  **17/17, 56**; 4 at 1,13 (ZOMBIES AND RATS, ATTACK: ten rats, five zombies) **21/21, 15** (the zombies turned); 8 at 14,14
+  (the voices, ATTACK) **15/15, 145**; 10 at 5,13 (the decaying bodies, ATTACK: ten rats, six skeletons) **22/22, 15**
+  (skeletons turned); 11 at 9,10 (clerics and hobgoblins, ATTACK) **16/16, 81**; 22 at 3,9 (the trap door, at the step)
+  **17/17, 295** (AXEL GREASE slain while held, the BLACK ROBE MAGE GOT AWAY: (1598 - 121) / 5) (`a1`-`a22`).
+- **Walking bands** (0x8320: RANDOM 99 <= 10 on an event-0 square, the band [4C0A] from the tables at 0x9D7C, + 1 after
+  each, none after 5; a rest draws RANDOM 5): from 7,14 N onto 7,13, the original's seed 9, ours GBR_ROLLS 8: band 0
+  **12/12, 31**; 1 **17/17, 31**; 2 **16/16, 18**; 3 **14/14, 191**; 4 **17/17, 54**; 5 **16/16, 251** (BAND AIDA down, a baaz
+  got away with its 5 steel) (`t0`-`t5`).
+- **Open:** event 9 at 1,11 (A CLERIC IS OPENING A CHEST., five skeletons and a cleric, TREASURE): the original's fight
+  opens but the lab reader never sees its foe list (three tries, `a9`); event 17 (the hobgoblins and THE SOLDIER JOINS YOUR
+  FOES) needs the SOLDIER along (event 16's NPC); event 4's LEAVE (the rats alone) not fought; events 12, 20 and 21 are
+  COMBATs with no monsters (a TREASURE: the pages', main's). No fix.
+
 ### Compared (Combat 281, B): the Throtl Temple's other fights and its walking bands; row B checked
 
 Lab `~/gbr/combat_lab/combat281` (`batchB.sh`, `batchW.sh`, `both.sh` as Combat 280's; `tools/place.py` / `krsv.py` repointed
@@ -79,7 +99,7 @@ skeleton 18, evil curate 345, hobgoblin 28).
   **13/13, 185** (by five); 2 **15/15, 18**; 3 **18/18, 69**; 4 **13/13, 87**; 5 **19/19, 56**; 6 **16/16, 130**; 7 **13/13,
   169** (`w0`-`w7`; each gap from ours' all-killed sum is undead turned or a member down).
 - No fix. Row B checked: no Champions fight left in it. **Still Combat's in Champions' partly rows** (the blocks' COMBATs,
-  `dis/`): A (ECL1.32, Throtl: about ten, none fought), and unfought ones in G (2.67), I (2.68), M (3.81), O (3.82), R (3.97).
+  `dis/`): A (ECL1.32: events 9 and 17 left, 'Combat 281, A'), and unfought ones in G (2.67), I (2.68), M (3.81), O (3.82), R (3.97).
 
 ### Compared (Combat 281, 2027-01-01): the camp's MEMORIZE, the god's SPECIAL spells; one fix (lab only)
 
