@@ -857,12 +857,18 @@ func scribable(table: SpellTable) -> Array:
 	# Silver Blades (game.json scribe_by_class; Talonius' Silver Blades magic.pas AddScrollSpells and ClassCanCastSpell,
 	# read only; DOSBox olab main chat 359 c359/st310/mg359 k10: ALWYN, a cleric, lists SPELLS ON SCROLLS, RAISE DEAD to
 	# SLAY LIVING): anyone lists the spells their classes can cast from a scroll, a scroll's list stopping at the first
-	# they can't; a cleric reads a scroll of slot 12 unread. Pool and Curse: the magic-user's spells, a magic-user only.
+	# they can't; a cleric reads a scroll of slot 12 unread. Curse (game.json scribe_any_class; Talonius' Curse magic.pas
+	# AddScrollSpells / AddAllScrollSpells and camp.pas CampScribeMenu, read only; DOSBox main chat 360, w360/crun.sh t
+	# from the lab start w360/sc360: ALWYN the cleric lists an unread cleric scroll's RAISE DEAD, FLAME STRIKE, CURSE,
+	# DURGIN the fighter a magic-user scroll's MINOR GLOBE, CLOUD KILL, FAELAR the magic-user a cleric scroll's; ours said
+	# HAS NO COPYABLE SCROLLS): anyone lists every spell on each scroll they can read, with no class test, and a cleric
+	# reads slot 12's scrolls unread. Pool: the magic-user's spells, a magic-user only (lab, chat 22).
 	var by_class := bool(GameData.game().get("scribe_by_class", false))
-	if class_level(1) == 0 and not by_class:
+	var any_class := bool(GameData.game().get("scribe_any_class", false))
+	if class_level(1) == 0 and not by_class and not any_class:
 		return out
 	var reading := table.effect(READ_MAGIC) > 0 and has_affect(table.effect(READ_MAGIC))
-	var cleric := by_class and (level_in(0) > 0 or CurseTraining.old_level(self, 0) > CurseTraining.level_at_change(self))
+	var cleric := (by_class or any_class) and (level_in(0) > 0 or CurseTraining.old_level(self, 0) > CurseTraining.level_at_change(self))
 	for it in items:
 		if it.raw.size() < 63 or not is_scroll(it):
 			continue
@@ -886,7 +892,7 @@ func scribable(table: SpellTable) -> Array:
 					if by_class:
 						if not CharacterSheet.scroll_class_can(self, bid, false):
 							break
-					elif table.spell_class(bid) != SpellTable.MAGE:
+					elif not any_class and table.spell_class(bid) != SpellTable.MAGE:
 						continue
 					out.append([it, o + k, bid, true])
 			continue
@@ -897,7 +903,7 @@ func scribable(table: SpellTable) -> Array:
 			if by_class:
 				if not CharacterSheet.scroll_class_can(self, id, false):
 					break
-			elif table.spell_class(id) != SpellTable.MAGE:
+			elif not any_class and table.spell_class(id) != SpellTable.MAGE:
 				continue
 			out.append([it, k, id])
 	return out
@@ -936,8 +942,10 @@ func scribe_refusal(table: SpellTable, row: Array) -> String:
 	var lvl := table.level(id)
 	# A slot at the spell's level (Curse's 4th and 5th too: Talonius' Curse camp.pas, spellSlots[class, level] > 0;
 	# read only; main chat 206, beside P174).
-	# Silver Blades' by the spell's own class (scribe_by_class; camp.pas CampScribeMenu, read only).
-	var sc := table.spell_class(id) if bool(GameData.game().get("scribe_by_class", false)) else 1
+	# Silver Blades' and Curse's by the spell's own class (scribe_by_class, scribe_any_class; camp.pas CampScribeMenu,
+	# read only).
+	var own := bool(GameData.game().get("scribe_by_class", false)) or bool(GameData.game().get("scribe_any_class", false))
+	var sc := table.spell_class(id) if own else 1
 	if lvl < 1 or lvl > top_level() or slots(sc, lvl) == 0:
 		return "YOU CAN NOT SCRIBE THAT SPELL."
 	return ""
