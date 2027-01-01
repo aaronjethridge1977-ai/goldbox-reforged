@@ -119,6 +119,34 @@ SPEED (o8), from PICS ORDER (o10), then Esc from ALTER SAVE (o11); ours lit SPEE
 alter_sub_esc_keeps_light. **PICS reads PICS ON  ANIMATION ON  EXIT** (o9; ours Pool's MONSTERS ON PORTRAITS ON): menus
 pics_animation, as Curse's (what PICS OFF changes in Champions not seen). Ours `o_cg356` pixel-equal (11 frames).
 
+### Compared (Combat 280, 2027-01-01): J's patrols (all 21 bands) and J7's pursuers; row J checked
+
+Lab `~/gbr/combat_lab/combat280` (`batchN.sh`, `seeds.py`, `tables.txt`, saves `ksv/` (game data: never commit); `both.sh`
+and `k280.py` are Combat 274's, repointed to `~/gbr/combat_lab/klabdeps` since main's lab c269 is gone). Champions' save
+keeps each script variable as a word: file offset 2 x (var - 0x4B00) + 1 (`[4BF2]` reads 64 at Neraka, MAYA's `[4C8B]` 1).
+
+- **J, Neraka's patrols** (ECL2.64 0x8456, an event-0 square): `[4C07]` + 1 per step, at 10 with `[4C05]` (patrols met)
+  at most 8, RANDOM 99 at most 8 (24 with `[7ECA]` 1): `[4C07]` 0, the band = base + RANDOM 6, base 7 on a square with
+  bit 0x80 or with `[4BC9]` at least 14, else 0, and 14 in the base (`[4C08]` 1, set by 'YOU HAVE DISCOVERED THE SECRET
+  BASE.'); two groups from the tables at 0x9477 on (the block's data begins 2 bytes in: the disassembler's 0x9475), each
+  count + RANDOM n; MONSTROUS FORCES SPOT YOU AND ATTACK. (GUARDS SPOT YOU AND ATTACK. in the base); `[4C05]` + 1 after.
+  The rest interrupted draws the same tables (0x84C3) with base 0 or 7 from the rest script.
+- From Combat 274's `B_j4` (the Player's p388 `neraka_arrive`, MAYA along) with `[4C07]` 9: (1,8) W onto (0,8) (bands
+  7-13), (15,9) W onto (14,9) with `[4C08]` 1 (14-20), (13,3) E onto (14,3) with `[4BC9]` 13 (0-6). The original's four
+  draws forced by its seed (DS:0x43AE; `seeds.py`: the first seed giving RANDOM 99 under 9 and the band), ours by
+  GBR_ROLLS (the same draws): band 12's first ours run (the tables read 2 bytes early) had 10 foes to the original's 13
+  (9 giant centipedes, 4 giant rats), which the right tables and the seed's draws 0, 5, 4, 1 give: the seed's second look.
+- Every band placed equal and its won page equal (ours' worth / 6, and ours' page for band 16: 177): band 0 **11/11, 220**;
+  1 **11/11, 136**; 2 **13/13, 246**; 3 **13/13, 300**; 4 **14/14, 345**; 5 **13/13, 245**; 6 **13/13, 55**; 7 **16/16, 32**;
+  8 **13/13, 285**; 9 **11/11, 190**; 10 **17/17, 348**; 11 **15/15, 19**; 12 **20/20, 54**; 13 **13/13, 200**; 14 **11/11,
+  220**; 15 **10/10, 165**; 16 **12/12, 177**; 17 **15/15, 300**; 18 **15/15, 279**; 19 **11/11, 131**; 20 **10/10, 143**
+  (`np0`-`np20`).
+- **J7 without MAYA** (0x8720: SIR KARL STAGGERS UP THE STAIRWAY AHEAD ... HIS HEAD LOLLS BACK AND HE DIES., then with
+  `[4C8B]` not 1 SIR KARL'S PURSUERS ARRIVE.: four baaz, four bozaks): `B_j4` at (9,14) W onto (8,14) with `[4C8B]` 2 and
+  `[4C08]` 1 (from the west and the north: walls): **14/14, 300 each** in both (five FLEES IN PANIC in the original, all
+  eight killed in the end; `j7w`).
+- No fix. Row J checked: no Champions fight left in it.
+
 ### Compared (Combat 275, 2026-12-30): L's minotaur patrol and pier, D's secret-door fights, C12's SEARCH skeletons, Jelek's inn; two fixes
 
 Lab `~/gbr/combat_lab/combat275` (`both.sh` and `ours2.sh` over Combat 274's `k274.py` and combat267's `ours267.sh`;
