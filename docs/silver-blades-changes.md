@@ -2349,3 +2349,19 @@ crossbow could shoot: AIM never offered TARGET and QUICK kept the hand weapon.
   pixel-equal on all 13 frames. **Lab note:** `sorun342.sh` laid the Player's files over olab's SAVE without removing
   slot H's old ones, so a member with no .SFX (ALWYN here) carried the lab save's CHRDATH4.SFX effects (76, 78, 72:
   IMMUNE TO DISEASE, CARRYING MAGICAL STONE in `dt359`); `st310/sorun359.sh` removes them first (`dt359c`).
+- **VIEW's SPELLS** (`vs359`: KELVAN's, ALWYN's, TOMAS's and NESSA's pages; Talonius' Silver viewchar.pas SpellMenu,
+  ViewCharMenu, read only): the page is the item list's frame, **no rope under the title** (k12), and EXIT brings the
+  sheet back with **SPELLS lit** (k13; the routine puts the menu's choice back after every word). Ours drew the rope and
+  lit ITEMS: **fixed** (the SPELLS page follows menus `list_title_rope`, as the item list, Pools' the same; menus
+  `view_keeps_word`, character_sheet.gd). Ours `s_vs359b` pixel-equal on all 30 frames. Second look `vt359` (KELVAN:
+  TRADE TO?'s EXIT lights TRADE, SELECT TYPE OF COIN's Esc lights DROP): equal. S on a sheet with no SPELLS (GARRET,
+  DURGIN) does nothing; Esc from the sheet leaves VIEW.
+- **SCRIBE for a cleric** (`mg359` k10, ALWYN; Talonius' Silver magic.pas AddScrollSpells / ClassCanCastSpell, camp.pas
+  CampScribeMenu, read only): the original lists SPELLS ON SCROLLS for anyone, each spell their classes can cast from a
+  scroll (a scroll's list stops at the first they can't; a cleric reads a cleric scroll unread), in the scrolls' order
+  with a level line at each change: RAISE DEAD, POISON, HARM, CAUSE CRITICAL, CAUSE SERIOUS, FLAME STRIKE, SLAY LIVING.
+  Ours offered magic-user spells to a magic-user only (ALWYN HAS NO COPYABLE SCROLLS): **fixed**, game.json
+  `scribe_by_class` (party_member.gd scribable; a pick needs a slot of the spell's own class, scribe_refusal). Ours
+  `s_mg359b` pixel-equal on frames 1-12 (13-14 the mini-map). Picking and resting not yet compared. Curse's routine
+  lists every spell on a readable scroll (no class test at all): not seen there yet, ours unchanged (Curse offers the
+  magic-user's only).
