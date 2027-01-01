@@ -766,6 +766,17 @@ Not yet checked in DOSBox unless it says so.
   refusals (YOU ALREADY KNOW THAT SPELL, YOU CAN NOT SCRIBE THAT SPELL.) show for one PauseOnly, gone by the 1.2 s shot:
   the routine's, not filmed. Pool the same (`w360/prun.sh 23 p`: ARN the fighter lists six RESTORATIONs; ours fixed).
   ITEMS' USE on a potion and a wand (`w360/sc360u`, frames `u00`-`u17`): filmed, ours not compared yet.
+  **ITEMS' USE on a readied wand; main chat 361, seen + the routines; one difference, fixed** (`w361/crun.sh` with
+  `START=w361/sc360u`, frames `w`, `x`, `y`, `z`; ours `data/w343/c_t361y` before, `c_t361y2`, `c_t361z` after; Talonius'
+  Curse viewchar.pas ToggleReadyItem / UseItem, magic.pas CastSpell, menucore.pas YesNoMenu, read only): ALWYN the cleric
+  can't ready the WAND OF FIREBALLS (READY leaves NO: Wrong Class, a bottom-line note gone by the shot), nor FAELAR with
+  shield and sword (hands full); TRADE to FAELAR, the shield unreadied, the wand readied (`y32`). (13) **USE of a readied
+  combat-only item outside a fight** (`y33`): THAT ITEM / IS A COMBAT-ONLY ITEM... green on rows 19-20, USE IT? YES NO
+  with NO lit; Enter took NO (`y34`), Y spent it (`z34`); READY lit after both. UseItem prints <NAME> / USES AN ITEM and
+  the item and pauses first (Curse's short pause, unseen at 1.2 s): Silver's order. Ours asked at once, one yellow line
+  at row 21, and Enter did nothing (Pool's): game.json item_use `uses_first`, menus `yes_no_enter` (Curse's YesNoMenu
+  loops MenuHorizontal until Y or N, so DROP IT? and IS IT A DEAL? take Enter too). After: 0 px (`k41`, `k42`; `k42`,
+  `k43`).
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
   177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
 - *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the

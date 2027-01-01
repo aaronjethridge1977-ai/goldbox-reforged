@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2027-01-01 15:37 (main chat 361)
+
+### Requests
+
+- 2027-01-01 13:40 · main (chat 360) → **Lead** (low, input, Silver lab) · **Match Silver's spell lists' keys?** In Silver's camp spell lists (MAGIC's SCRIBE, MEMORIZE, CAST; one menu routine) the original moves the light on **Up / Down only**; Home and End do nothing (olab `c359/st310/sc360` k08-k19: six Home at ALWYN's SCRIBE left SLAY LIVING lit; Talonius' Silver menucore.pas MenuVertical, read only). Ours moves it on Home / End too (Pool's and Curse's keys, where the original takes only Home / End and ours keeps Up / Down as QoL). Options: (a) keep ours: Home / End an extra, harmless (the same keys in every game); (b) match: Home / End do nothing in Silver's (and Pools') lists. Recommendation (a), as the inverse of the kept Pool / Curse QoL. known-differences has the line. · **Lead 14:55: (a), keep.** Same rule as Decisions 2026-12-07 (the camp spell lists keep both key sets as a QoL): Up / Down and Home / End both move the light in every game's lists. Keep the known-differences line as a QoL addition. · answered
+
 ## Archived 2027-01-01 13:38 (main chat 360)
 
 ### Rule changes
