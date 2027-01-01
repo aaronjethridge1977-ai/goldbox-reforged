@@ -209,13 +209,16 @@ func _setup_figure(c: Dictionary, body := false) -> void:
 ## 3) in list order: led when the order's chance (by the record's knighthood byte: 1 20, 2 40, 3 80; the original
 ## leaves another value unset) + 5 per CHA point over 13 beats 1d100 (0x23734); a led follower is no longer quick,
 ## so the player runs it. Returns [leader, follower] of the first lead (the only one the original names), or [].
+## Pools of Darkness the same (Talonius' Pools cbtacts.pas UseLeadership, read only): the leader a paladin, the chance by
+## the paladin level itself (1 20, 2 40, 3 and up 80: game.json leadership chance_clamp), no page (page false).
+## An NPC the player runs by SETTINGS' CONTROL NPCS (led) stays the player's.
 func leadership(rule: Dictionary) -> Array:
 	var order_at := String(rule.get("order", "0x22")).hex_to_int()
 	var level_at := String(rule.get("knight_level", "0x4C")).hex_to_int()
 	var chances: Array = rule.get("chance", [0, 20, 40, 80])
 	for c in combatants:
 		var m: PartyMember = c.who
-		c["quick"] = c.team != 0 or (m.raw.size() > 0x84 and m.raw[0x84] >= 128)
+		c["quick"] = c.team != 0 or (m.raw.size() > 0x84 and m.raw[0x84] >= 128 and not c.get("led", false))
 		set_record_quick(m, false)
 	var first := []
 	for l in combatants:
@@ -226,6 +229,8 @@ func leadership(rule: Dictionary) -> Array:
 			continue
 		var order: int = g[order_at]
 		var chance: int = int(chances[order]) if order < chances.size() else 0
+		if order >= chances.size() and bool(rule.get("chance_clamp", false)):
+			chance = int(chances[-1])
 		if lm.stats.size() > 5 and lm.stats[5] > 13:
 			chance += (lm.stats[5] - 13) * 5
 		for f in combatants:

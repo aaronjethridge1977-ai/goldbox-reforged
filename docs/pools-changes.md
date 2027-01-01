@@ -4007,3 +4007,41 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   CASTS A SPELL; row 24 8 px apart; the question yellow with NO lit).
 
 **Fixed**: six (lab only); code change: yes. Not built: the attack's range to the figure's own square (not seen).
+
+### 7.112 The Cave of the Beholder's minions: the pile in some original runs (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- Row 24's open item (§7.76: THE PARTY HAS FOUND TREASURE in one of four original runs, ours never). pdlab, a lab copy of
+  main 339's `H_mn9` (`combat279/sv/mn9`), ATTACK and the lab's win (foes poked dead, QUICK), then TAKE / ITEMS:
+  `o_mn1` k11 the pile **HAMMER**; `o_mn3` k13 **DAGGER**; `o_mn2` no treasure, TOMAS's sheet still with his readied
+  HAMMER (k29). The save holds one Hammer (TOMAS, CHRDATH4.THG) and one Dagger (HALDOR, CHRDATH1.THG): each pile is a
+  member's weapon thrown under the lab's QUICK at a foe poked dead (§7.77's dagger, Combat 262's answer). **Not a
+  difference**: in play the throw is the fight's own. Row 24 leaves nothing to Combat.
+
+### 7.113 The Palace's finale: its three fights placed (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- Row 26's open item ("the finale's fight (Combat's)"). pdlab from main 336's `H_ckh` with `fz3`'s keys and a cell read
+  before each fight (`combat279/pd/fz_keys.txt`, `o_fz1`); ours `u_fz1` (ours.sh, `g_ckh`), GBR_FIELDLOG against the
+  original's cells (cmpf.py): **the minions 46 of 46, Xoham 13 of 13, the balor 19 of 19**, equal with no roll given.
+  Second look `o_fz2` (another original run). Nothing left to Combat in row 26.
+
+### 7.114 A paladin's leadership of the party's NPCs (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- Talonius' Pools cbtacts.pas UseLeadership (read only), first thing in CombatMain: every party figure's quick byte from
+  its NPC flag; then each paladin of the party (not an NPC, OKAY, paladin level above 0) tries each NPC still
+  computer-run, OKAY, INT over 3: chance by the paladin level (1 20, 2 40, 3 and up 80) + 5 per CHA over 13 > 1d100;
+  a led NPC gets the player's menu. No page (Death Knights' has one). Ours had no Pools leadership: every NPC
+  computer-run (unless SETTINGS' CONTROL NPCS).
+- Seen: no save has a paladin, so a lab copy of R66t with HALDOR poked to PALADIN 23 (record 0xAE 3, classLevels 0x153 0
+  and 0x154 23; `combat279/sv/R66p`): chance 80 + 25 over any d100. pdlab `o_ld1` k78-k79: NACACIA (the NPC thief, INT
+  17) gets her own menu MOVE AIM USE GUARD QUICK (shots.py until_NACACIA stopped at it); second look `o_ld2`. In R66t
+  as it is (no paladin) she acts on her own (`o_sp3`, ours' `u_sp3*`). **Built**: game.json `leadership` (Death
+  Knights' rule with the game record's paladin level at 0x154 for both the test and the tier, `chance_clamp`, `page`
+  false); combat.gd leadership (an NPC the player runs by SETTINGS stays the player's), combat_screen.gd (no page when `page`
+  false). Ours `u_ld1`: NACACIA's menu; k78 against o_ld1 k79: the menu and panel equal (rows 11-13 the figures: other
+  dice).
+
+- Not matched: the draws' order. Pools rolls the leadership before the field's setup (CombatStart: clutter, placement,
+  initiative); ours after them (as Death Knights'), so a dice trace would part there. No Pools fight is dice-traced
+  yet; known-differences has it.
+
+**Built**: one rule (lab only); code change: yes.

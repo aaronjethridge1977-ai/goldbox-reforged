@@ -310,7 +310,7 @@ func open_event(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 		# Death Knights: the leaders take their followers before the field shows (Combat.leadership); the page waits for a
 		# key (shown wherever there is a screen, a lab's typed keys too).
 		var lead := _combat.leadership(lead_rule)
-		if not lead.is_empty() and DisplayServer.get_name() != "headless":
+		if not lead.is_empty() and DisplayServer.get_name() != "headless" and bool(lead_rule.get("page", true)):
 			_lead_page = lead
 			_refresh()
 			await _lead_key
