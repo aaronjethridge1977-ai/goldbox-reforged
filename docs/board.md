@@ -177,6 +177,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -197,6 +198,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -745,6 +747,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -842,11 +846,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
-- 2027-01-01 · combat (Combat 280) · **Curse (main path): the ICON page's frame dots are dark grey** (scripts/ui/icon_editor.gd, with game.json icon_editor frame_swap; DOSBox main 357's `data/w357` b10, b11-b13; ours combat280/cu k04 0 px): the frame glyphs' see-through pixels show the page's black, dark grey under the combat palette. Before: black (14 px, seven dot pairs on rows 5-6 and 189-190; known-differences entry removed).
-- 2027-01-01 · combat (Combat 280) · **Pools (lab only): a hand weapon's TARGET at AIM counts the range to the figure's own square** (game.json fight_menu aim_range_to_cell, now the attack's too; combat_screen.gd _aim_why; DOSBox combat279/pd `o_at1` k79-k87: ALWYN's MACE, RANGE = 2 and no TARGET on each WALKING TREE, the middle one's lower square touching him; ours `u_at2` 0 px in six frames; Talonius' Pools cbtacts.pas AimTargetMenu, read only). Before: TARGET on any figure with a square touching. pools-changes §7.115.
 - 2027-01-01 · main (chat 359) · **Silver (Jeremy's game): SCRIBE lists a cleric's (anyone's) scroll spells their classes can cast; a pick needs a slot of the spell's class. Every game: MEMORIZE's counts each at its own column (a two-digit count no longer pushes the rest)** (game.json scribe_by_class; scripts/game/party_member.gd; camp_screen.gd, Combat's screen: a few lines, this push; *seen* olab `c359/st310/mg359` k10 with ours `s_mg359b` 0 px; pdlab `g359/pd/mg359_p163a_start` k05 with ours `o_mg359b` 0 px; Talonius' Silver magic.pas AddScrollSpells, Pools camp.pas DisplaySpellSlots, read only). Before: HAS NO COPYABLE SCROLLS; "10  2  1".
 - 2027-01-01 · main (chat 359) · **Silver (Jeremy's game): VIEW's sheet lights the word taken again after each of its pages (SPELLS, TRADE, DROP); the SPELLS page has no rope under its title (Pools' too)** (game.json menus view_keeps_word, list_title_rope; scripts/character_sheet.gd, Combat's screen: small, this push; *seen* olab `c359/st310/vs359` k12-k13, second look `vt359`; Talonius' Silver viewchar.pas ViewCharMenu, SpellMenu, read only). Before: ITEMS lit; the rope.
 - 2027-01-01 · main (chat 359) · **Every game: the camp's box is empty after MAGIC's DISPLAY** (scripts/camp_screen.gd, Combat's screen: one line, this push; *seen* Curse pl.py check 723's start `data/w359` d07-d08, Champions klab `tr359/cd359` o8, Silver olab `dt359c`; Talonius' Pool, Curse, Silver and Pools CampDisplayMenu end in DisplayNoncombatInterface, read only). Before: THE PARTY MAKES CAMP... stayed.
@@ -871,35 +875,13 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-30 · main (chat 355) · **Silver: the camp's, MAGIC's and the walking menu's light come back on the word last taken** (game.json menus camp_own_lights, walk_light_kept: the Pools / Death Knights switches; *seen* twice olab `c340/st310/sc355a`, `sc355b`; Talonius' Silver camp.pas / explore.pas, read only): ALTER's / MAGIC's Esc light ALTER / MAGIC, leaving camp lights ENCAMP, VIEW's and CAST's return VIEW / CAST. Before: FIX, SEARCH, MOVE.
 - 2026-12-30 · main (chat 353) · **Curse (main path), Champions (lab only): Esc at the treasure's TAKE: MONEY ITEMS EXIT keeps the one shared light** (game.json loot take_esc_keeps_light; treasure_screen.gd, Combat's screen: a small change, this push; *seen* Curse pl.py check 723's start `data/w353` u05 / u09, second look u11; Champions klab tr353 the Citadel's cache `ca353_o12`, second look `cb353_o6` / `o10` / `o13`; Talonius' Curse menucore.pas / postcbt.pas LootTakeMenu, read only): ITEMS lit, Esc lights TAKE; MONEY lit, VIEW; EXIT lit, POOL. Before: POOL every time (Esc as EXIT's place). TAKE's EXIT unchanged (POOL). Silver, Pools, Death Knights unchanged (not seen; request to Combat).
 - 2026-12-30 · main (chat 352) · **Champions (lab only): Esc from the treasure's item list keeps the one shared light** (content/champions game.json loot list_exit_keeps_light; treasure_screen.gd unchanged; *seen* klab tr352 ch352_o5 / o9, the Tomb's spirit pile from the Player's p384 H): straight from VIEW TAKE POOL EXIT, Esc lights VIEW, EXIT TAKE. Before: Esc lit TAKE. As Curse, Silver, Pools and Death Knights.
-- 2026-12-29 · main (chat 343) · **Curse (main path): Esc at a script's WHO does nothing; the light and the question stay** (ecl.json who_esc_ignored; main.gd's WHO keys; *seen* pl.py at the sewers' WHO WILL CLIMB?, ECL2.3, frames `data/c343/w23`; Talonius' Curse MenuHorizontal). Pool's un-lights the member; Silver's as Curse's (main 342); Pools' takes the lit member (main 341).
-- 2026-12-29 · main (chat 341) · **Pools (lab only): Esc at a script's WHO takes the lit member; Home / End don't move it** (ecl.json who_esc_takes_lit, who_up_down_only; main.gd's WHO keys; DOSBox pdlab `g341/pd/ar1_H_ta341` k08, `ar3_H_ta341` k05-k12; Talonius' Pools SelectChar, read only). Before: Pool's (Esc = no one, Home / End step), still Pool's, Curse's and Silver's.
-- 2026-12-28 · combat (Combat Chat 261) · **Pools (lab only): Esc at TRADE TO? and TRADE WITH WHOM? leaves the pick as EXIT** (game.json menus whom_esc_exits; character_sheet.gd; DOSBox the Temple of Tyr's armory pile, lab combat259/pd lm k131-k133, pr k24-k28; Talonius' Pools SelectChar, read only). Before: Pool's rule (no one lit, the pick stays); Pool, Curse, Silver unchanged.
-- 2026-12-28 · combat (Combat Chat 261) · **Pools (lab only): a script's refresh (CALL 1) re-reads the wall ahead** (ecl.json refresh_reads_wall_ahead, as Curse's; DOSBox the Temple of Tyr's stairs to block 54, pl k25; Talonius' Pools eclmenu.pas UpdateEclDisplay, read only). Before: the wall ahead kept from the last step or turn.
-- 2026-12-28 · combat (Combat Chat 259) · **Silver Blades: the pile drops item kinds 55-57 (the giants' boulders) once the experience is counted** (content/silverblades pile_drops_types; spoils.gd gather; Talonius' Silver postcbt.pas PurgeTreasureItems, read only; DOSBox: the Dungeon's fire giants, TAKE straight to the coins; their +1 still counts in the 4351 each). Before: 6 BOULDERS listed on TAKE.
-- 2026-12-28 · combat (Combat Chat 259) · **Silver, Death Knights, Pools: Esc / EXIT from the treasure's item list straight from the menu (no money) come back on the shared light** (loot list_exit_keeps_light; treasure_screen.gd; DOSBox Silver level 5's secret compartment, two boots, lab combat259 sb/op bq4, br4, br7, br10): Esc with TAKE lit -> VIEW, with EXIT lit -> TAKE; EXIT -> TAKE. Before: TAKE every time (Pool's rule, kept for Pool, Curse, Champions).
-- 2026-12-28 · combat (Combat Chat 259) · **Silver, Pools: Left / Right move the light at the treasure's ITEMS: TAKE EXIT, wrapping** (list_arrows_move, as main 322's camp lists; treasure_screen.gd; DOSBox Silver br6, br12-br14). Before: the light stayed (Pool's).
-- 2026-12-28 · combat (Combat Chat 259) · **Pools (lab only): a fight's share adds the paladin's and the ranger's 10% and the cleric's at WIS 15** (content/pools xp_bonus_paladin_ranger, xp_bonus_cleric_over 14, as Silver's; party_member.gd gain_experience; Talonius' Pools postcbt.pas AwardExperience, read only; DOSBox the breach: KELVAN, a ranger, +21797 of 19816). Before: Pool's (no paladin or ranger bonus, the cleric's at 16).
-- 2026-12-28 · combat (Combat Chat 257) · **Pools: TREASURE's item id 255 is a random scroll** (scripts/ecl_vm.gd _treasure_by_ids, shared core: small, this lane; content/pools shop_tables random_scroll, the shop's builder; Talonius' Pools eclvm.pas EclTreasure, eclmenu.pas EclBuildRandomScroll, read only): a +1 MAGE SCROLL with three magic-user spells (each a d126 rolled again), made at the TREASURE; its plus counts 400 in the share. Seen: Kimarr's share 8658 (main 331 g331 pd/kl1 k13), ours now 8658 (was 8591). Death Knights unchanged.
-- 2026-12-28 · combat (Combat Chat 257) · **Pools: the round stops when a side empties** (content/pools side_empty_ends_round; combat.gd next_turn; Talonius' Pools combat.pas CombatMain, read only): after the action that leaves a side with no figure in play (the last foe fallen, dying or gone, or the whole party down), the round's other turns are dropped, its end runs and CONTINUE BATTLE is asked (or the fight is lost); once a fight, after YES the rounds play out. Seen in main 330's pdlab pokes (ended after the first member's action); ours combat257 o_qd3p. Pool, Curse, Silver unchanged (they play the round out).
-- 2026-12-28 · combat (Combat Chat 256) · **Every game: a monster's experience award is unsigned** (scripts/game/party_member.gd decode_u16 at 0xB8; xpAward a Word in Talonius' Pool, Curse, Silver and Pools types.pas, read only). Pools' TANETAL 44000, KALISTES 45000, GOTHMENES 46000 counted as negative before; main 328's Tanetal fight: ours 20016 each (was 9094), the original's 24580 with one member down and the throws' pluses.
-- 2026-12-28 · combat (Combat Chat 256) · **Pools (lab only): the wilderness field's river comes from the script's cell 0x33** (content/pools pools_wild river_cell; PoolsWild.river_cell; main.gd; Talonius' Pools types.pas placeRiver, read only; ECL1.3, 1.17, 1.25, 1.51, 1.80 write it). DOSBox combat256 r7/s0 k01-k02 (the Moonsea's river square (1,6)); ours u4. Before: never a river (Death Knights' 0x49F3 read).
-- 2026-12-28 · combat (Combat Chat 256) · **Champions: AIM boxes every square of a large figure; NEXT / PREV fly the box** (content/champions fight_menu box_footprint, aim_box_flight; DOSBox combat256 ch/nf f001-f003, nf4 x001-x055, s/n2: SIR LEBAUM's MINOTAURs). Before: one square, and the box jumped.
-
-
-
-
-
-
-
-
-
-
 
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
