@@ -4006,7 +4006,7 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   against o_sp3 k83 / k84 / k86 / k88 / k90 / k100: 0 px each (before: `u_sp3` walked the trees with TARGET and kept
   CASTS A SPELL; row 24 8 px apart; the question yellow with NO lit).
 
-**Fixed**: six (lab only); code change: yes. Not built: the attack's range to the figure's own square (not seen).
+**Fixed**: six (lab only); code change: yes. Not built: the attack's range to the figure's own square (not seen; built in §7.115).
 
 ### 7.112 The Cave of the Beholder's minions: the pile in some original runs (Combat 279, 2027-01-01; lab only, `GBR_GAME=pools`)
 
@@ -4045,3 +4045,21 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   yet; known-differences has it.
 
 **Built**: one rule (lab only); code change: yes.
+
+### 7.115 An attack's AIM: a hand weapon's TARGET by the range to the figure's own square (Combat 280, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- §7.111's open item. Talonius' Pools cbtacts.pas AimTargetMenu (read only) tests the attack as the spell: TARGET when
+  the weapon's range (a hand weapon's 0 taken as 1) is at least half the line from the attacker's square to the aim's
+  square (NEXT / PREV: the figure's own square); the line's clear-or-not result is unused.
+- Filmed: pdlab, combat278's `sv/R66t` with `pre_keys.txt` (combat279/pd), ALWYN's first menu at the trees' fight, AIM
+  with his MACE, NEXT five times: `combat279/pd/o_at1` k77 ALWYN RANGE = 0; k79 / k81 / k83 the middle, right and left
+  WALKING TREE, **RANGE = 2 and no TARGET** (the middle tree's lower square touches ALWYN); k85 ALWYN; k87 the middle
+  tree again, no TARGET. Four frames of the same ruling, with the routine.
+- **Fixed**: the hand weapon's test under `aim_range_to_cell` (combat_screen.gd _aim_why: the range from the attacker's
+  square to the aim's square, at most 1). Before: TARGET on any figure with a square touching (Pool's rule).
+- Ours `combat279/pd/u_at2` (ours.sh SEED=3, `G=g_R66t`, lab key origaim, until=ALWYN) k79-k84 against o_at1 k77-k87:
+  0 px each (320x200). Without origaim (`u_at1`) ours' SETTINGS default (the party skipped) walks the trees only, as meant.
+- Not built: a missile weapon's range test by the same line (ours keeps the nearest squares' clear line; not seen, no
+  save with a short-range missile beside a tall foe).
+
+**Fixed**: one (lab only); code change: yes.
