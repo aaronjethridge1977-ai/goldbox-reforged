@@ -89,7 +89,7 @@ work follows the Player's saves, so most areas have a few events compared, not a
 The camp's pages (no area; main chat 358, champions-changes 'main chat 358'): ICON's lists (FACE fixed), the camp after ICON, LEVEL. No row's status changes.
 VIEW's ITEMS, SPELLS and the camp's MAGIC (no area; main chat 359, champions-changes 'main chat 359'): the item menu's light after TRADE's EXIT and DROP's NO (READY), SPECIAL over the god's spells, SPELLS IN GRIMOIRE, DISPLAY's list and keys (fixed); MEMORIZE's SPECIAL group built by Combat 281 (champions-changes 'Combat 281'). No row's status changes.
 MEMORIZE THESE SPELLS? (no area; main chat 361, champions-changes 'main chat 361'): NO lit, equal; the pending page's title SPELLS TO MEMORIZE (fixed). No row's status changes.
-SCRIBE with nothing to copy (no area; main chat 362, champions-changes 'main chat 362'): the box empties, no note (fixed); SCRIBE THESE SPELLS? not reached (needs a scroll the original lists). No row's status changes.
+SCRIBE with nothing to copy (no area; main chat 362, champions-changes 'main chat 362'): the box empties, no note (fixed); after READ MAGIC: SPELLS ON SCROLLS, the CAST list's kept light and SPELLS TO SCRIBE (fixed), SCRIBE THESE SPELLS? NO lit (equal); ours' extra ENLARGE open. No row's status changes.
 
 ---
 

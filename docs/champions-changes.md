@@ -114,6 +114,19 @@ game.json menus `scribe_none_note` false (camp_screen.gd). Ours `o_sf362` o3-o5 
 Champions' read flag: its id is in START.EXE's unpacked spell table; ours also tells Champions' scrolls by ITEMS slot
 11-13, where Champions' kind 39 has slot 10, as Silver's: Silver has game.json `scroll_types`, Champions none yet).
 
+**SCRIBE reached** (the same chat; `so362`, keys in tools/lab/README.md 'Chat 362'): MOONSHINE memorizes READ MAGIC
+(MEMORIZE THESE SPELLS? YES), MAGIC REST's REST (to 15:16), CAST READ MAGIC: **the list again with SLEEP (2) lit** (the
+cast row kept; sm362 o15, sn362, so362 o15; ours lit ICE STORM: **fixed**, game.json `cast_keeps_light`, Curse's);
+Esc, SCRIBE: MOONSHINE'S SPELLS ON SCROLLS, 3RD LEVEL DISPEL MAGIC, HOLD PERSON (known), PROTECTION FROM EVIL, 10'
+RADIUS, PROTECTION FROM NORMAL MISSILES, 4TH LEVEL FUMBLE, REMOVE CURSE, the last lit (o17); DISPEL MAGIC marked (o19);
+Esc: **MOONSHINE'S SPELLS TO SCRIBE** (o20; ours SPELLS TO BE SCRIBED: **fixed**, words `spells_to_scribe`); Esc:
+**SCRIBE THESE SPELLS? YES NO, yellow, NO lit** (o21, o22: Curse's; equal). Ours saw no Champions scroll: **fixed**,
+game.json `scroll_types` [39, 40] (40 the cleric's Cler Scroll, `g324/kr_g24`). Ours `o_sr362` o15, o20-o22 **0 px**.
+**Open:** ours lists ENLARGE (id 12, the Red MU Scroll's one spell, known to MOONSHINE as HOLD PERSON is) between the two
+white scrolls' spells (`o_sr362` o17-o19); the original lists the white scrolls' six only. The rule is not read (a robe's
+colour? the scroll's byte 53, 16 against the whites' 36?); known-differences. The cast's own lines (`st362` o15-o20, shots at 0 to 3.8 s): the original goes straight
+back to the list, no line; ours shows MOONSHINE / IS AFFECTED over the camp first (about a second): open, known-differences.
+
 ### Compared (main chat 361, 2027-01-01): MEMORIZE THESE SPELLS?; one fix (lab only)
 
 klab `tr361` (`SL=H ONLYO=1 runk.sh` from `tr361/kp361`: `g324/kr_p26` with BAND AIDA's first memorized spell cleared,
