@@ -1140,6 +1140,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if choice == "YES":
 				_mode = "menu"
 				_pick = _back_light(0)
+				# Champions (game.json shop ask_yes_clears_text; main chat 366, klab tr366 sq366 o11: back from the question
+				# the text box is empty; ours drew the script's kept WHERE DO YOU WISH TO GO? again).
+				if bool(_layout().get("ask_yes_clears_text", false)):
+					_note.text = ""
 				_refresh()
 			else:
 				_close()
