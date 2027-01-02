@@ -51,12 +51,17 @@ static func _plain() -> bool:
 	return bool(_layout().get("plain_menu", false))
 
 
-## Silver Blades' vault (game.json vault plain_keys; main chat 366, DOSBox olab c366/st310 vt366 k19-k24, second look vv366
-## k14-k18; Talonius' Silver Blades vault.pas PoolVault's MenuHorizontal, read only): VIEW TAKE POOL EXIT opens on the
-## shared light (WITHDRAW lit: TAKE; DEPOSIT lit: VIEW), Left / Right move it (wrapping) and Enter takes the lit word; only
-## Up / Down of the extended keys do anything (the member). Before: VIEW lit each time, Left / Right and Enter nothing.
+## Silver Blades' vault (game.json vault plain_keys and shared_light; main chat 366, DOSBox olab c366/st310 vt366 k19-k24,
+## second look vv366 k14-k18; Talonius' Silver Blades vault.pas PoolVault's MenuHorizontal, read only): VIEW TAKE POOL EXIT
+## opens on the shared light (shared_light: WITHDRAW lit, TAKE; DEPOSIT lit, VIEW), Left / Right move it (wrapping) and
+## Enter takes the lit word (plain_keys); only Up / Down of the extended keys do anything (the member). Before: VIEW lit
+## each time, Left / Right and Enter nothing.
 static func _vault_plain() -> bool:
 	return bool(GameData.game().get("vault", {}).get("plain_keys", false))
+
+
+static func _vault_shared_light() -> bool:
+	return bool(GameData.game().get("vault", {}).get("shared_light", false))
 
 ## The chest picture main sets before opening (88 x 88).
 var picture: Image
@@ -160,7 +165,7 @@ func open_vault(spoils: Spoils, party: Array[PartyMember], place := "", who := 0
 	_vault = true
 	_place = place
 	_show_treasure()
-	if _vault_plain():
+	if _vault_shared_light():
 		_pick = lit     # the shared light as the script's menu left it (_vault_plain)
 		_refresh()
 
