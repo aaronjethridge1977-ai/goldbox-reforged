@@ -826,7 +826,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_refresh()
 		return
 	if _mode == "results":
-		if key in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE, KEY_SPACE]:
+		# Champions (game.json loot results_arrows; main chat 367, *seen* klab tr367 c13u o5, e27d o4, c7r o4, c7l: the
+		# treasure's THE PARTY HAS FOUND TREASURE! page went on to VIEW TAKE POOL EXIT on Up, Down, Right and Left; a
+		# letter (e, c7 o4) left it up): the arrows go on as Enter does.
+		if key in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE, KEY_SPACE] or (bool(_layout().get("results_arrows", false)) \
+				and key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]):
 			# The menu comes with nothing to take too (the original's VIEW POOL EXIT; lab,
 			# Combat Chat 4: 4:21's frogs, Tyranthraxus; main's closing-scene request).
 			# Silver Blades (game.json loot menu_only_with_treasure; Talonius' Silver Blades postcbt.pas PostCombat,
