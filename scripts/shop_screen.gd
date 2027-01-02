@@ -163,6 +163,7 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	_party = party
 	_buyer = clampi(who, 0, maxi(party.size() - 1, 0))
 	_mode = "menu"
+	_appraised_none = false
 	# Curse's shop keeps the shared highlight as it opens (Talonius' Curse shop.pas ShopMainMenu, read only: no reset;
 	# DOSBox, main chat 195, lab data/c195/ck41: Hillsfar's STORE, the second word, opens on VIEW); game.json shop
 	# open_keeps_lit. Pool's opens on BUY.
@@ -488,6 +489,12 @@ func _show_flash(text: String, refusal: bool = false) -> void:
 
 func _pool() -> void:
 	pile = CoinPile.pool(_party, pile)
+	# Pools (game.json shop.pool_clears_text; Combat 284): POOL draws the screen again, the text box emptied, unless the
+	# last APPRAISE found nothing (Talonius' Pools shop.pas ShopMainMenu: POOL redraws by APPRAISE's ok, read before any
+	# APPRAISE as whatever the stack holds; DOSBox pdlab combat284 ap3 k09 from main 340's H_rb1: POOL first, THEY SET UP
+	# A TEMPORARY STOCKADE. gone). Pool, Curse and Silver leave the box.
+	if bool(_layout().get("pool_clears_text", false)) and not _appraised_none:
+		_note.text = ""
 	_refresh()
 
 
@@ -502,6 +509,7 @@ func _share() -> void:
 ## it (Talonius' Pools shop.pas ShopMainMenu's defaultSelection, read only; DOSBox combat243: Esc from the list, s29 and
 ## s37, BUY lit; TAKE's Esc, s33, TAKE lit; POOL, s26, the longer menu's TAKE, the same index; YES, s38, BUY).
 var _menu_light := 0
+var _appraised_none := false     # the last APPRAISE found no gems or jewellery (Pools' POOL then leaves the box)
 
 
 func _back_light(other: int) -> int:
@@ -514,7 +522,11 @@ func _change_buyer(step: int) -> void:
 	if _party.is_empty():
 		return
 	_buyer = (_buyer + step + _party.size()) % _party.size()
-	_note.text = ""
+	# Pools (game.json shop.step_keeps_text; Combat 284): stepping the buyer draws only the party list, the text box kept
+	# (Talonius' Pools shop.pas SelectPrevNextChar, read only; DOSBox pdlab combat284 kp1 k09: Down, the stockade's line
+	# stays).
+	if not bool(_layout().get("step_keeps_text", false)):
+		_note.text = ""
 	_refresh()
 
 
@@ -651,8 +663,15 @@ func _appraise() -> void:
 		# AppraiseMenu, read only, both games): row 24 shows the line in green in place of the menu for the speed's
 		# pause, then the menu comes back; the text box is left as it was.
 		_mode = "menu"
+		_appraised_none = true
+		# Pools (game.json shop.appraise_none_clears_text; Combat 284): its shop draws the screen again after every
+		# APPRAISE, the text box emptied (Talonius' Pools shop.pas ShopMainMenu, read only; DOSBox pdlab combat284 ng1 k11,
+		# ALWYN's gems and jewellery poked to 0 in a lab copy of H_rb1). Pool's and Curse's leave the box.
+		if bool(_layout().get("appraise_none_clears_text", false)):
+			_note.text = ""
 		_show_flash("NO GEMS OR JEWELRY", true)
 		return
+	_appraised_none = false
 	_mode = "appraise"
 	_show_collection()
 
@@ -660,8 +679,8 @@ func _appraise() -> void:
 func _show_collection() -> void:
 	_note.text = "\n".join(collection_lines(_party[_buyer]))
 	_app_counts = [_party[_buyer].money[5], _party[_buyer].money[6]]
-	if not appraise_page() or appraise_labels():
-		_pick = 0       # Pool's and Pools' page open on GEMS; Curse's keeps the shared highlight (appraise_page)
+	if not appraise_page():
+		_pick = 0       # Pool's page opens on GEMS; Curse's and Pools' keep the shared highlight (appraise_page)
 	_refresh()
 
 
@@ -681,7 +700,7 @@ func appraise_one(jewel: bool) -> int:
 	# PLATINUM.).
 	_note.text = "THE %s IS VALUED AT %d %s." % ["JEWEL" if jewel else "GEM", _value, String(_appraise_cfg().get("unit", "GP"))]
 	_app_value = _note.text
-	if not appraise_page() or appraise_labels():
+	if not appraise_page():
 		_pick = 0
 	_refresh()
 	return _value
@@ -728,8 +747,10 @@ static func _appraise_cfg() -> Dictionary:
 
 ## Pools' page (game.json appraise "labels", Combat 283; DOSBox pdlab combat283 ap1 k10-k20 from main 340's H_rb1, the
 ## caravan's shop; Talonius' Pools money.pas AppraiseMenu, read only): both counts always, as "GEMS : n" on row 9 and
-## "JEWELRY : n" on row 10; the menu's words one space apart right after "APPRAISE : "; the light on the first word each
-## time the page or SELL KEEP is drawn (the menu's slots set afresh each pass); SELL KEEP under no query ("value_query").
+## "JEWELRY : n" on row 10; the menu's words one space apart right after "APPRAISE : "; SELL KEEP under no query
+## ("value_query"). The light is the one shared light, Curse's: the place of the word last taken, the first word when
+## that is past the menu's end (Combat 284, DOSBox pdlab kp1 k15: ALWYN's KEEP, then JEWELRY lit; Talonius' Pools
+## menucore.pas MenuHorizontal, read only). Combat 283's GEMS after each SELL was that rule.
 static func appraise_labels() -> bool:
 	return bool(_appraise_cfg().get("labels", false))
 
@@ -873,7 +894,7 @@ static func appraised_item(jewel: bool, value: int) -> GameItem:
 	for i in name.length():
 		rec[1 + i] = name.unicode_at(i)
 	# Pools (game.json appraise "keep_item"): type 47, name word 122 a gem, 123 a jewel (Talonius' Pools money.pas
-	# AppraiseMenu, read only; not seen yet: the lab's buyer was overloaded, so SELL alone).
+	# AppraiseMenu, read only; DOSBox pdlab combat284 kp1 k21: ALWYN's kept gem is GEM in VIEW's ITEMS).
 	var k: Dictionary = _appraise_cfg().get("keep_item", {})
 	rec[46] = int(k.get("type", 70))
 	rec[49] = int(k.get("jewel", 214)) if jewel else int(k.get("gem", 101))
