@@ -2810,7 +2810,8 @@ func _exec(ins: Dictionary) -> void:
 					if not (m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED]):
 						continue
 					var b := m.memorized_game_bytes()
-					for slot in mini(b.size(), 0x4A):
+					# Pools (ecl.json spell_slot_count 141; Combat 288): the record's spells[0..140]
+					for slot in mini(b.size(), int(EclScript.rule_value("spell_slot_count", 0x4A))):
 						if int(b[slot]) == id:
 							found = true
 							place = slot
