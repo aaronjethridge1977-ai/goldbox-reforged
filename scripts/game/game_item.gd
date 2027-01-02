@@ -28,6 +28,11 @@ static var names_path := ""
 ## 50 = 0: the only one of its 273 records; P227, Combat 179 saw the original play it as +0; original-bugs S2). The
 ## record keeps its byte, so the switch can be turned back on.
 static var plus_fixes: Array = []
+## Silver Blades (game.json appraise keep_item with "heal_old": P257, main chat 367): APPRAISE's KEEP in ours made Curse's
+## record (type 70, word 3 101 / 214) where Silver's is type 47, word 3 122 / 123 (Talonius' Silver Blades money.pas
+## AppraiseMenu, read only; DOSBox olab c367/st310/gk367b k08: GARRET's kept gem is GEM); in Silver's table 101 is
+## "2 Spells" (Jeremy's CHOP MCHACK: "2 SPELLS"). Such a record loads as Silver's and is saved so. main.gd sets it.
+static var keep_heal: Dictionary = {}
 var type := 0
 var plus := 0
 var readied := false
@@ -40,6 +45,12 @@ var raw := PackedByteArray()
 
 static func from_record(rec: PackedByteArray) -> GameItem:
 	var it := GameItem.new()
+	if not keep_heal.is_empty() and rec.size() >= SIZE and rec[46] == 70 and rec[47] == 0 and rec[48] == 0 \
+			and (rec[49] == 101 or rec[49] == 214):
+		rec = rec.duplicate()
+		var jewel := rec[49] == 214
+		rec[46] = int(keep_heal.get("type", 70))
+		rec[49] = int(keep_heal.get("jewel", 214)) if jewel else int(keep_heal.get("gem", 101))
 	it.raw = rec.duplicate()
 	var n := mini(rec[0], 41)
 	it.name = rec.slice(1, 1 + n).get_string_from_ascii().strip_edges()

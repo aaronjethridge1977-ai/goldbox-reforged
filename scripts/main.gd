@@ -345,6 +345,8 @@ func _ready() -> void:
 	CharacterSheet.game_path = _game_path
 	GameItem.names_path = _game_path   # P221
 	GameItem.plus_fixes = GameData.game().get("item_plus_fixes", [])   # P227
+	var keep_cfg: Dictionary = GameData.game().get("appraise", {}).get("keep_item", {})
+	GameItem.keep_heal = keep_cfg if bool(keep_cfg.get("heal_old", false)) else {}   # P257
 	for i in range(1, 7):
 		var m := PartyMember.load_files(_game_path.path_join("CHRDATA%d.SAV" % i), _game_path.path_join("CHRDATA%d.ITM" % i))
 		if m != null:
