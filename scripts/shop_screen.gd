@@ -120,6 +120,7 @@ var sheet: CharacterSheet
 var _keep_ok := true     # APPRAISE: KEEP offered for the piece just valued
 var _app_counts := [0, 0] # Curse's APPRAISE page: the gems and jewellery as the page last drew them
 var _app_value := ""      # Curse's APPRAISE page: the value line while SELL / KEEP is up
+var _view_lit := -1      # the shop menu's light as VIEW opened (Pools gives it back after the sheet: shop_view)
 var _mode := "menu"      # menu, list, appraise (the collection), value (SELL / KEEP), coins, amount, ask_leave
 ## The shop's money pile (CoinPile): POOL puts coins on it, TAKE and SHARE give them back.
 var pile := PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
@@ -608,8 +609,20 @@ func _view() -> void:
 		return
 	if not sheet.closed.is_connected(_after_view):
 		sheet.closed.connect(_after_view)
+	# Pools opens the sheet on ITEMS, and the shop's menu keeps its own light, VIEW lit again after (game.json menus
+	# first_word_on_open shop_view; DOSBox pdlab combat283 cs1 k20 ITEMS lit, k21 VIEW; Talonius' Pools shop.pas
+	# ShopMainMenu's defaultSelection, read only). Ours lit TRADE (the shop's VIEW's place).
+	if _shop_view_first():
+		_view_lit = EclVM.menu_lit(_menu_items().size())
+		EclVM.menu_hl = 0
 	sheet.open(_party, "SHOP", _buyer, true, 1, true)
 	sheet.shop_pile = pile     # an ID the purse can't pay comes from the pile (CharacterSheet.shop_pile)
+
+
+## Only a game naming the site (Pools); Curse's "every site" true leaves its shop as it was.
+static func _shop_view_first() -> bool:
+	var on = GameData.game().get("menus", {}).get("first_word_on_open", false)
+	return on is Array and "shop_view" in on
 
 
 func _after_view() -> void:
@@ -620,6 +633,9 @@ func _after_view() -> void:
 	if sheet != null and sheet.shop_pile_platinum > 0:
 		pile[4] += sheet.shop_pile_platinum
 		sheet.shop_pile_platinum = 0
+	if _view_lit >= 0:
+		_pick = _view_lit
+	_view_lit = -1
 	if visible:
 		_refresh()
 
@@ -644,8 +660,8 @@ func _appraise() -> void:
 func _show_collection() -> void:
 	_note.text = "\n".join(collection_lines(_party[_buyer]))
 	_app_counts = [_party[_buyer].money[5], _party[_buyer].money[6]]
-	if not appraise_page():
-		_pick = 0       # Pool's page opens on GEMS; Curse's keeps the shared highlight (appraise_page)
+	if not appraise_page() or appraise_labels():
+		_pick = 0       # Pool's and Pools' page open on GEMS; Curse's keeps the shared highlight (appraise_page)
 	_refresh()
 
 
@@ -661,9 +677,11 @@ func appraise_one(jewel: bool) -> int:
 	_value = piece_value(jewel, _rng)
 	_mode = "value"
 	_keep_ok = keep_offered(m)
-	_note.text = "THE %s IS VALUED AT %d GP." % ["JEWEL" if jewel else "GEM", _value]
+	# Pools values in platinum (game.json appraise "unit"; DOSBox pdlab combat283 ap1 k12: THE GEM IS VALUED AT 500
+	# PLATINUM.).
+	_note.text = "THE %s IS VALUED AT %d %s." % ["JEWEL" if jewel else "GEM", _value, String(_appraise_cfg().get("unit", "GP"))]
 	_app_value = _note.text
-	if not appraise_page():
+	if not appraise_page() or appraise_labels():
 		_pick = 0
 	_refresh()
 	return _value
@@ -671,12 +689,16 @@ func appraise_one(jewel: bool) -> int:
 
 ## A piece's value as APPRAISE draws it (the shop's and the temple's).
 static func piece_value(jewel: bool, rng: RandomNumberGenerator) -> int:
+	# Pools (game.json appraise "value_divisor" 2; Talonius' Pools money.pas AppraiseMenu, read only: each of Pool's
+	# values and ranges halved, in platinum; DOSBox pdlab combat283 ap1 k12 500, k16 850).
+	var d := int(_appraise_cfg().get("value_divisor", 1))
 	if not TpDice.on:
-		return jewel_value(rng) if jewel else gem_value(rng)
+		return jewel_value_by(func(n: int) -> int: return rng.randi_range(0, n - 1), d) if jewel \
+				else gem_value_by(func(n: int) -> int: return rng.randi_range(0, n - 1), d)
 	# Lab replays (Player 22's (a)): the game's own stream, as the original draws it: a d100 (GAME.OVR
 	# 0x26900 a gem, 0x26B8D a piece of jewellery), then for jewellery Random(range) (START.EXE 0x8D1D).
-	return jewel_value_by(func(n: int) -> int: return TpDice.random(n, "appraise")) if jewel \
-			else gem_value_by(func(n: int) -> int: return TpDice.random(n, "appraise"))
+	return jewel_value_by(func(n: int) -> int: return TpDice.random(n, "appraise"), d) if jewel \
+			else gem_value_by(func(n: int) -> int: return TpDice.random(n, "appraise"), d)
 
 
 ## "YOU HAVE A FINE COLLECTION OF:" and the counts (APPRAISE, the shop's and the temple's).
@@ -697,7 +719,19 @@ static func collection_lines(m: PartyMember) -> PackedStringArray:
 ## drawn again only after SELL or KEEP), with "YOU CAN :" SELL KEEP. Every menu keeps the shared highlight's place
 ## (KEEP lights JEWELRY next; EXIT the temple's third word). game.json "appraise" "page"; Pool's is the text box.
 static func appraise_page() -> bool:
-	return bool(GameData.game().get("appraise", {}).get("page", false))
+	return bool(_appraise_cfg().get("page", false))
+
+
+static func _appraise_cfg() -> Dictionary:
+	return GameData.game().get("appraise", {})
+
+
+## Pools' page (game.json appraise "labels", Combat 283; DOSBox pdlab combat283 ap1 k10-k20 from main 340's H_rb1, the
+## caravan's shop; Talonius' Pools money.pas AppraiseMenu, read only): both counts always, as "GEMS : n" on row 9 and
+## "JEWELRY : n" on row 10; the menu's words one space apart right after "APPRAISE : "; the light on the first word each
+## time the page or SELL KEEP is drawn (the menu's slots set afresh each pass); SELL KEEP under no query ("value_query").
+static func appraise_labels() -> bool:
+	return bool(_appraise_cfg().get("labels", false))
 
 
 ## The page's menu words for `counts` ([gems, jewellery]).
@@ -719,16 +753,24 @@ static func draw_appraise_page(scr: GameScreen, m: PartyMember, counts: Array, v
 	scr.img.fill_rect(Rect2i(0, 24 * 8, 40 * 8, 8), GameScreen.EGA[0])
 	scr.text(1, 1, m.name, GameScreen.name_color(m))
 	scr.text(1, 7, "YOU HAVE A FINE COLLECTION OF:")
-	if int(counts[0]) > 0:
+	var labels := appraise_labels()
+	if labels:
+		scr.text(1, 9, "GEMS : %d" % int(counts[0]))
+		scr.text(1, 10, "JEWELRY : %d" % int(counts[1]))
+	if int(counts[0]) > 0 and not labels:
 		scr.text(1, 9, "%d GEM%s" % [counts[0], "" if int(counts[0]) == 1 else "S"])
-	if int(counts[1]) > 0:
+	if int(counts[1]) > 0 and not labels:
 		scr.text(1, 10, "%d PIECE%s OF JEWELRY" % [counts[1], "" if int(counts[1]) == 1 else "S"])
 	if value_line != "":
 		scr.text(1, 12, value_line)
-	var query := "YOU CAN : " if valuing else "APPRAISE : "
-	scr.text(0, 24, query, 13)
+	var query := String(_appraise_cfg().get("value_query", "YOU CAN : ")) if valuing else "APPRAISE : "
+	if query != "":
+		scr.text(0, 24, query, 13)
 	var s := ""
 	for w in words:
+		if labels:
+			s += (" " if s != "" else "") + String(w)
+			continue
 		s += (" " if valuing and s != "" else ("" if valuing else (" " if w == "EXIT" else "  "))) + String(w)
 	scr.menu_words(24, query.length(), s, lit)
 	scr.update()
@@ -739,19 +781,20 @@ static func gem_value(rng: RandomNumberGenerator) -> int:
 
 
 ## `random` is Random(n): 0..n-1. The table: GAME.OVR 0x26904.
-static func gem_value_by(random: Callable) -> int:
+## `d`: every value divided (Pools' 2).
+static func gem_value_by(random: Callable, d: int = 1) -> int:
 	var r: int = random.call(100) + 1
 	if r <= 25:
-		return 10
+		return 10 / d
 	if r <= 50:
-		return 50
+		return 50 / d
 	if r <= 70:
-		return 100
+		return 100 / d
 	if r <= 90:
-		return 500
+		return 500 / d
 	if r <= 99:
-		return 1000
-	return 5000
+		return 1000 / d
+	return 5000 / d
 
 
 static func jewel_value(rng: RandomNumberGenerator) -> int:
@@ -759,12 +802,13 @@ static func jewel_value(rng: RandomNumberGenerator) -> int:
 
 
 ## The table: GAME.OVR 0x26B95 (a d100, then the base + Random(range)).
-static func jewel_value_by(random: Callable) -> int:
+## `d`: every base and range divided (Pools' 2).
+static func jewel_value_by(random: Callable, d: int = 1) -> int:
 	var r: int = random.call(100) + 1
 	for row in [[10, 100, 900], [20, 200, 1000], [40, 300, 1500], [50, 500, 2500], [70, 1000, 5000], [90, 2000, 6000]]:
 		if r <= row[0]:
-			return row[1] + int(random.call(row[2]))
-	return 2000 + int(random.call(10000))
+			return row[1] / d + int(random.call(row[2] / d))
+	return 2000 / d + int(random.call(10000 / d))
 
 
 ## SELL (true) or KEEP the piece just appraised (KEEP only when offered: `_keep_ok`).
@@ -772,7 +816,9 @@ func settle(sell: bool) -> void:
 	var m := _party[_buyer]
 	var said := ""
 	if sell or not _keep_ok:
-		var paid := appraisal_pay(m, _value / 5)
+		# Pools pays the value itself, already platinum (game.json appraise "sell_divisor" 1; Talonius' Pools money.pas
+		# AppraiseMenu GivePlatinum(value), read only); Pool's value is gold, paid as platinum at 5 each.
+		var paid := appraisal_pay(m, _value / int(_appraise_cfg().get("sell_divisor", 5)))
 		said = paid[0]
 		pile[4] += int(paid[1])
 	else:
@@ -826,8 +872,11 @@ static func appraised_item(jewel: bool, value: int) -> GameItem:
 	rec[0] = name.length()
 	for i in name.length():
 		rec[1 + i] = name.unicode_at(i)
-	rec[46] = 70
-	rec[49] = 214 if jewel else 101
+	# Pools (game.json appraise "keep_item"): type 47, name word 122 a gem, 123 a jewel (Talonius' Pools money.pas
+	# AppraiseMenu, read only; not seen yet: the lab's buyer was overloaded, so SELL alone).
+	var k: Dictionary = _appraise_cfg().get("keep_item", {})
+	rec[46] = int(k.get("type", 70))
+	rec[49] = int(k.get("jewel", 214)) if jewel else int(k.get("gem", 101))
 	rec.encode_u16(55, 1)
 	rec.encode_u16(58, mini(value, 65535))
 	return GameItem.from_record(rec)
