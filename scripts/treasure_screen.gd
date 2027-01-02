@@ -55,11 +55,7 @@ static func _plain() -> bool:
 ## second look vv366 k14-k18; Talonius' Silver Blades vault.pas PoolVault's MenuHorizontal, read only): VIEW TAKE POOL EXIT
 ## opens on the shared light (shared_light: WITHDRAW lit, TAKE; DEPOSIT lit, VIEW), Left / Right move it (wrapping) and
 ## Enter takes the lit word (plain_keys); only Up / Down of the extended keys do anything (the member). Before: VIEW lit
-## each time, Left / Right and Enter nothing.
-static func _vault_plain() -> bool:
-	return bool(GameData.game().get("vault", {}).get("plain_keys", false))
-
-
+## each time, Left / Right and Enter nothing. The keys: Combat 286's vault_plain in _unhandled_input.
 static func _vault_shared_light() -> bool:
 	return bool(GameData.game().get("vault", {}).get("shared_light", false))
 
@@ -166,7 +162,7 @@ func open_vault(spoils: Spoils, party: Array[PartyMember], place := "", who := 0
 	_place = place
 	_show_treasure()
 	if _vault_shared_light():
-		_pick = lit     # the shared light as the script's menu left it (_vault_plain)
+		_pick = lit     # the shared light as the script's menu left it (_vault_shared_light)
 		_refresh()
 
 
@@ -883,7 +879,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# combat214's slot E): the vault's menus take the same keys: TAKE: MONEY ITEMS EXIT Right lit ITEMS, then EXIT (k04,
 	# k07, second look k13), Enter on the lit EXIT went back (k11); VIEW TAKE POOL MONEY ITEMS EXIT Left / Right moved the
 	# light, wrapping (k15, k21-k22), Down / Up stepped the member (k18-k20), Enter on the lit VIEW opened the lit
-	# member's sheet (k24). Ours read Right as M (MONEY's coin list) and ignored the rest (Silver's vault too: main 366, _vault_plain).
+	# member's sheet (k24). Ours read Right as M (MONEY's coin list) and ignored the rest (Silver's vault too: main 366, _vault_shared_light).
 	var vault_plain := not _vault or bool(GameData.game().get("vault", {}).get("plain_keys", false))
 	if _plain() and _mode in ["menu", "take"] and vault_plain:
 		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
