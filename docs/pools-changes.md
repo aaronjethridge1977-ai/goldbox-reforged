@@ -4152,3 +4152,16 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 - **Ours before** (`o_sp363` k12): EXIT lit (the shared light at SPEED's place) and Pool's GAME SPEED = 4
   (0=FASTEST 9=SLOWEST). **Fixed**: game.json menus `speed_opens_first`, words `game_speed` (camp_screen.gd, Combat's
   screen: two flag-gated lines); `o_sp363b` k10-k16 equal but the camp fire's frame.
+
+### 7.122 VIEW: the camp's light after it; Left / Right on the VIEW page's and ITEMS' menus (main chat 363, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab `g363/pd`, from `p163a_start`): `vw363` (`e v esc esc`): Esc from VIEW comes back to the camp menu with
+  **VIEW lit** (k03); `vx363` (`e v Right Return`): the VIEW page's ITEMS EXIT, **Right lights EXIT** (k03), Return:
+  the camp with VIEW lit (k04); `vi363` (`e v i Right Right Left esc esc`): the ITEMS menu READY USE TRADE DROP JOIN EXIT,
+  **Right lights USE, then TRADE, Left USE** (k04-k06); Esc: ITEMS EXIT with ITEMS lit; Esc: the camp. Second look:
+  Talonius' Pools camp.pas CampMainMenu (its savedChoice put back each time round) and menucore.pas MenuHorizontal
+  (an extended Left / Right moves the light, wrapping), read only.
+- **Ours before** (`o_vw363` k12: SAVE lit after VIEW's Esc; `o_vx363` k12: Right did nothing, Pool's rule). **Fixed**:
+  camp_screen.gd (the camp's own light, `camp_own_lights`, back after the sheet) and game.json menus `view_arrows_move`
+  (character_sheet.gd, Combat's screen, flag-gated); `o_vw363b`, `o_vx363b`, `o_vi363b` equal in all frames but the camp
+  fire's. Also equal (`wv363`): the walking menu's VIEW, Esc, and MAGIC's Esc.

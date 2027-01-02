@@ -410,6 +410,11 @@ func _build() -> void:
 				# camp.pas, read only, prints THE PARTY MAKES CAMP... once before the menu's loop): VIEW redraws the
 				# screen, so the camp's box is empty on the way back.
 				_say_lines([])
+				# Pools (camp_own_lights; main chat 363, DOSBox pdlab g363/pd/vw363 k03: VIEW, Esc: the camp menu with VIEW
+				# lit; Talonius' Pools camp.pas CampMainMenu puts its savedChoice back each time round, read only): the
+				# camp's own light, not where the sheet left the shared one (ours lit SAVE).
+				if _own_light.has("camp"):
+					_pick = _own_light["camp"]
 			_refresh())
 	add_child(_sheet)
 

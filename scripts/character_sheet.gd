@@ -2030,8 +2030,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Enter on the VIEW page's TRADE opens TRADE TO?, on the item menu's USE gives MUST BE READIED; game.json menus
 	# enter_takes_lit).
 	var enter_lit := bool(GameData.game().get("menus", {}).get("enter_takes_lit", false))
-	if _mode in ["view", "items"] and ((event.is_action("ui_accept") and not enter_lit) or event.is_action("ui_left") \
-			or event.is_action("ui_right")):
+	# Pools moves the light on both with Left / Right, wrapping (game.json menus view_arrows_move; main chat 363, DOSBox
+	# pdlab g363/pd vx363 k03: VIEW's ITEMS EXIT, Right lit EXIT; vi363 k04-k06: ITEMS' menu, Right USE, Right TRADE,
+	# Left USE; Talonius' Pools menucore.pas MenuHorizontal, read only, as the camp's lists: list_arrows_move).
+	var view_lr := bool(GameData.game().get("menus", {}).get("view_arrows_move", false))
+	if _mode in ["view", "items"] and ((event.is_action("ui_accept") and not enter_lit) or (not view_lr \
+			and (event.is_action("ui_left") or event.is_action("ui_right")))):
 		return
 	# TRADE WITH WHOM? SELECT EXIT keeps its light on Left / Right (Enter is SELECT; main chat 90, check 302).
 	if _mode in ["whom", "coin_whom"] and (event.is_action("ui_left") or event.is_action("ui_right")):
