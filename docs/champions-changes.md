@@ -70,14 +70,18 @@ nor its coins; an item's plus is 400).
   (AXEL GREASE down: 1183 / 5); 36 at 1,12 (the undead dragons, ATTACK: four) **10/10, 1720**. Every fixed fight of the tomb
   now fought (the crypt door and room 19 Combat 269; 0x8994 and the swords' COMBATs are TREASUREs, main's). **Open:** the
   walking bands (0x81EF: spectral minions, or draconians with [4C9B] 1): they want [7ECA] 1 (the SEARCH mode, I read) and
-  didn't come on a plain step (`gw0`).
+  didn't come on a plain step (`gw0`), nor with SEARCH on (`gw0s`, the original's seed 0x10, 12,3 W: no fight).
 - **I (ECL2.68, the outpost; the Player's `C_southout_arrive`, slot C, no alarm; `i33a` and `i1` with [4CA4] 129):** 21 at
   14,9 (the card players, ATTACK, the alarm page) **14/14, 1054**; 23 at 9,2 (the children's draconians) **19/19, 408** (four
   got away with their steel: (2000 + 530 - 80) / 6); checkpoint 3 at 12,6 (MOVE AWAY?, ATTACK) **11/11, 657**; checkpoint 33
   after the alarm (eight guards) **15/15, 1187**; the isolated checkpoint 36 at 9,4 **11/11, 657**; the guards' LEAVE OR DIE
   16 at 14,0 **14/14, 1318** (two down: 5274 / 4); the large force 1 at 14,7 (alarm, ATTACK) **19/19, 640** (a kapak and a
   bozak got away with 30 steel: (3336 - 394 + 960 - 60) / 6); 20 at 14,6 (the evil door's ambush, the party surprised)
-  PENDING_I20.
+  **14/14, 302** ((1576 + 240) / 6). The first reads had two kapaks elsewhere (ours' cells after the surprise round; the
+  original's CELLSNEW read at 29,12, a second at 29,11): polled from the step (`kcells.py`, `i20d`), the original stands
+  the fourth kapak at 30,14 at 1.0 s, then 30,13 and 29,12 by 1.15 s, the surprise round's moves; ours' placement (a lab
+  print in the lab copy of placement.gd, `C282PL`) 30,14: equal. Not fought: event 0's guards (the alarm's walking band),
+  event 28's surprised commandant (the same foes as Combat 267's I11).
 - **O (ECL3.82, Duerghast; the Player's `I_i_duerghast`, slot I, the temple's flags 0):** 4 at 14,7 (the torture room,
   RESCUE) **16/16, 2591** (three down: 7775 / 3); 6 at 13,9 (the fighters' band, ATTACK) **12/12, 795**; 15 at 5,3 (Skyla,
   three pages) **16/16, 1241**; 19 at 4,8 (the reinforcements) **20/20** (the original's fight didn't end in the run's 400
@@ -90,11 +94,14 @@ nor its coins; an item's plus is 400).
   baaz got away with 25 steel: (2507 + 1080 - 50) / 6). The walking patrols (0x8205, from 12,13 N onto 12,12; the original's
   seed, ours GBR_ROLLS; RANDOM 99 < 33 the draconians, < 66 the humans, else the ogres): the draconians (an AURAK and five
   sivaks, seed 0x51) **12/12** (the original's fight didn't end in time); the humans (seed 9) **10/10, 514**; the ogres (seed
-  0xD3, ATTACK at the allies' menu, the CHARGE page, RANDOM 3 drew 0: four ogres in both) **10/10, 120**.
+  0xD3, ATTACK at the allies' menu, the CHARGE page, RANDOM 3 drew 0: four ogres in both) **10/10, 120**. 11 at 10,5 (the old red dragon; 6,11 is event 6) **7/7, 2065** ((5790 + 6600 for the
+  hoard's three pieces of the last money kind) / 6, the same in both, `r11b`).
 - **A (ECL1.32, Throtl; Combat 281's `C_a9` copies):** 5 at 15,2 ([4C49] 1, [4C46] 0: the cleric's undead, ATTACK) **17/17,
   72** (three skeletons and two zombies turned: (90 + 345) / 6); 15 at 1,6 ([4C5E] 255: THEY WERE WAITING FOR YOU.) **14/14**
   (the original's fight didn't end in time); 16 at 4,0 (the soldier's parlay, NO: the hobgoblins) **13/13, 160**.
-  PENDING_A
+  With the soldier along (16's YES, the original's own save after it, `C_a17j`, placed at 2,7 N): 17 **20/20, 201** (1209 /
+  6: the hobgoblins, their leaders and the SOLDIER's record, 795, all counted in both); 9 at 3,8 (the PRESS page, then the
+  fight) **12/12, 488** (five skeletons turned). **Open:** event 26 (the pit).
 - **M (ECL3.81):** no fight left for Combat: its COMBATs with foes are the patrols and mobats (0x8395, 0x853D), events 12
   and 29 (Combat 274); 0x8939 and 0x8A07 are TREASUREs.
 - **Difference, fixed (lab only): Champions' reserve counts in the fight's experience.** GAME.OVR's setup takes a figure of
