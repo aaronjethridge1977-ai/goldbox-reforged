@@ -56,6 +56,26 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 287, 2027-01-02): E's last fights (eight fixed, six walking bands); every one equal, no fix
+
+Lab `~/gbr/combat_lab/combat287` (`batchE.sh`, `batchW.sh`, `both.sh` = Combat 281's `both2.sh` with L here; saves
+`ksv/G_*` from Combat 270's `G_e5`, slot G, by `place.py` / `krsv.py`, each event's flag cleared by `clr.py`). Every won page
+by ours' rules (a member down shares nothing; a foe that got away gives nothing, nor its coins; a turned foe nothing, a
+destroyed one its worth: Combat 268's).
+- **Fixed fights (ECL2.49):** event 1 at 12,15 (YOU HAVE ENTERED GARGATH KEEP. GUARDS SPOT YOU AND ATTACK!, on the step)
+  **15/15, 327**; 2 at 14,12 (the dark form over a manuscript, ATTACK) **11/11, 270**; 3 at 13,14 (the barracks, ATTACK)
+  **15/15, 491**; 28 at 6,10 (MYRTANI LAUGHS AT YOU ..., THEY ATTACK!) **15/15, 247**; 37 at 9,5 (the exhumed dead,
+  ATTACK) **19/19, 144** (two ghasts and a zombie turned: 1429 - 524 - 38 = 867 / 6) and its other branch ([4C81] 255,
+  THE UNDEAD HAVE GATHERED AROUND THE DOOR., on the step) **19/19, 150** (the two ghasts turned: 905 / 6); 43 at 4,12 (the
+  kapaks on the stairs) **11/11, 139**; 45 at 0,14 (reached by 43's stairs UP: Myrtani's followers) **12/12, 164**; 47
+  at 5,9 (the copper eggs, two pages) **18/18, 278** (four kapaks got away with their 10 steel each: 2190 - 588 + 70 =
+  1672 / 6) (`e1`-`e47`; ours `combat267/o_e*`).
+- **The walking bands (0x82DE):** [4C0A] 0-5 poked, from 9,13 N onto 9,12, the original's RANDOM 99 <= 5 by its seed 34
+  (first draw 2), ours GBR_ROLLS=2: **26/26, 81; 21/21, 237** (a giant snake got away: 1911 - 505 + 20 = 1426 / 6);
+  **24/24, 101; 19/19, 203** (three zombies turned: 1219 / 6); **13/13, 192; 20/20, 242** (a member down: 1210 / 5)
+  (`w0`-`w5`).
+- **Row E: no fight left.** Still partly: the keep's pages (main's; event 27's treasure room, ITEM block 50, among them).
+
 ### Compared (Combat 287, 2027-01-02): A's treasure pages (events 12, 20, 21); one fix (the take's question); row A checked
 
 Lab `~/gbr/combat_lab/combat287` (README.txt): the original by `combat282/kx.py` (klab :85, slot C backed up and put
