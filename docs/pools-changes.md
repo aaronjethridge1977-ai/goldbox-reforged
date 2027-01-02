@@ -4346,3 +4346,32 @@ cmpk2.py leaves out ours' mini-map). Copies of Combat 273's `a_h2` (block 33, [0
   Champions and Silver set the same rule (their EclWho the same ClearRect, read only; not seen there).
 
 Row 9 now checked: every fight (Combat 262, 273), every page (main 323, 333) and these. **Fixed**: one; code change: yes.
+
+### 7.133 Vala's cave's other pages; the walking light after an interrupted rest (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+Lab `combat_lab/combat288` as §7.131; copies of the route's `H_p166a_vala_entrance` (no Vala) and
+`H_p166r_breach_door_trained_buffed` (Vala in the party, [01AD] 15, [01AA] 1).
+- **DO YOU WANT TO LEAVE THE CAVE?** (0,8, walking west from it; 0x818C): YES to the overland's A NARROW CAVE ... DO YOU
+  ENTER? (`V_lvy`), NO (`V_lvn`), and with Vala in the party, [01AB] 0 and 128 (`V_lvd`, `V_lvg`): equal. Both games
+  leave at once with Vala too: FIND_NPC (Talonius' Pools EclFindNpc, read only: the name and the NPC byte, record +0x147,
+  Vala's 0xB2) answers 255 in the original's run, as in ours, so VALA SAYS SHE WILL STAY ..., the disappointment,
+  GIANTS RELIEVE YOU OF VALA'S BODY., the worldstone's line (0x8822) and 'THAT'S ALL OF THEM ...' (0x9D9D) were not
+  reached: left.
+- **'YOU HAVE FOUND THE MAGIC?'** at 14,8 with [01AD] 7 (0x9069): YES (THE GIANTS SEE YOU ARE LYING. THEY HURRY YOU
+  ALONG., `V_mgy`) and NO (the question and THEY HURRY YOU ALONG., `V_mgn`): equal. With [01AD] 15 and [01AA] 0 (`V_vm`):
+  THE EASTERN WALL TREMBLES ... 'I AM VALA.', SHE IS A STRIKING FIGURE ..., the staves' question, NO: equal; [01AA] 2
+  (`V_hu`): the staves' question, NO: equal.
+- **The ear at the wall** (15,8, SEARCH on, [01AE] 231; 0x99AD, `V_ear`) and **PAY OFF** at 3,8 (KELVAN's 100 platinum:
+  THE GIANTS GRUMBLE BRIEFLY ..., `V_pay`; GARRET's none: the fight at once in both, `V_pal`, its first figure and
+  count the dice as Combat 259's): equal but the known place-line wrap beside ours' mini-map. The quiet room (8,5) ran
+  nothing in either game (`V_qt`, `V_qs`).
+- **The rest's interruption** (ENCAMP, REST; 0x8120 THE NOISE FROM THE DIGGING BREAKS YOUR CONCENTRATION ...): the page
+  equal; **differed and fixed: the walking menu after it lit MOVE in ours, ENCAMP in the original** (`V_rs` k07-k09: Enter
+  camps again; second look `V_rs2` from 4,8: Right, Enter toggles SEARCH in both). Talonius' Pools eclvm.pas GameLoop,
+  read only: the walking loop's choice put back after EnterCamp, which runs the area's entry 4 when the rest is broken.
+  scripts/main.gd (the rest script's end gives back `_walk_light_at_camp`, under game.json menus walk_light_kept:
+  Pools and Death Knights; Death Knights not seen). After: `rsb` k05-k07 0 px (the camp's picture phase and ours' save
+  list, QoL, aside).
+
+Row 5 stays partly: Vala's leave pages, the worldstone's line and 'THAT'S ALL OF THEM' need a lab party whose Vala
+FIND_NPC finds. **Fixed**: one; code change: yes.

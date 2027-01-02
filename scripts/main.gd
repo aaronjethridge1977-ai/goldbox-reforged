@@ -4267,6 +4267,14 @@ func _after_vm() -> void:
 			_vm.text = ""
 			_vm.white_from = -1
 			_message.text = ""
+		if _rest_script and _walk_light_at_camp >= 0:
+			# Pools (game.json menus walk_light_kept; Combat 288, *seen*: pdlab combat288 `V_rs` k05-k09, Vala's cave,
+			# ENCAMP, REST: THE NOISE FROM THE DIGGING BREAKS YOUR CONCENTRATION ... (ECL1.37 0x8120), Enter: the walking
+			# menu with ENCAMP lit, Enter camps again; ours lit MOVE; Talonius' Pools eclvm.pas GameLoop, read only: the
+			# walking loop's choice put back after EnterCamp, whose interruption runs the area's entry 4): an interrupted
+			# rest gives the walking light back when its script ends, as _on_camp_closed does after EXIT.
+			EclVM.menu_hl = _walk_light_at_camp
+			_walk_light_at_camp = -1
 		_rest_redraw = false
 		_rest_clears = false
 		_rest_script = false
