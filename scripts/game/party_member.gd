@@ -896,6 +896,8 @@ func scribable(table: SpellTable) -> Array:
 						continue
 					out.append([it, o + k, bid, true])
 			continue
+		if not _scroll_robe_ok(it.raw):
+			continue
 		for k in [60, 61, 62]:
 			var id: int = it.raw[k] & 0x7F
 			if id == 0 or id > SpellTable.named_count():
@@ -907,6 +909,23 @@ func scribable(table: SpellTable) -> Array:
 				continue
 			out.append([it, k, id])
 	return out
+
+
+## Champions (game.json scroll_robe_bits; main chat 363, DOSBox klab tr363 from g324/kr_p26 after READ MAGIC): a scroll's
+## item byte 53 holds the robes that can read it, and SCRIBE lists only the scrolls with the reader's robe bit (the
+## record's robe_byte: 1 White 0x20, 2 Red 0x10). MOONSHINE (White) lists her White MU Scrolls (byte 53 0x24), not the Red
+## (0x10, ENLARGE): `so362` o17; the Red's byte poked 0x24 or 0x20 lists ENLARGE, 0x04 or 0 not (e24, e20, e04, e00 o17);
+## MOONSHINE poked Red (robe 2) lists only the Red's ENLARGE (rb2 o17). A member with no robe in the table reads as before.
+func _scroll_robe_ok(raw: PackedByteArray) -> bool:
+	var bits: Dictionary = GameData.game().get("scroll_robe_bits", {})
+	if bits.is_empty():
+		return true
+	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
+	var rb := KrynnTraining._hex("robe_byte")
+	var robe := str(g[rb]) if rb >= 0 and rb < g.size() else ""
+	if not bits.has(robe):
+		return true
+	return raw.size() > 53 and (raw[53] & int(bits[robe])) != 0
 
 
 ## A SCRIBE row's spell byte (scribable): the scroll's, or a bundle's scroll's.
