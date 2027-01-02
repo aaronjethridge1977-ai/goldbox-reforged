@@ -4143,3 +4143,12 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 - Also seen equal (`mr363`, `e m r esc esc a s esc`): Pools' MAGIC reads CAST MEMORIZE SCRIBE DISPLAY EXIT (no REST; R
   nothing); Esc from MAGIC the camp menu, from the camp the walking menu; ours differs only by the mini-map's window
   (known-differences: the place line's wrap).
+
+### 7.121 ALTER's SPEED: the light on FASTER; GAME SPEED (0=FASTEST 9=SLOWEST) = 4 (main chat 363, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab `g363/pd/sp363` from `p163a_start`, `e a s f s e esc`): SPEED opens on **FASTER** (k03) with the line
+  **GAME SPEED (0=FASTEST 9=SLOWEST) = 4** on row 18; F: 3, S: 4, EXIT: ALTER, Esc: the camp. Second look: Talonius'
+  Pools camp.pas CampSpeedMenu (its own light from the first word; gdconsts.pas gameSpeedPrompt), read only.
+- **Ours before** (`o_sp363` k12): EXIT lit (the shared light at SPEED's place) and Pool's GAME SPEED = 4
+  (0=FASTEST 9=SLOWEST). **Fixed**: game.json menus `speed_opens_first`, words `game_speed` (camp_screen.gd, Combat's
+  screen: two flag-gated lines); `o_sp363b` k10-k16 equal but the camp fire's frame.

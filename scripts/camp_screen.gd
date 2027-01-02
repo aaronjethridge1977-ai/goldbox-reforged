@@ -2701,6 +2701,10 @@ func _act(choice: String) -> void:
 						_say_name(_who().name, "WILL BE GONE")
 						_refresh()
 				"SPEED":
+					# Pools (game.json menus speed_opens_first; main chat 363, sp363 k03; camp.pas CampSpeedMenu starts its
+					# own light on the first word, read only): FASTER lit; Pool's shared light lit EXIT (SPEED's place).
+					if bool(GameData.game().get("menus", {}).get("speed_opens_first", false)):
+						_pick = 0
 					_show_speed()
 				"ICON":
 					if _icon_editor == null:
@@ -2821,7 +2825,10 @@ func _speed_menu() -> Array:
 
 func _show_speed() -> void:
 	_mode = "speed"
-	_say_lines([["", GameScreen.GREEN], ["GAME SPEED = %d (0=FASTEST 9=SLOWEST)" % speed, GameScreen.GREEN]])
+	# Pools (game.json words game_speed; main chat 363, DOSBox pdlab g363/pd sp363 k03; Talonius' Pools camp.pas
+	# CampSpeedMenu, gdconsts.pas, read only): GAME SPEED (0=FASTEST 9=SLOWEST) = 4.
+	var line := GameData.word("game_speed", "GAME SPEED = %d (0=FASTEST 9=SLOWEST)") % speed
+	_say_lines([["", GameScreen.GREEN], [line, GameScreen.GREEN]])
 	if _pick >= _speed_menu().size():
 		_pick = 0
 	_refresh()
