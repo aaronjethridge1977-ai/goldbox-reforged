@@ -84,6 +84,21 @@ got away gives nothing, nor its coins; a turned foe nothing).
   turned: 189 / 6).
 - Rows G, I, O and A: every fight Combat has found in their blocks now placed and won equal.
 
+### Compared (main chat 364, 2027-01-02): a camp cast's pages, their pace and frame; one fix (lab only)
+
+klab `tr364` (tr363's scripts, `ours364.sh`, NOQOL; `SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, then kl.py keys in the
+same DOSBox). **The game speed:** ALTER, SPEED reads GAME SPEED = 4 (0=FASTEST 9=SLOWEST) with GAME SPEED: FASTER SLOWER
+EXIT (`sp364` o3); five SLOWERs: 9, FASTER EXIT (o9). KRYNN.CFG holds no speed (E, A, M, C:\SAVE\, F and zeros).
+**At speed 9** (`rn364_s9`, MOONSHINE's READ MAGIC, memorized and rested as chat 362's path, then `burst.py c` from
+0.1 s): MOONSHINE CASTS / READ MAGIC to 0.9 s, MOONSHINE / IS AFFECTED typed at 0.95 s, the list by 1.96 s: about
+0.95 s a page against 0.45 s at speed 4 (main 363's `rn363_b`): one PauseOnly, game speed x 100 ms (as Curse's and
+Silver's textrend.pas PauseOnly in Talonius' reconstructions, read only). Ours held Pool's (speed + 1) / 5 s, 1 s a page:
+**fixed**, game.json `cast_page_s` 0.1 (camp_screen.gd; at P104's speed 4: 0.4 s). **The frame:** the pages are written
+inside the CAST list's one window (no rope at row 16; `rn363_b_1`, `_3`, and `rn364_s9_1`); ours drew Pool's message box
+(1422 px in rows 16-18, `o_rn364` c0-c1): **fixed**, game.json menus `cast_page_rope` false. After: `o_rn364b` c0, c1,
+c3 **0 px** against `rn363_b_1`, `_3`, `_7` and `rn364_s9_1`. The list before the cast was already equal (`sp364_o24`
+against `o_rn364/l`). Not built: a member-target cast's line under CAST SPELL ON WHOM (not filmed).
+
 ### Compared and built (Combat 282, 2027-01-01): the partly rows' unfought fights G, I, O, R, A; one fix (lab only)
 
 Lab `~/gbr/combat_lab/combat282` (README.txt; `batchG.sh`, `batchI.sh`, `batchO.sh`, `batchR.sh`, `batchR2.sh`, `batchA.sh`;

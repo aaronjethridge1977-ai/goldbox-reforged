@@ -4191,3 +4191,27 @@ one after its pause.
   value_query "", unit PLATINUM, value_divisor 2, sell_divisor 1, keep_item}, menus first_word_on_open `shop_view`):
   `o_cs1b` k05-k27 **0 px** (k03 the lake's cycling, as §7.81); `o_ap1b` 0 px but the value's digits on row 12 (k11,
   k15, k17: the dice); `o_ap2` 250 paid whole (2136 to 2386), the same rule. Not seen: KEEP (needs a buyer with room).
+
+### 7.124 The item list's YES / NO and TRADE WITH WHOM?: Left / Right, Enter (main chat 364, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab `g364/pd`, from `p163a_start`; KELVAN's unreadied ELIXIR, Down x4 on his list): `yo364` (`e v i Down
+  Down Down Down d Right Left n t Right Left esc esc esc`): **LOSE IT? YES NO** with NO lit, **Right lights YES, Left
+  NO** (k08-k10); N: DROP lit; **TRADE WITH WHOM? SELECT EXIT** with SELECT lit, **Right lights EXIT, Left SELECT**
+  (k12-k14); Esc: TRADE lit (Combat 261's whom_esc_exits). `ye364` (`... d Return d Right Return t Return`): **Enter at
+  LOSE IT? takes the lit word**: NO (k09, DROP lit), then after Right YES (k12: the ELIXIR gone, HALVE on the menu).
+  `d` / `t` on a readied item only light the word (`yn364` k04, k08). Second look: Talonius' Pools menucore.pas
+  YesNoMenu and charhlp.pas SelectChar, both through MenuHorizontal, read only.
+- **Ours before** (`o_yo364` k16-k22): NO and SELECT stayed lit (Pool's rule, main chat 90), Enter did nothing at LOSE
+  IT?. **Fixed**: game.json menus `view_arrows_move` now covers the item list's YES / NO questions and TRADE WITH WHOM?
+  (character_sheet.gd, Combat's screen, flag-gated) and `yes_no_enter` (Curse's and Silver's switch). After:
+  `o_yo364b` k03-k17 and `o_ye364b` k07-k13 equal but the camp fire's frame (117 px in rows 9-11 on three frames).
+
+### 7.125 A camp cast's pages: the pace not ruled (main chat 364, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab from `p163c_phlan_rested`, TOMAS's PRAYER from camp MAGIC, the key sent by g364's `shots324.py`
+  `sendbc:N` and shots as fast as `import` takes them): `cp364` at the save's game speed 4 (`ss364`: GAME SPEED ... = 4):
+  KELVAN IS PRAYING at 0.21 s, TOMAS at 0.69, HALDOR at 0.93, the list by 1.16 (b10_00-b10_04), about 0.24 s a page;
+  `cq364` at speed 9: about 0.35 s a page (b19_00-b19_06), the list by 2.35 s. The pages scale with the speed but not as
+  PauseOnly's game speed x 100 ms (Champions' do: champions-changes 'main chat 364'), the PRAYER lines come from
+  ResolveSpell's path in Talonius' Pools magic.pas (read only), and the log's clock ran backwards once mid-burst: **not
+  ruled**. Ours holds Pool's (speed + 1) / 5 s, 1 s a page (known-differences).
