@@ -56,6 +56,24 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 287, 2027-01-02): K's last fights (five fixed, seven walking bands); every one equal, no fix
+
+Lab `~/gbr/combat_lab/combat287` (`batchK.sh`; saves `ksv/J_*` from Combat 270's `J_k14`, slot J, beside each square,
+the event's flag cleared by `clr.py`). Won pages by ours' rules, as E's below.
+- **Fixed fights (ECL2.66):** event 4 at 10,6 (YOU REACH A GUARD POST.) **12/12, 185**; 7 at 15,8 (A PRISON GUARD ROOM)
+  **12/12, 185**; 9 at 11,10 (THE GUARDS ARE STARTING TO KILL THESE SLAVES.) **14/14, 212** (a kapak GOT AWAY, log line
+  61, with its 10 steel: 1300 - 147 + 120 = 1273 / 6); 10 at 13,10 (GUARDS AMBUSH YOU AS YOU ENTER.) **15/15, 240** (a baaz
+  got away: 1300 + 140 = 1440 / 6); 22 at 5,9 (JEWELRY IS SCATTERED ... YES: SLABS FALL FROM THE CEILING., the 4d6 on
+  everyone over three pages, A HORDE OF CHITINOUS HORRORS ...) **18/18, 1897** (the five jewels 11000 with the horrors'
+  384). The slabs' pages (`k22x` k01-k06, ours `o_k22x`) equal but the roll (14 each there, 16 in ours: one roll for all
+  in both) and our mini-map.
+- **The walking forces (0x836C):** [4C04] poked 4 (the block exits over 4), from 2,0 S onto 2,1: the original's
+  Random(100) <= 4, Random(7) = the band, then the two counts, by its seed (Combat 280's search over Turbo Pascal's
+  Random: 65, 41, 34, 75, 10, da, 12f), ours GBR_ROLLS the same four draws: **8/8, 110; 13/13, 392; 10/10, 194; 10/10,
+  131; 11/11, 159; 13/13, 274; 11/11, 159** (`b0`-`b6`).
+- **Row K: no fight left** (the Prison Lord Combat 267, the green dragons 269, the mobat rooms, centipedes and rats 270).
+  Still partly: the prison's pages (main's).
+
 ### Compared (Combat 287, 2027-01-02): E's last fights (eight fixed, six walking bands); every one equal, no fix
 
 Lab `~/gbr/combat_lab/combat287` (`batchE.sh`, `batchW.sh`, `both.sh` = Combat 281's `both2.sh` with L here; saves
