@@ -4298,3 +4298,27 @@ and Silver's take the range less 1. The to-hit band is (range - 1) div 3 in all 
   279, §7.112), not a difference.
 
 **Fixed**: one (lab only; every Pools fight with the tile set's copies was over-paid since Combat 282); code change: yes.
+
+### 7.131 Thorne's Cave's vaults and the old man's pile; the treasure's coin list (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+Lab `combat_lab/combat288` (batch.sh: the original by combat279/pd/prun.sh, ours by combat285/pours.sh, the same keys;
+cmpk.py each frame at 320x200). Copies of the route's `H_p170t_thorne_buffed` (Raizel in the party, Thorne alive,
+[0150] 159: the second blast sounded). ECL1.34's vaults are square codes 27 (13,6) and 32 (1,9), both 0x8914, entered
+only facing south from the code-40 / code-20 squares, where Raizel disables the lock (without her: A MAGICAL LOCK SEALS
+THE DOOR.).
+- The east vault (`va`, from 13,4 S): RAIZEL MOTIONS YOU TO THE SOUTH WALL ..., THE PARTY HAS FOUND TREASURE, EACH
+  CHARACTER RECEIVES 24000 EXPERIENCE POINTS. (TREASURE 1000, 400, 30), VIEW TAKE POOL SHARE EXIT, VIEW's sheet: 0 px.
+- The west vault after the first ([00A0] 1, `vb`): RAIZEL SCREAMS AS THE FLOOR BENEATH HER COLLAPSES ..., then the pile:
+  0 px. The emptied vault ([0151] 27, `ve`): THE VAULT IS EMPTY.; [0151] 155 (`vf`): THE BLACK MAW OF A PIT OPENS AT
+  YOUR FEET.: both equal but ours' mini-map (QoL).
+- The old man (9,6 from 9,7 N, [0156] 1, `om`, `ot`): his three pages, the pile (items 159 and 163), VIEW and TAKE: 0 px.
+- **Differed and fixed: the pile's TAKE coin list** (`vt` k13-k17, second look `vg` k13-k27 with the gems): the original
+  lists JEWELRY, GEMS, PLATINUM (each coin put before the last), SELECT TYPE OF COIN SELECT EXIT with SELECT lit each time
+  it opens, and asks HOW MUCH JEWELRY  WILL YOU TAKE? / HOW MANY GEMS  WILL YOU TAKE? (two spaces: the name ends in one);
+  ours listed PLATINUM first, EXIT alone, HOW MUCH PLATINUM WILL YOU TAKE?. Talonius' Pools money.pas TakeMoneyMenu, read
+  only, agrees. content/pools game.json coin_menu, coin_list_high_first, take_ask, take_ask_gems (Silver's and
+  Champions' flags; the light not kept, Curse's). After: `vtb` and `vg` 0 px on every frame (the typed 10 gems, the list
+  after, Esc).
+
+Row 10 now checked: every fight (Combat 273, 277), every page (main 323, 333) and both piles compared. **Fixed**: one
+(lab only; every Pools treasure's TAKE of coins); code change: no (content only).
