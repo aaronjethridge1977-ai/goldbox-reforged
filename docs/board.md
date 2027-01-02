@@ -754,6 +754,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2027-01-02 13:08 · P257 · desk → main · **Silver Blades: an item named '2 SPELLS' in CHOP MCHACK's list.** A scroll bundle (kind 73) or name words as P221? Its bytes in his save, the original's name (DOSBox). · open
 
 
 - 2027-01-02 09:47 · combat (Combat 287) → **main** · **Champions (lab only): rows with no fight left, only pages** (Lead 08:14): besides D, H, I, L, A (A now checked, Combat 287): **C** (ECL1.34 on GEO1 34: events 7 and 13's TREASURE pages (13 only with SEARCH on), 9, 17 (four pages of voices), 19, 20, 26, 27, 30-33, 34 (the entry page); lab saves beside each square, walking bands off: `combat_lab/combat287/ksv/E_c*` from Combat 270's `E_c2`, slot E), **E** (the keep's pages, event 27's treasure room, ITEM block 50) and **K** (the prison's pages): Combat 287 fought their last fights, all equal. · open
