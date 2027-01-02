@@ -90,6 +90,7 @@ The camp's pages (no area; main chat 358, champions-changes 'main chat 358'): IC
 VIEW's ITEMS, SPELLS and the camp's MAGIC (no area; main chat 359, champions-changes 'main chat 359'): the item menu's light after TRADE's EXIT and DROP's NO (READY), SPECIAL over the god's spells, SPELLS IN GRIMOIRE, DISPLAY's list and keys (fixed); MEMORIZE's SPECIAL group built by Combat 281 (champions-changes 'Combat 281'). No row's status changes.
 MEMORIZE THESE SPELLS? (no area; main chat 361, champions-changes 'main chat 361'): NO lit, equal; the pending page's title SPELLS TO MEMORIZE (fixed). No row's status changes.
 SCRIBE with nothing to copy (no area; main chat 362, champions-changes 'main chat 362'): the box empties, no note (fixed); after READ MAGIC: SPELLS ON SCROLLS, the CAST list's kept light and SPELLS TO SCRIBE (fixed), SCRIBE THESE SPELLS? NO lit (equal); ours' extra ENLARGE open. No row's status changes.
+SCRIBE's scrolls by robe and a camp cast's pages (no area; main chat 363, champions-changes 'main chat 363'): a scroll lists only for a reader whose robe bit is in its byte 53 (ENLARGE off MOONSHINE's list: fixed); a cast's CASTS and IS AFFECTED pages seen, ours' words equal (362's open line was a misread film; the pace open). No row's status changes.
 
 ---
 
@@ -164,6 +165,7 @@ Dave's Challenge (optional, after the ending) left out. **Pools: 6 checked, 20 p
 The camp's pages (no area; main chat 358, pools-changes §7.108): ALTER (LEVEL) and its ICON page compared and fixed (words, lights, page, boxes, Esc); the ACTION icon's head 54 px apart (Combat's request). No row's status changes.
 VIEW's ITEMS and the camp's DISPLAY (no area; main chat 359, pools-changes §7.109): the light after TRADE's Esc and DROP's NO (the word taken, fixed), LOSE IT? (fixed); DISPLAY's own page built in main chat 360 (pools-changes §7.116: no title, magenta names, GAME.EXE's labels for the game's set of effects, 0 px). SCRIBE THESE SPELLS? filmed in main chat 361 (pools-changes §7.117: magenta, YES lit, EXIT from column 0; fixed, 0 px). No row's status changes.
 The lab start p163a_start's place line (no area; main chat 362, pools-changes §7.118): the harness (Rolf's tour taken by the original's boot, declined by ours' prefix), ours equal through the tour. No row's status changes.
+The camp's SAVE, ALTER's DROP and SPEED, ORDER, MAGIC (no area; main chat 363, pools-changes §§7.119-7.121): SAVE WHICH GAME's lit A, QUIT TO DOS magenta, DROP's PICK CHARACTER / DROP <NAME> FOREVER? / ARE YOU SURE?, SPEED's light on FASTER and its line (fixed); ORDER, MAGIC's menu and Esc, CAST with nothing memorized equal (the pace apart). No row's status changes.
 
 ---
 
