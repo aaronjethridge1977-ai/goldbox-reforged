@@ -2516,3 +2516,13 @@ Main's olab (`data/c365/st310/sorunb365.sh`, lab save D in slot H `sd361` at 14,
   ECL1.16 0x89FB: HAVE A DRINK RELAX LEAVE and WHAT WILL YOU DRINK? BEER ALE WINE MEAD WHISKEY. olab `pc366`: Left /
   Right wrap on both menus, Enter takes the lit word, the overheard talk (JOURNAL ENTRY 6) after RELAX's turn; ours
   `g311/s_pb366c` **0 px** but the mini-map (k06-k19). (A first try `pb366` met TOWNSMEN WALK BY: a rerun.)
+- **The vault's TRADE** (*seen*, code change): DEPOSIT WITHDRAW TRADE EXIT's TRADE (ECL1.16 0x8D86: a LOAD_CHAR loop over
+  the party adds up the platinum; 'WE WILL GIVE YOU 1 GEM FOR EVERY 100 PLATINUM YOU GIVE US.'; YOU CAN TRADE 500 PLATINUM
+  PIECES. HOW MANY WILL YOU TRADE?; `1 0 0 Return`: THE PARTY HAS FOUND TREASURE!, VIEW TAKE POOL SHARE EXIT). olab
+  `tr366`: **GARRET stays lit** in the party list at the number's prompt (k17-k20; ours lit KELVAN, the loop's last:
+  Talonius' Silver EclInputNumber draws no party list, read only); POOL lit, E: THERE IS STILL TREASURE LEFT. DO YOU WANT
+  TO GO BACK AND CLAIM YOUR TREASURE? YES lit (k25), **Enter on YES: the menu, VIEW lit** (k26). Second look `tt366`:
+  YES lit (after TAKE lit), **Right NO, Left YES, Right NO, Enter on NO: out** to the vault's page (k24-k28); postcbt.pas
+  LootMenu's question is a MenuHorizontal (read only). Ours took neither key at the question: **fixed**, ecl.json rule
+  `input_keeps_list` (Pools') and game.json loot `ask_enter`, `ask_arrows` (Pools' and Death Knights'). After:
+  `g311/s_tr366b`, `s_tt366b` **0 px** but the mini-map (k13-k29). (`ts366`, `tu366`: townsmen reruns.)
