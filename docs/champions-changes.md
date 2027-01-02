@@ -56,6 +56,56 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared and built (Combat 282, 2027-01-01): the partly rows' unfought fights G, I, O, R, A; one fix (lab only)
+
+Lab `~/gbr/combat_lab/combat282` (README.txt; `batchG.sh`, `batchI.sh`, `batchO.sh`, `batchR.sh`, `batchR2.sh`, `batchA.sh`;
+`both.sh` as Combat 281's; `evsq.py <geo> <map> <events>` lists an event's squares, `worth.py <run>` each foe's worth and
+status from the original's records (award 0x130 + per-HP 0x132 x rolled HP 0x11B), `kx.py` the original key by key with a
+frame each, `kcells.py` the cells polled from the fight's first frame). Each save beside its event square (place.py) from a
+lab save of the block; every won page by ours' rules (a member down shares nothing; a foe turned or got away gives nothing,
+nor its coins; an item's plus is 400).
+- **G (ECL2.67, the tomb; main 330's `kr_r20`, slot D):** event 30 at 4,10 (the skeletons' roof: one Enter per member's
+  damage line in both, nine to WILL YOU NOW ATTACK OR FLEE?, ATTACK; four skeletal knights) **10/10, 436**; 33 at 3,15 (from
+  4,15 W through the door; the creatures, ATTACK: eight giant centipedes, three mobats, eight giant rats) **25/25, 236**
+  (AXEL GREASE down: 1183 / 5); 36 at 1,12 (the undead dragons, ATTACK: four) **10/10, 1720**. Every fixed fight of the tomb
+  now fought (the crypt door and room 19 Combat 269; 0x8994 and the swords' COMBATs are TREASUREs, main's). **Open:** the
+  walking bands (0x81EF: spectral minions, or draconians with [4C9B] 1): they want [7ECA] 1 (the SEARCH mode, I read) and
+  didn't come on a plain step (`gw0`).
+- **I (ECL2.68, the outpost; the Player's `C_southout_arrive`, slot C, no alarm; `i33a` and `i1` with [4CA4] 129):** 21 at
+  14,9 (the card players, ATTACK, the alarm page) **14/14, 1054**; 23 at 9,2 (the children's draconians) **19/19, 408** (four
+  got away with their steel: (2000 + 530 - 80) / 6); checkpoint 3 at 12,6 (MOVE AWAY?, ATTACK) **11/11, 657**; checkpoint 33
+  after the alarm (eight guards) **15/15, 1187**; the isolated checkpoint 36 at 9,4 **11/11, 657**; the guards' LEAVE OR DIE
+  16 at 14,0 **14/14, 1318** (two down: 5274 / 4); the large force 1 at 14,7 (alarm, ATTACK) **19/19, 640** (a kapak and a
+  bozak got away with 30 steel: (3336 - 394 + 960 - 60) / 6); 20 at 14,6 (the evil door's ambush, the party surprised)
+  PENDING_I20.
+- **O (ECL3.82, Duerghast; the Player's `I_i_duerghast`, slot I, the temple's flags 0):** 4 at 14,7 (the torture room,
+  RESCUE) **16/16, 2591** (three down: 7775 / 3); 6 at 13,9 (the fighters' band, ATTACK) **12/12, 795**; 15 at 5,3 (Skyla,
+  three pages) **16/16, 1241**; 19 at 4,8 (the reinforcements) **20/20** (the original's fight didn't end in the run's 400
+  s); 21 at 2,10 (the blue dragons) **8/8, 2683**; 30 at 0,13 (the death knight: three minotaurs, SIR LEBAUM, four GHASTs)
+  **14/14**, the original **1972** twice (`o30`, `o30b`), ours 1797: **fixed** (below). 12's entrance (from 5,14 S: onto the stairs at 5,15, a second step S takes the party to 12,0 and the page, in both)
+  **11/11, 635**. **Open:** the messengers' draconians after O18 (0x9649: needs O18's fight won first).
+- **R (ECL3.97, Kernen; the Player's `C_r_arrive_12_13`, slot C, disguised, the ogres allied):** 3 at 7,1 (the humans'
+  discussion, ATTACK) **11/11, 647**; 4 at 14,2 (the plot, ATTACK) **19/19, 1528** (an evil champion fled: 9963 - 795 =
+  9168); 5 at 4,2 ([4CD4] poked 1: THE OGRES ATTACK.) **12/12, 180**; 7 at 4,4 (the barracks, ATTACK) **18/18, 589** (five
+  baaz got away with 25 steel: (2507 + 1080 - 50) / 6). The walking patrols (0x8205, from 12,13 N onto 12,12; the original's
+  seed, ours GBR_ROLLS; RANDOM 99 < 33 the draconians, < 66 the humans, else the ogres): the draconians (an AURAK and five
+  sivaks, seed 0x51) **12/12** (the original's fight didn't end in time); the humans (seed 9) **10/10, 514**; the ogres (seed
+  0xD3, ATTACK at the allies' menu, the CHARGE page, RANDOM 3 drew 0: four ogres in both) **10/10, 120**.
+- **A (ECL1.32, Throtl; Combat 281's `C_a9` copies):** 5 at 15,2 ([4C49] 1, [4C46] 0: the cleric's undead, ATTACK) **17/17,
+  72** (three skeletons and two zombies turned: (90 + 345) / 6); 15 at 1,6 ([4C5E] 255: THEY WERE WAITING FOR YOU.) **14/14**
+  (the original's fight didn't end in time); 16 at 4,0 (the soldier's parlay, NO: the hobgoblins) **13/13, 160**.
+  PENDING_A
+- **M (ECL3.81):** no fight left for Combat: its COMBATs with foes are the patrols and mobats (0x8395, 0x853D), events 12
+  and 29 (Combat 274); 0x8939 and 0x8A07 are TREASUREs.
+- **Difference, fixed (lab only): Champions' reserve counts in the fight's experience.** GAME.OVR's setup takes a figure of
+  record status 9 (only MON3CHA 58's GHAST) off the field until SIR LEBAUM's 76 gates it in; at the fight's end the
+  original counts every hostile figure neither OKAY nor RUNNING (Talonius' Curse and Silver postcbt.pas DetermineLootExp,
+  read only), so the four ghasts still at status 9 count: 1972 = (3 x 1092 + 4708 + 4 x 262 + 7 pluses x 400) / 6, seen
+  twice (`o30` B00, `o30b` B00; the records' status 9 in `o30/snap.txt`). Ours marked the reserve down and got away, so
+  left it out: 1797. Now `combat_screen.gd defeated()` takes a reserve still off the field too (its coins and items none:
+  the ghast's record has neither); ours `o_o30bw` 1972. The DEFEATED count (0x6DC8) takes it too, as the original counts
+  every figure out of the fight.
+
 ### Compared (Combat 281, A): Throtl's fights and walking bands (row A still partly)
 
 Lab as 'Combat 281, B' (`batchA.sh`, `batchT.sh`, `both2.sh`: both.sh with ours' own opening key). No Throtl save in the
