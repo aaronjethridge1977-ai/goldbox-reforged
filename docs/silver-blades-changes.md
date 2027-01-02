@@ -2410,3 +2410,17 @@ menucore.pas YesNoMenu, read only, as the second look.
   KEEP; Enter: the shop's menu. BUY (`sb361` k04-k06): ITEMS: BUY EXIT over the stock, Enter buys the lit item (ours'
   BOUGHT .. (HAS 2) note is Jeremy's QoL); POOL adds TAKE and SHARE to the shop's menu, VIEW then offers ITEMS EXIT
   (k08-k09); Esc does nothing on the shop's menu (k10-k11).
+
+## 71. The camp's SAVE WHICH GAME (main chat 362, 2027-01-01)
+
+- olab (`c362/st310/sorun359.sh` from the lab save `c362/st310/sd361`: 14,7 N at the armoury's door; `sv362`: `e s
+  Escape a p p Escape Escape`; Talonius' Silver Blades camp.pas CampMainMenu and saveload.pas SaveGame, read only).
+- **SAVE WHICH GAME: A B C D E F G H I J lights A** (k02: the shared light's letter; menucore.pas MenuHorizontal lights
+  the shared choice; SAVE was lit). Ours lit none: **fixed**, game.json menus `save_letters_lit` (Curse's and Champions'
+  switch). Ours (QoL save list off) `s_sx362` k01-k08 **0 px** (before, `s_sw362` k02: 64 px on row 25).
+- **Equal:** Esc at the letters saves nothing and asks QUIT TO DOS YES NO with NO lit (k03; camp.pas asks it after
+  SaveGame whatever that did); A, P and Esc at the question do nothing (k04-k08).
+- **Ours' save list (QoL, on by default):** ours draws its SAVE A GAME page (`s_sv362` k02) and Esc there goes back to the
+  camp with SAVE lit, no QUIT TO DOS (k03). Put to the Lead on the board.
+- ALTER has no PICS in Silver (ORDER DROP SPEED ICON LEVEL EXIT; §65, §67): nothing to compare there.
+

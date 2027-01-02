@@ -101,6 +101,19 @@ skeleton 18, evil curate 345, hobgoblin 28).
 - No fix. Row B checked: no Champions fight left in it. **Still Combat's in Champions' partly rows** (the blocks' COMBATs,
   `dis/`): A (ECL1.32: events 9 and 17 left, 'Combat 281, A'), and unfought ones in G (2.67), I (2.68), M (3.81), O (3.82), R (3.97).
 
+### Compared (main chat 362, 2027-01-01): SCRIBE with nothing to copy; one fix (lab only)
+
+klab `tr362` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26` as is; ours `ours362.sh`, NOQOL). The camp's member moves on
+Down (End does nothing: `sc362`). MOONSHINE (the magic-user) holds three MU scrolls (CHRDATH5.STF items 5, 7, 8: kind 39,
+spells 46/49/52, 12, 54/86/89; byte 53 holds 36 / 16, so Pool's read-flag byte is something else here) with 46 and 52
+not known; her memory holds no Read Magic (`sg362` o4: SLEEP, STINKING CLOUD, FIREBALL, ICE STORM). `sd362`, `se362`,
+`sf362` (`e|down x4|m|s`, then Enter; shots at 0.1, 0.3, 0.8 and 1.8 s): **the box empties** (THE PARTY MAKES CAMP...
+gone), **no note**, SCRIBE stays lit, no list. Ours said MOONSHINE / HAS NO COPYABLE SCROLLS (Pool's): **fixed**,
+game.json menus `scribe_none_note` false (camp_screen.gd). Ours `o_sf362` o3-o5 **0 px** against `sd362_o3`,
+`sf362_o4`, `se362_o6`. **Still open:** SCRIBE THESE SPELLS? needs a scroll the original lists (Read Magic first, or
+Champions' read flag: its id is in START.EXE's unpacked spell table; ours also tells Champions' scrolls by ITEMS slot
+11-13, where Champions' kind 39 has slot 10, as Silver's: Silver has game.json `scroll_types`, Champions none yet).
+
 ### Compared (main chat 361, 2027-01-01): MEMORIZE THESE SPELLS?; one fix (lab only)
 
 klab `tr361` (`SL=H ONLYO=1 runk.sh` from `tr361/kp361`: `g324/kr_p26` with BAND AIDA's first memorized spell cleared,
