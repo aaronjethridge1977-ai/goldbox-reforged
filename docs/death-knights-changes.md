@@ -1320,6 +1320,15 @@ equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' stat
   VAULTF.DAT = VAULTG.DAT (oursS). A session's first load starts clean (the camp has no LOAD; Pools resets the flag at
   the start menu only with no party); ours clears it on every load. **Open:** whether a deposit still pending at a
   later load in the same session goes into the next save (Pools keeps the flag over a load).
+- **The vault's keys (Combat 286, 2027-01-02, *seen*; lab combat286 dk/, the outpost's BANK OF GARGATH at 7,5 from
+  combat214's slot E, keysV's walk):** VIEW TAKE POOL MONEY ITEMS EXIT and TAKE: MONEY ITEMS EXIT take the loot's
+  plain keys: Left / Right move the light, wrapping (k04 ITEMS, k07 EXIT, second look k13; k15, k21-k22), Down / Up
+  step the member (k18-k20), Enter takes the lit word (k11 EXIT, k24 VIEW: the lit member's sheet). T lights MONEY;
+  Esc or EXIT from TAKE lights TAKE whatever was lit (k02, k05, k08, k11, second look k14, k17): the TAKE Esc item,
+  as ours already did (a pile's TAKE keeps the menu's choice too, menu_keeps_choice, Combat 232). **Fixed:** ours
+  read Right at the vault's TAKE as M (MONEY's coin list) and ignored the rest (game.json vault plain_keys,
+  treasure_screen.gd); ours `dk/u_v2` u01-u24 0 px on rows 23-24 against the 13 paired frames, the member and the
+  sheet the same.
 - **The Champions import:** section "Ours", item 6.
 
 ## 4. The script machine
