@@ -4114,3 +4114,16 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   pages; `o_b362` k08) ends at **3,6 W 00:18 with MOVE lit**: 840 px from the original's k00, all in the mini-map window
   (x 232-319, rows 11-17). From this start ours' prefix is eight Enters. known-differences: the line closed.
 
+
+### 7.119 The camp's SAVE: SAVE WHICH GAME lights A; QUIT TO DOS magenta (main chat 363, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab `g363/pd/sv363_p163a_start`, the Player's `p163a_start`, keys `e s h n`): SAVE WHICH GAME (magenta)
+  with **A lit** (k02); H saves and asks **QUIT TO DOS** YES NO with the prompt **light magenta** and NO lit (k03); NO
+  comes back to the camp menu with SAVE lit (k04). Second look: Talonius' Pools saveload.pas SaveGame resets the
+  letters' light before the menu, and camp.pas CampMainMenu asks through YesNoMenu with the game's own colours (Death
+  Knights' magenta), read only.
+- **Ours before** (`g363/o_sv363`, the QoL save list off): no letter lit (k11), QUIT TO DOS yellow (k12; Pool's);
+  the camp after NO equal. **Fixed** by game.json menus `save_letters_lit` and `quit_prompt_colour` 13 (no code):
+  `o_sv363b` k11-k13 equal to k02-k04 but the camp fire's frame (117 px, rows 9-11).
+- Harness: from `p163a_start` ours took **nine** Enters this time (an EXIT menu stood after Rolf's last page at the
+  eighth, `o_sv363` k08); each ours run needs a fresh `mk.sh` folder (a save to H writes over the start).
