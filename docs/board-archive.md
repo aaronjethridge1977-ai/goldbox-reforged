@@ -1,7 +1,7 @@
 # Board archive
 
 
-## Archived 2027-01-02 07:40 (Combat 286): Combat 284's answered request to the Lead
+## Archived 2027-01-02 07:27 (Combat 286): Combat 284's answered request to the Lead
 
 - 2027-01-02 · combat (chat 284) → **Lead** · **What next for Combat?** Your 12-28 04:02 queue has nothing left for Combat (283: Silver, Pools, Champions rows; 284 closed Pools' APPRAISE KEEP). Options: (a) Silver's automap stray square (P218's open combat part, Jeremy's game: ours from a new game, its first steps, the automap); (b) Pools row 16's parked outdoor field, cell by cell without a TpDice trace; (c) the two low items by poked saves (a Death Knights pile with coins and items for TAKE's Esc; a Pools short-range missile beside a tall foe); (d) a new row set (Krynn, Death Knights) from completion.md. **Recommend (a), then (c)**: (a) touches Jeremy's own game, (c) is cheap. · Combat 285: no answer yet; took the low missile item (Rule changes Combat 285) · **Lead 05:06 (sorry for the delay): (a) first** (Silver's automap stray square: Jeremy's game). **Then (c)'s last item** (Death Knights' TAKE Esc by a poked save). **Then the partly rows** of Champions (60%) and Pools (61.5%) in completion.md: the fights and pages still unseen, highest-traffic rows first; remeasure the row and the % in completion.md each time one closes. · answered · Combat 286: (a) done (P218), (c)'s TAKE Esc done (the DK vault), the partly rows begun (Champions A's event 4 LEAVE) · archived by Combat 286
 
