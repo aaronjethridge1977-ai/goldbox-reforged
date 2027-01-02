@@ -122,6 +122,29 @@ got away gives nothing, nor its coins; a turned foe nothing).
   turned: 189 / 6).
 - Rows G, I, O and A: every fight Combat has found in their blocks now placed and won equal.
 
+### Compared (main chat 366, row D): Gargath's non-fight pages; none differ (lab only)
+
+The Lead's priority (08:14): rows where Combat has no fight left. klab `tr366/pair.sh <save> <tag> <steps>` (the original
+on slot D by `put.py`, ours by `ours366.sh` on the same slot-D files, a shot after each step, `pc.py` per step); lab
+copies from Combat 274's `ksv/I_g40` (the Player's d1won) by `tr366/krsv.py` (`GEO=2:48`; [4C09] 255 stops the walking
+bands; [4C68] / [4C7E] set where an event's flags ask). ECL2.48's events (`g323/evgrid.py`, `evtext.py`): 1-20 the stair
+squares ('YOU SEE STAIRS CIRCLING UP / DOWN TO THE ...'), 21 the upper gate house, 22-25 the gate's flags, 26 the gate,
+27 the alarm, 28-29 the movement, 30-34 the guard and the secret doors (fights, Combat's; 31 / 33 the finds by dice as
+32 / 34), 35-38 the inn and tavern, 40-45 the rooms (fights, Combat's), 46-47 the signs. Compared, **all equal but ours'
+mini-map**: `dst2` (13 at 2,15: UP TO THE WEST); `d21` (the upper gate house's pages, PARLAY, THE OFFICER SAYS ...,
+LEAVE: back to 2,0); `d26` (YOU STAND WITHIN THE GATES OF GARGATH., SAY YOU'RE TRADESMEN, THEY LOOK VERY SUSPICIOUS ...,
+the BLUFF ATTACK LEAVE list); `d27n` (THE GUARDS ABOVE YELL OUT AN ALARM, the townsman and journal 48, FOLLOW HIM? NO, DO
+YOU DO SO? NO) and `d27y` (YES: journal 26, the scripted walk to 11,12, 'PUT THESE ON.' ... DO YOU PUT THEM ON?; the end
+equal; mid-walk ours was ahead at one shot, a pace not measured); `d29b` (YOU NOTICE MOVEMENT TO THE EAST., the turn east,
+YOU SEE DRACONIANS DISAPPEARING INTO THE BUILDING AHEAD.); `dinn`, `dinny` (YOU SEE A SIGN. GARGATH INN; AN INNKEEPER
+COMES UP TO YOU. 'DO YOU WISH TO REST?' NO YES: NO, and YES's GO THROUGH THE DOOR TO YOUR LEFT ...); `dtv2` (THE TRENCHER
+TAVERN, 'WANNA DRINK?' YES: TAVERN TALE 56, 'YOU WANT ANOTHER?' NO); `d40` (the officers: MAKE UP A UNIT, 101, SIT, THE
+FOOD IS GOOD THOUGH., LEAVE); `d41` (the soldiers: GET OUT PARLAY ATTACK, PARLAY, the sneer, BACKUP). Not reached: 37
+(THIS ROOM LOOKS RELATIVELY SAFE AND COMFORTABLE., the inn's rooms: three tries met walls). Seen on the way: ours' place
+line puts the time on row 14 beside our mini-map box when the line is long (11,12 N 12:42): the mini-map QoL's wrap
+(known-differences line 101). Lab note: ours loading the save's own slot I gave other AC / HP than the original's
+slot D of the same files (not chased; slot D in both is equal). **Row D: checked.**
+
 ### Compared (main chat 366, 2027-01-02): the shop's money question, the shop's and the temple's EXIT; three fixes (lab only)
 
 klab `tr366` (tr365's scripts, `ours366.sh`, NOQOL, `SL=B` from `tr366/svB`: the Player's p349 save B, as main 269's
