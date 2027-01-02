@@ -2021,8 +2021,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	# main chat 361, DOSBox: w361/y33-y34, FAELAR's readied WAND OF FIREBALLS, USE IT? with NO lit, Enter: the list;
 	# Talonius' Curse menucore.pas YesNoMenu, read only).
 	var yn_enter := bool(GameData.game().get("menus", {}).get("yes_no_enter", false))
+	# Pools moves the light with Left / Right, wrapping, on the VIEW page's and ITEMS' menus, the item list's YES / NO
+	# questions and TRADE WITH WHOM? (game.json menus view_arrows_move; main chat 364, DOSBox pdlab g364/pd/yo364 k08-k13:
+	# LOSE IT? NO lit, Right YES, Left NO; TRADE WITH WHOM? SELECT lit, Right EXIT, Left SELECT; Talonius' Pools
+	# menucore.pas YesNoMenu and SelectChar go through MenuHorizontal, read only).
+	var view_lr := bool(GameData.game().get("menus", {}).get("view_arrows_move", false))
 	if _mode == "confirm" and _pending in ["drop", "sell", "id", "use"] and (cancel \
-			or (event.is_action("ui_accept") and not yn_enter) or event.is_action("ui_left") or event.is_action("ui_right")):
+			or (event.is_action("ui_accept") and not yn_enter) \
+			or (not view_lr and (event.is_action("ui_left") or event.is_action("ui_right")))):
 		return
 	# The VIEW page's menu (VIEW:ITEMS ... EXIT) and the ITEMS menu (READY USE TRADE ...) take only their letters and
 	# Esc (EXIT): Enter and Left / Right do nothing (main chat 90, DOSBox at 3:0's camp, check 303).
@@ -2033,12 +2039,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Pools moves the light on both with Left / Right, wrapping (game.json menus view_arrows_move; main chat 363, DOSBox
 	# pdlab g363/pd vx363 k03: VIEW's ITEMS EXIT, Right lit EXIT; vi363 k04-k06: ITEMS' menu, Right USE, Right TRADE,
 	# Left USE; Talonius' Pools menucore.pas MenuHorizontal, read only, as the camp's lists: list_arrows_move).
-	var view_lr := bool(GameData.game().get("menus", {}).get("view_arrows_move", false))
 	if _mode in ["view", "items"] and ((event.is_action("ui_accept") and not enter_lit) or (not view_lr \
 			and (event.is_action("ui_left") or event.is_action("ui_right")))):
 		return
-	# TRADE WITH WHOM? SELECT EXIT keeps its light on Left / Right (Enter is SELECT; main chat 90, check 302).
-	if _mode in ["whom", "coin_whom"] and (event.is_action("ui_left") or event.is_action("ui_right")):
+	# TRADE WITH WHOM? SELECT EXIT keeps its light on Left / Right (Enter is SELECT; main chat 90, check 302); Pools
+	# moves it (view_arrows_move, above).
+	if _mode in ["whom", "coin_whom"] and not view_lr and (event.is_action("ui_left") or event.is_action("ui_right")):
 		return
 	# Space at TRADE TO? and TRADE WITH WHOM? does nothing: the menu routine returns 0x20 (GAME.OVR 0x2CEF7) and the
 	# caller takes no word for it; Enter is SELECT (main chat 158, DOSBox at 3:0's camp; check 595). Ours took Space as
