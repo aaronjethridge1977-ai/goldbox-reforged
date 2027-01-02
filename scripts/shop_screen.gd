@@ -978,6 +978,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_refresh()
 		return
+	if _mode in ["menu", "list"] and bool(_layout().get("arrows_light", false)) and key in [KEY_LEFT, KEY_RIGHT] \
+			and not items.is_empty():
+		# Pools (game.json shop.arrows_light; Combat 288, *seen*: pdlab combat288 `P_arm`, Phlan's armory (ECL1.16
+		# 0x9126, SHOP 1): BUY VIEW POOL APPRAISE EXIT, Right lit VIEW, POOL, APPRAISE, EXIT, then BUY again, k13-k27;
+		# ours kept BUY; Talonius' Pools shop.pas ShopMainMenu and menucore.pas MenuHorizontal, read only): Left / Right
+		# move the light, wrapping, at the shop's menu and the BUY list (Silver's arrows_light without its other keys).
+		_pick = posmod(EclVM.menu_lit(items.size()) + (1 if key == KEY_RIGHT else -1), items.size())
+		get_viewport().set_input_as_handled()
+		_refresh()
+		return
 	if _mode in ["menu", "list"] and bool(GameData.game().get("menus", {}).get("arrows_light", false)):
 		# Silver Blades (game.json menus arrows_light; Talonius' Silver Blades shop.pas and menucore.pas, read only):
 		# Left / Right (4 / 6 at the menu) move the light, wrapping, at the shop's menu and the BUY list; Up / Down (8 / 2)

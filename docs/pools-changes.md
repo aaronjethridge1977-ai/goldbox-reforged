@@ -4375,3 +4375,22 @@ Lab `combat_lab/combat288` as §7.131; copies of the route's `H_p166a_vala_entra
 
 Row 5 stays partly: Vala's leave pages, the worldstone's line and 'THAT'S ALL OF THEM' need a lab party whose Vala
 FIND_NPC finds. **Fixed**: one; code change: yes.
+
+### 7.134 Kuto's gate's treasure and Phlan's armory; the shop menu's Left / Right (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+Row 1's pages main 308 / 309 logged for Combat. Lab `combat_lab/combat288` as §7.131.
+- **Kuto's gate** (the route's `H_p164b_kuto_gate`, 1,4 W; SHALL WE GO NOW? YES, the advance, TREASURE 0, 0, 0, 3 x item
+  250): THE PARTY HAS FOUND TREASURE, the pile's VIEW TAKE POOL EXIT, VIEW's sheet and item list (`K_gate`), TAKE's
+  ITEMS : TAKE EXIT, THERE IS STILL TREASURE LEFT ..., THE GUARDS OPEN THE GATE ..., the journey's pages (`K_take`):
+  0 px but TAKE by KELVAN, who can't carry it: ours holds OVERLOADED 1.5 s, the original redraws at once (known,
+  Jeremy's P71; known-differences).
+- **Phlan's armory** (map 17's code 37 at 10,13 from 10,12 S; ECL1.16 0x9126, SHOP 1; `P_arm`): 'WILL YOU BUY?', YES,
+  BUY VIEW POOL APPRAISE EXIT, BUY's list (TWO-HANDED SWORD 6 ..., PERSONAL FUNDS / POOLED FUNDS), Esc: equal.
+  **Differed and fixed: Left / Right at the shop's menu** (k15-k27: Right lit VIEW, POOL, APPRAISE, EXIT, then BUY
+  again; ours kept BUY): content/pools game.json shop.arrows_light, scripts/shop_screen.gd (Left / Right only; Silver's
+  menus.arrows_light also takes 4 / 6 and the script and fight menus). Second look `P_arl` (BUY's list: Right, Right
+  lit EXIT, Enter left the list, Left lit APPRAISE, Enter: its page): 0 px after; `armb` 0 px on every frame (the
+  place line's known wrap beside ours' mini-map aside). Talonius' Pools shop.pas ShopMainMenu and menucore.pas
+  MenuHorizontal, read only.
+
+Row 1 stays partly (its other pages not reread here). **Fixed**: one; code change: yes.
