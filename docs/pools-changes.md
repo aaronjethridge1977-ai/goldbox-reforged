@@ -4191,3 +4191,23 @@ one after its pause.
   value_query "", unit PLATINUM, value_divisor 2, sell_divisor 1, keep_item}, menus first_word_on_open `shop_view`):
   `o_cs1b` k05-k27 **0 px** (k03 the lake's cycling, as §7.81); `o_ap1b` 0 px but the value's digits on row 12 (k11,
   k15, k17: the dice); `o_ap2` 250 paid whole (2136 to 2386), the same rule. Not seen: KEEP (needs a buyer with room).
+
+### 7.124 The shop's APPRAISE KEEP, the shared light and the text box (Combat 284, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+§7.123's open cell (KEEP) and what the runs around it showed. pdlab (`combat_lab/combat284`, `combat261/prun.sh`; frames in
+`combat259/pd/out/c284<tag>_H_rb1[z]`) from main 340's `H_rb1` at the caravan's shop, ours `combat284/pours.sh` (`GBR_ROLLS=0,5,0,1,1,9`).
+- `kp1` (Down to ALWYN, APPRAISE, Enter, K, Esc, VIEW, ITEMS): ALWYN has room and under 16 items, so **SELL KEEP** (k13);
+  K keeps the gem (GEM last in VIEW's ITEMS, k21: type 47, word 122 as built in §7.123) and the page comes back with
+  **JEWELRY lit** (k15). Ours lit GEMS: the page's light is the one shared light, the place of the word last taken (KEEP
+  the second), the first word when that is past the menu's end (Talonius' Pools menucore.pas MenuHorizontal,
+  horizMenuChoice, read only); §7.123's GEMS after each SELL was the same rule. Down keeps the text box (THEY SET UP A
+  TEMPORARY STOCKADE., k09); ours emptied it.
+- `ap3` (POOL first, then APPRAISE): POOL pools gems and jewellery too (Pools' coins are platinum, gems, jewellery), so
+  APPRAISE has nothing; **POOL emptied the text box** (k09): shop.pas ShopMainMenu redraws after POOL by APPRAISE's last
+  ok, read before any APPRAISE from whatever the stack holds (here true). Ours kept the line.
+- `ng1` (a lab copy `combat284/sv/H_rb1z`, ALWYN's gems and jewellery poked to 0; Down, APPRAISE): NO GEMS OR JEWELRY,
+  then **the text box empty** (k11): Pools' shop redraws after every APPRAISE (Pool's and Curse's only after one that
+  found something). Ours kept the box.
+- **Fixed** (scripts/shop_screen.gd, flag-gated; content/pools game.json shop `pool_clears_text`, `step_keeps_text`,
+  `appraise_none_clears_text`; the appraise page's light no longer reset for `labels`): `o_kp1b`, `o_ap3b`, `o_ng1b`
+  **0 px** but the value's digits (kp1 k13: the dice); §7.123's `cs1`, `ap1`, `ap2` again as before (`o_*c`).
