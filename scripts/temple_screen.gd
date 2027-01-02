@@ -202,7 +202,13 @@ func _refresh() -> void:
 		if _mode in ["appraise", "value"] and ShopScreen.appraise_page():
 			ShopScreen.draw_appraise_page(_scr, _party[_who], _app_counts, _app_value_line(), _mode == "value",
 				_menu_items(), EclVM.menu_lit(_menu_items().size()))
-		if _mode == "ask_leave":
+		if _mode == "ask_leave" and bool(GameData.game().get("temple", {}).get("leave_ask_question_only", false)):
+			# Silver Blades (game.json temple leave_ask_question_only; main chat 365, *seen* twice: olab c365/st310 tp365
+			# k16, tq365 b17 from 0.14 s; Talonius' Silver temple.pas TempleMainMenu, read only: each of its two lines
+			# clears the window first): the question alone, green, from row 17.
+			TreasureScreen.draw_ask(_scr, "DO YOU WANT TO GO BACK AND RETRIEVE YOUR MONEY?", "")
+			_scr.update()
+		elif _mode == "ask_leave":
 			TreasureScreen.draw_ask(_scr, "AS YOU LEAVE A PRIEST SAYS, \"EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE\"",
 				"DO YOU WANT TO GO BACK AND RETRIEVE YOUR MONEY?")
 			_scr.update()
@@ -1206,8 +1212,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		EclVM.menu_step(items.size(), -1 if key == KEY_LEFT else 1)
 		_refresh()
 		return
-	if not enter_lit and ((_mode in ["menu", "anyway", "pay", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT,
-			KEY_RIGHT]) or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT])):
+	# Silver Blades (game.json menus temple_yes_no_arrows, temple_list_arrows; main chat 365, *seen*: olab c365/st310
+	# tp365 from lab save sd361 at the Temple of Gond, 10,9 S: GO BACK AND RETRIEVE YOUR MONEY? Right lit NO, Left YES
+	# (k16-k21); HEAL EXIT under the cure list, Right lit EXIT (k12; tq365 k12-k13: Enter on it left the list, VIEW
+	# lit); Talonius' Silver temple.pas TempleMainMenu / HealMenu and menucore.pas MenuHorizontal, read only): Left /
+	# Right move the light there, wrapping.
+	var menus: Dictionary = GameData.game().get("menus", {})
+	var yn_arrows := bool(menus.get("temple_yes_no_arrows", false))
+	var list_arrows := bool(menus.get("temple_list_arrows", false))
+	if not enter_lit and ((_mode == "menu" and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT])
+			or (_mode in ["anyway", "pay", "ask_leave"] and (key in [KEY_ENTER, KEY_KP_ENTER]
+				or (key in [KEY_LEFT, KEY_RIGHT] and not yn_arrows)))
+			or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT] and not list_arrows)):
 		return
 	if (key == KEY_COMMA or key == KEY_PERIOD) and not items.is_empty():
 		EclVM.menu_step(items.size(), -1 if key == KEY_COMMA else 1)     # 0x2CE93 / 0x2CEB7 (main chat 122)
@@ -1252,7 +1268,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_KP_6, KEY_HOME, KEY_KP_7]
 	# Death Knights' HEAL page: Esc leaves it with the shared light where it was (DOSBox Combat 228 f/k0, l0, q0: HEAL lit
 	# after Esc with HEAL lit; f/j4: Enter on a lit EXIT leaves VIEW lit, the light's place kept).
-	keeps_lit = keeps_lit or (_pools and _mode == "list" and key == KEY_ESCAPE)
+	# Silver Blades' too (temple_list_arrows; main chat 365, olab c365/st310/tp365 k13-k14: HEAL lit under the list, Esc:
+	# the temple's menu with HEAL lit; ours lit VIEW, EXIT's place).
+	keeps_lit = keeps_lit or ((_pools or list_arrows) and _mode == "list" and key == KEY_ESCAPE)
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	match _mode:
