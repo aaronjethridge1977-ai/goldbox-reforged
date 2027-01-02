@@ -1633,6 +1633,23 @@ func seams_of(s: String) -> PackedInt32Array:
 	return _seams if s != "" and s == _seams_text else PackedInt32Array()
 
 
+## Combat 288 (rule who_keeps_cursor): a PRINT_RETURN or PRINT right after the WHO starts from the blanked box, the
+## printer's row where the text before the WHO ended. Pools' four locks (ECL1.33 0x9BF0-0x9C01, DOSBox pdlab combat288
+## lk2 k13, second look k14; Talonius' Pools eclvm.pas EclWho, read only: ClearRect(1, 17, 38, 22), no cursor move):
+## after the three-row menu text, two PRINT_RETURNs and THE DOOR REMAINS LOCKED. on row 21. Ours printed it under the
+## prompt, on row 19.
+func _who_blank_text() -> void:
+	if _who_prev == "" or text != _who_text or not EclScript.rule("who_keeps_cursor"):
+		return
+	var rows := PrintWrap.lines(_who_prev, 38, seams_of(_who_prev))
+	var n := rows.size() - 1
+	if rows[n].length() >= 38:
+		n += 1
+	# a space on each blank row: the walking screen cuts a text's leading line breaks, not its leading spaces
+	text = " \n".repeat(n)
+	_who_prev = ""
+
+
 func _box_start() -> void:
 	var blank := _who_prev != "" and text == _who_text
 	var src := _who_prev if blank else text
@@ -3190,6 +3207,7 @@ func _exec(ins: Dictionary) -> void:
 			# GAME.OVR 0x1BA7: the cell at the address plus a byte offset, whatever the source's type.
 			_write(a[2], read_var(int(a[0].value) + (_value(a[1]) & 0xFF)))
 		"PRINT":
+			_who_blank_text()
 			_runes_to_box = false
 			if msg_log != null:
 				msg_log.script_text(_print_string(a[0]), text.strip_edges() == "")
@@ -3244,6 +3262,7 @@ func _exec(ins: Dictionary) -> void:
 			if _runes_to_box and runes_shown:
 				rune_lines.append("")
 			else:
+				_who_blank_text()
 				if msg_log != null:
 					msg_log.script_break()
 				var seamed := _seams_text == text

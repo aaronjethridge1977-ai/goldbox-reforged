@@ -4322,3 +4322,27 @@ THE DOOR.).
 
 Row 10 now checked: every fight (Combat 273, 277), every page (main 323, 333) and both piles compared. **Fixed**: one
 (lab only; every Pools treasure's TAKE of coins); code change: no (content only).
+
+### 7.132 The Aerie's caches, the sword in the bones, the locks' menu and the dying dragon; a PRINT after WHO (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+Lab `combat_lab/combat288` as §7.131 (cache.sh: the original's RANDOM read by a peek, then given to ours by GBR_ROLLS;
+cmpk2.py leaves out ours' mini-map). Copies of Combat 273's `a_h2` (block 33, [0142] 1, [0143] 1, [0144] 0).
+- **The dying dragon** (the duel hall's fifth visit: [0143] 4, 7,6 from 7,5 S; 0x88DE): A DRAGON LIES ON THE GROUND ...,
+  KILL IT MAKE IT TALK LET IT BE; each answer (`dd1`-`dd3`: YOU KILL THE HELPLESS DRAGON EASILY.; the talk, JOURNAL ENTRY
+  70 and THE DRAGON'S LIFE SLIPS AWAY ...; THE DRAGON'S EYES GO BLANK ...) equal but the picture's cycling phase.
+- **The sword in the bones** (11,10 from 12,10 W; 0x9A3F): YES (`sk`: the rats, the pile with item 157, VIEW, TAKE) and NO
+  (`sn`) equal but the place line's known wrap beside ours' mini-map (QoL).
+- **The four locks** (7,2 N, walking into the door; 0x9B6E): NOTHING (`lk0`), USE KEYS without the keys (`lk1`: YOU DO
+  NOT HAVE ALL THE KEYS.) and with [0144] 15 (`lkk`: THE FOUR KEYS FIT ...), FORCE (`lk2`), PICK (`lk3`, the second
+  member), KNOCK (`lk4`: NO ONE HAS THAT SPELL.): equal after one fix.
+- **The caches** (codes 23-25 at 6,10, 13,12, 11,6 with SEARCH on; 0x9D07, the item 80 + RANDOM 29: rolls 19, 20, 26 given):
+  YOU FIND A CACHE ..., the pile, TAKE's ITEMS list: 0 px (`c23`, `c24`, `c25`; the known place-line wrap aside).
+- **Differed and fixed: a PRINT after a WHO.** FORCE and PICK run WHO WILL TRY?, two PRINT_RETURNs and THE DOOR REMAINS
+  LOCKED.: the original (`lk2` k11-k13, second look `lk3` k13) blanks the box at the WHO (the prompt on row 24 only) and
+  prints the line on row 21, two rows under where the menu's three-row text ended; ours printed WHO WILL TRY? on row 17
+  and the line on row 19. Talonius' Pools eclvm.pas EclWho, read only: ClearRect(1, 17, 38, 22) and no cursor move.
+  content/pools ecl.json who_keeps_cursor (Curse's rule), and scripts/ecl_vm.gd `_who_blank_text`: the rule now covers a
+  PRINT_RETURN or PRINT right after the WHO (before, only DAMAGE's box). After: `lk2c`/`lk2d`, `lk3` 0 px. Curse,
+  Champions and Silver set the same rule (their EclWho the same ClearRect, read only; not seen there).
+
+Row 9 now checked: every fight (Combat 262, 273), every page (main 323, 333) and these. **Fixed**: one; code change: yes.
