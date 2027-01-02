@@ -2526,3 +2526,21 @@ Main's olab (`data/c365/st310/sorunb365.sh`, lab save D in slot H `sd361` at 14,
   LootMenu's question is a MenuHorizontal (read only). Ours took neither key at the question: **fixed**, ecl.json rule
   `input_keeps_list` (Pools') and game.json loot `ask_enter`, `ask_arrows` (Pools' and Death Knights'). After:
   `g311/s_tr366b`, `s_tt366b` **0 px** but the mini-map (k13-k29). (`ts366`, `tu366`: townsmen reruns.)
+
+## 76. P257: an item named '2 SPELLS' was a gem ours kept from APPRAISE (main chat 367, 2027-01-02)
+
+Jeremy's report (desk 13:08): CHOP MCHACK's list shows an item '2 SPELLS'. His folder copied read only to lab
+`c367/p257/SAVE` (saves B 13:07, C 13:01) and his recordings to `p257/rec`. His 13:03 session replayed windowed on the
+checkout (`p257/r130303/keys_shots`, shots `p257/w_130303/shots`): in New Verdigris' shop CHOP MCHACK's items end with
+**2 SPELLS** (s153), FOR 100 GOLD PIECES I'LL IDENTIFY YOUR 2 SPELLS, I CAN'T TELL ANYTHING NEW ABOUT YOUR 2 SPELLS
+(s163-s164). Its bytes (save B, CHRDATB2.STF record 15, 67-byte records): type 70, name words 0 0 101, weight 1, the
+cached text 'Gem': the gem ours' APPRAISE KEEP made with Curse's record. Silver's word table (START.EXE) has 100-102 = '1
+Spell', '2 Spells', '3 Spells' (a scroll's count of spells left, word 1 of its MAGE / CLER SCROLL) and 122 / 123 = Gem /
+Jewelry. **Silver's KEEP:** type 47, word 3 122 (a gem) / 123 (jewelry), weight 1, the value as its price (Talonius'
+Silver Blades money.pas AppraiseMenu, read only); DOSBox (olab `c367/st310/gk367b` from `sg367`, a copy of `sd361` with
+a gem for GARRET: m Up, the shop, APPRAISE, GEMS, THE GEM IS VALUED AT 5 GP., KEEP, VIEW, ITEMS): **NO GEM** (k08). Curse's
+KEEP is type 70, 101 / 214 (its money.pas), ours' default, right for Curse; Pools' was set already (Combat 283). **Fixed:**
+game.json appraise `keep_item` (type 47, 122 / 123) and `heal_old`: a record ours made before (type 70, words 0 0 101 /
+214) loads as Silver's (scripts/game/game_item.gd `keep_heal`, set by main.gd) and is saved so: Jeremy's save B now shows
+CHOP MCHACK's **GEM** (`p257/wb` k1). Ours' KEEP after: `g311/s_gk367` k08 **0 px** against the original's k08 (k05's
+value line differs by the gem's roll).

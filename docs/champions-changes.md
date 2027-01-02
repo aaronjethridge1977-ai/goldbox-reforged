@@ -56,6 +56,66 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (main chat 367, rows H, I, L, C, K, E): the non-fight pages; one fix (the treasure's XP page takes the arrows; lab only)
+
+The Lead's priority (08:14) and Combat 287's request (09:47): the rows where Combat has no fight left. klab `tr367/pair.sh`
+(main 366's, a shot after each step in both, `pc.py` per step), run in lists by `tr367/batI.sh <list>` (`bat*.txt`, logs
+`bat*.log`); lab copies by `tr367/krsv.py` (saves in `tr367/ksv/`): H from Combat 268's `saves/A_h6` (`GEO=3:99`), I from
+Combat 282's `ksv/C_i3` (`GEO=2:68`), L from Combat 274's `ksv/E_br` (`GEO=3:80`), C, E and K from Combat 287's `ksv/E_c*`,
+`G_e2`, `J_k4` (`GEO=1:34`, `2:49`, `2:66`); flags poked where an event's test asks (named below). Walking needs MOVE first
+(`m`); a sign's page keeps MOVE on, a page that waits for Enter ends it. Every step below is **equal but ours' mini-map**
+(rows 11-16, 629-864 px) and, where the party's SEARCH is on (L, E), our place line's SEARCH wrap (known-differences line
+101; 980-1332 px), unless said.
+- **H, the Ogre Base (ECL3.99):** the manor's entrance (event 2, 8,13 from inside: THE ENTRANCE TO THE MANOR IS GUARDED.
+  WHAT DO YOU DO? ATTACK RETREAT GREET): GREET with the agreement ([4CD6] 1: 'THE OTHERS ARE GATHERED IN THE NORTH
+  ROOMS ...', `hga`), GREET without (THE OGRES GROWL AND ATTACK., `hg`), RETREAT (back on 8,12, `hr`); the ogre's picture
+  is on another animation frame in rows 4-10 (as main 323's Gravnak). Event 1 (15,8: the picture cleared, no text, `h1`).
+  Events 15 and 16 (3,3, 4,3) exit at once in the script (no page). With main 274-333's pages, **every H event is
+  compared: checked.**
+- **I, the Southern Outpost (ECL2.68; two search tables: [4CA5] 1, the outpost freed, picks the second):** occupied: the
+  signs (GENERAL STORE, INN, ARMORER'S SHOP, TAVERN OF THE CROSSED SWORDS, STABLE: `i7`, `i5b`, `i6`, `i4b`, `i8`), the
+  innkeeper's WELCOME TO MY INN (`i5b`), the foul bar to WHAT'S YOUR PLEASURE? HAVE A DRINK RELAX LEAVE (`i4b`), the
+  ransacked buildings (`i26`), the north houses' LOCKED. BASH EXIT and THIS HOUSE HAS BEEN CONVERTED INTO A BARRACKS FOR
+  DRACONIANS / OFFICERS (`i24`, `i25`), the supplies (`i11`), the children's voices (`i39`), the cells filled with
+  prisoners (`i32`), the guards' cell through its LOCKED door: the story, journal 3, WE CANNOT HELP YOU UNTIL OUR
+  CHILDREN ARE SAFE (`i27s`) and, children freed ([4C05] 72), THANKS FOR FREEING OUR CHILDREN, THE REAL GUARDS CHARGE OUT
+  (`i27sb`), the empty armory (`i38w`, `i38n`), the secret door to the east ([4C07] 1, `i37`). Freed: the ransacked
+  building, the innkeeper, the bar's cheer (DRINKS ON THE HOUSE), the people's thanks, the guards' HI and PAT YOU ON THE
+  BACK (`f26`, `f5b`, `f14b`, `f22`, `f21`, `f9`). A plain step's random page (0x837A, RANDOM 99: THE OUTPOST IS QUIET.,
+  run on a blocked step too) came in one game and not the other once (`i27`): dice. **I: checked** (the new
+  commandant's thanks at 3,8 from 3,9, `f28`; at 5,8 the LOCKED door's BASH failed in the original (the square's PAT
+  page again) and opened in ours, `f29w`: the bash roll, dice; ours runs the square's event after a failed BASH too,
+  main.gd `_door_choice`).
+- **L, the Sanction Docks (ECL3.80):** the arrival ([4CAE] 0: YOU HAVE ENTERED THE CITY OF SANCTION., the docks, YOU
+  BLEND IN, the notices, journal 69: `l1`), the woman dragged in (`l2`), the screams (west, the southern corridor,
+  north, north-west: `l3`, `l4`, `l25`, `lt`), the signs (SANCTION WEAPONSMITH, SOUTHERN SANCTION INN, HORGATHINDORN'S
+  TRAINING HALL: `lt`, `lh`), the tavernkeeper's THANK YOU FOR DEALING WITH THOSE NASTY MINOTAURS (`l14`), the thieves'
+  guild with the thief's sign ([4CCD] 3: THE SIGN FROM THE THIEF ..., THE HALL IS FULL OF THIEVES ..., BLUFF LEAVE ATTACK:
+  `l22`). At that menu `l` took the fight's branch in both (THE FIGHTERS DRAW THEIR WEAPONS AND ATTACK, then the fight);
+  ours was in the fight at the shot the original still showed that page: **pace not compared** (ours' replay waits for
+  the engine to go idle before each shot). Also equal: GUSMARKEN'S MAGIC SHOP's sign (`l28`), the amulet's THE AMULET
+  GLOWS, REVEALING THE SECRET ENTRANCE. DO YOU WISH TO GO THROUGH IT? NO YES, NO back to 7,9 ([4CB4] 255, `l12s`), the
+  training hall's DO YOU WISH TO TRAIN? NO YES, NO back to 15,1 (`l17e`). Not reached: the inn's 'DO YOU NEED TO REST?'
+  (13,14: from 13,15 no page in either, `l5s`; from 13,13 a wall), the pickpocket's MONEY MISSING (dice). **L: checked.**
+- **C, the Throtl Catacombs (ECL1.34):** events 7 (LOCKED. BASH EXIT, the treasure: VIEW TAKE POOL SHARE EXIT and the
+  item, **0 px**), 9, 17 (the four pages of voices), 19, 20, 26, 27, 30, 31, 32, 33 (`c7`-`c33`); 13 without SEARCH (the
+  glint only, `c13`) and with SEARCH on (its treasure, 0 px after the fix below, `c13s`). The entry page (34, 0,0) not
+  reached (walls from 0,1 and 1,0). **C: checked.**
+- **K, Neraka Prison (ECL2.66):** event 1 ([4C93] 224: A PARTY OF GUARDS LIES HERE. SIR KARL HAD KILLED THEM ..., `k1`);
+  event 23 (the barracks) is the Prison Lord's fight's page (main 322). With main 275-323's pages, **K: checked**.
+- **E, Gargath Keep (ECL2.49):** the dark form's EAVESDROP ATTACK GO AWAY and the mumbled words (`e2`), the barracks'
+  BLUFF pages (`e3`), the prisoner's journal 42 (`e12`), the altar's two pages (`e22`), Myrtani's laugh (`e28`), the
+  stairs' YOU SEE STAIRS GOING DOWN TO THE SOUTH (`e29`), each to its fight where it has one (the fights Combat's: the
+  first mover and the view differ by the dice); the castellan (event 10 at 5,5: YOU FIND A MAN WHO IMMEDIATELY SHRINKS
+  ..., journal 36, [4C6D] 1, `e10`), the stairs' lines (`e8e`, `e9`), the treasure room through 4,10's secret door
+  ([4C6E] 160: THE TREASURE ROOM IS NEARLY EMPTY ..., the XP page, VIEW TAKE POOL EXIT, the items; `e27s`, after the fix
+  `e27sb` 0 px).
+- **Fixed: the treasure's XP page takes the arrows.** THE PARTY HAS FOUND TREASURE! EACH CHARACTER RECEIVES n
+  EXPERIENCE POINTS. went on to VIEW TAKE POOL (SHARE) EXIT on Up (`c13u` o5, `e27s` o4), Down (`e27d` o4), Right
+  (`c7r` o4) and Left (`c7l` o4) in the original; `e` left it up (`c7` o4); ours took only Enter, Esc and Space
+  (game.json loot `results_arrows`; scripts/treasure_screen.gd, Combat's screen: a flag-gated change). After: `c13ub`,
+  `e27db`, `c7rb`, `c7l`, `e27sb` **0 px**. The won page (THE PARTY HAS WON.) taken as the same page (not filmed).
+
 ### Compared (Combat 287, 2027-01-02): P and Q's last fights (the windcaptain's rest, the men at Kernen, seven castle-guard bands); every one equal, no fix
 
 Lab `~/gbr/combat_lab/combat287` (`batchP.sh`; saves `ksv/F_*` from Combat 270's `F_q13`, slot F, [4C04] 1). ECL3.96 serves
