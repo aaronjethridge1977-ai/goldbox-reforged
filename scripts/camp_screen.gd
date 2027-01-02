@@ -1926,23 +1926,30 @@ func _cast(target: PartyMember) -> void:
 		# spell list (main chat 75, DOSBox: dumped 0.15 s after SELECT).
 		_back_to_list()
 		return
+	# Champions holds each page one PauseOnly, game speed x 100 ms (game.json cast_page_s, at speed 4's pace: P104;
+	# main chat 364, DOSBox klab: about 0.45 s a page at speed 4, tr363/rn363_b, and 0.95 s at speed 9, tr364/rn364_s9;
+	# main chat 365: the line under CAST SPELL ON WHOM too, tr365/me365_b_1 at 0.3 s, gone by 0.5 s).
+	# Pool's pace (speed + 1) / 5 s otherwise.
+	var page_s := float(GameData.game().get("cast_page_s", 0.0))
+	var hold := TEXT_SPEED * page_s + 0.001 if page_s > 0.0 else 1.0 * (TEXT_SPEED + 1) / 5.0
 	if on_member:
 		# The result on the adventure screen, under CAST SPELL ON WHOM.
 		# Keys wait while it shows ("shown": no menu items), or a second SELECT casts again.
+		# Champions keeps the target lit under its line (game.json menus cast_result_lights_target; main chat 365, DOSBox
+		# klab tr365/me365_b_0, b_1: MOONSHINE's ENLARGE on LUNA TICK, LUNA TICK / IS STRONGER with LUNA TICK lit); Pool's
+		# lights the caster again.
+		if bool(GameData.game().get("menus", {}).get("cast_result_lights_target", false)) and _party.has(target):
+			_sel = _party.find(target)
 		if lines.size() > 0:
 			_say(lines[lines.size() - 1])
 		_mode = "shown"
 		_refresh()
-		await SafeWait.secs(self, 1.0 * (TEXT_SPEED + 1) / 5.0)     # P104: speed 4's pace
+		await SafeWait.secs(self, hold)     # P104: speed 4's pace
+		_sel = maxi(_party.find(_caster), 0)
 		if not visible or _mode != "shown":
 			return
 	else:
 		# On the list page: "<NAME> CASTS" / "<SPELL>", then each target's line in turn.
-		# Champions holds each page one PauseOnly, game speed x 100 ms (game.json cast_page_s, at speed 4's pace: P104;
-		# main chat 364, DOSBox klab: about 0.45 s a page at speed 4, tr363/rn363_b, and 0.95 s at speed 9, tr364/rn364_s9).
-		# Pool's pace (speed + 1) / 5 s otherwise.
-		var page_s := float(GameData.game().get("cast_page_s", 0.0))
-		var hold := TEXT_SPEED * page_s + 0.001 if page_s > 0.0 else 1.0 * (TEXT_SPEED + 1) / 5.0
 		_mode = "casting"
 		for k in lines.size():
 			if k == 0:
