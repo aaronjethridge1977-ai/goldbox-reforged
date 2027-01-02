@@ -4165,3 +4165,29 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   camp_screen.gd (the camp's own light, `camp_own_lights`, back after the sheet) and game.json menus `view_arrows_move`
   (character_sheet.gd, Combat's screen, flag-gated); `o_vw363b`, `o_vx363b`, `o_vi363b` equal in all frames but the camp
   fire's. Also equal (`wv363`): the walking menu's VIEW, Esc, and MAGIC's Esc.
+
+### 7.123 The shop's APPRAISE page and VIEW's first light; the caravan's shop compared (Combat 283, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+Completion row 3's last cell (the caravan's shop past its menu, §7.81). pdlab (`combat_lab/combat283`, over Combat 261's
+`prun.sh`; frames in `combat259/pd/out/c283<tag>_H_rb1`) from main 340's `H_rb1` with §7.81's seed (the caravan, YES, the
+stockade), ours `pours.sh` (`GBR_ROLLS=0,5,0,1,1,9`); `cmpp2.py` compares each of ours' frames with the original's and the
+one after its pause.
+- `cs1` (BUY, Down, Esc, APPRAISE, Esc, VIEW, Esc, POOL, EXIT, the money question's YES): BUY's list, POOL, the leaving
+  question and its YES **equal**; two differences:
+  - **APPRAISE** (k15-k16): the original's is a page of its own: the view's inside cleared, HALDOR magenta on row 1,
+    YOU HAVE A FINE COLLECTION OF: on row 7, **GEMS : 312** on row 9 and **JEWELRY : 52** on row 10, row 24 APPRAISE :
+    (magenta) with GEMS JEWELRY EXIT one space apart, GEMS lit. `ap1` (APPRAISE, Enter, Enter, J, K, Esc): THE GEM IS
+    VALUED AT 500 PLATINUM. on row 12 under the counts as they were, row 24 **SELL** alone at column 0 (no query; KEEP
+    not offered: HALDOR is overloaded), then the page drawn again (GEMS : 311) with **GEMS lit again**; J: THE JEWEL IS
+    VALUED AT 850 PLATINUM., K nothing, Esc sold it (JEWELRY : 51). `ap2` (a gem sold, then VIEW): 500, PLATINUM 2136
+    to **2636**: the whole value paid. Second look: Talonius' Pools money.pas AppraiseMenu (read only): both counts
+    always, the menu's slots set afresh each pass, SELL KEEP under an empty query, each of Pool's values and ranges
+    halved and in platinum, GivePlatinum(value) on SELL, KEEP's item type 47 with name word 122 (a gem) or 123 (a jewel).
+    Ours had Pool's: the collection in the text box (312 GEMS, 52 PIECES OF JEWELRY), GEMS JEWELRY EXIT with no prompt,
+    values in gold by Pool's table (VALUED AT n GP.), SELL paid value / 5.
+  - **VIEW** (k19-k20): the original's sheet opens with **ITEMS lit** (ours TRADE, the shop's VIEW's place); after Esc
+    the shop's menu lights VIEW again (its own light, shop.pas ShopMainMenu's defaultSelection).
+- **Fixed** (scripts/shop_screen.gd, Combat's screen, flag-gated; content/pools game.json `appraise` {page, labels,
+  value_query "", unit PLATINUM, value_divisor 2, sell_divisor 1, keep_item}, menus first_word_on_open `shop_view`):
+  `o_cs1b` k05-k27 **0 px** (k03 the lake's cycling, as §7.81); `o_ap1b` 0 px but the value's digits on row 12 (k11,
+  k15, k17: the dice); `o_ap2` 250 paid whole (2136 to 2386), the same rule. Not seen: KEEP (needs a buyer with room).
