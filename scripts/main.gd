@@ -643,6 +643,14 @@ func _new_game() -> void:
 	# PRESS menu (ours went straight to New Verdigris; DOSBox: the four texts first, data/c254/ng254). Pool's and Curse's
 	# start blocks load their maps, so this is already so for them.
 	_vm_map = _map_index
+	# P218 (Jeremy, 2026-12-17: Silver's automap after a new game held a walked square apart from the party's; Combat
+	# 286, ours `combat286/o_n4`: ECL2.17's dream marked 8,8, the square from before, on New Verdigris' page, then
+	# the party arrived at 3,3): no square is walked until a block with a map of its own runs.
+	_start_no_map = _vm.area_map.is_empty() and not bool(start.get("square", false)) \
+			and not bool(GameData.game().get("maps_by_load_files", false))
+
+
+var _start_no_map := false   # the new game's start block loaded no map (Silver's dream): the automap marks nothing
 
 
 ## Champions' moons (game.json "moons", main chat 269): their phase cells from a saved game `s` (a word a cell, as
@@ -5793,6 +5801,7 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 	# they were (Talonius' Pools eclvm.pas EclNewEcl, eclmenu.pas EclInit and LoadEclScript, read only: no clear).
 	_vm.clear_output(_arrive_by_script and not loading and EclScript.rule("new_ecl_keeps_text"))
 	_vm.area_map = []
+	_start_no_map = false
 	var from_wild := _vm.on_overland and arrive
 	# Main chat 194 (DOSBox, check 712: Tilverton's guild to the sewers): in Curse an area entered from another 3D
 	# area keeps the old view on screen while the init waits (the sewers' entry text over the guild's door); the new
@@ -7648,6 +7657,8 @@ func _on_camp_rested(minutes: int) -> void:
 ## The automap's place for map `e`: its pages keyed by the area's own name (main 299: P239's per-level names would
 ## leave a save's walked mines under the old key; the stitch's part cell keeps the levels apart), titled by the level's.
 func _automap_place(e: Dictionary, walls: WallSet = null) -> void:
+	if _start_no_map and _vm.area_map.is_empty():
+		return
 	_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), _area_name(e, false).to_upper(), walls)
 	_automap.title = _area_name(e).to_upper()
 
