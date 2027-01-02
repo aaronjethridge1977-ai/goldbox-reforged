@@ -1914,6 +1914,18 @@ func _choose() -> void:
 var _whom_off := 0
 
 
+## A camp cast's page (CASTS / the spell, each target's line, the line under CAST SPELL ON WHOM, HAS NO SPELLS MEMORIZED):
+## one PauseOnly, game speed x 100 ms (game.json cast_page_s 0.1), at P104's speed 4: 0.4 s. Champions seen (main chat
+## 364, DOSBox klab: about 0.45 s a page at speed 4, tr363/rn363_b, 0.95 s at speed 9, tr364/rn364_s9; main chat 365, the
+## line under CAST SPELL ON WHOM, tr365/me365_b_1). Silver, Curse and Pools by the Lead's ruling (2027-01-02 05:06, main
+## 364's request, option (b)): their reconstructions' PauseOnly (Talonius' magic.pas PrintCastSpellMsg and charhlp.pas
+## PrintCreatureMessage, read only); the Silver and Pools films run faster (known-differences). Pool's (speed + 1) / 5 s,
+## 1 s, otherwise.
+func _cast_page_hold() -> float:
+	var page_s := float(GameData.game().get("cast_page_s", 0.0))
+	return TEXT_SPEED * page_s + 0.001 if page_s > 0.0 else text_scale()
+
+
 func _cast(target: PartyMember) -> void:
 	_held_key.clear()
 	var on_member := _mode == "whom"
@@ -1926,18 +1938,15 @@ func _cast(target: PartyMember) -> void:
 		# spell list (main chat 75, DOSBox: dumped 0.15 s after SELECT).
 		_back_to_list()
 		return
-	# Champions holds each page one PauseOnly, game speed x 100 ms (game.json cast_page_s, at speed 4's pace: P104;
-	# main chat 364, DOSBox klab: about 0.45 s a page at speed 4, tr363/rn363_b, and 0.95 s at speed 9, tr364/rn364_s9;
-	# main chat 365: the line under CAST SPELL ON WHOM too, tr365/me365_b_1 at 0.3 s, gone by 0.5 s).
-	# Pool's pace (speed + 1) / 5 s otherwise.
-	var page_s := float(GameData.game().get("cast_page_s", 0.0))
-	var hold := TEXT_SPEED * page_s + 0.001 if page_s > 0.0 else 1.0 * (TEXT_SPEED + 1) / 5.0
+	var hold := _cast_page_hold()
 	if on_member:
 		# The result on the adventure screen, under CAST SPELL ON WHOM.
 		# Keys wait while it shows ("shown": no menu items), or a second SELECT casts again.
 		# Champions keeps the target lit under its line (game.json menus cast_result_lights_target; main chat 365, DOSBox
-		# klab tr365/me365_b_0, b_1: MOONSHINE's ENLARGE on LUNA TICK, LUNA TICK / IS STRONGER with LUNA TICK lit); Pool's
-		# lights the caster again.
+		# klab tr365/me365_b_0, b_1: MOONSHINE's ENLARGE on LUNA TICK, LUNA TICK / IS STRONGER with LUNA TICK lit), Silver
+		# too, through HAS NO SPELLS MEMORIZED after it (olab c365/st310/pe365 b34_0, b34_1: ALWYN's PROTECTION FROM EVIL on
+		# TOMAS, TOMAS lit; the MAGIC menu lights ALWYN again, b34_4); _back_to_list lights the caster. Pool's lights the
+		# caster at once.
 		if bool(GameData.game().get("menus", {}).get("cast_result_lights_target", false)) and _party.has(target):
 			_sel = _party.find(target)
 		if lines.size() > 0:
@@ -1945,8 +1954,8 @@ func _cast(target: PartyMember) -> void:
 		_mode = "shown"
 		_refresh()
 		await SafeWait.secs(self, hold)     # P104: speed 4's pace
-		_sel = maxi(_party.find(_caster), 0)
 		if not visible or _mode != "shown":
+			_sel = maxi(_party.find(_caster), 0)
 			return
 	else:
 		# On the list page: "<NAME> CASTS" / "<SPELL>", then each target's line in turn.
@@ -2020,8 +2029,9 @@ func _back_to_list() -> void:
 		_none_left = true
 		_say_name(_caster.name, "HAS NO SPELLS MEMORIZED")
 		_refresh()
-		await SafeWait.secs(self, 1.0 * text_scale())     # P104
+		await SafeWait.secs(self, _cast_page_hold())     # P104
 		_none_left = false
+		_sel = maxi(_party.find(_caster), 0)     # a target lit through the page (cast_result_lights_target) gives way
 		if not visible:
 			return
 		_lines = []
@@ -2032,6 +2042,7 @@ func _back_to_list() -> void:
 			_magic_menu()
 		_hand_on()
 	else:
+		_sel = maxi(_party.find(_caster), 0)
 		# The list is built again: the first page, its last spell lit (Combat Chat 18, DOSBox: after a cure
 		# cast from the second row, after Bless, after LOSE IT? NO; ours kept the light where it was).
 		# Curse keeps the list's light where it was (game.json cast_keeps_light; main chat 212, DOSBox check 826: ALWYN's
