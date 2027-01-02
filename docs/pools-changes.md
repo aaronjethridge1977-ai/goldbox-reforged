@@ -4127,3 +4127,19 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
   `o_sv363b` k11-k13 equal to k02-k04 but the camp fire's frame (117 px, rows 9-11).
 - Harness: from `p163a_start` ours took **nine** Enters this time (an EXIT menu stood after Rolf's last page at the
   eighth, `o_sv363` k08); each ours run needs a fresh `mk.sh` folder (a save to H writes over the start).
+
+### 7.120 ALTER's DROP: PICK CHARACTER, DROP <NAME> FOREVER?, ARE YOU SURE? (main chat 363, 2027-01-01; lab only, `GBR_GAME=pools`)
+
+- **Seen** (pdlab `g363/pd`, from `p163a_start`): `al363` (`e a d n esc`): ALTER reads ORDER DROP SPEED ICON LEVEL EXIT;
+  DROP asks **PICK CHARACTER SELECT** (magenta, SELECT lit, k03); N does nothing; Esc: ALTER with DROP lit. `dr363`
+  (`e a d Return n`): **DROP KELVAN FOREVER? YES NO** (magenta, NO lit, THE PARTY MAKES CAMP... kept, k04); NO: ALTER
+  with DROP lit (k05). `ds363` / `dy363` (`... Return y n` / `y y`): **ARE YOU SURE? YES NO** (k05); NO, or YES (KELVAN
+  gone, GARRET lit), ALTER with DROP lit and no line (k06). Second look: Talonius' Pools chargen.pas DropCharacterMenu
+  and viewchar.pas PickCharacter (read only): the same pages; its farewell / "breathes a sigh of relief" line goes to the
+  bottom row, which ALTER's menu draws over at once.
+- **Ours before** (`o_al363` k12): Pool's <NAME> / WILL BE GONE and DROP FROM PARTY? (yellow). **Fixed**: game.json
+  menus `drop_pick`, camp_screen.gd (Combat's screen) a flag-gated branch: `o_al363b`, `o_dr363b`, `o_ds363b`,
+  `o_dy363b` equal in all 22 frames but the camp fire's (109-117 px, rows 9-11).
+- Also seen equal (`mr363`, `e m r esc esc a s esc`): Pools' MAGIC reads CAST MEMORIZE SCRIBE DISPLAY EXIT (no REST; R
+  nothing); Esc from MAGIC the camp menu, from the camp the walking menu; ours differs only by the mini-map's window
+  (known-differences: the place line's wrap).

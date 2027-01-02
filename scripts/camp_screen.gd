@@ -426,7 +426,7 @@ func _fire_delay(i: int) -> float:
 ## writes slot 3's number, 0xFFFF, there (0x1FEC2) and the menu's return clears it (0x2CFAD): after a save QUIT TO
 ## DOS flickers the fire, after Esc at SAVE WHICH GAME it stands. Main chat 158, DOSBox at 3:0's camp (DS:0x6ABF
 ## watched): REST's menu, DROP FROM PARTY? and QUIT TO DOS stood; after a save 0.12 s a frame; elsewhere 0.22 s.
-const FIRE_STILL := ["rest", "quit", "drop", "ask", "shown", "stop_ask"]
+const FIRE_STILL := ["rest", "quit", "drop", "drop_sure", "ask", "shown", "stop_ask"]
 const FIRE_FAST := 0.12     # a pass of the menu loop (DOSBox) when 0x4AFF is set
 var _fire_fast := false
 
@@ -760,8 +760,19 @@ func _draw_walk() -> void:
 			var op := String(GameData.game().get("menus", {}).get("order_prompt", "PARTY ORDER:"))
 			_labelled(op, ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"], op.length() + 1)
 		"drop":
-			_scr.text(0, 24, "DROP FROM PARTY?", PROMPT)
-			_scr.menu_line(24, YES_NO, 17, EclVM.menu_lit(YES_NO.size()))
+			if _drop_pick():
+				var q := "DROP %s FOREVER?" % _who().name
+				_scr.text(0, 24, q, MAGENTA)
+				_scr.menu_line(24, YES_NO, q.length() + 1, EclVM.menu_lit(YES_NO.size()))
+			else:
+				_scr.text(0, 24, "DROP FROM PARTY?", PROMPT)
+				_scr.menu_line(24, YES_NO, 17, EclVM.menu_lit(YES_NO.size()))
+		"drop_sure":
+			_scr.text(0, 24, "ARE YOU SURE?", MAGENTA)
+			_scr.menu_line(24, YES_NO, 14, EclVM.menu_lit(YES_NO.size()))
+		"drop_pick":
+			_scr.text(0, 24, "PICK CHARACTER", MAGENTA)
+			_scr.menu_line(24, ["SELECT"], 15, 0)
 		"speed":
 			_labelled("GAME SPEED:", _speed_menu(), 12)
 		"pics":
@@ -1195,6 +1206,14 @@ func _magic_menu() -> void:
 	# lights DORN, chat 83's case). CAST's entry clears it, not the MAGIC menu's (main chat 347: the target stays after
 	# MAGIC's EXIT, for VIEW's scroll pick, DOSBox w347/b05; Talonius' Curse camp.pas NoncombatCastMenu, read only).
 	_to_menu("magic", _magic_items())
+
+
+## Pools (game.json menus drop_pick; main chat 363, DOSBox pdlab g363/pd dr363 / ds363 / dy363 from p163a_start; Talonius'
+## Pools chargen.pas DropCharacterMenu and viewchar.pas PickCharacter, read only): ALTER's DROP asks PICK CHARACTER SELECT
+## (magenta; Esc back to ALTER), then DROP <NAME> FOREVER? and ARE YOU SURE? (magenta, NO lit), the camp's lines kept; after
+## either answer ALTER with DROP lit, no line left. Pool's one DROP FROM PARTY? otherwise.
+func _drop_pick() -> bool:
+	return bool(GameData.game().get("menus", {}).get("drop_pick", false))
 
 
 func _alter_menu() -> void:
@@ -2102,7 +2121,8 @@ func _items() -> Array:
 		"list": return _list_menu()
 		"pending": return _pending_menu()
 		"display": return _display_menu()
-		"confirm", "drop", "ask", "quit", "abort": return YES_NO
+		"confirm", "drop", "drop_sure", "ask", "quit", "abort": return YES_NO
+		"drop_pick": return ["SELECT"]
 		"flame": return FLAME_MENU
 		"whom": return _whom_words()
 		"alter": return _alter_items()
@@ -2410,7 +2430,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Esc is EXIT where the menu has one; at a YES NO question it does nothing (main chat 95, DOSBox at 3:0: DROP
 		# FROM PARTY?, QUIT TO DOS, LOSE IT?, MEMORIZE THESE SPELLS?; checks 322-324).
 		choice = "EXIT" if "EXIT" in items else ""
-		if _mode == "level":     # ALTER LEVEL: Esc leaves the level as it was (camp.pas CampDifficultyMenu)
+		if _mode == "level" or _mode == "drop_pick":     # ALTER LEVEL: Esc leaves the level as it was (camp.pas CampDifficultyMenu)
 			_alter_menu()
 			return
 		if _mode == "save":
@@ -2671,7 +2691,11 @@ func _act(choice: String) -> void:
 					_ordering = -1
 					_to_menu("order", ["SELECT", "EXIT"])
 				"DROP":
-					if _party.size() > 1:
+					if _party.size() > 1 and _drop_pick():
+						_mode = "drop_pick"
+						_pick = 0
+						_refresh()
+					elif _party.size() > 1:
 						_mode = "drop"
 						_pick = 1        # NO lit (lab)
 						_say_name(_who().name, "WILL BE GONE")
@@ -2725,7 +2749,24 @@ func _act(choice: String) -> void:
 					_alter_menu()
 					return
 			_refresh()
+		"drop_pick":
+			_mode = "drop"
+			_pick = 1
+			_refresh()
+		"drop_sure":
+			if choice == "YES":
+				_party.remove_at(_sel)
+				_sel = mini(_sel, _party.size() - 1)
+			_alter_menu()
 		"drop":
+			if _drop_pick():
+				if choice == "YES":
+					_mode = "drop_sure"
+					_pick = 1
+					_refresh()
+				else:
+					_alter_menu()
+				return
 			# Main chat 87 (check 264, DOSBox, the screen read every 8 ms): NO clears the message area and
 			# says nothing (no "BREATHES A SIGH OF RELIEF"); the member stays lit.
 			if choice == "YES":
