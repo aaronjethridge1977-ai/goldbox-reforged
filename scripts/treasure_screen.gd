@@ -862,7 +862,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick = posmod(EclVM.menu_lit(ASK_MENU.size()) + (1 if key == KEY_RIGHT else -1), ASK_MENU.size())
 		_refresh()
 		return
-	if _plain() and _mode in ["menu", "take"] and not _vault:
+	# Death Knights (game.json vault plain_keys; Combat 286, DOSBox lab combat286 dk/, the outpost's BANK OF GARGATH from
+	# combat214's slot E): the vault's menus take the same keys: TAKE: MONEY ITEMS EXIT Right lit ITEMS, then EXIT (k04,
+	# k07, second look k13), Enter on the lit EXIT went back (k11); VIEW TAKE POOL MONEY ITEMS EXIT Left / Right moved the
+	# light, wrapping (k15, k21-k22), Down / Up stepped the member (k18-k20), Enter on the lit VIEW opened the lit
+	# member's sheet (k24). Ours read Right as M (MONEY's coin list) and ignored the rest (Silver's vault, unseen, as before).
+	var vault_plain := not _vault or bool(GameData.game().get("vault", {}).get("plain_keys", false))
+	if _plain() and _mode in ["menu", "take"] and vault_plain:
 		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
 		if key in [KEY_ENTER, KEY_KP_ENTER]:
 			key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
