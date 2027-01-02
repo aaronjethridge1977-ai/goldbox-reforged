@@ -56,6 +56,22 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 286, 2027-01-02): A's event 4 LEAVE; one fix (the approach's distance)
+
+Lab `~/gbr/combat_lab/combat281` `both.sh` (the original `a4l`, frames and log copied to combat286/a4l), ours
+`combat267/ours267.sh` (proj re-synced and re-imported: the old class cache lost `load=C`). Save `ksv/C_a4` (Combat 281's,
+beside 1,13). Event 4 (ECL1.32 0x8640): SPRITE_START 8, 2, 8 at 1,13 S, ZOMBIES AND RATS POUR INTO THE CORRIDOR., ATTACK
+LEAVE; LEAVE writes the previous square back into the party's place ([4BF0] [4BF1] from [C04B] [C04C]: 1,12), the refresh
+CALL, THE RATS CATCH YOU!, [4C08] 0, and the COMBAT with the ten rats alone.
+- **The original** (`a4l`): 16 figures, **the ten rats beside the party** (27,13, 28,13, 26,13, 29,13, 25,13, 28,14 ...),
+  as distance 0: won 15 each.
+- **Ours before:** 6/16, the rats one square off (32,18 on): ours measured the distance again at the COMBAT from 1,12
+  (one square open ahead). Talonius' Silver eclvm.pas (read only): EclSetupMonster stores the distance cut to the squares
+  open **where the START ran** (1,13: 0); the COMBAT step lowers it only when fewer squares are open now.
+- **Fixed** (game.json `approach_kept`; main.gd, the event fight takes the approach cell as Pools does): `a4l` **16/16**,
+  the won page 90 / 6 = 15 each, as the original's. Regression: `a4` 21/21, `a1` 21/21, `a8` 15/15 still equal.
+  Row A's last open: events 12, 20 and 21 (COMBATs with no monsters: the treasure pages, main's).
+
 ### Compared (Combat 283, 2027-01-02): Combat 282's opens G, I, O, A; every one equal, no fix
 
 Lab `~/gbr/combat_lab/combat283` (README.txt; `batchGW.sh`, `batchIE.sh`, `batchI28.sh`, `batchA26.sh` over combat282's

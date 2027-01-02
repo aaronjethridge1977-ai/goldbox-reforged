@@ -5072,8 +5072,14 @@ func _start_event_fight() -> void:
 	for m in _party:
 		(m as PartyMember).refresh_load_word()
 	# Pools: the distance left in bank 0, whatever the session did (EclVM.approach_in_bank; Combat 243).
-	var far_max: int = _vm.read_byte(EclVM.approach_at()) if EclVM.approach_in_bank() else _vm.encounter_max
-	var far_adv: int = 0 if EclVM.approach_in_bank() else _vm.encounter_advances
+	# Champions (game.json approach_kept; Combat 286, *seen*: klab combat281 `a4l`, Throtl's ZOMBIES AND RATS at 1,13 S,
+	# LEAVE: THE RATS CATCH YOU! after the script puts the party back on 1,12; the ten rats beside the party, 27,13 on;
+	# ours, measuring again from 1,12, one square off, 32,18 on): the distance is SPRITE_START's, measured where it ran,
+	# less each ADVANCE (the approach cell), and COMBAT only lowers it by the squares open ahead now (Talonius' Silver
+	# eclvm.pas EclSetupMonster and the COMBAT step, read only).
+	var kept := EclVM.approach_in_bank() or bool(GameData.game().get("approach_kept", false))
+	var far_max: int = _vm.read_byte(EclVM.approach_at()) if kept else _vm.encounter_max
+	var far_adv: int = 0 if kept else _vm.encounter_advances
 	_combat.open_event(_game_path, map, _pos.x, _pos.y, int(_facing), fighters, maxi(_vm_file, 1),
 		_vm.monsters, far_max, far_adv,
 		_vm.read_byte(EclVM.MORALE_BASE), _vm.read_byte(EclVM.AMBUSH), opponents, _record_teams(), _vm.monster_morale)
