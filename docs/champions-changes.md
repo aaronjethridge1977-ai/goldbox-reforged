@@ -56,6 +56,28 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 287, 2027-01-02): A's treasure pages (events 12, 20, 21); one fix (the take's question); row A checked
+
+Lab `~/gbr/combat_lab/combat287` (README.txt): the original by `combat282/kx.py` (klab :85, slot C backed up and put
+back), ours by `combat267/ours267.sh` (synced, re-imported); saves from Combat 281's `C_a9` by `krsv.py`, the walking
+bands off ([4C09] 255). Frames compared by `combat281/cmp.py` (ours scaled to 320x200).
+- **Event 20** (ECL1.32 0x92C5, 3,7 from 4,7 W; `a20`, `a20t`): YOU HAVE FOUND A SCROLL., the COMBAT with no monsters:
+  THE PARTY HAS FOUND TREASURE! EACH CHARACTER RECEIVES 133 EXPERIENCE POINTS., VIEW TAKE POOL EXIT, TAKE straight to the
+  item list (RED SCROLL, ITEMS: TAKE EXIT: no money, no MONEY ITEMS menu), Enter takes it (VIEW POOL EXIT), Esc back to the
+  walk: **0 px** on every frame (after the treasure only our mini-map's box, x 232-319, y 80-127, QoL).
+- **Event 21** (0x92F7, 5,8 from 4,8 E; `a21t`): the same with WHITE SCROLL, 133 each: **0 px**.
+- **Event 12** (0x8B86, the room 11-13,5-6, in by its north door from 12,4 S; `a12t`, `a12g`, `a12n`): AS YOU ENTER
+  SOMEONE IS LEAVING THROUGH THE WEST DOOR., then 250 steel, 5 gems, 3 jewellery: 1391 each (8350 / 6) in both, VIEW TAKE
+  POOL SHARE EXIT, SELECT TYPE OF COIN SELECT EXIT (JEWELRY lit), THERE IS STILL TREASURE LEFT ... YES NO after EXIT.
+  **Differed:** the take's question. The original: HOW MUCH JEWELRY  WILL YOU TAKE? (a12t k06), HOW MANY GEMS  ... (a12g
+  k06), HOW MUCH STEEL  ... (a12g k09): two spaces after the name (GAME.OVR 0x2C47F: each coin's name ends in a space;
+  0x2C5DA How Many / will you take? / How much), Silver's form; ours one space and HOW MUCH for the gems. **Fixed**
+  (content/champions game.json take_ask, take_ask_gems: TreasureScreen.take_ask, no code change): `o_a12t2`, `o_a12g`,
+  `o_a12n` **0 px** on 26 frames (the typed 2 and 10, JEWELRY 1, STEEL 240 after). The shop's TAKE reads the same question
+  (shop_screen.gd), not seen.
+- **Row A: no main-path event left unseen** (every fight since Combat 281, the pit, event 4's LEAVE, these three pages):
+  checked.
+
 ### Compared (Combat 286, 2027-01-02): A's event 4 LEAVE; one fix (the approach's distance)
 
 Lab `~/gbr/combat_lab/combat281` `both.sh` (the original `a4l`, frames and log copied to combat286/a4l), ours
