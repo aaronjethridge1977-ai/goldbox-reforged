@@ -84,6 +84,21 @@ got away gives nothing, nor its coins; a turned foe nothing).
   turned: 189 / 6).
 - Rows G, I, O and A: every fight Combat has found in their blocks now placed and won equal.
 
+### Compared (main chat 365, 2027-01-02): a member-target camp cast; one fix (lab only)
+
+klab `tr365` (tr364's scripts, `ours365.sh`, NOQOL; `SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, then `tr365/burst.py enter`).
+MOONSHINE memorizes ENLARGE (`e,w3|down x4|m,w3|m,w3|down x3,w2|m,w2|esc,w3|esc,w3|y,w4|r,w3|r,w40|w20`), CAST (the list:
+ENLARGE, SLEEP (2), STINKING CLOUD (2), FIREBALL (2), ICE STORM; `up x4`, `c`): CAST SPELL ON WHOM SELECT EXIT
+(o15), Down lights LUNA TICK (o16), SELECT: **LUNA TICK / IS STRONGER** (cyan name, green line, rows 18-19)
+under the question **with LUNA TICK lit** at 0.1 and 0.3 s (`me365_b_0`, `_1`), the screen cleared at 0.5 s (`_2`), the
+list with SLEEP (2) lit by 0.7 s (`_3`). Ours lit MOONSHINE (the caster, Pool's) and held the line Pool's 1 s (`o_me365`
+c0-c1: 483 px in rows 8-9): **fixed**, game.json menus `cast_result_lights_target` and the page held `cast_page_s` as the
+list's pages (camp_screen.gd `_cast`). After: `o_me365b` d, c0 **0 px** against o16, b_0; c1 (about 0.5 s) and c2 the
+list, 0 px against b_3; c4 against b_9 0 px. The list before it (o14, o15) 0 px too. Not seen: which member the camp
+menu lights after the list's EXIT (ours the caster). The same push holds HAS NO SPELLS MEMORIZED one PauseOnly
+(the Lead's ruling for Silver, Curse and Pools, main 364's request (b); not filmed in Champions) and keeps a target lit
+through it (Silver *seen*, silver-blades-changes §74).
+
 ### Compared (main chat 364, 2027-01-02): a camp cast's pages, their pace and frame; one fix (lab only)
 
 klab `tr364` (tr363's scripts, `ours364.sh`, NOQOL; `SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, then kl.py keys in the

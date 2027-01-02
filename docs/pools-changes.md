@@ -4255,3 +4255,18 @@ and Silver's take the range less 1. The to-hit band is (range - 1) div 3 in all 
   test (the routine's `found` is unused) likewise unseen.
 
 **Fixed**: one (lab only); code change: yes.
+
+### 7.128 The temple's YES / NO and cure list on Left / Right; a camp cast's pace ruled (main chat 365, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+- **Elminster's HEAL in Limbo** (pdlab `g365/pd/ty365_H_g67e`: main 334's `lve` keys to CAST CURE ANYWAY? with NO lit,
+  then `Left Right Left Right Enter Right Left Right Escape`): **Left / Right move the light at CAST CURE ANYWAY?** (YES,
+  NO, YES, NO: k64-k70), Enter on NO back to the list with EXIT lit (k72); **the list's HEAL EXIT moves on Left / Right
+  too** (HEAL, EXIT, HEAL: k74-k78), Esc: HEAL VIEW REPAIR EXIT with HEAL lit (k80, ours already). Ours' code took
+  neither arrow there: **fixed**, game.json menus `temple_yes_no_arrows`, `temple_list_arrows` (Silver's switches, main
+  chat 365; temple_screen.gd, Combat's screen). After: `g365/o_ty365` k62-k80 **0 px** (pdc.py).
+- **A camp cast's pages** (the Lead 05:06, main 364's request (b)): one PauseOnly at P104's speed 4, 0.4 s (game.json
+  `cast_page_s`); the films' 0.24 s a page stays in known-differences (Silver's capture: about 0.10 s a page under the
+  lab's DOSBox, silver-blades-changes §74).
+
+**Fixed**: two (lab only); code change: yes.
+

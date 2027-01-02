@@ -92,6 +92,7 @@ MEMORIZE THESE SPELLS? (no area; main chat 361, champions-changes 'main chat 361
 SCRIBE with nothing to copy (no area; main chat 362, champions-changes 'main chat 362'): the box empties, no note (fixed); after READ MAGIC: SPELLS ON SCROLLS, the CAST list's kept light and SPELLS TO SCRIBE (fixed), SCRIBE THESE SPELLS? NO lit (equal); ours' extra ENLARGE open. No row's status changes.
 SCRIBE's scrolls by robe and a camp cast's pages (no area; main chat 363, champions-changes 'main chat 363'): a scroll lists only for a reader whose robe bit is in its byte 53 (ENLARGE off MOONSHINE's list: fixed); a cast's CASTS and IS AFFECTED pages seen, ours' words equal (362's open line was a misread film; the pace open). No row's status changes.
 A camp cast's pages' pace and frame (no area; main chat 364, champions-changes 'main chat 364'): one PauseOnly a page (game speed x 100 ms, seen at speeds 4 and 9) and no rope over the list: fixed, 0 px. No row's status changes.
+A member-target camp cast (no area; main chat 365, champions-changes 'main chat 365'): the line under CAST SPELL ON WHOM lights the target and holds one PauseOnly: fixed, 0 px. No row's status changes.
 
 ---
 

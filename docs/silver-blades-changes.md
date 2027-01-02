@@ -2475,3 +2475,26 @@ Main's olab (`data/c365/st310/sorunb365.sh`, lab save D in slot H `sd361` at 14,
   `temple_yes_no_arrows`, `temple_list_arrows` (also the list's Esc light), temple `leave_ask_question_only`
   (temple_screen.gd, Combat's screen: said on the board). After: `s_tp365c` k10-k24 and `s_tq365` k10-k18, b17_9
   against k17 **0 px** (k25 ours' mini-map).
+
+## 74. A camp cast's pace (the Lead's ruling), the target's light, the shop's money question (main chat 365, 2027-01-02)
+
+- **The pace, ruled** (the Lead 05:06, option (b) of main 364's request): a camp cast's pages (CASTS / the spell, each
+  target's line, the line under CAST SPELL ON WHOM, HAS NO SPELLS MEMORIZED) hold one PauseOnly at P104's speed 4,
+  0.4 s (game.json `cast_page_s` 0.1, camp_screen.gd `_cast_page_hold`; Curse and Pools the same). **The capture
+  first, as asked:** `st310/sorunc365.sh` (sorunb365.sh plus a raw key step `K:<keys.py spec>`; DOSBox Staging's
+  video capture is **Ctrl+F7**, to `olab/cap`, not Ctrl+Alt+F5) filmed ALWYN's DETECT MAGIC at game speed 4
+  (`vc365/cast.avi`, 240 frames at 70.09 a second; `vc365/fr/`): CASTS / DETECT MAGIC frames 98-104, IS AFFECTED typed
+  105-107 and held to 113, HAS NO SPELLS MEMORIZED typed 114-118 and held to 124, the MAGIC menu at 126-128: **about
+  0.10 s a page**, the code's Delay(game speed x 100) running about 4x fast under the lab's DOSBox (the slow text's
+  letters too). Kept by the ruling; known-differences.
+- **The target stays lit** (*seen*, code change): `pe365` (ALWYN memorizes PROTECTION FROM EVIL, `e Down Down m m Up Up
+  Up m e Return Return r r`, rests, `c c Down`, `B:Return`): the result line was already gone at 0.15 s; ALWYN / HAS
+  NO SPELLS MEMORIZED with **TOMAS lit** at 0.15 and 0.24 s (b34_0, b34_1), the MAGIC menu with ALWYN lit by 0.39 s;
+  ours lit ALWYN: **fixed**, game.json menus `cast_result_lights_target` (Champions' switch, main chat 365, champions-
+  changes); after: `s_pe365b` k34-k36 **0 px** against b34_1, b34_4, b34_7.
+- **The shop's money question** (*seen*, code change): `sp365` (`m Up y p e`, the armoury): AS YOU LEAVE THE SHOPKEEPER
+  SAYS ... DO YOU WANT TO GO BACK AND GET YOUR MONEY? (both lines, as ours: shop.pas's second line doesn't clear the
+  window) with YES lit; Right NO, Left YES, Right NO, Esc nothing, Left YES, Enter back to the shop (BUY lit); `e Right
+  Return`: out, THE MONSTERS MUST TREMBLE ... Ours took neither Left / Right nor Enter (`s_sp365` k06-k14): **fixed**,
+  game.json shop `ask_enter` (Pools' switch), `ask_arrows` (shop_screen.gd, Combat's screen: said on the board). After:
+  `s_sp365b` k03-k13 **0 px** (k14 ours' mini-map).
