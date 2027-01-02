@@ -50,6 +50,14 @@ const FOUND_TEXT := "THE PARTY HAS FOUND TREASURE!"
 static func _plain() -> bool:
 	return bool(_layout().get("plain_menu", false))
 
+
+## Silver Blades' vault (game.json vault plain_keys; main chat 366, DOSBox olab c366/st310 vt366 k19-k24, second look vv366
+## k14-k18; Talonius' Silver Blades vault.pas PoolVault's MenuHorizontal, read only): VIEW TAKE POOL EXIT opens on the
+## shared light (WITHDRAW lit: TAKE; DEPOSIT lit: VIEW), Left / Right move it (wrapping) and Enter takes the lit word; only
+## Up / Down of the extended keys do anything (the member). Before: VIEW lit each time, Left / Right and Enter nothing.
+static func _vault_plain() -> bool:
+	return bool(GameData.game().get("vault", {}).get("plain_keys", false))
+
 ## The chest picture main sets before opening (88 x 88).
 var picture: Image
 
@@ -146,11 +154,15 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 ## The vault (above): main reads VAULT.DAT into `spoils` and writes it back from them when `closed` comes. `place`: the
 ## walk screen's place line, drawn under the picture as the original's vault keeps it.
 func open_vault(spoils: Spoils, party: Array[PartyMember], place := "", who := 0) -> void:
+	var lit := _pick
 	open(spoils, party, "", 0)
 	_who = clampi(who, 0, maxi(party.size() - 1, 0))
 	_vault = true
 	_place = place
 	_show_treasure()
+	if _vault_plain():
+		_pick = lit     # the shared light as the script's menu left it (_vault_plain)
+		_refresh()
 
 
 ## Death Knights' vault (game.json vault deposit_words; Combat 213; Talonius' Pools of Darkness vault.pas PoolVault and
@@ -862,7 +874,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick = posmod(EclVM.menu_lit(ASK_MENU.size()) + (1 if key == KEY_RIGHT else -1), ASK_MENU.size())
 		_refresh()
 		return
-	if _plain() and _mode in ["menu", "take"] and not _vault:
+	if _plain() and _mode in ["menu", "take"] and (not _vault or _vault_plain()):
 		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
 		if key in [KEY_ENTER, KEY_KP_ENTER]:
 			key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
@@ -884,7 +896,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# Death Knights (game.json loot plain_extended_keeps; Combat 234, DOSBox lab combat234 f/dd0: End at VIEW TAKE
 			# POOL SHARE EXIT changed nothing; Talonius' Pools postcbt.pas LootMenu, read only: an extended key other than
 			# Esc / Up / Down only loops the menu): the member stays.
-			if not bool(_layout().get("plain_extended_keeps", false)):
+			if not bool(_layout().get("plain_extended_keeps", false)) and not _vault:
 				_who = 0
 				_refresh()
 			return
