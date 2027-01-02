@@ -968,6 +968,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Pools' leaving question takes Enter for its lit word (game.json shop.ask_enter; Combat 243, DOSBox combat243 s38: YES).
 	if _mode == "ask_leave" and bool(_layout().get("ask_enter", false)):
 		enter_lit = true
+	# Silver Blades (game.json shop.ask_arrows; main chat 365, *seen*: olab c365/st310/sp365 at the Verdigris Armoury, POOL
+	# then EXIT: DO YOU WANT TO GO BACK AND GET YOUR MONEY? YES lit, Right NO, Left YES, Right NO, Esc nothing, Left YES,
+	# Enter on YES back to the shop, then Right, Enter on NO out, k05-k14; Talonius' Silver shop.pas and menucore.pas
+	# MenuHorizontal, read only): Left / Right move the light, wrapping (Enter: shop.ask_enter).
+	if _mode == "ask_leave" and key in [KEY_LEFT, KEY_RIGHT] and bool(_layout().get("ask_arrows", false)) \
+			and not items.is_empty():
+		_pick = posmod(EclVM.menu_lit(items.size()) + (1 if key == KEY_RIGHT else -1), items.size())
+		get_viewport().set_input_as_handled()
+		_refresh()
+		return
 	if _mode in ["menu", "list"] and bool(GameData.game().get("menus", {}).get("arrows_light", false)):
 		# Silver Blades (game.json menus arrows_light; Talonius' Silver Blades shop.pas and menucore.pas, read only):
 		# Left / Right (4 / 6 at the menu) move the light, wrapping, at the shop's menu and the BUY list; Up / Down (8 / 2)
