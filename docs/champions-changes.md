@@ -101,6 +101,24 @@ skeleton 18, evil curate 345, hobgoblin 28).
 - No fix. Row B checked: no Champions fight left in it. **Still Combat's in Champions' partly rows** (the blocks' COMBATs,
   `dis/`): A (ECL1.32: events 9 and 17 left, 'Combat 281, A'), and unfought ones in G (2.67), I (2.68), M (3.81), O (3.82), R (3.97).
 
+### Compared (main chat 363, 2027-01-01): SCRIBE's scrolls by robe; a camp cast's pages; one fix (lab only)
+
+klab `tr363` (`SL=H ONLYO=1 runk.sh`, chat 362's path to SCRIBE with the repeats written out: `down,down,down,down`, not
+`down x4`; ours `ours363.sh`, NOQOL). **SCRIBE's scrolls:** a scroll's item byte 53 holds the robes that can read it:
+MOONSHINE (record 0x5E robe 1, White) lists her two White MU Scrolls (byte 53 0x24), not the Red MU Scroll (0x10,
+ENLARGE). The Red's byte poked (copies of `g324/kr_p26` in `g363/kx`): 0x24 and 0x20 list ENLARGE between the Whites'
+spells (`e24`, `e20` o17), 0x04 and 0 don't (`e04`, `e00`); MOONSHINE poked to robe 2 (Red) lists **only** the Red's
+ENLARGE (`rb2` o17). So White is bit 0x20, Red 0x10 (Black not seen). Ours listed every scroll: **fixed**, game.json
+`scroll_robe_bits` {"1": 32, "2": 16} (party_member.gd `_scroll_robe_ok`); ours `o_sr363` o17 against `so362_o17` and
+`o_rb363` o17 against `rb2_o17`, **0 px** each.
+
+**A camp cast's pages** (chat 362's open line): `tr363/burst.py` presses one key and shoots from 0.05 s (kl.py's keys
+shoot 1.3 s after a key). READ MAGIC (`rn363_b`) and DETECT MAGIC (`dn363_b`): MOONSHINE CASTS / <SPELL> on rows 19-20
+to about 0.45 s, MOONSHINE / IS AFFECTED on rows 18-19 to about 0.9 s, then the list: **ours' words and rows**. Chat
+362's "no line at all" was a misread film (its first shot at 1.3 s). BLESS by BAND AIDA (`bl363`): a line for each
+member (BAND AIDA at 1.3 s, MOONSHINE at 2.4 s, the list by 3.5 s: all six at about 0.45 s a page). Left: the pace
+(about 0.4 s a page against ours' 1 s; known-differences).
+
 ### Compared (main chat 362, 2027-01-01): SCRIBE with nothing to copy; one fix (lab only)
 
 klab `tr362` (`SL=H ONLYO=1 runk.sh` from `g324/kr_p26` as is; ours `ours362.sh`, NOQOL). The camp's member moves on
