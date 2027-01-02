@@ -4105,3 +4105,12 @@ back row (`pd/pre_keys.txt`). Then REST until the trees' interruption, the fight
 - **Open (lab):** from `p163a_start` ours' camp reads 11,2 S 00:04 where the original reads 3,6 W 00:18 (rows 9-11 and
   16, 548 px on every camp frame since chat 359): ours seems to replay the import's opening (its `n Enter Enter`);
   known-differences.
+
+### 7.118 The lab start `p163a_start`: the harness, not ours (main chat 362, 2027-01-01; lab only)
+
+- `p163a_start` runs Pools' start script: Rolf's tour, YES / NO with YES lit. pdlab's `boot.py` presses Return until the
+  walking menu, so the original's film takes the tour and opens at 3,6 W 00:18 (`g361/pd/sd361_p361s` k00). Ours' usual
+  prefix `n Enter Enter` declines it (11,2 S 00:04). Ours with Enter through the tour (`g362/o_a362` k01-k06 the tour's
+  pages; `o_b362` k08) ends at **3,6 W 00:18 with MOVE lit**: 840 px from the original's k00, all in the mini-map window
+  (x 232-319, rows 11-17). From this start ours' prefix is eight Enters. known-differences: the line closed.
+
