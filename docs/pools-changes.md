@@ -4394,3 +4394,21 @@ Row 1's pages main 308 / 309 logged for Combat. Lab `combat_lab/combat288` as §
   MenuHorizontal, read only.
 
 Row 1 stays partly (its other pages not reread here). **Fixed**: one; code change: yes.
+
+### 7.135 Zhentil Keep's street scenes, the guards at the west gate (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+An event audit of block 19 (every square code's handler against §7.16, 7.35-7.39, 7.65, 7.67, 7.68, 7.88) left
+these. Lab `combat_lab/combat288` (batchz.sh: the original's seed `dsw7DD8=20000253` as Combat 273's, ours' d99 by
+GBR_ROLLS=0); copies of Combat 273's `z_wg` (8,15 N, [00A9] 11).
+- **The four street scenes** ([00F9] 0-3, a code-0 square after 12 steps and a d99 under 10; 0x8336): DROW ARE SHOVING
+  AN OLD MAN ... WATCH: A WOMAN SOBS NEARBY ..., APPROACH WOMAN: THE WOMAN IS STARTLED ... WHAT DO YOU ASK HER ABOUT?,
+  ZHENTARIM / WAGONS / CRYING ([00A7] 0) and SHE TURNS AND BOLTS AWAY. (`Z_s1a`, `Z_s1c`, `Z_s1e`); LEAVE from either
+  menu: YOU MOVE QUICKLY AWAY FROM THE SCENE. (`Z_s1f`, `Z_s1g`); TOWNSMEN MELT INTO THE SHADOWS ... (`Z_s2`), A WAGON
+  DRIVEN BY DROW ... (`Z_s3`), YOU OVERHEAR TWO MEN TALKING ... (`Z_s4`); ATTACK won (`foesz=*`): the won page, the pile,
+  THERE IS STILL TREASURE LEFT ... NO, THE WOMAN PUSHES THE OLD MAN ... DO YOU APPROACH HER? YES, the question on row 18,
+  ZHENTARIM (`Z_s1y`): **0 px on every frame**.
+- **The west gate's guards** (code 10 at 0,10, the wall ahead 14; 0x8E4C): GUARDS BLOCK YOUR WAY. 'YOU ARE NOT
+  AUTHORIZED ... CLERICS IN MANSHOON'S TOWER.' (`Z_ap`): equal.
+- The training hall (code 5, PROGRAM 0; `Z_tr`): the menu equal; CREATE NEW CHARACTER is the known unbuilt one.
+
+Row 11 checked. **Fixed**: none.
