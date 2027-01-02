@@ -56,6 +56,34 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 283, 2027-01-02): Combat 282's opens G, I, O, A; every one equal, no fix
+
+Lab `~/gbr/combat_lab/combat283` (README.txt; `batchGW.sh`, `batchIE.sh`, `batchI28.sh`, `batchA26.sh` over combat282's
+`both.sh`; runs and saves in combat282 as before). Every won page by ours' rules (a member down shares nothing; a foe that
+got away gives nothing, nor its coins; a turned foe nothing).
+- **G's walking bands (ECL2.67 0x81EF):** the block opens with COMPARE_AND [4C9B] 0, [4C04] 0 / IF_EQ EXIT, so with both
+  flags 0 (main 330's `kr_r20`: 0 and 0) no band ever comes: Combat 282's `gw0` / `gw0s` (no fight) were right, in both.
+  The bands come only after YOU ARE BEREFT OF HONOR ([4C04] 1: the spectral minions) or after the minions are laid to rest
+  ([4C9B] 1: the draconians), each then on Random(100) <= 4 with [7ECA] 1 (SEARCH on). Poked copies, from 13,3 W onto 12,3,
+  SEARCH on, the original's seed: `gw2` ([4C04] 1, seed 0x10: twelve minions) **18/18, 1158** (seven fled: 6950 / 6);
+  `gw3` ([4C9B] 1, seed 0x41: three kapaks, two bozaks) **11/11, 179**.
+- **I's event 0 (ECL2.68 0x837A, the alarm's walking guards):** off a bit-128 square, Random(100) < 40, Random(100) < 25,
+  the alarm bit 16 clear ([4CA4] bit 1 set: THE LEADER SHAPE CHANGES INTO A DRACONIAN!, THEY ATTACK!), Random(6) the band.
+  `C_i33a` ([4CA4] 129) from 7,12 W onto 6,12, a seed for each band: `ie0` **13/13, 922**; `ie1` **15/15, 1187**; `ie2`
+  **17/17, 1452**; `ie3` **17/17, 1288**; `ie4` **17/17, 1302**; `ie5` **17/17, 1365** (a member down: 6828 / 5).
+- **I's event 28 (0x92AA, the 'commandant' at 3,8, from 3,7 S):** LISTEN / ATTACK / BACK UP. ATTACK (YOU SURPRISE THEM.,
+  [7ECB] 2) `i28` **17/17, 615** (a kapak got away with its 20 steel: (3341 + 370 - 20) / 6); LISTEN (5000 each first, HE
+  SPOTS YOU) `i28l` **17/17, 587** (two kapaks away: (3194 + 370 - 40) / 6).
+- **O's 0x9649 (ECL3.82, the messengers' draconians):** event 22 (row 8, x 0-3) with [4CC5] not 0 (255 after the death
+  knight) and [4CC8] not 255: a blue dragon first, then (2000 each, two pages) the draconians, no step between. `I_o22`
+  (from `I_o21`, 3,7 S, [4CC5] poked 255): the blue **7/7, 1341** ((3650 + its hoard 4400) / 6; EXIT at the pile, NO at
+  THERE IS STILL TREASURE LEFT); the draconians (the original driven on from its own pile, `o22x`, `o22d`) **17/17, 514**
+  (a kapak away with 20 steel: (2424 + 680 - 20) / 6).
+- **A's event 26 (ECL1.32 0x9851, the pit at 2,5, from 2,6 N):** no thief's find (seed 0x17), A PIT OPENS UP BENEATH YOUR
+  FEET!, 1d8 each (two pages), MONSTERS ATTACK IN GIBBERING FURY! and the fight with no key: `a26` **23/23, 31** (a skeleton
+  turned: 189 / 6).
+- Rows G, I, O and A: every fight Combat has found in their blocks now placed and won equal.
+
 ### Compared and built (Combat 282, 2027-01-01): the partly rows' unfought fights G, I, O, R, A; one fix (lab only)
 
 Lab `~/gbr/combat_lab/combat282` (README.txt; `batchG.sh`, `batchI.sh`, `batchO.sh`, `batchR.sh`, `batchR2.sh`, `batchA.sh`;
