@@ -2424,3 +2424,27 @@ menucore.pas YesNoMenu, read only, as the second look.
   camp with SAVE lit, no QUIT TO DOS (k03). Put to the Lead on the board.
 - ALTER has no PICS in Silver (ORDER DROP SPEED ICON LEVEL EXIT; §65, §67): nothing to compare there.
 
+
+## 72. Left / Right on the VIEW page, ITEMS' menu, the item list's YES / NO and TRADE WITH WHOM? (main chat 364, 2027-01-02)
+
+- olab (`c364/st310/sorun359.sh` from the lab save `c364/st310/sd361`, 14,7 N at the armoury's door; Talonius' Silver
+  Blades menucore.pas MenuHorizontal and viewchar.pas ViewCharMenu, read only: the extended Left / Right wrap the light
+  on any menu of two words or more, and YesNoMenu and the item list's row go through it).
+- **The VIEW page** (`vl364`: `e v Right Right Left Escape`): ITEMS TRADE DROP EXIT opens with TRADE lit (the shared
+  light), Right lit DROP, Right EXIT, Left DROP (k02-k05). **ITEMS' menu** (`vm364`): READY lit, Right USE, Right TRADE,
+  Left USE (k03-k06); GARRET's MIRROR (Down x3), T: **TRADE WITH WHOM? SELECT EXIT** with SELECT lit, Right EXIT, Left
+  SELECT, Right EXIT, Enter took EXIT: the item menu with TRADE lit (k10-k14); D: **DROP IT? YES NO** with NO lit,
+  Right YES, Left NO (k15-k17). Ours kept every light (Pool's rule, main chat 90; `g311/s_vl364a`, `s_vl364b`):
+  **fixed**, game.json menus `view_arrows_move` (Pools' switch, now covering the YES / NO questions and TRADE WITH
+  WHOM? as well; character_sheet.gd). After: `s_vl364c` k01-k06 and `s_vm364c` k01-k18 **0 px**.
+- **Equal:** after VIEW the camp lights VIEW again (k06; camp.pas CampMainMenu puts its saved choice back), as main
+  chat 267 found.
+- **A camp cast's pages: film and code disagree, not ruled** (to the Lead on the board). ALWYN memorized DETECT MAGIC
+  (and BLESS) and rested (`cd364b`, `cd364e`, `cd364f`: `e Down Down m m Up x4 m [Up x4 m] e Return Return r r`, Shift_L
+  as waits), then CAST by g364-style bursts (`st310/sorunb364.sh`, a key `B:<key>:<times>` sent by `st310/kb364.py` at
+  once, shots after; the send itself takes 0.14 s): at the save's game speed 4 (`ss364`) ALWYN / IS AFFECTED already
+  shows at 0.14 s and the list is back by 0.31 s (`cd364f` b38_0-b38_2; second look `cd364e` b38_0-b38_2); with nothing
+  left, ALWYN / HAS NO SPELLS MEMORIZED types by 0.25 s and the MAGIC menu is back by 0.4 s (`cd364d` b29). Talonius'
+  Silver magic.pas PrintCastSpellMsg and charhlp.pas PrintCreatureMessage each end in PauseOnly, Delay(game speed x
+  100), 0.4 s a page at speed 4 (read only); the film shows the two pages inside about 0.3 s. Ours holds Pool's (speed +
+  1) / 5 s, 1 s a page, and HAS NO SPELLS MEMORIZED 1 s (known-differences).
