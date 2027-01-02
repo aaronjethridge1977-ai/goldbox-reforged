@@ -866,6 +866,10 @@ func _draw_list() -> void:
 	var ropes := [0, 2, 23] if _list_kind != "memorize" or _mode != "list" else [0, 2, 16, 23]
 	if not _lines.is_empty():
 		ropes = [0, 2, 16, 23]
+		# Champions writes a camp cast's pages inside the list's one window, no rope at row 16 (game.json menus
+		# cast_page_rope false; main chat 364, DOSBox klab tr363/rn363_b_1, _3 at speed 4 and tr364/rn364_s9_1 at 9).
+		if _mode == "casting" and not bool(GameData.game().get("menus", {}).get("cast_page_rope", true)):
+			ropes.erase(16)
 	if _list_kind == "memorize" and _mode == "list" and not bool(GameData.game().get("menus", {}).get("memorize_title_rope", true)):
 		ropes.erase(2)     # Curse's memorize frame: no rope under the title (main chat 185, DOSBox; Talonius' DrawMemorizeFrame)
 	elif not (_list_kind == "memorize" and _mode == "list") and not bool(GameData.game().get("menus", {}).get("list_title_rope", true)):
@@ -1934,6 +1938,11 @@ func _cast(target: PartyMember) -> void:
 			return
 	else:
 		# On the list page: "<NAME> CASTS" / "<SPELL>", then each target's line in turn.
+		# Champions holds each page one PauseOnly, game speed x 100 ms (game.json cast_page_s, at speed 4's pace: P104;
+		# main chat 364, DOSBox klab: about 0.45 s a page at speed 4, tr363/rn363_b, and 0.95 s at speed 9, tr364/rn364_s9).
+		# Pool's pace (speed + 1) / 5 s otherwise.
+		var page_s := float(GameData.game().get("cast_page_s", 0.0))
+		var hold := TEXT_SPEED * page_s + 0.001 if page_s > 0.0 else 1.0 * (TEXT_SPEED + 1) / 5.0
 		_mode = "casting"
 		for k in lines.size():
 			if k == 0:
@@ -1942,7 +1951,7 @@ func _cast(target: PartyMember) -> void:
 			else:
 				_say(lines[k])
 			_refresh()
-			await SafeWait.secs(self, 1.0 * (TEXT_SPEED + 1) / 5.0)     # P104: speed 4's pace
+			await SafeWait.secs(self, hold)     # P104: speed 4's pace
 			if not visible or _mode != "casting":
 				return
 		if _cast_id == int(GameData.game().get("fire_shield_id", -1)):
