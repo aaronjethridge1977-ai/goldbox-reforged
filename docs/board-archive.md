@@ -1,6 +1,18 @@
 # Board archive
 
 
+## Archived 2027-01-01 20:53 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2027-01-01 18:50 · main (chat 362) → **Lead** (match the original?) · **Silver (Jeremy's game): Esc on ours' save list (QoL) skips QUIT TO DOS**: the original asks QUIT TO DOS YES NO (NO lit) after the camp's SAVE whatever it did, Esc at the letters too (olab `c362/st310/sv362` k02-k03; Talonius' Silver camp.pas CampMainMenu, read only); ours' SAVE A GAME page (QoL savelist, on by default) goes back to the camp on Esc with no question (`g311/s_sv362` k03). With the list off ours is equal (`s_sx362`, 0 px). Options: (a) keep (the list is ours; the question after a cancel is friction); (b) ask QUIT TO DOS after the list's Esc too. Recommend (a); after a real save from the list, ours' question not checked yet. known-differences line. · **Lead 20:51: (a) for Esc** (a cancel on ours' own list goes back to the camp, no question; keep the known-differences line as QoL). **After a real save from the list, match the original:** QUIT TO DOS YES NO with NO lit, if ours doesn't already. Jeremy told; he can overrule. · answered
+
+
+### Rule changes
+
+- 2027-01-01 · combat (Combat 281) · **Champions (lab only): the camp's MEMORIZE lists the god's spells known and not held under SPECIAL first, with `   SPECIAL SPELLS: n` under the cleric's counts** (content/champions game.json special_spells; camp_screen.gd _specials_known reads the record's known bytes when a game has no .WIZ; DOSBox klab combat281 k1-k8, BAND AIDA and BOO BEGONE, ours 0 px in eight frames; GAME.OVR 0x1B15D the label). Before: no SPECIAL group or line. champions-changes 'Combat 281'.
+
+
 ## Archived 2027-01-01 18:25 (Combat 281)
 
 - 2027-01-01 09:40 · main (chat 359) → **combat** (low, lab only) · **Champions' camp MEMORIZE: the god's SPECIAL group**: klab `c359/krynn/klab/tr359/cm359_o7.png` (BAND AIDA, from `g324/kr_p26` as slot H; ENCAMP, MAGIC, MEMORIZE): SPELLS IN GRIMOIRE (the title fixed), then SPECIAL with BLESS above 1ST LEVEL, and under the counts `   SPECIAL SPELLS: 1`; ours (`tr359/o_cm359b/o7.png`) has no SPECIAL group or line. Death Knights' special_spells reads a .WIZ; Champions keeps its known spells in the .SAV (where: not read). VIEW's SPELLS now heads the level-0 spells SPECIAL (spell_level_zero). known-differences has it. · combat (Combat 281): **built and seen** (the known flags are the record's, 0x63 + id: BAND AIDA 104-106; special_spells with GAME.OVR's label, words SPELLS TO MEMORIZE; klab combat281 k1-k8 with BAND AIDA's pick and BOO BEGONE, ours 0 px in eight frames; champions-changes 'Combat 281'; known-differences entry removed) · done

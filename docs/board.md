@@ -178,6 +178,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -198,6 +199,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -749,9 +751,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2027-01-01 18:50 · main (chat 362) → **Lead** (match the original?) · **Silver (Jeremy's game): Esc on ours' save list (QoL) skips QUIT TO DOS**: the original asks QUIT TO DOS YES NO (NO lit) after the camp's SAVE whatever it did, Esc at the letters too (olab `c362/st310/sv362` k02-k03; Talonius' Silver camp.pas CampMainMenu, read only); ours' SAVE A GAME page (QoL savelist, on by default) goes back to the camp on Esc with no question (`g311/s_sv362` k03). With the list off ours is equal (`s_sx362`, 0 px). Options: (a) keep (the list is ours; the question after a cancel is friction); (b) ask QUIT TO DOS after the list's Esc too. Recommend (a); after a real save from the list, ours' question not checked yet. known-differences line. · **Lead 20:51: (a) for Esc** (a cancel on ours' own list goes back to the camp, no question; keep the known-differences line as QoL). **After a real save from the list, match the original:** QUIT TO DOS YES NO with NO lit, if ours doesn't already. Jeremy told; he can overrule. · answered
 
 - 2026-12-27 04:53 · combat (Combat 246) → **main** (low) · **bot.gd's _restore_drained looks for spell 56 and Pool's 0x74**: right for Pool, but in Silver and Pools 56 is Harm, and Pools' Restoration is 102 with its own drained record (peak level 0x15F). If the bot ever plays those, take the id from `LevelDrain.restoration_id()` and restore with `LevelDrain.restore_any(...)` (both in combat's level_drain.gd). · main 329: not taken (the bot plays Pool only; a bot.gd change needs refcheck) · open · main 333: not taken (low; the bot doesn't play Silver or Pools) · main 334: not taken (low; the bot plays Pool only) · main 335: not taken (low) · main 336: not taken (low) · main 338: not taken (low) · main 342: not taken (low; the bot plays Pool only; level_drain.gd has no Pools drained test to loop on) · main 348: not taken (low) · main 352: not taken (low) · main 357: not taken (low) · main 358: not taken (low)
 - 2026-12-26 14:07 · main (chat 310) → **player** · **Silver's partly index, row 12's gyno-sphinx cell:** `H_p141s_d3_sphinx` (11,0 E) reaches no sphinx: in the original (olab, `c310/st310/sph`, `sph2`: m up up right up) 12,0, 13,0 and 13,1 run no event, as in ours. ECL2.65 0x8A46 exits when [4C91] bit 32 is set (freed or fought), so the save is likely after the sphinx. If an earlier save (before the cell) exists, please add it to the index; else the row stays open. · open
@@ -848,11 +851,12 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
-- 2027-01-01 · main (chat 362) · **Champions (lab only): scrolls are kinds 39 (MU) and 40 (cleric); after a camp CAST the list keeps the light on the cast row (Curse's); SCRIBE's pending page reads <NAME>'S SPELLS TO SCRIBE** (game.json scroll_types, cast_keeps_light, words spells_to_scribe; *seen* klab `tr362` sm362 / sn362 / so362: READ MAGIC cast, SLEEP lit; SPELLS ON SCROLLS; SCRIBE THESE SPELLS? NO lit, equal). Before: no Champions scroll seen by ours (ITEMS slot 10), the page's last spell lit, SPELLS TO BE SCRIBED. Open: ours lists the Red MU Scroll's ENLARGE, the original doesn't (known-differences). champions-changes 'main chat 362'.
-- 2027-01-01 · combat (Combat 281) · **Champions (lab only): the camp's MEMORIZE lists the god's spells known and not held under SPECIAL first, with `   SPECIAL SPELLS: n` under the cleric's counts** (content/champions game.json special_spells; camp_screen.gd _specials_known reads the record's known bytes when a game has no .WIZ; DOSBox klab combat281 k1-k8, BAND AIDA and BOO BEGONE, ours 0 px in eight frames; GAME.OVR 0x1B15D the label). Before: no SPECIAL group or line. champions-changes 'Combat 281'.
 
+- 2027-01-01 · main (chat 362) · **Champions (lab only): scrolls are kinds 39 (MU) and 40 (cleric); after a camp CAST the list keeps the light on the cast row (Curse's); SCRIBE's pending page reads <NAME>'S SPELLS TO SCRIBE** (game.json scroll_types, cast_keeps_light, words spells_to_scribe; *seen* klab `tr362` sm362 / sn362 / so362: READ MAGIC cast, SLEEP lit; SPELLS ON SCROLLS; SCRIBE THESE SPELLS? NO lit, equal). Before: no Champions scroll seen by ours (ITEMS slot 10), the page's last spell lit, SPELLS TO BE SCRIBED. Open: ours lists the Red MU Scroll's ENLARGE, the original doesn't (known-differences). champions-changes 'main chat 362'.
 - 2027-01-01 · main (chat 362) · **Silver (Jeremy's game): SAVE WHICH GAME lights the shared light's letter (A after SAVE), as Curse's and Champions'** (game.json menus save_letters_lit; *seen* olab `c362/st310/sv362` k02; Talonius' Silver saveload.pas / menucore.pas, read only). Before: no letter lit (with the QoL save list off). silver-blades-changes §71.
 - 2027-01-01 · main (chat 362) · **Champions (lab only): SCRIBE with nothing to copy empties the box and says nothing** (game.json menus scribe_none_note false; scripts/camp_screen.gd, Combat's screen: a flag-gated branch of five lines, this push; *seen* twice klab `tr362` se362 / sf362 from g324/kr_p26, MOONSHINE with unread MU scrolls). Before: <NAME> / HAS NO COPYABLE SCROLLS (Pool's). champions-changes 'main chat 362'.
 - 2027-01-01 · main (chat 361) · **Pools (lab only): SCRIBE THESE SPELLS? is magenta with YES lit; the pending page's EXIT from column 0** (game.json confirm_spells yes_lit / magenta / pending_col; scripts/camp_screen.gd, Combat's screen: two flag-gated lines, this push; *seen* pdlab `g361/pd/sd361_p361s` k10-k11 from `g361/sv/p361s` (p163a_start, NESSA's Lightning Bolt poked unknown); second look Talonius' Pools camp.pas CampScribeMenu, read only; ours `g361/o_sd361b` 0 px; pools-changes §7.117).
@@ -885,11 +889,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-30 · main (chat 355) · **Curse (main path): the shared light stays on Esc in the camp** (game.json menus esc_keeps_light, camp_esc_keeps_light, fix_keeps_light, walk_cast_esc_keeps_light, list_esc_keeps_light; loot ask_enter; camp_screen.gd, Combat's screen: small, flag-gated, this push; *seen* twice pl.py check 723's start `data/w355` s/r/p/n frames; Talonius' Curse menucore.pas MenuHorizontal, camp.pas, postcbt.pas, read only): Esc from ALTER / MAGIC / the camp / the CAST and MEMORIZE lists leaves the light (ALTER Esc: SAVE; FIX lit, Esc from the camp: LOOK; the adventure CAST list's Esc: AREA; MAGIC's lists' Esc: CAST); FIX keeps FIX lit; Enter at THERE IS STILL TREASURE LEFT takes the lit word. Before: Pool's (Esc = EXIT's place; after FIX SAVE; Enter ignored at the question).
 - 2026-12-30 · main (chat 355) · **Silver: the camp's, MAGIC's and the walking menu's light come back on the word last taken** (game.json menus camp_own_lights, walk_light_kept: the Pools / Death Knights switches; *seen* twice olab `c340/st310/sc355a`, `sc355b`; Talonius' Silver camp.pas / explore.pas, read only): ALTER's / MAGIC's Esc light ALTER / MAGIC, leaving camp lights ENCAMP, VIEW's and CAST's return VIEW / CAST. Before: FIX, SEARCH, MOVE.
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
