@@ -56,6 +56,23 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Compared (Combat 287, 2027-01-02): P and Q's last fights (the windcaptain's rest, the men at Kernen, seven castle-guard bands); every one equal, no fix
+
+Lab `~/gbr/combat_lab/combat287` (`batchP.sh`; saves `ksv/F_*` from Combat 270's `F_q13`, slot F, [4C04] 1). ECL3.96 serves
+both citadels (P before the tumble, [4C04] 0; Q after, 1); the fights below share its code.
+- **The attack after the windcaptain's rest** (event 13 with [4C07] 1, set by YES to DO YOU? after P20; from 11,10 S onto
+  11,11): SOME TIME PASSES AS TAS MANEUVERS THE CITADEL., two of monster 21 and four bozaks (0x91AE) **12/12, 1267**
+  (`p13r`; ours `o_p13rw` 5944 + 1660 / 6).
+- **THE MEN SPOT YOU AND ATTACK.** (event 24 at 0,10 with [4CD1] 0: SEVERAL DRAGONS ARRIVE AND MEN DISMOUNT ... DO YOU DO
+  THIS? NO; 0x993D) **16/16, 1278** (`p24n`).
+- **The castle guards** (0x8B28: every tenth step on an event-0 square, [4C0B] poked 9, from 1,5 E onto 2,5, byte 128):
+  the original's Random(100) <= 9, Random(100) > 29 (no CASTLE SHAKES / MISSILES), Random(7) = the band and the counts,
+  by its seed (10, 9, 65, d3, 12f, 92, 51), ours GBR_ROLLS the same five draws: **9/9, 143; 8/8, 585; 13/13, 896; 8/8,
+  265; 10/10, 270; 8/8, 254; 8/8, 1076** (`g0`-`g6`). Combat 267's note (ours met these guards below Q's stairs and the
+  original didn't) was a roll, as it said.
+- **Rows P and Q: no fight left** (P13 Combat 267; the gate towers, the swarm, the bursting door, the ladder, the
+  dispirited guards Combat 270; the door's second wave 273; MORE DRACONIANS 274). Still partly: pages (main's).
+
 ### Compared (Combat 287, 2027-01-02): K's last fights (five fixed, seven walking bands); every one equal, no fix
 
 Lab `~/gbr/combat_lab/combat287` (`batchK.sh`; saves `ksv/J_*` from Combat 270's `J_k14`, slot J, beside each square,
