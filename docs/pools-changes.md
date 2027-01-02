@@ -4412,3 +4412,31 @@ GBR_ROLLS=0); copies of Combat 273's `z_wg` (8,15 N, [00A9] 11).
 - The training hall (code 5, PROGRAM 0; `Z_tr`): the menu equal; CREATE NEW CHARACTER is the known unbuilt one.
 
 Row 11 checked. **Fixed**: none.
+
+### 7.136 Manshoon's Tower's other pages; SPELL searches the party (Combat 288, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+An event audit of block 48 (the dispatcher `ON_GOTO [00A6], 39` at 0x84AC and the move script against §7.16, 7.20,
+7.37, 7.58, 7.74, 7.89) left these. Lab `combat_lab/combat288` (batch.sh, the same keys in both), copies of Combat
+273's `m_b` (level 0) and `m_19` (level 2):
+- **Level 0**: A SIGN. 'PREPARE TO BE EXAMINED.' (code 9, 14,14; `T_sg`); BEHIND YOU, A SECRET DOOR SNICKS SHUT!
+  (code 10 facing N, 0,14; `T_sn`); A CRYSTAL WALL! (code 28 after the necklace, [0164] 2; `T_cw`); A GLOOMY,
+  HIGH-CEILINGED ROOM. (code 16; `T_gl`); YOU ENTER THE PALATIAL CHAMBER OF MANSHOON. and NEW_ECL 49's MURMURS AHEAD
+  ... SHOOT WAIT CHARGE MAGIC (code 50; `T_pc`): **equal** but ours' mini-map.
+- **The upper tower** ([00A1] 3, [00A5] 1): MANSHOON FLED THROUGH THIS MAGIC PORTAL ... (code 39 facing N, [0167] 6;
+  `T_mf`) and THE ROOF IS COLLAPSING! DEBRIS RAINS DOWN! (`T_rf`) equal; DAMAGE 2, 1, 6, 2, 56 (two attack rolls
+  against AC): the original missed in five seeds and hit NESSA for 3 in the sixth (`dsw7DD8=0badf00d`, k04): the hit
+  line in white, the place line gone, as ours' hits (`T_rfb` k03). Dice only (ours hit in each of three runs;
+  Talonius' Pools EclDamage and AttackRollNoAttacker, read only, roll as ours but for the defender's attack-roll
+  effects: invisible, blinking, the magic cloak: not looked into).
+- **The gelt's corridor** (level 2, 8,2 S three steps; `T_ge`): FROM NOWHERE YOU FEEL A PAINFUL GAZE., THE PAIN GROWS
+  STRONGER!, THE ETHEREAL GELT IS OVERHEAD ...; then the original asked WILL NESSA UTTER THE POWER WORD TO BLIND THE
+  GELT? (0x8D59 SPELL 123; k09), YES: YOU SPEAK THE WORD., IT IS BLINDED! (k11, k13); ours went on to THE GELT'S EYES
+  LOOK ON HALDOR! and its damage. **Fixed**: SPELL in Pools searches each member in play, its 141 memorized slots
+  (content/pools/ecl.json `spell_wiz_slots`, `spell_slot_count` 141; Talonius' Pools EclSpell, read only); after it
+  every frame equal but one: from the gaze's first page the original shows HALDOR's name still white beside the lit
+  ALWYN (k05-k17), ours HALDOR cyan. **Open** (a list row left lit; not yet explained).
+- Not reached: A TUNNEL LEADS HERE. (0,15 is walled on both sides in both games: the arrival from the Descent);
+  the move script's stairs (YOU GO TO LEVEL n., STAIRS LEAD UP / DOWN.), TRANED HALTS (Traned in the party), the north
+  gate and THE WAGON GATE IS SEALED! (the wall types ahead; lab positions gave no page in either game).
+
+Row 12 stays partly (the list row, the move script's pages).
