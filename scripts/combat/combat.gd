@@ -1189,7 +1189,7 @@ func shoot(i: int, j: int) -> void:
 		view_flight(a.cell, t.cell)     # AnimateMissile (cbtacts.pas), before the rolls
 	a.moves = 0
 	var reach: int = range_of(a, t)
-	var third: int = (am.missile_range) / 3
+	var third: int = am.missile_band
 	var penalty := 0
 	if reach > third:
 		reach -= third

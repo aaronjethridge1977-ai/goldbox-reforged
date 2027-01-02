@@ -4234,3 +4234,24 @@ one after its pause.
 - **Fixed** (scripts/shop_screen.gd, flag-gated; content/pools game.json shop `pool_clears_text`, `step_keeps_text`,
   `appraise_none_clears_text`; the appraise page's light no longer reset for `labels`): `o_kp1b`, `o_ap3b`, `o_ng1b`
   **0 px** but the value's digits (kp1 k13: the dice); §7.123's `cs1`, `ap1`, `ap2` again as before (`o_*c`).
+
+### 7.127 A missile weapon reaches its ITEMS range, not one less (Combat 285, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+§7.115's open item (a missile's TARGET range) and what it turned up. Talonius' Pools cbtacts.pas CombatAimMenu (read only)
+takes the ITEMS range itself as the aim's range (`effRange`), and combatai.pas the same for the AI's reach; Pool's, Curse's
+and Silver's take the range less 1. The to-hit band is (range - 1) div 3 in all four.
+- Filmed: pdlab (`combat279/pd/prun.sh`, combat278's `sv/R66t`; keys `combat285/tt3_keys.txt`: camp ALTER ORDER puts TOMAS
+  sixth, REST to the trees' fight, `until_TOMAS`, AIM, NEXT x7). TOMAS on 29,14 with ITEMS type 6 readied (range 5, thrown
+  and hand; the pdlab `cells` table: trees on 26,11 / 25,11 / 27,11, each one square wide and two high): `combat279/pd/o_tt3`
+  **k60 RANGE = 5 with TARGET** on the WALKING TREE on 25,11; again k68 (NEXT's second lap); the other trees RANGE = 4
+  with TARGET (k56, k58). `o_tt1` (TOMAS second, on 28,13): RANGE 2 / 3 / 4, TARGET on each.
+- **Fixed**: party_member.gd `_missiles` (game.json `missile_full_range`): the reach is the ITEMS range; a new
+  `missile_band` keeps the to-hit band at (range - 1) div 3 (combat.gd `shoot`). Ours `combat285/o_tt3b` (pours.sh, proj =
+  this tree + combat279's lab patches, `SEED=3`, `origaim`): k55-k69 **0 px on rows 23-24** against o_tt3 k54-k68; with
+  the flag off (`o_tt3c`) k61 and k69 lack TARGET (334 px). The map differs by ours' turn order (NACACIA's blow, a tree's:
+  no trace of the original's initiative), not by the aim.
+- Still not built: the aim's range by the line to the aim's own square for a missile (a hand weapon's is, §7.115): from
+  29,14 the tree on 25,11 is 5 to either of its squares, so no frame tells the two apart yet; the aim's missing clear-line
+  test (the routine's `found` is unused) likewise unseen.
+
+**Fixed**: one (lab only); code change: yes.

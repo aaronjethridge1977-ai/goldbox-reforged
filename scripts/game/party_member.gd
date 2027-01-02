@@ -81,7 +81,8 @@ var experience := 0
 var status := 0
 var weapon_ranged := false          # readied weapon reaches more than 1 square
 var weapon_ranged_melee := false    # ... and can also be used hand to hand
-var missile_range := 1              # squares a missile weapon reaches (its range - 1)
+var missile_range := 1              # squares a missile weapon reaches (its range - 1; Pools': its range)
+var missile_band := 0               # the to-hit range band: (its range - 1) div 3 in every game
 var missile_half_attacks := 0       # missile attacks per round x2 (2 at least)
 var ammo: GameItem = null           # what each shot uses up: the arrows, the quarrels or
                                     # the thrown weapon itself (null: a sling's stones)
@@ -451,11 +452,18 @@ func _missiles(types: ItemTypes) -> void:
 	ammo = null
 	missile_ready = false
 	missile_range = 1
+	missile_band = 0
 	missile_half_attacks = 0
 	if weapon == null or not weapon_ranged:
 		return
 	var f := types.flags(weapon.type)
-	missile_range = maxi(types.range_squares(weapon.type) - 1, 1)
+	# Pools of Darkness reaches the ITEMS range itself, Pool, Curse and Silver one less; the to-hit band is
+	# (range - 1) div 3 in all four (Talonius' Pools cbtacts.pas CombatAimMenu effRange and combatai.pas
+	# weaponRange, Silver and Curse effRange := range - 1, read only; DOSBox Combat 285 pd o_tt3 k60 / k68:
+	# TOMAS's ITEMS type 6, range 5, offered TARGET at a WALKING TREE at RANGE = 5): game.json missile_full_range.
+	var full := types.range_squares(weapon.type)
+	missile_range = maxi(full - (0 if GameData.game().get("missile_full_range", false) else 1), 1)
+	missile_band = maxi(full - 1, 1) / 3
 	missile_half_attacks = maxi(types.half_attacks(weapon.type), 2)
 	if f & ItemTypes.FLAG_THROWN:
 		ammo = weapon
