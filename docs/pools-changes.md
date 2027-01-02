@@ -4433,10 +4433,13 @@ An event audit of block 48 (the dispatcher `ON_GOTO [00A6], 39` at 0x84AC and th
   GELT? (0x8D59 SPELL 123; k09), YES: YOU SPEAK THE WORD., IT IS BLINDED! (k11, k13); ours went on to THE GELT'S EYES
   LOOK ON HALDOR! and its damage. **Fixed**: SPELL in Pools searches each member in play, its 141 memorized slots
   (content/pools/ecl.json `spell_wiz_slots`, `spell_slot_count` 141; Talonius' Pools EclSpell, read only); after it
-  every frame equal but one: from the gaze's first page the original shows HALDOR's name still white beside the lit
-  ALWYN (k05-k17), ours HALDOR cyan. **Open** (a list row left lit; not yet explained).
+  the original then showed HALDOR's name still white beside the lit ALWYN (k05-k17), ours HALDOR cyan: the lab's Up
+  at the gaze's PRESS BUTTON steps the member from NESSA (0x8C4B's LOAD_CHAR loop) to ALWYN, and the original redraws
+  only those two rows, so HALDOR's lit row stays, through the script's end and the next step. **Fixed** (ecl.json
+  `press_step_two_rows`, main.gd `_stale_press`: as the walking menu's, main chat 318; Talonius' Pools eclmenu.pas
+  MenuHorizontalCharacterSelect, read only): every frame equal but ours' mini-map (`T_geg`).
 - Not reached: A TUNNEL LEADS HERE. (0,15 is walled on both sides in both games: the arrival from the Descent);
   the move script's stairs (YOU GO TO LEVEL n., STAIRS LEAD UP / DOWN.), TRANED HALTS (Traned in the party), the north
   gate and THE WAGON GATE IS SEALED! (the wall types ahead; lab positions gave no page in either game).
 
-Row 12 stays partly (the list row, the move script's pages).
+Row 12 stays partly (the move script's pages).
