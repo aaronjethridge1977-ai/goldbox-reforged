@@ -4270,3 +4270,13 @@ and Silver's take the range less 1. The to-hit band is (range - 1) div 3 in all 
 
 **Fixed**: two (lab only); code change: yes.
 
+### 7.129 The shop's money question on Left / Right (main chat 366, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+- **The caravan's shop** (pdlab `g366/pd/sq366_H_rb1` from main 340's `H_rb1`: `m dsw7DD8=e4bd0ad7 Right Return Return`,
+  POOL, EXIT): AS YOU LEAVE A MAN SAYS, "EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE." DO YOU WANT TO GO BACK AND GET YOUR
+  MONEY? YES lit (k11); **Right NO, Right YES, Left NO** (k13-k17), Esc and E nothing (k19, k21), Left YES (k23), Enter on
+  YES back to the shop with EXIT lit (k25). Talonius' Pools shop.pas / menucore.pas (read only): a MenuHorizontal. Ours'
+  light stayed: **fixed**, game.json shop `ask_arrows` (Silver's switch, main chat 365). After: `g366/o_sq366` **0 px** on
+  all ten paired frames (pdc.py).
+
+**Fixed**: one (lab only); code change: yes (content only).

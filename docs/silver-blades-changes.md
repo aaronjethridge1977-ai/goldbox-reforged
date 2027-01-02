@@ -2498,3 +2498,21 @@ Main's olab (`data/c365/st310/sorunb365.sh`, lab save D in slot H `sd361` at 14,
   Return`: out, THE MONSTERS MUST TREMBLE ... Ours took neither Left / Right nor Enter (`s_sp365` k06-k14): **fixed**,
   game.json shop `ask_enter` (Pools' switch), `ask_arrows` (shop_screen.gd, Combat's screen: said on the board). After:
   `s_sp365b` k03-k13 **0 px** (k14 ours' mini-map).
+
+## 75. The vault's menu and the pub's menus (main chat 366, 2027-01-02)
+
+- **The vault** (*seen*, code change): from lab save `sd361` (14,7 N), `m Left Up Up Up Up Up Up Up Left Up Up` reaches
+  New Verdigris' vault at 7,9 (ECL1.16 0x8CF0: 'WE WILL STORE ITEMS FOR YOU OR TRADE FOR PLATINUM.', then WHAT DO YOU WISH
+  TO DO? DEPOSIT WITHDRAW TRADE EXIT). olab `c366/st310/vt366`: the script's menu moves on Left / Right, wrapping (k13-k20,
+  as ours); WITHDRAW opens the vault's VIEW TAKE POOL EXIT **with TAKE lit** (k21: the shared light from the script's
+  menu), Right POOL, EXIT, VIEW, TAKE, Left VIEW (k22-k26), T the coin list (SELECT EXIT, EXIT lit), Esc VIEW lit, E the
+  welcome page. Second look `vv366`: DEPOSIT opens on VIEW, Right x3 EXIT, **Enter takes the lit EXIT** (k14-k18); the
+  script's menu again opens on DEPOSIT (PRESS's one-word menu resets the light), Left lights EXIT, Enter: 'GOOD DAY.'.
+  Talonius' Silver vault.pas PoolVault (read only): a MenuHorizontal. Ours lit VIEW every time and took neither Left /
+  Right nor Enter: **fixed**, game.json vault `plain_keys` (the keys: Combat 286's vault rule for Death Knights, the same
+  push's line) and `shared_light` (treasure_screen.gd `open_vault`, Combat's screen: said on the board). After:
+  `g311/s_vt366e`, `s_vv366d` **0 px** but ours' mini-map (k13-k30).
+- **The Minotaur and Mermaid pub** (*seen*, equal): its door is on the north side of 10,7 (`m Left Up Up Up Up Right Up`);
+  ECL1.16 0x89FB: HAVE A DRINK RELAX LEAVE and WHAT WILL YOU DRINK? BEER ALE WINE MEAD WHISKEY. olab `pc366`: Left /
+  Right wrap on both menus, Enter takes the lit word, the overheard talk (JOURNAL ENTRY 6) after RELAX's turn; ours
+  `g311/s_pb366c` **0 px** but the mini-map (k06-k19). (A first try `pb366` met TOWNSMEN WALK BY: a rerun.)

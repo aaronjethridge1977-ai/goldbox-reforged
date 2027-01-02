@@ -100,6 +100,21 @@ got away gives nothing, nor its coins; a turned foe nothing).
   turned: 189 / 6).
 - Rows G, I, O and A: every fight Combat has found in their blocks now placed and won equal.
 
+### Compared (main chat 366, 2027-01-02): the shop's money question, the shop's and the temple's EXIT; three fixes (lab only)
+
+klab `tr366` (tr365's scripts, `ours366.sh`, NOQOL, `SL=B` from `tr366/svB`: the Player's p349 save B, as main 269's
+`side.sh`: seven Returns to the first outpost's INN HALL COMMANDANT ARMOURY NEXT LEAVE). `sq366`: ARMOURY (the shop opens
+on APPRAISE, the shared light), POOL (TAKE lit), EXIT: AS YOU LEAVE THE SHOPKEEPER SAYS, "EXCUSE ME BUT YOU HAVE LEFT SOME
+MONEY HERE." DO YOU WANT TO GO BACK AND GET YOUR MONEY? YES lit (o4); **Right NO, Right YES, Left NO** (o5-o7), E nothing
+(o9), Left YES (o10), **Enter on YES back to the shop with BUY lit and the text box empty** (o11). Second look `sr366`:
+Left NO, Left YES, Enter (the box empty, o7), E, Right NO, **Enter on NO: out, the outpost's picture kept** under WHERE DO
+YOU WISH TO GO? (o10). The temple (`te366`: NEXT, TEMPLE, EXIT; ARMOURY, EXIT): the picture kept after each EXIT (o4,
+o6); the outpost script holds the 3D-view cell [4BE6] at 0 at its menu (ECL1.17). Ours took neither arrow nor Enter at
+the question, drew WHERE DO YOU WISH TO GO? again after YES, and drew the last 3D square after EXIT: **fixed**, game.json
+shop `ask_enter`, `ask_arrows`, `ask_yes_clears_text` (shop_screen.gd, Combat's screen: one flag-gated line) and
+`closing_keeps_picture_off_3d` (Death Knights' rule). After: `o_sq366b`, `o_sr366b`, `o_te366` **0 px** but ours'
+mini-map. Champions' temple is free: no money question there.
+
 ### Compared (main chat 365, 2027-01-02): a member-target camp cast; one fix (lab only)
 
 klab `tr365` (tr364's scripts, `ours365.sh`, NOQOL; `SL=H ONLYO=1 runk.sh` from `g324/kr_p26`, then `tr365/burst.py enter`).
