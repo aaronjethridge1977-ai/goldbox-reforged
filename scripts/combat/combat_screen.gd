@@ -406,10 +406,15 @@ func turned_members() -> Array:
 	return out
 
 
+## The foes the fight's end counts: down and not got away, and Champions' reserve still off the field (record status 9,
+## never gated in), as the original counts every hostile figure neither OKAY nor RUNNING (Talonius' Curse and Silver
+## postcbt.pas DetermineLootExp, read only). DOSBox, Combat 282 (Duerghast's death knight, ECL3.82 0x9B22: three
+## minotaurs, SIR LEBAUM and four GHASTs at status 9): 1972 each = (3 x 1092 + 4708 + 4 x 262 + 7 pluses x 400) / 6; ours
+## left the ghasts out, 1797.
 func defeated() -> Array:
 	var out := []
 	for c in _combatants:
-		if c.team == 1 and c.get("down", false) and not c.get("fled", false):
+		if c.team == 1 and (c.get("down", false) and not c.get("fled", false) or c.get("reserve", false)):
 			out.append(c.who)
 	return out
 
