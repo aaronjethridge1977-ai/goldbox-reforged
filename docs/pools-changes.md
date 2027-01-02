@@ -4280,3 +4280,21 @@ and Silver's take the range less 1. The to-hit band is (range - 1) div 3 in all 
   all ten paired frames (pdc.py).
 
 **Fixed**: one (lab only); code change: yes (content only).
+
+### 7.130 Row 24's last fights: the patrols, and the tile set's status-9 copies out of the experience (Combat 287, 2027-01-02; lab only, `GBR_GAME=pools`)
+
+- **The great chamber** (pdlab `c287ch1` from main 334's `H_hg`; ours `GBR_ROLLS=5,6,2,0`): the mercenaries placed
+  **41/41**, the chancellor's fight **20/20** (cmpf.py; ours logs a field block a round, paired by hand to the MARGOYLE one).
+- **The patrols** (ECL1.36's 0x8450: an event-0 square rolls 1 in [01A1]+1, then Random(8) over the bands not met, mask
+  [01A6]; lab saves `combat287/psv/H_pw0-7` at 4,5 N with every band but one met, so each band comes with no seed;
+  `batchPW.sh`): all eight placed equal, 17/17, 22/22, 11/11, 15/15, 30/30, 15/15, 13/13, 16/16.
+- **The won pages differed**: band 0 (six GNT COCKATRICEs at 2000, four BASILISKs at 1224, a DRACOLISK at 2632) gave
+  **3254** each in the original (19528 / 6, the xpall dump: the ten GREAT BASILISKs at status 9, in play 0, left out) and
+  **9304** in ours. Combat 282's rule (a status-9 reserve counts, Champions' Duerghast, 1972) also counted Pools' ten
+  tile-set copies at status 9 (Combat 243). **Fixed**: the rule is now behind game.json `reserve_exp` (Champions only).
+  After: band 0 3254 (k07), band 1 4040, band 2 3567 (two medusas, two dracolisks, a beholder), bands 3-7 equal (wincmp.py,
+  0 px in the page's text). Bands 2 and 6's first original runs found a pile (THE PARTY HAS FOUND TREASURE); pw2's second
+  run (`c287pw2v`, with VIEW) found none and equals ours at 0 px: the member's weapon thrown under the lab's QUICK (Combat
+  279, §7.112), not a difference.
+
+**Fixed**: one (lab only; every Pools fight with the tile set's copies was over-paid since Combat 282); code change: yes.

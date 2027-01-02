@@ -410,11 +410,14 @@ func turned_members() -> Array:
 ## never gated in), as the original counts every hostile figure neither OKAY nor RUNNING (Talonius' Curse and Silver
 ## postcbt.pas DetermineLootExp, read only). DOSBox, Combat 282 (Duerghast's death knight, ECL3.82 0x9B22: three
 ## minotaurs, SIR LEBAUM and four GHASTs at status 9): 1972 each = (3 x 1092 + 4708 + 4 x 262 + 7 pluses x 400) / 6; ours
-## left the ghasts out, 1797.
+## left the ghasts out, 1797. Only where game.json sets "reserve_exp": Pools' ten tile-set copies at status 9 (Combat 243)
+## count for nothing (DOSBox, Combat 287: the Cave of the Beholder's patrol, six cockatrices, four basilisks and a
+## dracolisk with ten GREAT BASILISKs at status 9 off the field: 3254 each = 19528 / 6, the basilisks left out).
 func defeated() -> Array:
 	var out := []
+	var reserve_exp := bool(GameData.game().get("reserve_exp", false))
 	for c in _combatants:
-		if c.team == 1 and (c.get("down", false) and not c.get("fled", false) or c.get("reserve", false)):
+		if c.team == 1 and (c.get("down", false) and not c.get("fled", false) or reserve_exp and c.get("reserve", false)):
 			out.append(c.who)
 	return out
 
