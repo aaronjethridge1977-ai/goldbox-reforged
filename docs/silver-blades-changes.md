@@ -2448,3 +2448,30 @@ menucore.pas YesNoMenu, read only, as the second look.
   Silver magic.pas PrintCastSpellMsg and charhlp.pas PrintCreatureMessage each end in PauseOnly, Delay(game speed x
   100), 0.4 s a page at speed 4 (read only); the film shows the two pages inside about 0.3 s. Ours holds Pool's (speed +
   1) / 5 s, 1 s a page, and HAS NO SPELLS MEMORIZED 1 s (known-differences).
+
+## 73. The camp's CAST SPELL ON WHOM, the shop's and the temple's YES / NO questions (main chat 365, 2027-01-02)
+
+Main's olab (`data/c365/st310/sorunb365.sh`, lab save D in slot H `sd361` at 14,7 N, game speed 4); ours
+`data/g311/sbours311.sh` the same keys; `data/w346/pc.py` per frame.
+- **CAST SPELL ON WHOM, equal** (`cw365`: ALWYN memorizes CURE LIGHT WOUNDS, `e Down Down m m Up x6 m e Return Return r r`,
+  rests, `c c`): the question opens with SELECT lit; Down lights TOMAS, Right EXIT, Left SELECT; **Esc takes the light
+  off the party and the question stays** (Pool's, main chat 93; Talonius' Silver charhlp.pas SelectChar loops with the
+  member nil, read only); `c` nothing; Down from no one lights no one (bug 19); SELECT then leaves to the MAGIC menu
+  with CAST lit (the spell used up). Ours k34-k41 **0 px**; k42 ours still shows ALWYN / HAS NO SPELLS MEMORIZED (its
+  1 s page, the open pace question to the Lead), k43 0 px.
+- **The shop, equal** (`sh365`: `m Up y v i`, the armoury at 14,6): the item menu's Left / Right; Esc back to the VIEW
+  page; ID's FOR 100 GOLD PIECES ... IS IT A DEAL? YES lit, Right NO, Left YES, Enter on NO back with ID lit; SELL on the
+  MIRROR: I'LL GIVE YOU 10 GOLD PIECES ... WILL YOU SELL IT? YES lit, Right NO, Esc nothing, Enter on NO back. Ours
+  k03-k25 **0 px** (k01-k02 ours' mini-map, and ours' row 24 at k01 a lab note: a stale quick save in `g311/sw/xdg`
+  read by `--keys`). SELL on a readied item does nothing in both (k06).
+- **The temple: three differences, fixed** (`tp365`, `tq365`: `m Left Up Up Up Up Left Up Up y`, the Temple of Gond at
+  10,9 S): (1) the cure list's HEAL EXIT: **Right lights EXIT, Left HEAL** (k12-k13), Enter on EXIT leaves the list
+  with VIEW lit (`tq365` k12-k13); ours kept HEAL lit. (2) **Esc from the list with HEAL lit: the temple's menu with
+  HEAL lit** (k14); ours lit VIEW (EXIT's place). (3) POOL, then EXIT: **DO YOU WANT TO GO BACK AND RETRIEVE YOUR
+  MONEY? alone**, green, rows 17-18 (k16; second look `tq365` b17, from 0.14 s to 2.2 s: the priest's first line never
+  shows; Talonius' Silver temple.pas TempleMainMenu, read only: each line clears the window first), YES lit, **Right NO,
+  Left YES, Esc nothing, Enter on YES back to the menu with HEAL lit, on NO out** (STRIKE EVERY BLOW IN GLORY ...); ours
+  showed both lines and took neither Left / Right nor Enter. **Fixed:** game.json menus `temple_yes_no_enter`,
+  `temple_yes_no_arrows`, `temple_list_arrows` (also the list's Esc light), temple `leave_ask_question_only`
+  (temple_screen.gd, Combat's screen: said on the board). After: `s_tp365c` k10-k24 and `s_tq365` k10-k18, b17_9
+  against k17 **0 px** (k25 ours' mini-map).
